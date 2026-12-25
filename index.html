@@ -2639,24 +2639,22 @@ const PARTS={
  hop:{lead:'marimba',chords:'C C F G C Am F G',tune:bars('76 . 79 76 . 72 74 . | 76 . 79 . 84 . 79 . | 77 . 81 77 . 72 74 . | 74 76 77 . 79 . . . | 76 . 79 76 . 72 74 . | 76 . 81 . 84 81 . 76 | 77 . 76 77 . 81 79 77 | 79 . 74 . 79 . 83 .')},
  skip:{lead:'pluck',chords:'F F C C Dm G C G',tune:bars('81 81 . 84 . 81 77 . | 81 . 84 86 84 . 81 . | 79 79 . 84 . 79 76 . | 72 . 76 . 79 . . . | 77 . 74 77 . 81 . 77 | 79 . 83 . 86 . 83 79 | 84 . 79 76 . 79 84 . | 83 81 79 77 76 . 74 .')},
  boing:{lead:'boing',chords:'Am F C G Am F G G',tune:bars('69 . 76 . 72 . 76 . | 69 . 77 . 72 . 77 . | 67 . 76 . 72 . 76 . | 67 . 74 . 71 . 74 79 | 81 . . 76 . . 72 . | 81 . . 77 . . 72 . | 74 . 79 . 83 . 86 . | . . 79 81 83 . 86 .')},
- whistle:{lead:'whistle',chords:'C Bb F C C Bb G G',tune:bars('84 . . . 79 . 84 . | 86 . . . 82 . 77 . | 84 . 81 . 77 . 81 . | 79 . . . . . . . | 84 . . . 79 . 84 . | 86 . . 89 . . 86 . | 83 . 86 . 83 . 79 . | . . . . 74 76 77 78')},
  // island calypso on ringing steel drums
  island:{lead:'steel',chords:'F Bb C F Dm Bb C C',tune:bars('77 81 . 84 . 81 . 77 | 82 86 . 89 . 86 . 82 | 79 84 . 88 . 86 84 . | 81 . 77 . 81 84 . . | 86 . 84 81 . 77 81 . | 82 . 84 86 . 82 . 77 | 79 . 79 84 . 79 76 . | 79 81 82 84 86 88 . .')},
- // a sneaky minor-key creep through the leaves
- sneak:{lead:'pluck',chords:'Am Am Dm Dm F G Am E',groove:'tiptoe',tune:bars('69 . 72 . 76 . 75 76 | . 72 . 69 . . 68 69 | 74 . 77 . 81 . 80 81 | . 77 . 74 . . 73 74 | 77 . 81 . 84 . 81 . | 79 . 83 . 86 . 83 . | 81 84 . 81 76 . 72 . | 76 . 80 . 83 . 88 .')},
- // a big wide chorus with the whole band
- parade:{lead:'brass',chords:'C G Am F C G F G',groove:'big',tune:bars('76 . 79 . 84 . 83 84 | 86 . 83 . 79 . . . | 84 . 81 . 76 . 81 84 | 84 . 81 . 77 . . . | 76 . 79 . 84 . 86 88 | 91 . 86 . 83 . 79 . | 89 . 88 86 . 84 81 . | 83 . 86 . 88 86 83 79')},
- // half-time sway: lots of room, then it springs back
- sway:{lead:'whistle',chords:'F G Em Am F G C C',groove:'sway',tune:bars('81 . . . 84 . . . | 83 . . . 79 . . . | 79 . . . 83 . . . | 81 . . . . . 76 79 | 81 . . . 84 . . 86 | 86 . . . 83 . . 79 | 84 . . . . . . . | . . 72 74 76 79 81 83')},
- // a breather with just bass and drums, then the tune comes back
- drums:{lead:'',chords:'C C F G',tune:bars('. . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . .')},
+ // the opening tune's answer: the same marimba skip, starting high and tumbling down
+ hop2:{lead:'marimba',chords:'C Am F G C Am F G',tune:bars('79 . 76 79 . 84 81 . | 81 . 79 76 . 72 76 . | 77 . 81 84 . 81 77 . | 79 . 83 79 . 74 71 . | 76 . 79 76 . 72 74 . | 76 . 81 . 84 . 88 . | 86 . 84 81 . 77 81 . | 83 . 79 . 83 . 86 .')},
+ // and a second verse for the plucked part
+ skip2:{lead:'pluck',chords:'F G C Am F G C G',tune:bars('81 81 . 84 . 81 84 . | 83 83 . 86 . 83 79 . | 84 . 79 84 86 . 84 . | 81 . 76 . 72 . . . | 77 77 . 81 . 84 81 . | 79 . 83 86 . 83 79 . | 76 . 79 84 . 79 76 . | 74 76 77 79 81 . 83 .')},
+ // a breather: the opening notes call, the bongos answer, then the tune comes back
+ drums:{lead:'marimba',chords:'C C F G',tune:bars('76 . 79 76 . . . . | 76 . 79 76 . . . . | 77 . 81 77 . . . . | 74 76 77 79 81 . 83 .')},
 };
 // [tune, extras]: h = a second voice in harmony, s = sparkling chord notes, c = congas, up = key lift
+// Players love the opening best, so the whole song is built from it: hop and skip, their second verses,
+// and only two short trips somewhere else.
 const SONG=[
- ['hop',''],['hop','c'],['skip',''],['hop','h'],['boing','c'],['whistle','s'],['drums',''],
- ['island','c'],['island','ch'],['skip','s'],['sneak',''],['sneak','c'],['parade','c'],['hop','hs'],
- ['sway','s'],['boing','hc'],['drums','c'],['whistle','sc'],
- ['island','hs',2],['parade','hsc',2],['skip','hc',2],['hop','hsc',2],['sway','s']];
+ ['hop',''],['hop','c'],['skip',''],['hop','h'],['hop2','c'],['skip2','s'],['hop','hc'],['drums',''],
+ ['hop2',''],['skip','hc'],['hop2','hs'],['boing','c'],['hop','s'],['skip2','c'],['skip','hs'],['drums','c'],
+ ['hop','hs',2],['skip','hsc',2],['hop2','hsc',2],['skip2','hc',2],['island','hs',2],['hop','hsc',2],['skip','s']];
 const SCORE=SONG.flatMap(([name,extra,up=0])=>{const p=PARTS[name];return p.chords.split(' ').map((c,i,a)=>{const [root,hop]=CHORDS[c];
  return{name,lead:p.lead,groove:p.groove||'',extra,chord:[root+up,hop.map(n=>n+up)],notes:p.tune[i].map(n=>n&&n+up),first:i===0,last:i===a.length-1}})});
 // the harmony note: the nearest chord note a comfortable step below the tune
