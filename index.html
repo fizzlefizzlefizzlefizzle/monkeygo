@@ -2811,7 +2811,7 @@ function say(text,time=2.2){bannerText=text;banner=time}
 function heal(){if(m.hits>0){m.hits--;pops.push({x:m.x,y:m.y-84,life:1.4,text:'Healed!'});burst(m.x,m.y+20,'#ff8ab0',22,240);sfx('saved')}}
 // ---------- traps: trouble that belongs to a place instead of flying at you ----------
 // from: how many levels in (counting parts of a level) before it joins. call: said the first time you ever meet one.
-const TRAPS={gate:{from:.55,call:'Thorn gate: fly through the gap!'},fray:{from:1.25,call:'Frayed vine: let go before it snaps!'},swing:{from:2,call:'Swinging trap: time your jump!'},leap:{from:3.3,call:'Something leaps from below!'}};
+const TRAPS={gate:{from:1.6,call:'Thorn gate: fly through the gap!'},fray:{from:1.25,call:'Frayed vine: let go before it snaps!'},swing:{from:2,call:'Swinging trap: time your jump!'},leap:{from:3.3,call:'Something leaps from below!'}};
 const zoneType=name=>(ZONES.find(z=>z.name===name)||ZONES[0]).type;
 const swingHead=name=>({city:'saw',factory:'saw',neon:'saw',ice:'snowball',pine:'snowball',palm:'cannonball',west:'cannonball',candy:'mint',reef:'jelly',dead:'spore',webcave:'spore',shroom:'spore'})[zoneType(name)]||'thorn';
 const leapHead=name=>({reef:'marlin',palm:'marlin',falls:'marlin',volcano:'fireball'})[zoneType(name)]||'chomper';
@@ -2825,8 +2825,8 @@ function placeTrap(last,v,was,b){
  trapNext=x+rnd(.8,1.3)*(4100-h*2000)*(rushing(d)?.75:1);if(!kind)return;lastTrap=kind;
  const name=ZONES[zoneAt(d).i].name,add=(type,o)=>{const q=Object.assign({type,trap:kind,warn:0,x,y:-9999,ax:x,base:0,vx:0,vy:0,age:0,hit:false},o);hazards.push(q);return q};
  if(kind==='fray')v.fray=true;
- else if(kind==='gate'){const c=mid+rnd(190,300),half=150-h*22;
-  for(const s of [-1,1])for(let i=0;i<2;i++)add('thorn',{base:c+s*(half+i*52),y:c+s*(half+i*52),lead:!i,ay:c+s*(half+52)});
+ else if(kind==='gate'){const c=mid+rnd(235,295),half=225-h*40,n=far<8?1:2; // a wide way through, right where a normal jump goes. Later levels narrow it a little
+  for(const s of [-1,1])for(let i=0;i<n;i++)add('thorn',{base:c+s*(half+i*52),y:c+s*(half+i*52),lead:!i,ay:c+s*(half+(n-1)*52)});
   bananas=bananas.filter(q=>Math.abs(q.x-x)>120);bananas.push({x,y:c+22})}
  else if(kind==='swing'){const L=rnd(500,600);add(swingHead(name),{py:mid-270,L,arc:.3+h*.2,speed:1.7+h*.9,phase:rnd(0,6),k:1.15})}
  else add(leapHead(name),{floor:Math.max(was,b)+DEATH+70,top:rnd(520,640),every:3.1-h*.7,age:rnd(0,3),k:1.15});
@@ -2933,7 +2933,7 @@ function stepHazards(dt){
   h.y=h.base+(h.flat?0:k.wave(h));
   if(h.splits&&h.x-m.x<620&&h.x>m.x){splitHazard(h);continue}}
   if(h.hit||h.gone||m.zip)continue;
-  const room=Math.hypot(h.x-cx,h.y-cy)-hazRadius(h)-(m.ride?34:19);
+  const room=Math.hypot(h.x-cx,h.y-cy)-hazRadius(h)-(m.ride?34:h.trap==='gate'?11:19); // thorns forgive a near thing
   if(room<0)hitHazard(h);
   else if(!m.ride&&h.trap!=='gate'){h.near=Math.min(h.near??999,room);if(h.x<cx-50&&!h.past){h.past=true;if(h.near<34&&m.inv<=0)closeCall(h)}}
  }
