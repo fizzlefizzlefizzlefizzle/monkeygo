@@ -342,7 +342,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #myName:focus{border-color:var(--gold);background:#06140ce0}
 #nameRoll .ico{width:26px;height:26px}
 #gearList h3,#standList h3{grid-column:1/-1;margin:4px 0 -2px 4px;font-size:13px;font-weight:600;color:var(--gold);text-align:left}
-#gearShelf #gearList,#standShelf #standList{flex:1;min-height:0}#treeMeter{width:88%;height:14px;border-radius:9px;background:#2b1405aa;border:2px solid #48230b;overflow:hidden}#treeMeter[hidden]{display:none}#treeFill{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ffb21a,#ffe66d);transition:width .35s}#gearSlots:empty,#gearNote:empty,#standNote:empty{display:none}
+#gearShelf #gearList,#standShelf #standList{flex:1;min-height:0}#treeMeter{width:88%;height:14px;border-radius:9px;background:#2b1405aa;border:2px solid #48230b;overflow:hidden}#treeMeter[hidden]{display:none}#treeFill{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ffb21a,#ffe66d);transition:width .35s}#stand .rare canvas{width:min(92px,calc(var(--h)*24));height:min(92px,calc(var(--h)*24))}#standPic canvas{width:min(110px,calc(var(--h)*28));height:min(110px,calc(var(--h)*28))}#gearSlots:empty,#gearNote:empty,#standNote:empty{display:none}
 #standList{grid-template-columns:repeat(5,minmax(0,1fr))}#stand .card.gear{padding:7px 2px}#stand .card.gear span{font-size:11.5px}
 #levelGo{font-size:15px;padding:7px 18px;margin-left:4px}#over .row{align-items:center}#over .row .big{font-size:18px;padding:7px 24px}#over #cont{font-size:18px;padding:7px 26px}
 .steps{display:flex;gap:3px}.steps em{width:13px;height:6px;border-radius:3px;background:#0006}.steps em.on{background:#8dff5a}
@@ -1956,9 +1956,9 @@ function crewGear(c,k,t,done){
 
 // ---------- special powers ----------
 function crewPower(a){
- if(a==='gravflip'){m.flipT=FLOAT;m.vy=Math.min(m.vy,0)*.3-60;m.vx=Math.min(m.vx,900);burst(m.x,m.y-60,'#ffffff',12,160)}
+ if(a==='gravflip'){m.flipT=floatTime();m.vy=Math.min(m.vy,0)*.3-60;m.vx=Math.min(m.vx,900);burst(m.x,m.y-60,'#ffffff',12,160)}
  if(a==='howl'){m.howlT=.7;for(const h of hazards)if(h.warn<=0&&h.x<cam+viewW()+80&&(!h.trap||h.y<camY+viewH())){h.gone=true;burst(h.x,h.y,'#ffe0a8',14,240);bananas.push({x:h.x,y:h.y,pulled:true})}hazards=hazards.filter(h=>h.warn<=0&&!h.gone);hazT=4;m.vy=Math.min(m.vy,-160);m.sqV=5}
- if(a==='bunch'){const w=rnd(0,6);const shake={left:3};for(let i=0;i<5;i++){const x=m.x+330+i*95;bananas.push({x,y:base(x)+270+Math.sin(w+i*.6)*90,shake})}burst(m.x+330,camY+40,'#8fd14f',26,300);m.vy=Math.min(m.vy,-120)}
+ if(a==='bunch'){const w=rnd(0,6);const shake={left:3};for(let i=0,many=roughly(5*(1+boon('dice',1.2)));i<many;i++){const x=m.x+330+i*(many>5?70:95);bananas.push({x,y:base(x)+270+Math.sin(w+i*.6)*90,shake})}burst(m.x+330,camY+40,'#8fd14f',26,300);m.vy=Math.min(m.vy,-120)}
  if(a==='cannon'){m.aim={t:0,ang:-.7,finger:false,x0:0,y0:0};burst(m.x,m.y+20,'#ffffff',14,150);bannerText='Drag to aim, let go to fire!';banner=2.2}
  if(a==='shroom'){m.shroom={x:m.x+Math.max(40,m.vx*.38),y:Math.min(m.y+205,ground(m.x)+DEATH-80),life:4,sq:0,used:false,n:1};burst(m.shroom.x,m.shroom.y+20,'#ffd1e8',20,220)}
  if(a==='slam'){m.slam=true;m.vy=Math.max(m.vy,0)+640;m.vx=Math.max(360,m.vx*.85);burst(m.x,m.y-10,'#ffd60a',18,220)}
@@ -1983,17 +1983,17 @@ function holdAim(e){
 }
 // the running parts of each power
 // three balloons carry him up for a moment
-const FLOAT=1.4,BALLOONS=['#ff4d6d','#ffd23f','#4cc9f0'],balloonAt=i=>[m.x+10+[-34,2,38][i]+Math.sin(t*3+i*2)*4-Math.min(30,m.vx*.03),m.y-[92,122,88][i]+Math.sin(t*4+i)*3];
+const floatTime=()=>1.4*(1+boon('flip',.8)),BALLOONS=['#ff4d6d','#ffd23f','#4cc9f0'],balloonAt=i=>[m.x+10+[-34,2,38][i]+Math.sin(t*3+i*2)*4-Math.min(30,m.vx*.03),m.y-[92,122,88][i]+Math.sin(t*4+i)*3];
 function crewStep(dt){
  if(m.howlT>0)m.howlT-=dt;if(m.shotT>0)m.shotT-=dt;
  if(attached){
   m.air=0;
-  if(m.pending&&m.hang>.2){sfx('banana',4);got+=m.pending;pops.push({x:m.x,y:m.y,life:1,icon:'banana',text:'+'+m.pending+' stuck it!'});burst(m.x,m.y,'#ffe45c',22,260);const c=$('ban');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');m.pending=0}
+  if(m.pending&&m.hang>.2){sfx('banana',4);const won=roughly(m.pending*(1+boon('dare',1)));got+=won;pops.push({x:m.x,y:m.y,life:1,icon:'banana',text:'+'+won+' stuck it!'});burst(m.x,m.y,'#ffe45c',22,260);const c=$('ban');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');m.pending=0}
   if(trait('comet')&&m.hang>2.1)m.streak=0;
  }else{
   m.air+=dt;
   if(trait('dare')&&m.air>.2){if(m.spin<=.02&&!m.zip&&!(m.dashT>0||m.glideT>0||m.flipT>0||m.slam||m.shroom||m.aim))startFlip();const n=m.air<1.05?0:Math.min(2,1+(((m.air-1.05)/.55)|0));if(n>m.pending){m.pending=n;pops.push({x:m.x,y:m.y-10,life:.7,text:'Flip ×'+n})}}
-  if(m.flipT>0){const n=Math.ceil(m.flipT/FLOAT*3);m.flipT-=dt;if(Math.ceil(Math.max(0,m.flipT)/FLOAT*3)<n){const b=balloonAt(n-1);burst(b[0],b[1],BALLOONS[n-1],10,220);sfx('slice')}} // they pop one after another
+  if(m.flipT>0){const n=Math.ceil(m.flipT/floatTime()*3);m.flipT-=dt;if(Math.ceil(Math.max(0,m.flipT)/floatTime()*3)<n){const b=balloonAt(n-1);burst(b[0],b[1],BALLOONS[n-1],10,220);sfx('slice')}} // they pop one after another
  }
  const s=m.shroom;
  if(s){s.life-=dt;s.sq=Math.max(0,s.sq-dt*3);
@@ -2007,7 +2007,7 @@ function crewCaught(){
 }
 function crewReleased(hung){
  m.reelTo=null;m.air=0;
- if(trait('comet')){m.streak=hung<1.6&&m.vx>200?Math.min(5,m.streak+1):0;if(m.streak){const k=1+m.streak*.026;m.vx*=k;m.vy*=k;}}
+ if(trait('comet')){m.streak=hung<1.6&&m.vx>200?Math.min(5,m.streak+1):0;if(m.streak){const k=1+m.streak*.026*(1+boon('comet',.8));m.vx*=k;m.vy*=k;}}
  if(m.charged){m.charged=false;if(m.vx>0){sfx('boom');m.vx=m.vx*1.28+150;m.vy-=200;startFlip();burst(m.x,m.y,'#ffd60a',34,400);flash=.22}}
 }
 function drawShroom(){
@@ -2020,7 +2020,7 @@ function drawShroom(){
 // the Spyglass sees where every flying obstacle is headed
 function drawForecast(){
  for(const h of hazards){if(h.trap)continue;const k=HAZKINDS[h.type],on=h.warn<=0,x0=on?h.x:cam+viewW()+50;
-  for(let i=1;i<=9;i++){const s=i*.13,y=h.base+((on?k.fall||0:0)+(h.drift||0))*s+(h.flat?0:k.wave({...h,age:h.age+s}));disc(ctx,x0+h.vx*s*(on?1:3),y,6-i*.3,`rgba(255,80,60,${.75-i*.06})`)}}
+  for(let i=1,far=Math.round(9*(1+boon('pixel',1.5)));i<=far;i++){const s=i*.13,y=h.base+((on?k.fall||0:0)+(h.drift||0))*s+(h.flat?0:k.wave({...h,age:h.age+s}));disc(ctx,x0+h.vx*s*(on?1:3),y,6-i/far*2.7,`rgba(255,80,60,${.75-i/far*.54})`)}}
 }
 // power indicators and the aiming arc around the monkey
 function drawCrewFx(){
@@ -2028,7 +2028,7 @@ function drawCrewFx(){
  if(state==='play'){if(m.clover)drawIcon(ctx,'save',m.x-60,m.y-42+Math.sin(t*4)*4,30);if(trait('blade')&&!m.dull)drawIcon(ctx,'slice',m.x-60,m.y-42+Math.sin(t*4)*4,32)}
  if(m.howlT>0)for(let i=0;i<4;i++){const q=1-m.howlT/.7-i*.13;if(q>0&&q<1){ctx.strokeStyle=`rgba(255,226,160,${.85*(1-q)})`;ctx.lineWidth=13*(1-q)+2;ctx.beginPath();ctx.arc(m.x+10,m.y+14,60+q*760,0,7);ctx.stroke()}}
  if(m.slam||m.charged)glow(ctx,m.x,m.y+26,50,m.charged?'#ffd60a':'#ff9f1c',.4);
- if(m.flipT>0)for(let i=Math.ceil(m.flipT/FLOAT*3)-1;i>=0;i--){const [x,y]=balloonAt(i),up=Math.min(1,(FLOAT-m.flipT)/.18+.2);
+ if(m.flipT>0)for(let i=Math.ceil(m.flipT/floatTime()*3)-1;i>=0;i--){const [x,y]=balloonAt(i),up=Math.min(1,(floatTime()-m.flipT)/.18+.2);
   ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(m.x+10,m.y+4);ctx.quadraticCurveTo((x+m.x+10)/2-6,(y+m.y)/2+16,x,y+28*up);ctx.stroke();
   ctx.save();ctx.translate(x,y);ctx.scale(up,up);ctx.lineWidth=3.5;ctx.strokeStyle=OUT;ctx.fillStyle=BALLOONS[i];ctx.beginPath();ctx.moveTo(-5,33);ctx.lineTo(0,26);ctx.lineTo(5,33);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(0,0,22,27,0,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(255,255,255,.65)';ctx.beginPath();ctx.ellipse(-8,-10,4.5,8,.4,0,7);ctx.fill();ctx.restore()}
  if(trait('dare')&&m.pending)for(let i=0;i<m.pending;i++)drawIcon(ctx,'banana',m.x+(i-(m.pending-1)/2)*30,m.y-44+Math.sin(t*9+i)*3,30);
@@ -2993,7 +2993,7 @@ function splitHazard(h){
 function closeCall(h){
  mnote('close',1);
  m.flow=Math.min(1,m.flow+.15);if(!attached&&m.vx>0)m.vx+=45;if(m.cd>0){m.cd=Math.max(0,m.cd-1);if(!m.cd)powerReady()}
- sfx('great');let text='Close call!';if(trait('dare')){got++;mnote('banana',got-(m.paid||0));mnote('bank',1);text='Close call! +1'}
+ sfx('great');let text='Close call!';if(trait('dare')){const won=roughly(1+boon('dare',1));got+=won;mnote('banana',got-(m.paid||0));mnote('bank',won);text='Close call! +'+won}
  pops.push({x:m.x,y:m.y-34,life:.8,text,icon:trait('dare')?'banana':undefined});
 }
 function pickHazard(level,dark,name){
@@ -3080,12 +3080,12 @@ function hitHazard(h){
  if(m.dashT>0||m.rocketT>0){smash(h);if(m.dashT>0&&m.cd>0)m.cd=Math.max(1,m.cd-3);return} // dashing smashes through, and each one brings the next dash closer
  if(m.slam||m.shotT>0||m.glideT>0&&kit().abil==='cape'){smash(h);return}
  if(m.flipT>0){smash(h,'Pop!');m.flipT=0;m.inv=Math.max(m.inv,.9);return} // the balloons take it
- if(trait('pogo')&&!attached&&m.vy>0&&h.y>m.y+34){smash(h,'Boing!');m.vy=-620;m.vx=Math.max(m.vx,430);m.airUsed=false;m.sqV=-5;startFlip();sfx('boing');return}
+ if(trait('pogo')&&!attached&&m.vy>0&&h.y>m.y+34){smash(h,'Boing!');m.vy=-620*(1+boon('pogo',.25));m.vx=Math.max(m.vx,430);m.airUsed=false;m.sqV=-5;startFlip();sfx('boing');return}
  if(trait('comet')&&m.streak>=5){m.streak=0;smash(h,'Comet smash!');return}
  if(trait('blade')&&!m.dull){m.dull=SHARPEN;m.vx=Math.min(1500,m.vx+80);h.gone=true;burst(h.x,h.y,'#ffffff',18,320);pops.push({x:h.x,y:h.y,life:.7,text:'Slice!'});sfx('slice');return}
  if(m.inv>0)return;
  if(m.shield){m.shield=false;smash(h,'Bubble popped!');m.inv=1;sfx('saved');return}
- h.hit=true;m.inv=gadget('soft')?2.4:1.2;m.safeFrom=score;sfx('bonk');monkeyCall('hurt',{force:true,at:.08});
+ h.hit=true;m.inv=gadget('soft')?2.4+boon('soft',2.5):1.2;m.safeFrom=score;sfx('bonk');monkeyCall('hurt',{force:true,at:.08});
  if(attached){attached.wob=1;attached=null}
  m.flipT=0;m.slam=m.charged=false;m.pending=m.streak=m.clean=0;m.jump2=false;m.aim=null;m.reelTo=null;
  m.used=null;m.airUsed=false;m.flow=0;m.pogo=false;m.bubbleT=m.glideT=m.moonT=m.hoverT=0;m.pull=null;m.sqV=-5;
@@ -3123,7 +3123,7 @@ function hideRide(x){ // midway between two vines, at a height a normal jump pas
 }
 function stepPickups(dt){
  if(score>findAt){save.rideM=(save.rideM||0)+score-findAt;findAt=score}
- while(save.rideM>=FINDEVERY){save.rideM-=FINDEVERY;if(Math.random()<FINDODDS*(gadget('scout')?2:1))save.rideDue=1}
+ while(save.rideM>=FINDEVERY){save.rideM-=FINDEVERY;if(Math.random()<FINDODDS*(gadget('scout')?2+boon('scout',2):1))save.rideDue=1}
  const ahead=m.x+viewW()+500;
  if(save.rideDue&&!m.ride&&!pickups.length&&!towerAt(ahead,1500)&&!journeyAt(ahead,2200,900)){save.rideDue=0;hideRide(ahead)}
  for(const p of pickups){
@@ -3373,7 +3373,7 @@ const treeMeal=()=>{const q=treeNext();return q?Math.min(Math.ceil(q.need/50)*10
 let standTab='shop',treePick=-1;
 function standTabs(){
  const r=$('standTabs');r.innerHTML='';
- for(const [id,label] of [['shop','Banana Stand'],['tree','Banana Tree · '+treeAt()+' / '+TREE.length],['legend','Legends · '+LEGENDS.filter(q=>save.legend[q.id]).length+' / '+LEGENDS.length]]){const b=document.createElement('button');b.className=standTab===id?'on':'';b.textContent=label;b.onclick=()=>{standTab=id;treePick=-1;legendPick='';confirmKey='';$('standList').scrollTop=0;buildStand()};r.append(b)}
+ for(const [id,label] of [['shop','Stand'],['tree','Tree '+treeAt()+' / '+TREE.length],['legend','Legends'],['master','Mastery'],['daily','Daily Shop']]){const b=document.createElement('button');b.className=standTab===id?'on':'';b.textContent=label;b.onclick=()=>{standTab=id;treePick=-1;legendPick='';confirmKey='';$('standList').scrollTop=0;buildStand()};r.append(b)}
 }
 function buildTree(){
  const r=$('standList'),at=r.scrollTop,n=treeAt(),list=n<TREE.length?TREE:[...TREE,GOLDEN],pick=treePick<0?n:treePick,it=list[pick],b=$('standBuy');r.innerHTML='';
@@ -3390,6 +3390,59 @@ function feedTree(){
  save.tree=(save.tree|0)+give;const now=treeAt();
  if(now>was||goldAt()>gold){confetti(60);sfx('level');monkeyCall('yay',{force:true});treePick=was;livesKey='';refreshKit()}else{treePick=-1;confetti(8)} // show what was just won
  store();buildStand();
+}
+// ---------- mastery: every gadget and perk can be leveled up, one level further for each prestige ----------
+// e climbs towards 1 and never reaches it, so every level adds a little less than the one before
+const mastery=id=>save.master[id]|0,boon=(id,most,n=mastery(id))=>most*(1-Math.pow(.82,n));
+const masterMost=()=>save.prestige+1,masterCost=n=>[3000,5000,8000][n]||8000+4000*(n-2);
+const pct=v=>Math.round(v*100)+'%',CHARGECUT=.45;
+// what a level does, in words, at level n. Gadgets with nothing else here recharge faster
+const MASTER={
+ start:n=>pct(boon('start',1,n))+' faster start',scout:n=>'Rides '+(2+boon('scout',2,n)).toFixed(1)+'× as likely',soft:n=>'Safe for '+(2.4+boon('soft',2.5,n)).toFixed(1)+'s after a hit',
+ grip:n=>pct(boon('grip',.75,n))+' more room for a perfect',lucky:n=>'Clovers grow '+pct(boon('lucky',1.2,n))+' faster',blade:n=>'Sharpens '+pct(boon('blade',1.2,n))+' faster',
+ magnet:n=>pct(boon('magnet',1.2,n))+' more reach',stretch:n=>pct(boon('stretch',1,n))+' longer arms',moon:n=>pct(.18+boon('moon',.16,n))+' less gravity',pogo:n=>pct(boon('pogo',.6,n))+' higher jumps',
+ pixel:n=>'See '+pct(boon('pixel',1.5,n))+' further',midas:n=>'Bananas count '+(2+boon('midas',1.5,n)).toFixed(1)+'×',dare:n=>pct(boon('dare',1,n))+' more bananas',comet:n=>pct(boon('comet',.8,n))+' more speed per swing',
+ reel:n=>'Hold on '+boon('reel',5,n).toFixed(1)+'s longer',monkeyman:n=>pct(boon('monkeyman',.8,n))+' longer glide',tick:n=>pct(boon('tick',.8,n))+' longer slow-mo',flip:n=>pct(boon('flip',.8,n))+' longer float',
+ dice:n=>pct(boon('dice',1.2,n))+' more bananas'};
+const masterText=(it,n)=>[MASTER[it.id]&&(n||!it.tap)&&MASTER[it.id](n),it.tap&&it.id!=='reel'&&(MASTER[it.id]&&n?'recharges':'Recharges')+' in '+(it.id==='spider'?webWait(n):rest(it.k.cd,it.id,n))+'s'].filter(Boolean).join(', ');
+const roughly=v=>(v|0)+(Math.random()<v%1?1:0); // a part of a banana is a chance of a whole one
+let masterPick='';
+function buildMaster(){
+ const r=$('standList'),at=r.scrollTop,b=$('standBuy'),own=g=>save.gear.includes(g.id);r.innerHTML='';$('treeMeter').hidden=true;
+ const list=[...GADGETS].sort((a,b)=>own(b)-own(a)),it=list.find(g=>g.id===masterPick)||list[0],n=mastery(it.id),most=masterMost();masterPick=it.id;
+ const h=document.createElement('h3');h.textContent='Level up what you own. Every prestige opens one more level';r.append(h);
+ for(const g of list){const c=document.createElement('button'),k=mastery(g.id);c.className='card gear'+(g===it?' on':'')+(!own(g)?' lock':k>=most?' worn':'');
+  c.innerHTML=ico(g.icon)+'<span></span><small></small>';c.querySelector('span').textContent=g.name;rich(c.querySelector('small'),!own(g)?'{lock} Not owned':'{star} '+k+' / '+most);
+  c.onclick=()=>{masterPick=g.id;confirmKey='';buildStand()};r.append(c)}
+ r.scrollTop=at;$('standPic').innerHTML=ico(it.icon);$('standName').textContent=it.name+(n?' · Level '+n:'');
+ $('standText').textContent=n>=most?masterText(it,n):'Next level: '+masterText(it,n+1);$('standNote').textContent=n>=most||!n&&(!it.tap||it.id==='reel')?'':'Now: '+masterText(it,n);
+ if(!own(it)){b.disabled=true;b.textContent='Buy it in Gadgets'}else if(n>=most){b.disabled=true;b.textContent='Prestige for level '+(n+1)}else buyButton(b,'m:'+it.id,masterCost(n));
+}
+function masterAction(){
+ const id=masterPick,n=mastery(id),key='m:'+id;if(!save.gear.includes(id)||n>=masterMost())return;
+ if(confirmKey!==key){confirmKey=key;buildStand();return}if(!buy(masterCost(n)))return;
+ confirmKey='';save.master[id]=n+1;refreshKit();store();confetti(40);sfx('level');monkeyCall('yay',{force:true});buildStand();
+}
+// ---------- the daily shop: three rare things to wear, different every day, sold nowhere else ----------
+let dailyPick=0;
+const RARES=()=>ITEMS.filter(i=>i.rare);
+function todayRares(){ // goes through all of them before any comes back
+ const all=RARES(),d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),turns=Math.floor(all.length/3),R=seeded(Math.floor(day/turns)*7919+13);
+ for(let i=all.length-1;i>0;i--){const j=(R()*(i+1))|0;[all[i],all[j]]=[all[j],all[i]]}const at=day%turns*3;return all.slice(at,at+3);
+}
+function buildDaily(){
+ const r=$('standList'),b=$('standBuy'),list=todayRares(),it=list[dailyPick]||list[0];r.innerHTML='';$('treeMeter').hidden=true;
+ const h=document.createElement('h3'),now=new Date(),left=Math.ceil((new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now)/36e5);h.textContent='Rare finds, sold only here. New ones in '+left+(left===1?' hour':' hours');r.append(h);
+ const pic=(q,size)=>{const c=document.createElement('canvas');c.width=c.height=size;thumb(c,q);return c};
+ list.forEach((q,i)=>{const c=document.createElement('button');c.className='card gear rare'+(q===it?' on':'')+(has(q)?' worn':'');const n=document.createElement('span'),k=document.createElement('small');n.textContent=q.name;rich(k,has(q)?'{check} Yours':q.cost+' {banana}');c.append(pic(q,130),n,k);
+  c.onclick=()=>{dailyPick=i;confirmKey='';buildStand()};r.append(c)});
+ $('standPic').replaceChildren(pic(it,180));$('standName').textContent=it.name;$('standText').textContent='Find it in My Monkey, under '+(SLOTS.find(q=>q[0]===it.slot)||['',''])[1];$('standNote').textContent='';
+ if(has(it)){b.disabled=true;b.textContent='Yours'}else buyButton(b,'d:'+it.slot+it.id,it.cost);
+}
+function dailyAction(){
+ const list=todayRares(),it=list[dailyPick]||list[0],key='d:'+it.slot+it.id;if(has(it))return;
+ if(confirmKey!==key){confirmKey=key;buildStand();return}if(!buy(it.cost))return;
+ confirmKey='';save.items.push(it.slot+':'+it.id);save.wear[it.slot]=it.id;refreshKit();store();confetti(60);sfx('level');monkeyCall('yay',{force:true});buildStand();
 }
 let legendPick='';
 function buildLegends(){
@@ -3411,7 +3464,7 @@ const boosted=u=>u.id==='ticket'?!!(save.ride||save.legend.ride):!!save.boost[u.
 let standPick='heart';
 const standCost=u=>u.costs?u.costs[save.up[u.id]]:u.cost;
 function buildStand(){
- standTabs();if(standTab==='tree'){buildTree();return}if(standTab==='legend'){buildLegends();return}
+ standTabs();if(standTab==='tree'){buildTree();return}if(standTab==='legend'){buildLegends();return}if(standTab==='master'){buildMaster();return}if(standTab==='daily'){buildDaily();return}
  $('treeMeter').hidden=true;
  const r=$('standList'),at=r.scrollTop;r.innerHTML='';let kind=null;
  for(const u of STAND){
@@ -3426,7 +3479,7 @@ function buildStand(){
  if(full){b.disabled=true;b.textContent=u.costs?'Fully upgraded':'Ready for next run'}else buyButton(b,'u:'+u.id,standCost(u));
 }
 function standAction(){
- if(standTab==='tree'){feedTree();return}if(standTab==='legend'){legendAction();return}
+ if(standTab==='tree'){feedTree();return}if(standTab==='legend'){legendAction();return}if(standTab==='master'){masterAction();return}if(standTab==='daily'){dailyAction();return}
  const u=STAND.find(u=>u.id===standPick),key='u:'+u.id;if(confirmKey!==key){confirmKey=key;buildStand();return}if(!buy(standCost(u)))return;
  confirmKey='';if(u.costs)save.up[u.id]++;else if(u.id==='ticket')save.ride=pickRide();else save.boost[u.id]=1;
  livesKey='';refreshKit();store();confetti(24);buildStand();
@@ -3473,7 +3526,7 @@ function readySave(){
  // Extra Fuel is gone: its bananas come back
  if(save.gear.includes('fuel')){save.gear=save.gear.filter(id=>id!=='fuel');save.bananas+=70}
  if(!save.up||typeof save.up!=='object')save.up={};for(const u of STAND)if(u.costs)save.up[u.id]=Math.max(0,Math.min(u.costs.length,save.up[u.id]|0));
- if(!save.boost||typeof save.boost!=='object')save.boost={};save.tree=Math.max(0,save.tree|0);if(!save.been||typeof save.been!=='object')save.been={};if(!save.legend||typeof save.legend!=='object')save.legend={};if(!save.giant||typeof save.giant!=='object')save.giant={};delete save.beat;save.prestige=Math.max(0,save.prestige|0);
+ if(!save.boost||typeof save.boost!=='object')save.boost={};save.tree=Math.max(0,save.tree|0);if(!save.been||typeof save.been!=='object')save.been={};if(!save.legend||typeof save.legend!=='object')save.legend={};if(!save.giant||typeof save.giant!=='object')save.giant={};delete save.beat;if(!save.master||typeof save.master!=='object')save.master={};save.prestige=Math.max(0,save.prestige|0);
  moveIn();splitLooks();tidyPack();if(!cleanName(save.name))save.name=rollName();refreshKit();
  if(!Array.isArray(save.missions))save.missions=[];
  save.missions=save.missions.filter(q=>q&&MISSIONS[q.id]&&(q.pay||q.done)&&!(topLevel()<MISSIONS[q.id].from)); // older missions were made for a much smaller game
@@ -3534,10 +3587,10 @@ function bareInfo(){
  $('bareTip').textContent=on?'Your next runs use no gadget or perks. Level bonuses pay double':'Leave your gear at home and earn double level bonuses';
 }
 function gadgetNote(it){
- if(it.id==='spider')return '1 web · '+WEBWAIT+'s recharge';
+ if(it.id==='spider')return '1 web · '+webWait()+'s recharge';
  if(it.id==='lucky')return 'Holds 1 clover at a time';if(it.id==='blade')return 'Ready at the start of each run';
  if(it.id==='reel')return 'Drag while you swing · No recharge';
- return it.tap?rest(it.k.cd)+'s recharge':'';
+ return it.tap?rest(it.k.cd,it.id)+'s recharge':'';
 }
 // what has to come off to make room for this one, if anything
 const swapsOut=it=>{const same=equipped(it.tap);return !gadget(it.id)&&same.length>=slotsFor(it.tap)?same[0]:null};
@@ -3592,6 +3645,12 @@ for(const it of ITEMS)if(!it.free)it.price=Math.round(it.price*4/5)*5; // everyt
 for(const [stage,id,name,fur,dark,skin] of [[1,'leafy','Leafy Fur','#4a9a3c','#1f5426','#eef7c4'],[5,'cosmic','Cosmic Fur','#33268a','#150f45','#8ff0ff'],[9,'diamond','Diamond Fur','#c9f4ff','#62b4dd','#ffffff']])
  addItem({slot:'look',id,name,price:9000+stage,tree:stage,k:{id:'me',fur,dark,skin,acc:'#c9a27a',gear:'none'}});
 GIANTS.forEach((g,i)=>addItem({slot:'look',id:'giant'+i,name:g.name,price:9200+i,beat:i,k:{id:'me',fur:g.fur,dark:g.dark,skin:g.skin,acc:'#c9a27a',gear:'none'}}));
+for(const [id,name,cost,fur,dark,skin] of [['rgold','Rose Gold Fur',4000,'#e8a09a','#a85a5c','#fff0ea'],['lava','Lava Fur',4500,'#3a1712','#1c0906','#ff8a2a'],['toxic','Toxic Fur',4500,'#25302a','#101813','#9dff3d'],['candyfur','Candy Fur',4000,'#ff8fd0','#c04a96','#c8f7ff'],['storm','Storm Fur',5000,'#38507a','#1a2745','#ffe66d'],['jade','Jade Fur',5000,'#1f8f74','#0d4c3f','#ffe9a8'],['ghostfur','Ghost Fur',5500,'#e9eeff','#9ea9d8','#b9a6ff'],['royalfur','Royal Fur',6000,'#5a1f9a','#2e0c55','#ffd23f'],['sunset','Sunset Fur',4500,'#ff7043','#a5306a','#ffe08a'],['void','Void Fur',7000,'#0d0b16','#000004','#ff3df0']])
+ addItem({slot:'look',id,name,price:9300+cost/100,cost,rare:true,k:{id:'me',fur,dark,skin,acc:'#c9a27a',gear:'none'}});
+for(const [id,name,cost,cols,shape] of [['rubytrail','Ruby Trail',4000,['#ff2e4d','#ff9db0','#c1002c'],'gem'],['emeraldtrail','Emerald Trail',4000,['#1fd07a','#b8ffd9','#0b8f50'],'gem'],['pinkfire','Pink Fire Trail',5000,['#ff3da5','#ffc2e6','#a81fff'],'fire'],['greenfire','Green Fire Trail',5000,['#6bff3d','#e9ffb0','#12b34a'],'fire'],['snowstar','Frost Star Trail',4500,['#bff2ff','#ffffff','#6ac8ff'],'star'],['rainbowstar','Rainbow Star Trail',6500,['#ff5d5d','#ffd23f','#5dff8a','#5db8ff','#c77dff'],'star']])
+ addItem({slot:'trail',id,name,price:9300+cost/100,cost,rare:true,icon:'',cols,shape});
+for(const [id,name,cost,col,shine] of [['infernowings','Inferno Wings',7500,'#7a0f12','#ff7a1a'],['frostwings','Frost Wings',7500,'#7fd4ff','#d8f6ff'],['venomwings','Venom Wings',7000,'#2c6b1a','#b6ff3d'],['goldwings','Golden Wings',9000,'#ffb81f','#fff0a0'],['shadowwings','Shadow Wings',8000,'#15101f','#a24dff']])
+ addItem({slot:'back',id,name,price:9300+cost/100,cost,rare:true,draw:(c,t)=>{glow(c,-24,-6,34,shine,.45+.2*Math.sin(t*4));wing(c,t,col,true);for(let i=0;i<4;i++)star(c,-17-i*6,-14+Math.sin(t*3+i*2)*5,2.4,shine,false)}});
 addItem({slot:'trail',id:'galaxy',name:'Galaxy Trail',price:9100,legend:'trail',icon:'',cols:['#8f6bff','#ff7ae0','#7de8ff','#ffffff'],shape:'gem'});
 addItem({slot:'back',id:'galaxywings',name:'Galaxy Wings',price:9100,legend:'wings',draw:(c,t)=>{glow(c,-24,-6,34,'#8f6bff',.5+.2*Math.sin(t*4));wing(c,t,'#34239c',true);for(let i=0;i<5;i++)star(c,-16-i*6,-14+Math.sin(i*2.3+t*2)*9,2.2+Math.sin(t*5+i*2),i%2?'#ffffff':'#ff9df0',false,4,.25)}});
 addItem({slot:'hat',id:'jungleking',name:'Jungle King Crown',price:9100,legend:'crown',draw:(c,t)=>{glow(c,0,-28,30,'#ffb21a',.6+.2*Math.sin(t*5));for(let i=0;i<3;i++){const x=(i-1)*9,h=9+Math.sin(t*9+i*2)*3;poly(c,[[x-4,-31],[x,-34-h],[x+4,-31]],i%2?'#ffe45c':'#ff8a1c')}ITEM['hat:crown'].draw(c,t)}});
@@ -3608,12 +3667,12 @@ const cleanName=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,NAMEMAX);
 
 // ---- what the rest of the game asks about you ----
 const PLAIN=MONKEYS.find(k=>k.id==='coco');
-const rest=cd=>+(cd*(1-.1*save.up.charge)).toFixed(1); // Quick Recharge
+const rest=(cd,id,n)=>+(cd*(1-.1*save.up.charge)*(1-boon(id,CHARGECUT,n))).toFixed(1); // Quick Recharge
 const KIT={id:'me',vid:'coco',name:'',fur:PLAIN.fur,dark:PLAIN.dark,skin:PLAIN.skin,acc:PLAIN.acc,gear:'none',abil:'none',cd:0,passive:false,label:'',gid:''};
 function refreshKit(){
  const tap=packedTap(),k=tap&&GADGET(tap).k; // the corner button belongs to the gadget alone; perks have nothing to show there
  KIT.name=save.name;KIT.vid=save.wear.costume&&VOICES[save.wear.costume]?save.wear.costume:'coco';
- KIT.gid=k?k.id:'';KIT.abil=k?k.abil:'none';KIT.cd=k&&tap?rest(k.cd):0;KIT.passive=!tap&&!!k;KIT.label=k?GADGET(k.id).name:'';
+ KIT.gid=k?k.id:'';KIT.abil=k?k.abil:'none';KIT.cd=k&&tap?rest(k.cd,tap):0;KIT.passive=!tap&&!!k;KIT.label=k?GADGET(k.id).name:'';
 }
 // drop anything that no longer fits: unknown gadgets, a second power, a third perk
 function tidyPack(){
@@ -4476,7 +4535,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 const kit=()=>KIT;
 // always-on traits
 const trait=id=>!bare&&save.packed.includes(id);
-const grav=()=>G*(trait('moon')?.82:1)*(1-.16*(m.airy||0));
+const grav=()=>G*(trait('moon')?.82-boon('moon',.16):1)*(1-.16*(m.airy||0));
 let wideCool=3;
 const freshMonkey=(x,y)=>({x,y,vx:0,vy:0,rot:0,started:false,cd:0,counted:0,hoverT:0,pull:null,sq:0,sqV:0,omega:0,drag:0,dragV:0,joy:0,look:0,airUsed:false,hits:0,guard:0,trick:null,trickWait:0,yaw:0,yaw0:null,sway:0,swayV:0,dashT:0,rocketT:0,glideT:0,zip:null,miss:0,spin:0,carry:false,rotV:0,used:null,blend:0,age:0,moonT:0,flow:0,hang:0,inv:0,err:0,errV:0,lock:false,hb:1,panic:0,magnetT:0,stretchT:0,slowT:0,bubbleT:0,pogo:false,flipT:0,upside:0,aim:null,shroom:null,slam:false,charged:false,air:0,pending:0,streak:0,reelTo:null,clean:0,webs:WEBS,webT:0,goldN:0,springT:0,saved:false,ride:null,pendingRide:null,found:null,arm:0});
 function reset(){
@@ -4503,7 +4562,7 @@ function slideGrip(v){
 // Picks the vine that gives the best swing, not just the closest one:
 // forward progress, a path that flows into the swing, and a comfortable rope length.
 function target(real){
- const reach=trait('stretch')?RANGE+130:RANGE,px=m.x+m.vx*.08,py=m.y+m.vy*.08,sp=Math.hypot(m.vx,m.vy)||1;
+ const reach=trait('stretch')?RANGE+130*(1+boon('stretch',1)):RANGE,px=m.x+m.vx*.08,py=m.y+m.vy*.08,sp=Math.hypot(m.vx,m.vy)||1;
  let best=null,bs=-1e9;
  for(const v of vines){settle(v);const dx=v.x-m.x,above=fromAbove(v),d=Math.hypot(dx,above?0:v.y-m.y);
   if(real&&v.decoy||v===m.used||v.spent||dx<-30&&!(above&&dx>=HIGH.back)||d>(above?HIGH.front+reach-RANGE:reach)||!above&&v.y>m.y-10)continue;
@@ -4536,7 +4595,7 @@ function spring(key,target,w,dt,angle){
 }
 function collect(b){
  if(b.shake&&!--b.shake.left)heal();
- if(trait('lucky')&&!m.clover&&(m.luck=(m.luck||0)+1)>=CLOVER){m.luck=0;m.clover=true;sfx('ready');pops.push({x:m.x,y:m.y-70,life:1.2,text:'Clover ready!',icon:'save'})}
+ if(trait('lucky')&&!m.clover&&(m.luck=(m.luck||0)+1+boon('lucky',1.2))>=CLOVER){m.luck=0;m.clover=true;sfx('ready');pops.push({x:m.x,y:m.y-70,life:1.2,text:'Clover ready!',icon:'save'})}
  mnote('banana',got-(m.paid||0));mnote('bank',1);hitBoss(1);
  combo=comboT>0?combo+1:1;comboT=4;sfx('banana',combo);if(combo>=3)monkeyCall('happy',{chance:.3});
  burst(b.x,b.y,'#ffe45c',18,230);burst(b.x,b.y,'#fffbe0',8,120);
@@ -4571,7 +4630,7 @@ const CLEAN={lo:37.6,hi:41.4,min:600,max:5,boost:.052,kick:72,cap:165,first:.055
 const GREAT={lo:19,hi:61,min:420,boost:.055,kick:45};
 const isGreat=(vx,vy)=>{const a=Math.atan2(-vy,vx)*180/Math.PI;return vx>0&&Math.hypot(vx,vy)>GREAT.min&&a>=GREAT.lo&&a<=GREAT.hi};
 // the perfect angle is a thin slice. At top speed it sits a little later and opens a touch, because a fast catch is already well up the arc
-const isPerfect=(vx,vy)=>{const a=Math.atan2(-vy,vx)*180/Math.PI,sp=Math.hypot(vx,vy),mid=(CLEAN.lo+CLEAN.hi)/2+Math.max(0,Math.min(6,(sp-1300)*.007)),half=Math.min(3.6,Math.max((CLEAN.hi-CLEAN.lo)/2,sp/Math.max(80,rope)*57.3*.0095))+(gadget('grip')?1.6:0)+(m.slowT>0?1.4:0);return vx>0&&sp>CLEAN.min&&Math.abs(a-mid)<=half};
+const isPerfect=(vx,vy)=>{const a=Math.atan2(-vy,vx)*180/Math.PI,sp=Math.hypot(vx,vy),mid=(CLEAN.lo+CLEAN.hi)/2+Math.max(0,Math.min(6,(sp-1300)*.007)),half=Math.min(3.6,Math.max((CLEAN.hi-CLEAN.lo)/2,sp/Math.max(80,rope)*57.3*.0095))+(gadget('grip')?1.6+boon('grip',1.2):0)+(m.slowT>0?1.4:0);return vx>0&&sp>CLEAN.min&&Math.abs(a-mid)<=half};
 function judge(){
  if(m.letGo&&m.letGo.web)return; // a web is a rescue, not a springboard
  if(isPerfect(m.vx,m.vy)){m.perfect=true;m.clean=Math.min(CLEAN.max,m.clean+1);if(m.clean>1)mnote('clean',1);
@@ -4586,11 +4645,11 @@ function release(){
  if(!attached)return;
  const old=attached;attached.wob=1;const hoist=attached.pole,hung=m.hang;m.used=attached;attached=null;m.airUsed=false;
  m.letGo=old;
- m.perfect=m.great=false;if(hung>.15){judge();hitBoss(m.perfect?2:m.great?1:0);if(m.dull&&(m.perfect||m.great)&&!(m.dull=Math.max(0,m.dull-(m.perfect?2:1)))){sfx('ready');pops.push({x:m.x,y:m.y-60,life:1,text:'Blade sharp!',icon:'slice'})}if(m.slid)mnote('above',1)}
+ m.perfect=m.great=false;if(hung>.15){judge();hitBoss(m.perfect?2:m.great?1:0);if(m.dull&&(m.perfect||m.great)&&!(m.dull=Math.max(0,m.dull-(m.perfect?2:1)*(1+boon('blade',1.2))))){sfx('ready');pops.push({x:m.x,y:m.y-60,life:1,text:'Blade sharp!',icon:'slice'})}if(m.slid)mnote('above',1)}
  if(m.vx>240)m.sqV=-3.2;
  if(m.vx>0){
   if(m.vx>430)m.flow=Math.min(1,m.flow+(m.perfect?.34:m.great?.17:.07)); // momentum mostly comes from perfect releases
-  const kx=releasePush(m.perfect,m.great),ky=m.vy*.04-(trait('pogo')?150:110)-(hoist?190:0);
+  const kx=releasePush(m.perfect,m.great),ky=m.vy*.04-(trait('pogo')?150*(1+boon('pogo',.6)):110)-(hoist?190:0);
   m.push={x:kx,y:ky,t:0};if(m.vy<-420&&!m.perfect&&Math.random()<.3)startFlip()}
  crewReleased(hung);
  if(m.perfect&&m.vx>0&&hung>.15&&Math.hypot(m.vx,m.vy)>420){stopFlip();startTrick()}
@@ -4598,7 +4657,7 @@ function release(){
 }
 // a vine can be held for 8 seconds, a little less in the late levels. It ticks through the last 4, then your grip gives out
 const HOLDMAX=8,HOLDWARN=4;
-const holdMax=()=>attached&&attached.web?WEBHOLD:HOLDMAX-(boss?0:late()*2.5),holdWarn=()=>holdMax()-HOLDWARN;
+const holdMax=()=>attached&&attached.web?WEBHOLD:HOLDMAX-(boss?0:late()*2.5)+(trait('reel')?boon('reel',5):0),holdWarn=()=>holdMax()-HOLDWARN;
 function holdClock(){
  if(m.hang>=holdMax()){slipOff();return}
  if(m.hang<holdWarn())return;
@@ -4656,12 +4715,12 @@ function lift(cancelled){
 }
 const hookTarget=()=>vines.filter(v=>!v.decoy&&v!==m.used&&!v.spent&&v.x>m.x+60&&v.x<m.x+900).sort((a,b)=>b.x-a.x).find(v=>v.x<m.x+760)||null;
 const DASH={time:.56,speed:1450,out:850};
-const CD=30,WEBS=1,WEBWAIT=20,WEBHOLD=2.4; // one web that soon snaps: enough to save one mistake, not to live on
+const CD=30,WEBS=1,WEBHOLD=2.4,webWait=(n)=>+(20*(1-boon('spider',CHARGECUT,n))).toFixed(1); // one web that soon snaps: enough to save one mistake, not to live on
 // the magnet: bananas a good way off still come to you. That is all it does.
 const MAGREACH=280;
 function magPull(dt){
  for(const b of bananas){if(b.got)continue;const dx=m.x-b.x,dy=m.y-b.y,d=Math.hypot(dx,dy);
-  if(!b.pulled){if(!trait('magnet')||d>MAGREACH)continue;b.pulled=true}
+  if(!b.pulled){if(!trait('magnet')||d>MAGREACH*(1+boon('magnet',1.2)))continue;b.pulled=true}
   // once it is on its way it always arrives, however fast you fly
   if(d>1){const v=Math.min(d,Math.max(900,Math.hypot(m.vx,m.vy)+500)*dt);b.x+=dx/d*v;b.y+=dy/d*v}}
 }
@@ -4687,7 +4746,7 @@ function ability(){
  sfx(a==='cannon'?'aim':a==='gravflip'?'cape':a);monkeyCall('power',{chance:.55,gap:2.5});
  crewPower(a);
  if(a==='jump'){m.vy=-500;m.vx=Math.max(m.vx,400);startFlip();burst(m.x,m.y+25,'#d8ff6a',18)}
- if(a==='cape'){m.glideT=2.6;m.vy=Math.min(m.vy,0)*.4-90;burst(m.x,m.y,'#ffc62e',22,260)}
+ if(a==='cape'){m.glideT=2.6*(1+boon('monkeyman',.8));m.vy=Math.min(m.vy,0)*.4-90;burst(m.x,m.y,'#ffc62e',22,260)}
  if(a==='hover'){m.hoverT=1.4;m.vy*=.3;burst(m.x,m.y+30,'#7fe8ff',20,240)}
  if(a==='zap'){for(const h of hazards)burst(h.x||cam+viewW()-40,h.y||h.base,'#9beaff',18,300);hazards=[];hazT=4;m.vy=-430;m.vx=Math.min(1150,Math.max(m.vx,300)+330);startFlip();burst(m.x,m.y,'#ffe45c',40,420);flash=.4}
  if(a==='web'){const wb=base(m.x+200),v={x:m.x+200,y:Math.min(m.y-80,Math.max(wb+45,Math.min(wb+235,m.y-240))),seed:1,web:true,fresh:true};vines.splice(vines.length-1,0,v);m.used=null;grab(v);held=false;burst(v.x,v.y,'#ffffff',18,180)}
@@ -4695,7 +4754,7 @@ function ability(){
  if(a==='dash'){m.dashT=DASH.time;m.dashOut=Math.max(DASH.out,Math.min(1250,m.vx));burst(m.x,m.y,'#ffffff',30,320);flash=.2}
  if(a==='bubble'){m.bubbleT=1.5;burst(m.x,m.y,'#c9f6ff',20)}
  if(a==='launch'){m.vy=-820;m.vx=Math.max(m.vx,430);startFlip();burst(m.x,m.y+25,'#ff7b00',34,320)}
- if(a==='slow'){m.slowT=4;burst(m.x,m.y,'#ffe08a',20)}
+ if(a==='slow'){m.slowT=4*(1+boon('tick',.8));burst(m.x,m.y,'#ffe08a',20)}
  if(a==='blink'){burst(m.x,m.y,'#c77dff',26,260);m.x+=300;m.y=Math.min(m.y,base(m.x)+360);m.px=m.x;m.py=m.y;m.vy=Math.min(m.vy,0)-120;m.vx=Math.max(m.vx,380);burst(m.x,m.y,'#e8c8ff',26,260);flash=.25}
  if(a==='rocket'){m.rocketT=.9;burst(m.x,m.y,'#ff7b00',30,300)}
  return true;
@@ -4706,9 +4765,9 @@ function step(dt){
  if(pre){pre.vy+=grav()*dt} // where the flight would be heading if this turns out to be a tap
  if(airPress&&held&&!attached&&!m.zip&&buffer>0&&m.miss<=0){if(!tryCatch()&&(buffer-=dt)<=0)m.miss=.15}
  if(!m.started){if(!held)return;m.started=true}
- if(!m.kicked){m.kicked=true;if(gadget('start')&&attached)m.vx+=520}
+ if(!m.kicked){m.kicked=true;if(gadget('start')&&attached)m.vx+=520+boon('start',450)}
  if(m.pendingRide){const type=m.pendingRide;m.pendingRide=null;startRide(type)}
- m.age+=dt;if(m.guard>0){m.guard=Math.max(0,m.guard-dt);if(!m.guard)powerReady()}if(m.cd>0){m.cd=Math.max(0,m.cd-dt);if(!m.cd)powerReady()}if(m.webs<WEBS&&(m.webT+=dt)>=WEBWAIT){m.webT=0;if(!m.webs++)powerReady()}if(m.springT>0)m.springT-=dt;m.miss=Math.max(0,m.miss-dt);
+ m.age+=dt;if(m.guard>0){m.guard=Math.max(0,m.guard-dt);if(!m.guard)powerReady()}if(m.cd>0){m.cd=Math.max(0,m.cd-dt);if(!m.cd)powerReady()}if(m.webs<WEBS&&(m.webT+=dt)>=webWait()){m.webT=0;if(!m.webs++)powerReady()}if(m.springT>0)m.springT-=dt;m.miss=Math.max(0,m.miss-dt);
  for(const n of ['magnetT','stretchT'])m[n]=Math.max(0,m[n]-dt);
  if(m.found){stepFound(dt);return}
  if(m.ride){rideStep(dt);worldStep(dt);return}
@@ -4775,14 +4834,14 @@ function worldStep(dt){
  m.airy=(m.airy||0)+((twist()==='light'?1:0)-(m.airy||0))*Math.min(1,dt*1.5);
  stepHazards(dt);if(state!=='play')return;if(!m.ride)crewStep(dt);stepPickups(dt);
  magPull(dt);
- const reach=m.rocketT>0?160:trait('stretch')?110:40;
- for(const b of bananas)if(!b.got&&Math.hypot(b.x-m.x,b.y-m.y)<reach){b.got=true;b.worth=(b.gold?10:1)*(trait('midas')?2:1)*(m.feast?2:1);got+=b.worth;collect(b)}
+ const reach=m.rocketT>0?160:trait('stretch')?40+70*(1+boon('stretch',1)):40;
+ for(const b of bananas)if(!b.got&&Math.hypot(b.x-m.x,b.y-m.y)<reach){b.got=true;b.worth=roughly((b.gold?10:1)*(trait('midas')?2+boon('midas',1.5):1)*(m.feast?2:1));got+=b.worth;collect(b)}
  const went=((m.x/PX)|0)-score;if(went>0){score+=went;mnote(m.ride?'ride':'swing',went);mnote('run',score-startZone*ZLEN);mnote('safe',score-m.safeFrom)}
  while(vines[vines.length-1].x<m.x+Math.max(W/.66,viewW()*1.25)+900)addVine();
  while(terr.length>3&&terr[1].x<m.x-4000)terr.shift();
  vines=vines.filter(v=>v.x>m.x-W*1.2||v===attached);
  bananas=bananas.filter(b=>b.x>m.x-W*1.2&&!b.got);
- const zn=(score/ZLEN)|0;if(zn>lastZone){lastZone=zn;sfx('level');monkeyCall('cheer',{force:true,at:.45});banner=2.6;bannerText='';levelDone();if(gadget('start')&&!m.ride){m.flow=1;if(!attached)m.vx+=200;burst(m.x,m.y,'#6ee74a',18,260)}}
+ const zn=(score/ZLEN)|0;if(zn>lastZone){lastZone=zn;sfx('level');monkeyCall('cheer',{force:true,at:.45});banner=2.6;bannerText='';levelDone();if(gadget('start')&&!m.ride){m.flow=1;if(!attached)m.vx+=200+boon('start',200);burst(m.x,m.y,'#6ee74a',18,260)}}
  if(m.twistT>0&&(m.twistT-=dt)<=0){const w=quirkOf(zoneAt(score).n).twist;if(w)say(TWISTS[w],2.4)}
  if(!attached&&!m.ride&&deep()>DEATH){
   if(trait('lucky')&&m.clover){m.clover=false;sfx('saved');monkeyCall('yay',{force:true,at:.2});pops.push({x:m.x,y:ground(m.x)+DEATH-260,life:1.1,text:'Lucky!'});m.flow=m.clean=0;attached=null;m.y=ground(m.x)+DEATH-30;m.vy=-1120;m.vx=460;m.dashT=m.glideT=m.rocketT=m.hoverT=0;m.sqV=-5;m.pogo=false;m.used=null;startFlip();burst(m.x,m.y,'#ffd60a',40,300)}
@@ -5190,7 +5249,7 @@ function hud(){
  const onL=save.side==='left',how=tapPower()?`Hold ${onL?'right':'left'} side to swing · Tap ${onL?'left':'right'} side for gadget`:trait('reel')?'Hold to swing · Drag up or down to climb':'Hold to swing · Let go to fly';if($('hint').textContent!==how)$('hint').textContent=how;
  paintLives();
  const k=kit(),b=$('power');
- const web=k.abil==='web',full=web?WEBWAIT:k.cd||CD,left=web?(m.webs?0:Math.max(.1,WEBWAIT-m.webT)):m.cd,again=!!m.jump2&&!attached,cooling=left>0&&!!k.cd&&!again;b.hidden=k.abil==='none';
+ const web=k.abil==='web',full=web?webWait():k.cd||CD,left=web?(m.webs?0:Math.max(.1,webWait()-m.webT)):m.cd,again=!!m.jump2&&!attached,cooling=left>0&&!!k.cd&&!again;b.hidden=k.abil==='none';
  if(m.ride)b.hidden=true;
  const tappable=!!k.cd&&!k.passive&&k.abil!=='save';b.classList.toggle('tappable',tappable);b.classList.toggle('ready',!!k.cd&&!cooling);b.classList.toggle('cooling',cooling);b.classList.toggle('passive',!!k.passive&&!cooling);
  b.style.setProperty('--p',(cooling?(1-left/full)*100:100)+'%');
@@ -5282,11 +5341,11 @@ function buildShop(){
 }
 function shopInfo(){
  for(const b of $('items').children){const it=ITEM[tab+':'+b.dataset.id],on=tab==='style'?styleOf()===STYLES[it.id]:save.wear[tab]===it.id;
-  b.classList.toggle('on',chosen===it);b.classList.toggle('worn',on);rich(b.lastChild,it.free?(on?'{check} ':'')+it.name:on?'{check} Wearing':has(it)?'Owned':it.tree?'{lock} Banana Tree':it.legend?'{lock} Legends':it.beat!==undefined?'{lock} Level '+(GIANTS[it.beat].n+1):it.price+' {banana}')}
+  b.classList.toggle('on',chosen===it);b.classList.toggle('worn',on);rich(b.lastChild,it.free?(on?'{check} ':'')+it.name:on?'{check} Wearing':has(it)?'Owned':it.tree?'{lock} Banana Tree':it.rare?'{lock} Daily Shop':it.legend?'{lock} Legends':it.beat!==undefined?'{lock} Level '+(GIANTS[it.beat].n+1):it.price+' {banana}')}
  const b=$('ibuy');$('iname').textContent=chosen?chosen.name:'Pick something to try on';b.style.visibility=chosen?'visible':'hidden';if(!chosen)return;
  if(chosen.free){const on=styleOf()===STYLES[chosen.id];b.disabled=on;b.textContent=on?'In use':'Use this style'}
  else if(has(chosen)){b.disabled=false;b.textContent=save.wear[chosen.slot]===chosen.id?'Take off':'Wear'}
- else if(chosen.price>=9000){b.disabled=true;b.textContent=chosen.tree?'Grow the Banana Tree':chosen.legend?'Find it in Legends':'Beat the giant monkey'}
+ else if(chosen.price>=9000){b.disabled=true;b.textContent=chosen.tree?'Grow the Banana Tree':chosen.rare?'Look in the Daily Shop':chosen.legend?'Find it in Legends':'Beat the giant monkey'}
  else buyButton(b,'i:'+chosen.slot+':'+chosen.id,chosen.price);
 }
 function shopAction(){
