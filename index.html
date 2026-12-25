@@ -3230,22 +3230,22 @@ function drawRideRails(){
 // ---------- the reasons to go again: missions, stars and ranks, and gadgets ----------
 // gadgets are bought with bananas. These are the plain perks; me.js adds the powers.
 const GADGETS=[
- {id:'start',name:'Running Start',text:'Start every run fast, and get a burst of speed at each new level',cost:60,icon:'run',tap:false},
- {id:'scout',name:'Ride Radar',text:'Doubles your chance of a rare ride, and points to it',cost:80,icon:'radar',tap:false},
- {id:'soft',name:'Tough Fur',text:'Hits barely slow you down, and you stay safe for longer',cost:45,icon:'fur',tap:false},
- {id:'grip',name:'Chalk Hands',text:'Perfect releases are much easier to hit',cost:70,icon:'chalk',tap:false},
+ {id:'start',name:'Running Start',text:'Start every run fast, and get a burst of speed at each new level',cost:250,icon:'run',tap:false},
+ {id:'scout',name:'Ride Radar',text:'Doubles your chance of a rare ride, and points to it',cost:350,icon:'radar',tap:false},
+ {id:'soft',name:'Tough Fur',text:'Hits barely slow you down, and you stay safe for longer',cost:200,icon:'fur',tap:false},
+ {id:'grip',name:'Chalk Hands',text:'Perfect releases are much easier to hit',cost:300,icon:'chalk',tap:false},
 ];
 const gadget=id=>save.packed.includes(id);
 // the Banana Stand: upgrades you keep for good, a step at a time, and treats that last for one run
 const STAND=[
- {id:'heart',name:'Extra Life',icon:'heart',costs:[200,500],text:'One more life in every run',now:n=>3+n+' lives'},
- {id:'pocket',name:'Extra Pocket',icon:'crate',costs:[350],text:'Equip two perks instead of one',now:n=>1+n+(n?' perks':' perk')},
- {id:'charge',name:'Quick Recharge',icon:'slow',costs:[60,120,200,320],text:'Gadgets recharge 10% faster per step',now:n=>n*10+'% faster'},
- {id:'luck',name:'Banana Trees',icon:'bunch',costs:[50,110,200,320],text:'More bananas grow along the way',now:n=>'+'+n*20+'% bananas'},
- {id:'ride',name:'Longer Rides',icon:'gift',costs:[60,130,240],text:'Rare rides last 20% longer per step',now:n=>'+'+n*20+'% ride time'},
- {id:'shield',name:'Bubble Wrap',icon:'bubble',cost:20,text:'A bubble takes the first hit of your next run'},
- {id:'feast',name:'Banana Feast',icon:'gold',cost:45,text:'Every banana counts double in your next run'},
- {id:'ticket',name:'Ride Ticket',icon:'token',cost:35,text:'Begin your next run on a surprise ride'},
+ {id:'heart',name:'Extra Life',icon:'heart',costs:[1000,2500],text:'One more life in every run',now:n=>3+n+' lives'},
+ {id:'pocket',name:'Extra Pocket',icon:'crate',costs:[1800],text:'Equip two perks instead of one',now:n=>1+n+(n?' perks':' perk')},
+ {id:'charge',name:'Quick Recharge',icon:'slow',costs:[250,600,1100,1800],text:'Gadgets recharge 10% faster per step',now:n=>n*10+'% faster'},
+ {id:'luck',name:'Banana Trees',icon:'bunch',costs:[250,600,1100,1800],text:'More bananas grow along the way',now:n=>'+'+n*20+'% bananas'},
+ {id:'ride',name:'Longer Rides',icon:'gift',costs:[250,600,1200],text:'Rare rides last 20% longer per step',now:n=>'+'+n*20+'% ride time'},
+ {id:'shield',name:'Bubble Wrap',icon:'bubble',cost:60,text:'A bubble takes the first hit of your next run'},
+ {id:'feast',name:'Banana Feast',icon:'gold',cost:150,text:'Every banana counts double in your next run'},
+ {id:'ticket',name:'Ride Ticket',icon:'token',cost:120,text:'Begin your next run on a surprise ride'},
 ];
 const boosted=u=>u.id==='ticket'?!!save.ride:!!save.boost[u.id];
 let standPick='heart';
@@ -3388,7 +3388,7 @@ const POWERS={
  tick:['Slow-Mo Watch','Slows time for 4 seconds and makes Perfect releases easier'],moon:['Moon Boots','Fall slower and fly further'],pixel:['Spyglass','Shows your path, and where obstacles are headed'],
  rewind:['Howl Horn','A huge howl turns obstacles into bananas'],midas:['Golden Touch','Every banana counts double'],cannon:['Pocket Cannon','Freeze, then aim a launch that smashes obstacles'],
  dice:['Banana Shaker','Shakes out 5 bananas. Grab 3 to heal one hit'],shroom:['Mushroom Seeds','Grows 3 mushrooms to bounce along'],flip:['Party Balloons','Float up on 3 balloons. They take a hit for you'],comet:['Comet Streak','Quick swings build speed. 5 in a row smash an obstacle']};
-for(const k of MONKEYS)if(POWERS[k.id])GADGETS.push({id:k.id,name:POWERS[k.id][0],text:POWERS[k.id][1],cost:k.cost,lv:k.lv,icon:k.abil,tap:!!k.cd&&!k.passive&&k.abil!=='save'||k.abil==='reel',k});
+for(const k of MONKEYS)if(POWERS[k.id])GADGETS.push({id:k.id,name:POWERS[k.id][0],text:POWERS[k.id][1],cost:k.cost*5,lv:k.lv,icon:k.abil,tap:!!k.cd&&!k.passive&&k.abil!=='save'||k.abil==='reel',k});
 // tap: true means a gadget, something you do with your fingers, so only one fits. Everything else is a perk and needs no input.
 const GADGET=id=>GADGETS.find(g=>g.id===id);
 GADGETS.sort((a,b)=>(b.tap?1:0)-(a.tap?1:0)||(a.lv||0)-(b.lv||0)||a.cost-b.cost);
@@ -3402,6 +3402,7 @@ for(const [id,name,price,fur,dark,skin] of [['sand','Sandy Fur',10,'#d9b26f','#a
  addItem({slot:'look',id,name,price,k:{id:'me',fur,dark,skin,acc:'#c9a27a',gear:'none'}});
 for(const k of MONKEYS)if(VINES[k.id])addItem({slot:'swing',id:k.id,name:VINES[k.id],price:Math.max(15,Math.round(k.cost*.4/5)*5)});
 for(const id in STYLES)addItem({slot:'style',id,name:STYLES[id].name,price:Object.keys(STYLES).indexOf(id)-9,free:true});
+for(const it of ITEMS)if(!it.free)it.price=Math.round(it.price*4/5)*5; // everything to wear costs four times what its table says
 SLOTS.unshift(['style','Style'],['look','Looks']);SLOTS.push(['swing','Vines']);
 
 // ---- names ----
@@ -4609,7 +4610,7 @@ function stepFall(dt){
  if(fallT>=FALLTIME)endFall();
 }
 // bananas can carry a run on from where it ended. Each time in the same run costs twice as much
-const contCost=()=>30*2**(m.again||0);
+const contCost=()=>100*2**(m.again||0);
 function keepGoing(){
  if(state!=='over'||!buy(contCost()))return;store();softCut();
  const was=m,v=vines.filter(v=>v.x>m.x-150&&!v.fray&&!v.pole).sort((a,b)=>a.x-b.x)[0]||vines[vines.length-1],L=rnd(235,260),a=-1.05;
@@ -5118,7 +5119,7 @@ function softCut(){
  c.width=Math.max(1,src.width>>5);c.height=Math.max(1,src.height>>5);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
  w.classList.remove('go');void w.offsetWidth;w.classList.add('go');
 }
-const headCost=i=>i*3;
+const headCost=i=>i*8;
 function start(from=0){startZone=from;softCut();setPace();reset();freshRunMissions();if(save.ride){m.pendingRide=save.ride;save.ride=''}
  m.shield=!!save.boost.shield;m.feast=!!save.boost.feast;save.boost={};if(from)m.twistT=2.4;state='play';show(null);save.runs++;store();
  try{const p=document.documentElement.requestFullscreen?.();p?.then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}
