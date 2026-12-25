@@ -24,14 +24,14 @@ const [,,file,work,only]=process.argv,SR=48000,LEAD=.1;fs.mkdirSync(work,{recurs
   return{D,rms:Math.sqrt(e/2/(L.length)),pk,first,data:btoa(s)}},[kind,k,SR,LEAD]);
  let next=0;await Promise.all(pages.map(async p=>{while(next<list.length){const j=list[next++],q=await one(p,j),raw=path.join(work,j[0]+'.f32');fs.writeFileSync(raw,Buffer.from(q.data,'base64'));
   let gain=1;if(j[1]==='mood')gain=Math.min(.03/q.rms,.5/q.pk);if(j[1]==='master')gain=.62;
-  execFileSync('ffmpeg',['-loglevel','error','-y','-f','f32le','-ar',SR,'-ac',2,'-i',raw,'-af','volume='+gain.toFixed(4),'-c:a','libopus','-b:a',j[1]==='mood'?'26k':'44k','-vbr','on','-application','audio',path.join(work,j[0]+'.ogg')]);
+  execFileSync('ffmpeg',['-loglevel','error','-y','-f','f32le','-ar',SR,'-ac',2,'-i',raw,'-af','volume='+gain.toFixed(4),'-c:a','libopus','-b:a',j[1]==='mood'?'26k':j[1]==='song'?'60k':'44k','-vbr','on','-application','audio',path.join(work,j[0]+'.ogg')]);
   info[j[0]]={D:+q.D.toFixed(5)};console.log(j[0].padEnd(11),'len',q.D.toFixed(1),'rms',(q.rms*gain).toFixed(3),'peak',(q.pk*gain).toFixed(2),'first',q.first.toFixed(3),fs.statSync(path.join(work,j[0]+'.ogg')).size)}}));
  await b.close();
  fs.writeFileSync(path.join(work,'info.json'),JSON.stringify({...(fs.existsSync(path.join(work,'info.json'))?JSON.parse(fs.readFileSync(path.join(work,'info.json'))):{}),...info}));
  // Put every recording at the end of the page, the song's opening first. The game reads them by id when it needs them.
  const all=JSON.parse(fs.readFileSync(path.join(work,'info.json'))),names=Object.keys(all).filter(n=>fs.existsSync(path.join(work,n+'.ogg'))).sort((a,b)=>'swm'.indexOf(a[0])-'swm'.indexOf(b[0])||a.localeCompare(b,'en',{numeric:true}));
  const loud=n=>+execFileSync('sh',['-c','ffmpeg -hide_banner -i "$1" -af ebur128 -f null - 2>&1 | grep "I:" | tail -1','x',path.join(work,n+'.ogg')]).toString().match(/-?[\d.]+/)[0];
- const tag=n=>'<script type="text/plain" id="tape-'+n+'" data-len="'+all[n].D+'" data-vol="'+(n[0]==='w'?Math.min(3,10**((-27.5-loud(n))/20)):1).toFixed(3)+'">'+fs.readFileSync(path.join(work,n+'.ogg')).toString('base64')+'</script>\n';
+ const tag=n=>'<script type="text/plain" id="tape-'+n+'" data-len="'+all[n].D+'" data-vol="'+(n[0]==='w'?Math.min(3,10**((-29.5-loud(n))/20)):1).toFixed(3)+'">'+fs.readFileSync(path.join(work,n+'.ogg')).toString('base64')+'</script>\n';
  let page=fs.readFileSync(file,'utf8').replace(/<!--tapes-->[\s\S]*<!--\/tapes-->\n?/,'');
  page=page.replace(/<\/body><\/html>\s*$/,()=>'<!--tapes-->\n'+names.map(n=>tag(n)+(n==='s0'?'<script>tapeReady()</script>\n':'')).join('')+'<!--/tapes-->\n</body></html>\n');fs.writeFileSync(file,page);console.log('page',page.length,'recordings',names.length);
 })();
