@@ -473,7 +473,15 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 .duoModes{display:flex;gap:10px}.duoModes button{display:flex;flex-direction:column;align-items:center;padding:7px 14px 8px;border-radius:14px;background:#5a2e10;border:2.5px solid #3a1b07;color:#fff0cf}.duoModes button.on{border-color:#ffd62e;background:linear-gradient(#a0622c,#74401a)}.duoModes b{font-size:14px}.duoModes small{font-size:11px;opacity:.9}.duoModes button:disabled{opacity:1}
 .duoRow{display:flex;align-items:center;gap:12px}.duoRow b{min-width:74px;font-size:15px}.duoRow button:not(.big){width:38px;height:38px;padding:0;border-radius:12px;font-size:22px;background:#5a2e10;border:2px solid #3a1b07;color:#fff0cf}.duoRow .big{padding:8px 34px;font-size:18px}
 #duoBar{position:absolute;left:50%;top:calc(10px + var(--st,0px));transform:translateX(-50%);padding:5px 16px 6px;border-radius:16px;background:#3a1b07d0;border:2px solid #2a1405;font-size:14px;font-weight:700;color:#ffe28a;white-space:nowrap;pointer-events:none}#duoBar[hidden],#duoArrows [hidden]{display:none}#duoArrows div{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}#duoArrows i{position:absolute;left:-13px;top:-13px;width:26px;height:26px;line-height:26px;text-align:center;font-style:normal;font-size:20px;color:#ffe28a;text-shadow:0 0 4px #000}#duoArrows b{position:absolute;left:-45px;top:13px;width:90px;text-align:center;font-size:11.5px;color:#fff;text-shadow:0 1px 3px #000}
-#trials{width:min(800px,100%);flex:1;grid-auto-rows:max-content}#trials .idols{position:absolute;right:7px;bottom:7px;display:flex;gap:4px}#trials .idols em{width:10px;height:10px;border-radius:50%;background:#0009;border:1.5px solid #ffe28a}#trials .idols em.on{background:#ffd62e}
+#wild{padding-left:0;padding-right:0;padding-bottom:0}#wild .head{padding:0 max(14px,var(--sr)) 0 max(14px,var(--sl));box-sizing:border-box}
+#trials{width:100%;flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-width:none;border-top:3px solid #3a1b07}#trials::-webkit-scrollbar{display:none}#trials .land{position:relative;height:100%;min-width:100%;background:radial-gradient(80px 40px at 30% 30%,#8fcf5533,transparent),repeating-linear-gradient(97deg,#ffffff0a 0 70px,transparent 70px 170px),linear-gradient(#5f9f3e,#3c7a31);overflow:hidden}
+#trials svg{position:absolute;inset:0;width:100%;height:100%}#trials path{fill:none;stroke-linecap:round}#trials .edge{stroke:#5b3413;stroke-width:22}#trials .road{stroke:#d9b06a;stroke-width:15}#trials .gone{stroke:#ffd62e;stroke-width:7}
+#trials .tree,#trials .bush,#trials .rock{position:absolute;margin:-34px 0 0 -20px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#7cc64a 0 24%,#3f8f35 26% 62%,#2c6d2b 64%);box-shadow:0 0 0 2.5px #1c4a1c,3px 13px 0 -14px #000}#trials .tree::after{content:'';position:absolute;left:16px;top:40px;width:8px;height:13px;background:#6b4423;border:2px solid #38200c;border-top:0;border-radius:0 0 4px 4px}#trials .bush{width:26px;height:18px;border-radius:14px 14px 6px 6px}#trials .rock{width:24px;height:17px;border-radius:11px 9px 5px 6px;background:linear-gradient(#b9b3a4,#7d776a);box-shadow:0 0 0 2px #3b382f}
+#trials .stop{position:absolute;z-index:200;width:66px;height:66px;margin:-33px 0 0 -33px;padding:0;border:0;border-radius:50%;background:none;overflow:visible}#trials .stop span{position:absolute;inset:0;border-radius:50%;background:center/cover;border:4px solid #fff0cf;box-shadow:0 0 0 2.5px #3a1b07,0 5px 0 2px #0005}#trials .stop.check span{border-color:#ffd62e}#trials .stop.on span{box-shadow:0 0 0 2.5px #3a1b07,0 0 0 7px #fff,0 0 20px 8px #ffe066}#trials .stop.lock span{filter:grayscale(.8) brightness(.55)}
+#trials .stop b{position:absolute;left:0;right:0;top:20px;font-size:22px;line-height:1;color:#fff;-webkit-text-stroke:.2em #3a1b07;paint-order:stroke fill}#trials .stop.lock b{opacity:.75}#trials .stop .gd{position:absolute;right:-9px;top:-7px}#trials .stop .gd .ico{width:26px;height:26px}#trials .stop .got{position:absolute;left:-9px;top:-8px}#trials .stop .got .ico{width:28px;height:28px}
+#trials .here{position:absolute;z-index:201;width:62px;height:62px;margin:-84px 0 0 -31px;pointer-events:none;transition:left .35s var(--ease),top .35s var(--ease);filter:drop-shadow(0 2px 2px #0007)}
+#trials .temple{position:absolute;z-index:199;top:50%;width:190px;margin:-112px 0 0 -95px;text-align:center}#trials .temple canvas{width:190px;height:190px;display:block}#trials .temple b{display:block;margin-top:-6px;font-size:14px;color:#ffe28a;-webkit-text-stroke:.24em #3a1b07;paint-order:stroke fill}
+#trials .idols{position:absolute;left:0;right:0;bottom:-6px;justify-content:center;display:flex;gap:3px}#trials .idols em{width:10px;height:10px;border-radius:50%;background:#0009;border:1.5px solid #ffe28a}#trials .idols em.on{background:#ffd62e}
 #treePic .ico{width:min(76px,calc(var(--h)*20));height:min(76px,calc(var(--h)*20))}#treeName{font-size:16px;font-weight:700;line-height:1.1}#treeText{font-size:13px;line-height:1.2;margin:0}#treeNote{font-size:12px}#treeNote .ico{width:13px;height:13px}#treeBuy[hidden]{display:none}
 .lvl b,.lvl span{position:relative;text-shadow:0 1px 3px #000,0 0 5px #000}.lvl .gd{position:absolute;right:5px;top:4px;filter:drop-shadow(0 1px 3px #000a)}.short #sign #rankTag{display:none}.lvl{height:max(74px,calc(var(--h)*22))}#bestTag{margin-left:auto;font-size:13px;color:#ffe9b8}
 
@@ -507,7 +515,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div class="screen" id="levels" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2 id="levelsName">Levels</h2><button class="big" id="levelGo"></button><small id="levelTip"></small></div><div id="grid" class="grid"></div></div>
 <div class="screen" id="modes" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Modes</h2></div><div class="duoPick"><button id="goWild"><span data-ico="map"></span><b>Expeditions</b><small>Reach the end. Your skills count most here</small></button><button id="goDuo"><span data-ico="monkey"></span><b>With friends</b><small>Up to 4 phones, no internet needed</small></button></div></div>
 <div class="screen" id="friends" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>With friends</h2></div><div id="duoBody"></div><small id="duoSay"></small></div>
-<div class="screen" id="wild" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Expeditions</h2><button class="big" id="trialGo"></button><small id="trialTip"></small></div><div id="trials" class="grid"></div></div>
+<div class="screen" id="wild" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Expeditions</h2><button class="big" id="trialGo"></button><small id="trialTip"></small></div><div id="trials"></div></div>
 <div class="screen" id="over" hidden><div class="panel"><h2 id="overTitle"></h2><p id="overText"></p><div id="overQuests"></div><div id="unlock" hidden><span id="unlockPic"></span><b id="unlockText"></b></div><div class="row"><button class="big" id="again">GO! again</button><button class="big" id="fromHere" hidden></button><button class="back">Menu</button></div></div></div>
 <div class="screen" id="missions" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Missions</h2><small id="streak"></small><small id="bestTag"></small></div>
 <div id="rank"><b id="rankName"></b><i class="bar"><em id="rankFill"></em></i><small id="rankText"></small></div><div id="quests" class="quests"></div></div>
@@ -4059,6 +4067,7 @@ for(const [id,name,cost,base,shine] of [['blazehalo','Blazing Halo',5000,'halo',
 addItem({slot:'trail',id:'galaxy',name:'Galaxy Trail',price:9100,legend:'trail',icon:'',cols:['#8f6bff','#ff7ae0','#7de8ff','#ffffff'],shape:'gem'});
 addItem({slot:'back',id:'galaxywings',name:'Galaxy Wings',price:9100,legend:'wings',draw:(c,t)=>{glow(c,-24,-6,34,'#8f6bff',.5+.2*Math.sin(t*4));wing(c,t,'#34239c',true);for(let i=0;i<5;i++)star(c,-16-i*6,-14+Math.sin(i*2.3+t*2)*9,2.2+Math.sin(t*5+i*2),i%2?'#ffffff':'#ff9df0',false,4,.25)}});
 addItem({slot:'hat',id:'jungleking',name:'Jungle King Crown',price:9100,legend:'crown',draw:(c,t)=>{glow(c,0,-28,30,'#ffb21a',.6+.2*Math.sin(t*5));for(let i=0;i<3;i++){const x=(i-1)*9,h=9+Math.sin(t*9+i*2)*3;poly(c,[[x-4,-31],[x,-34-h],[x+4,-31]],i%2?'#ffe45c':'#ff8a1c')}ITEM['hat:crown'].draw(c,t)}});
+addItem({slot:'look',id:'templegold',name:'Temple Gold Fur',price:9004,temple:true,k:{id:'me',fur:'#ffc81f',dark:'#c27a00',skin:'#fff3c2',acc:'#c9a27a',gear:'none'}});
 addItem({slot:'trail',id:'firefly',name:'Firefly Trail',price:9003,tree:2,icon:'',cols:['#e4ff5a','#a6ff3d','#fff9b0'],shape:'star'});
 addItem({slot:'trail',id:'blueflame',name:'Blue Flame Trail',price:9007,tree:5,icon:'',cols:['#2f7bff','#7de8ff','#4b3dff'],shape:'fire'});
 addItem({slot:'back',id:'treetopwings',name:'Treetop Wings',price:9008,tree:8,draw:(c,t)=>{glow(c,-24,-6,34,'#8ee04a',.45+.2*Math.sin(t*4));wing(c,t,'#3f8a2e',false);for(let i=0;i<4;i++)star(c,-17-i*6,-14+Math.sin(t*3+i*2)*5,2.4,'#ffe066',false)}});
@@ -4932,7 +4941,7 @@ function base(x){
 const rel=()=>m.y-base(m.x)-floorAt();
 // the abyss stays down where you came from, so a climb never drags it up underneath you
 const TRAIL=1800;
-function ground(x){let low=base(x);for(let d=100;d<=TRAIL;d+=100)low=Math.max(low,base(x-d));return low+(wild?WSTOREY:0)}
+function ground(x){let low=base(x);for(let d=100;d<=TRAIL;d+=100)low=Math.max(low,base(x-d));return low+(wild?WBAND:0)}
 const deep=()=>m.y-ground(m.x);
 let bakeView=null; // set while a piece of a landmark is being painted off screen
 const viewW=()=>bakeView?bakeView.w:W/zm,viewH=()=>bakeView?bakeView.h:(H+OY*2)/zm;
@@ -4950,6 +4959,10 @@ function rock(dt){
  const e=m.rockV*m.rockV/2+w*(1-Math.cos(m.rockA));m.rockV*=1+Math.max(-1,Math.min(1,(rest-e)/rest))*.4*dt;
  m.vx=Math.cos(m.rockA)*m.rockV*rope;m.vy=-Math.sin(m.rockA)*m.rockV*rope;hangAt(m.rockA);
 }
+function wideView(z){
+ if(wild)z*=wild.win?1:.9;if(duoOn())for(const p of going()){const q=p.shown;if(!q||p.down)continue;const dx=q.x-m.x,dy=Math.abs(q.y-m.y);if(dx>-200&&dx<1700&&dy<1100)z=Math.min(z,W*.73/Math.max(1,dx+170),H/(dy*1.5+430))}
+ return Math.max(.64,z);
+}
 let camV=0,losing=0; // how fast the view is moving up or down, and how far it has let go of someone who is falling
 function aimCamera(dt){
  const k=r=>1-Math.exp(-dt*r),moving=state==='play'&&m.started;
@@ -4957,7 +4970,7 @@ function aimCamera(dt){
  spdS+=(sp-spdS)*k(sp>spdS?1.7:.45); // quick to pull back, slow to come in, so a swing doesn't pump the zoom
  const scaling=moving&&!!towerAt(m.x,550),travel=moving&&!!journeyAt(m.x,700,300);
  const fast=speedZoom(spdS),zt=state==='menu'?1:scaling||moving&&boss&&!boss.out?Math.min(.64,fast):travel?Math.max(.64,Math.min(.74,fast)):fast; // a steady view on the way up or down
- zm+=(zt-zm)*k(scaling||boss?1.4:1.9);
+ zm+=((moving&&(wild||duoOn())?wideView(zt):zt)-zm)*k(scaling||boss?1.4:1.9);
  const ahead=scaling?base(m.x+260)*.5+base(m.x)*.5:base(m.x+450)*.65+base(m.x)*.35,goal=ahead+floorAt()+H/2+(moving?Math.max(-290,Math.min(190,(rel()-380)*.48))-Math.max(0,Math.min(110,-m.vy*.11)):0);
  focus+=(goal-focus)*k(3.4);bgY+=(focus-bgY)*k(.8);
  const h=viewH(),was=camY;camY=focus-h/2;losing+=((state==='play'&&!attached&&!m.ride&&m.vy>0?ease((deep()-590)/(DEATH-590)):0)-losing)*k(16);
@@ -4993,17 +5006,17 @@ const gripLength=dx=>Math.max(HIGH.min,Math.min(HIGH.max,Math.abs(dx)*1.6)); // 
 function settle(v){if(v&&v.end!==undefined&&v!==attached){v.y=v.end;delete v.end;delete v.slack}}
 function slideGrip(v){
  const was={v,y:v.y,end:v.end,slack:v.slack},end=v.end===undefined?v.y:v.end;
- v.end=end;v.slack=Math.max(0,Math.min(250,end-m.y));v.y=m.y-gripLength(v.x-m.x);if(v.roof!==undefined)v.y=Math.max(v.y,v.roof+30);return was;
+ v.end=end;v.slack=Math.max(0,Math.min(250,end-m.y));v.y=m.y-gripLength(v.x-m.x);if(wild)v.y=Math.max(v.y,WCEIL+90);return was;
 }
 // Picks the vine that gives the best swing, not just the closest one:
 // forward progress, a path that flows into the swing, and a comfortable rope length.
 function target(real){
  const reach=trait('stretch')?RANGE+by('stretch',40,80,130):RANGE,px=m.x+m.vx*.08,py=m.y+m.vy*.08,sp=Math.hypot(m.vx,m.vy)||1;
  let best=null,bs=-1e9;
- for(const v of vines){settle(v);if(v.roof!==undefined&&(m.y<v.roof+150||hangsFrom(v)<floorAt()))continue;const dx=v.x-m.x,above=fromAbove(v),d=Math.hypot(dx,above?0:v.y-m.y);
+ for(const v of vines){settle(v);const dx=v.x-m.x,above=fromAbove(v),d=Math.hypot(dx,above?0:v.y-m.y);
   if(m.vx<-60&&dx>90)continue; // flying backwards, the vines ahead are out of reach
   if(real&&v.decoy||v===m.used||v.cut!==undefined||dx<-30&&!(above&&dx>=HIGH.back)||d>(above?HIGH.front+reach-RANGE:reach)||!above&&v.y>m.y-10)continue;
-  const top=above?Math.max(m.y-gripLength(dx),v.roof===undefined?-1e9:v.roof+30):v.y; // where it would swing from
+  const top=above?Math.max(m.y-gripLength(dx),wild?WCEIL+90:-1e9):v.y; // where it would swing from
   const ax=v.x-px,len=Math.hypot(ax,py-top)||1,nx=-ax/len,ny=(py-top)/len;
   const flow=(m.vx*ny-m.vy*nx)/sp;            // 1 = already moving along the new swing, forwards
   const ahead=Math.max(-1,Math.min(1,ax/220)); // vines in front win over vines behind
@@ -5159,7 +5172,7 @@ function tryCatch(){
  if(!grab())return false;pre=before;return true;
 }
 function press(){
- if(state!=='play'||held)return;held=true;downFor=0;airPress=false;pre=null;
+ if(state!=='play'||held||wild&&wild.win)return;held=true;downFor=0;airPress=false;pre=null;
  if(m.found)return;
  if(m.ride){ridePress();return}
  if(m.aim){m.aim.finger=true;m.aim.opening=false;return}
@@ -5266,13 +5279,14 @@ function step(dt){
  else{m.vy+=grav()*dt*(trait('finn')&&!attached&&rel()>430&&m.vy>0?.5:1);if(trait('finn')&&!attached&&rel()>430&&m.vy>330)m.vy+=(330-m.vy)*Math.min(1,dt*9);if(trait('breeze')&&!attached&&m.vy>340)m.vy+=(340-m.vy)*Math.min(1,dt*9)}
  if(m.push){ // the shove of letting go, spread over a few frames
   const q=m.push,ease=p=>p*p*(3-2*p),a=ease(q.t);q.t=Math.min(1,q.t+dt/PUSH);const k=ease(q.t)-a;m.vx+=q.x*k;m.vy+=q.y*k;if(q.t>=1||attached)m.push=null}
- {const v=Math.hypot(m.vx,m.vy),over=v-CRUISE-topPace()-(m.perfect?250:m.great?130:m.good?0:-100)-(m.clean||0)*80;if(over>0&&!attached&&!(m.dashT>0||m.rocketT>0)){const k=1-over/v*Math.min(1,dt*2);m.vx*=k;m.vy*=k}} // the air pushes back gently the faster you go. How fast you can keep going depends on how good your last release was
+ {const v=Math.hypot(m.vx,m.vy),over=v-CRUISE-topPace()-(rush()&&groupX(m.x)>m.x+300?90:0)-(m.perfect?250:m.great?130:m.good?0:-100)-(m.clean||0)*80;if(over>0&&!attached&&!(m.dashT>0||m.rocketT>0)){const k=1-over/v*Math.min(1,dt*2);m.vx*=k;m.vy*=k}} // the air pushes back gently the faster you go. How fast you can keep going depends on how good your last release was
  const sp=Math.hypot(m.vx,m.vy),lim=LIMIT+topPace()+(m.streak||0)*55+(m.clean||0)*CLEAN.cap;if(sp>lim){m.vx*=lim/sp;m.vy*=lim/sp}
  if(!attached&&!(m.dashT>0||m.rocketT>0||m.hoverT>0)){const up=(coach?-150:HIGHUP0)-rel();if(up>0)m.vy+=grav()*Math.min(HEAVY,up/170)*dt;else floatOn(dt)}
  if(!coach&&!(m.dashT>0||m.rocketT>0||m.hoverT>0)){const up=HIGHUP0-rel(),v=Math.hypot(m.vx,m.vy);if(up>0&&v>HIGHPACE){const k=1-(1-HIGHPACE/v)*Math.min(1,up/220)*Math.min(1,dt*2.6);m.vx*=k;m.vy*=k;if(Math.random()<dt*22)parts.push({x:m.x+rnd(60,260),y:m.y+rnd(-70,70),vx:-rnd(260,480),vy:rnd(-12,12),life:.4,max:.4,col:'#ffffff',r:rnd(1.5,3),a:0,dot:true})}} // a headwind: nobody gets anywhere fast up here
  m.x+=m.vx*dt;m.y+=m.vy*dt;
  if(attached){
-  if(attached.end!==undefined){const up=(coach?-280:HIGHPIVOT)-(attached.y-base(attached.x)-hangsFrom(attached));if(up>0){const down=Math.min(SINK,up*5)*dt;attached.y+=down;m.y+=down}}
+  if(attached.end!==undefined){const up=(coach?-280:wild?-150:HIGHPIVOT)-(attached.y-base(attached.x)-(attached.band||0));if(up>0){const down=Math.min(wild?SINK*2:SINK,up*5)*dt; // a long vine lets him slide down towards its end, so the long ones lead low and the short ones keep him high
+   attached.y+=down;m.y+=down}}
   let dx=m.x-attached.x,dy=m.y-attached.y,d=Math.hypot(dx,dy),nx=dx/d,ny=dy/d;
   let r=m.vx*nx+m.vy*ny,tx=ny,ty=-nx,q=m.vx*tx+m.vy*ty; // q>0 swings forward
   if(m.blend>0){ // ease the outward speed into swing speed over a few frames
@@ -5296,7 +5310,7 @@ function step(dt){
   if((m.hang+=dt)>2.4)m.clean=0;
   if(m.hang>1.0)m.flow=Math.max(0,m.flow-.7*dt); // dangling too long loses momentum // stops very fast catches looping over the vine
   m.vx=nx*r+tx*q;m.vy=ny*r+ty*q;
-  const max=attached.pole?175:Math.max(170,525-(attached.y-base(attached.x)-hangsFrom(attached)))+(attached.kind==='slick'?Math.min(SLIDE,m.hang*150):0);if(attached.kind==='slick'&&m.blend<=0&&m.reelTo===null&&rope<max)rope=Math.min(max,rope+120*dt);m.reel=rope>max&&m.blend<=0?Math.min(attached.pole?430:230,(m.reel||0)+(attached.pole?1100:520)*dt):0;
+  const max=attached.pole?175:Math.max(170,525-(attached.y-base(attached.x)-(attached.band||0)))+(attached.kind==='slick'?Math.min(SLIDE,m.hang*150):0);if(attached.kind==='slick'&&m.blend<=0&&m.reelTo===null&&rope<max)rope=Math.min(max,rope+120*dt);m.reel=rope>max&&m.blend<=0?Math.min(attached.pole?430:230,(m.reel||0)+(attached.pole?1100:520)*dt):0;
   if(m.reelTo!==null){const was=rope,d=m.reelTo-rope;rope+=Math.sign(d)*Math.min(Math.abs(d),560*dt);const k=Math.sqrt(was/rope);m.vx*=k;m.vy*=k;m.reel=0} // Reel: climb the vine, speeding up as the swing tightens
   else if(rope>max&&!(trait('reel')&&m.hang>.6&&rope<=432))rope=Math.max(max,rope-m.reel*dt);
   if(m.blend<=0){m.x=attached.x+nx*rope;m.y=attached.y+ny*rope}
@@ -5652,7 +5666,7 @@ function vine(v,z,tg){
  const curve=v===attached?Math.max(-26,Math.min(26,(m.omega||0)*-7)):Math.sin(t*1.4+v.seed)*7+Math.sin((1-v.wob)*13)*v.wob*v.wob*20;const plain=v.pole||v.web;
  v.sm=v.sm===undefined?curve:v.sm+(curve-v.sm)*(1-Math.exp(-frameDt*16));
  const sway=v.sm,bend=0;
- const mx=v.x+sway+bend,top=v.roof===undefined?camY-20:Math.max(camY-20,v.roof),my=(top+v.y)/2;
+ const mx=v.x+sway+bend,top=wild?Math.max(camY-20,WCEIL-10):camY-20,my=(top+v.y)/2;
  const held=v===attached&&state!=='menu'&&v.end!==undefined,low=v.cut!==undefined?v.cut:held?bendTop(v):v.y,lx=held?v.x:mx,ly=held?(top+low)/2:my; // lowest still point
  const aim=v===tg&&fromAbove(v)?Math.max(camY+30,m.y):v.y; // where the marker goes
  const far=Math.max(0,Math.min(1,(.95-zm)/.35)),u=Math.max(1,.95/zm); // 0 up close, 1 zoomed right out
@@ -5670,10 +5684,10 @@ function vine(v,z,tg){
   for(const [w,a] of [[24,.16+beat*.08+far*.14],[13,.34+far*.26]]){ctx.strokeStyle=`rgba(255,238,90,${a})`;ctx.lineWidth=w*u;ctx.beginPath();ctx.moveTo(v.x,top);ctx.quadraticCurveTo(mx,my,v.x,v.y);ctx.stroke()}}
  const hang=p=>{const q=1-p;return[q*q*v.x+2*q*p*(lx+shiver)+p*p*v.x,q*q*top+2*q*p*ly+p*p*low]};
  if(low>top+4){
-  if(!v.decoy&&v.roof===undefined){ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=16;ctx.beginPath();ctx.moveTo(v.x,top);ctx.quadraticCurveTo(lx,ly,v.x,low);ctx.stroke()} // keeps it clear of what is behind it
+  if(!v.decoy&&!wild){ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=16;ctx.beginPath();ctx.moveTo(v.x,top);ctx.quadraticCurveTo(lx,ly,v.x,low);ctx.stroke()} // keeps it clear of what is behind it
   if(plain){for(const [w,col,o] of [[8,shade(z.vine,-45),0],[5,z.vine,0],[1.8,shade(z.vine,55),-1.2]]){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(v.x+o,top);ctx.quadraticCurveTo(lx+o,ly,v.x+o,low);ctx.stroke()}}
   else if(v===attached&&state!=='menu')worldVine(v,hang,low-top,{tip:false});
-  else{ctx.save();ctx.transform(1,0,-(sway+bend)*2/Math.max(200,low-top),1,v.x,low);const pic=vinePic(v,v.cut===undefined,low-top);if(v.roof===undefined)ctx.drawImage(pic.c,-50,-pic.len,100,pic.len+44);else{const L=Math.min(pic.len,low-top),k=pic.c.height/(pic.len+44);ctx.drawImage(pic.c,0,(pic.len-L)*k,pic.c.width,(L+44)*k,-50,-L,100,L+44)}ctx.restore()}
+  else{ctx.save();ctx.transform(1,0,-(sway+bend)*2/Math.max(200,low-top),1,v.x,low);const pic=vinePic(v,v.cut===undefined,low-top);if(!wild)ctx.drawImage(pic.c,-50,-pic.len,100,pic.len+44);else{const L=Math.min(pic.len,low-top),k=pic.c.height/(pic.len+44);ctx.drawImage(pic.c,0,(pic.len-L)*k,pic.c.width,(L+44)*k,-50,-L,100,L+44)}ctx.restore()}
   if(v.cut!==undefined)fray(v.x,low,1.57,shade(z.vine,30),1.2)}
  if(v===attached&&state!=='menu'){strand(v,z);if(v.slack>12)looseEnd(v,z)}
  }
@@ -5709,7 +5723,7 @@ function draw(dt){
  drawBoss(dt);
  if(scraps.length)drawScraps(dt);drawHand();
  if(wild)drawWildBack(z);
- for(const v of vines)if(v.x>cam-80&&v.x<cam+viewW()+80&&(v.roof===undefined||v.roof<camY+viewH()&&v.y>camY-60)){const fade=v.decoy?.5+.16*Math.sin(t*5+v.seed):1;ctx.globalAlpha*=fade;vine(v,z,tg);ctx.globalAlpha/=fade}
+ for(const v of vines)if(v.x>cam-80&&v.x<cam+viewW()+80&&(!wild||v.y>camY-60)){const fade=v.decoy?.5+.16*Math.sin(t*5+v.seed):1;ctx.globalAlpha*=fade;vine(v,z,tg);ctx.globalAlpha/=fade}
  drawRideRails();
  for(const b of bananas){glow(ctx,b.x,b.y,46,'#fff0a0',.5);if(b.gold){glow(ctx,b.x,b.y,86,'#ffb21a',.8);ctx.save();ctx.translate(b.x,b.y);ctx.scale(1.55,1.55);ctx.translate(-b.x,-b.y)}banana(b.x,b.y);if(b.gold)ctx.restore()}
  drawPickups();if(wild)drawWildFront();drawPals();
@@ -5851,7 +5865,7 @@ function hud(){
  duoHud();const on=state==='play'||state==='count'||state==='fall'||state==='rest';$('hud').hidden=!on;if(!on)return;
  $('dist').textContent=score+' m';rich($('ban'),'{banana} '+got);
  paintRideBar();
- const lv=(score/ZLEN)|0,pr=prestigeAt(lv);const part=(score%ZLEN)/ZLEN;$('lvname').textContent=(pr?'P'+pr+' · ':'')+(lv%ZONES.length+1);$('lvnext').textContent=(lv+1)%ZONES.length+1;$('lvfill').style.width=(part*100).toFixed(2)+'%';
+ const lv=(score/ZLEN)|0,pr=prestigeAt(lv);const part=(score%ZLEN)/ZLEN;$('lvname').textContent=(pr?'P'+pr+' · ':'')+(lv%ZONES.length+1);if(!wild){const e=$('lvnext');e.textContent=(lv+1)%ZONES.length+1;delete e.dataset.rich}$('lvfill').style.width=(part*100).toFixed(2)+'%';
  {const b=$('banner'),key=(bannerText||ZONES[lv%ZONES.length].name)+'|'+bannerSub;if(b.dataset.key!==key){b.dataset.key=key;b.firstChild.textContent=key.slice(0,key.lastIndexOf('|'));rich(b.lastChild,bannerSub)}}$('banner').classList.toggle('low',!!m.ride);$('banner').style.opacity=state==='count'||coach?0:Math.max(0,Math.min(1,banner));
  $('hint').hidden=state==='fall'||!!m.ride||!!coach||m.age>3.5||save.runs>3&&!(tapPower()&&save.tapped<=3);
  const onL=save.side==='left',how=tapPower()?`Hold ${onL?'right':'left'} side to swing · Tap ${onL?'left':'right'} side for your root`:trait('reel')?'Hold to swing · Drag up or down to climb':'Hold to swing · Let go to fly';if($('hint').textContent!==how)$('hint').textContent=how;
@@ -5885,10 +5899,11 @@ function paintLives(){
 }
 
 // ---------- expeditions: a mode of its own ----------
-// The same swinging, but towards an end, through a jungle with three storeys: vines above, vines in the middle and vines below.
-// Updrafts carry you up a storey and a missed vine drops you down one. Three golden idols are hidden in each, and here the skills
-// from the tree work at full strength (see by). The whole place is laid out at once and is the same every time
-const WSTOREY=900,WROOF=340,WLEN=90000,TRIALMOST=24;
+// The same swinging, but towards a goal, through one tall open jungle. Every vine hangs from the same leaves far above and only their
+// lengths differ, so you can go high or low wherever you like. At the end stands a temple with a giant golden banana on top. Three golden
+// idols are hidden on the way, and here the skills from the tree work at full strength (see by). The whole place is laid out at once
+// and is the same every time
+const WBAND=430,WCEIL=-1060,GOALY=170,WLEN=90000,TRIALMOST=24;
 const TRIALKINDS=[
  {icon:'zap',name:'Storm',say:'Outrun the storm!',tip:'Keep ahead of the storm behind you'},
  {icon:'cloudy',name:'Long jumps',say:'Mind the gaps!',tip:'The vines hang far apart'},
@@ -5897,35 +5912,32 @@ const TRIALKINDS=[
 const trialKind=n=>n%4,trialZone=n=>(n*7+1)%46,trialNeed=n=>30+n;
 const trialDone=n=>!!(save.trials[n]&&save.trials[n].done),trialOpen=n=>!n||trialDone(n-1),idolsOf=n=>(save.trials[n]&&save.trials[n].idols)|0,idolCount=n=>[1,2,4].filter(b=>idolsOf(n)&b).length;
 const trialPay=n=>200+75*n,idolPay=n=>100+20*n;
-// the storey a height belongs to, from -1 at the top to 1 at the bottom, and where its floor lies
-const storeyAt=y=>Math.max(-1,Math.min(1,Math.floor((y+WROOF)/WSTOREY))),floorAt=()=>wild?storeyAt(m.y)*WSTOREY:0,hangsFrom=v=>v.roof===undefined?0:v.roof+WROOF;
+// how far the middle of things has moved up or down with him: anywhere between the short vines and the long ones is a good place to be
+const floorAt=()=>wild?Math.max(-WBAND,Math.min(WBAND,m.y-base(m.x)-250)):0;
 // while fn runs, chance itself follows a seed, so the same number always builds the same place
 function fixedLuck(seed,fn){const was=Math.random,R=seeded(1+Math.abs(seed*48271+11)%2147483000);R();R();Math.random=R;try{return fn()}finally{Math.random=was}}
 function growWild(){
  const w=wild,x0=startZone*ZLEN*PX,end=w.end=x0+(w.n<0?RUSHLEN:WLEN),hard=w.hard,kind=w.kind;
  Object.assign(w,{x0,lifts:[],idols:[],fog:x0-1900,passed:0});
  fixedLuck(w.seed,()=>{
-  const paths={};
-  for(const s of [0,-1,1]){
-   const S=s*WSTOREY,name=ZONES[startZone].name,path=paths[s]=[];let x=s?x0+rnd(500,900):x0,y=S+rnd(80,125),trap=x0+3200;
-   while(x<end+1800){
-    const v={x,y,seed:1+Math.random()*50,roof:S-WROOF};vines.push(v);path.push(v);
-    const gap=Math.min(760,(s<0?rnd(520,620):s?rnd(420,500):rnd(455,560))*(1+hard*.1)*(kind===1?1.17:1)),x2=x+gap,y2=S+rnd(60,210),mid=(x+x2)/2;
-    if(x>x0+400&&x2<end){
-     const luck=Math.random(),more=kind<0?2.1:kind===3?1.7:1;
-     if(s<0){if(luck<.2*more)bananas.push({x:mid,y:S+rnd(120,330),gold:true})} // rare and worth a lot up there
-     else if(s>0){if(luck<.42*more)for(let i=-1;i<2;i++)bananas.push({x:mid+i*62,y:S+rnd(240,300)+Math.abs(i)*26})} // plenty down here, and something to guard it
-     else if(luck<.4*more)for(let i=kind<0?-1:0;i<(kind<0?2:1);i++)bananas.push({x:mid+i*62,y:S+rnd(110,340)-Math.abs(i)*12});
-     if(x>trap&&hazOn){trap=x+rnd(2600,4600)*(kind===2?.55:1)*(1.95-hard*1.2)*(s>0?.7:1);
-      if(s>0&&Math.random()<.5)hazards.push({type:leapHead(name),trap:'leap',warn:0,x:mid,y:-9999,ax:mid,base:0,vx:0,vy:0,hit:false,floor:S+DEATH+70,top:rnd(520,640),every:3-hard*.7,age:rnd(0,3),k:1.1});
-      else{const L=rnd(420,480);hazards.push({type:swingHead(name),trap:'swing',warn:0,x:mid,y:-9999,ax:mid,base:0,vx:0,vy:0,hit:false,py:S-WROOF+20,L:L+120,arc:.3+hard*.12,speed:1.6+hard*.6,phase:rnd(0,6),age:0,k:1.1})}}
-    }
-    x=x2;y=y2}
-  }
+  const paths={'-1':[],0:[],1:[]},name=ZONES[startZone].name;let x=x0,trap=x0+3200,i=0,up=0;
+  while(x<end-260){
+   const s=i?i%2?1:up=up===0?-1:Math.random()<.55?0:-1:0,S=s*WBAND,v={x,y:S+(i?rnd(60,200):rnd(80,125)),seed:1+Math.random()*50,band:S};vines.push(v);paths[s].push(v);i++;
+   const x2=x+rnd(255,300)*(1+hard*.1)*(kind===1?1.14:1),mid=(x+x2)/2;
+   if(x>x0+400&&x2<end-500){
+    const luck=Math.random(),more=kind<0?1.7:kind===3?1.3:1;
+    if(luck<.1*more)bananas.push({x:mid,y:-WBAND+rnd(120,330),gold:true}); // rare and worth a lot up there
+    else if(luck<.32*more)for(let k=-1;k<2;k++)bananas.push({x:mid+k*62,y:WBAND+rnd(200,290)+Math.abs(k)*26}); // plenty down here, and something to guard it
+    else if(luck<.5*more)for(let k=kind<0?-1:0;k<(kind<0?2:1);k++)bananas.push({x:mid+k*62,y:rnd(110,340)-Math.abs(k)*12});
+    if(x>trap&&hazOn){trap=x+rnd(2500,4300)*(kind===2?.55:1)*(1.95-hard*1.2);
+     if(Math.random()<.35)hazards.push({type:leapHead(name),trap:'leap',warn:0,x:mid,y:-9999,ax:mid,base:0,vx:0,vy:0,hit:false,floor:WBAND+DEATH+70,top:rnd(520,640),every:3-hard*.7,age:rnd(0,3),k:1.1});
+     else{const L=pickFrom([-WBAND,0,WBAND])+rnd(250,330)-WCEIL;hazards.push({type:swingHead(name),trap:'swing',warn:0,x:mid,y:-9999,ax:mid,base:0,vx:0,vy:0,hit:false,py:WCEIL,L,arc:(150+hard*70)/L,speed:1.5+hard*.6,phase:rnd(0,6),age:0,k:1.1})}}
+   }
+   x=x2}
   // updrafts begin low between two vines, so they catch you when you dip or when you miss
-  for(const s of [0,1])for(let x=x0+rnd(2600,4200);x<end-3000;x+=rnd(4200,6800)){const p=paths[s],i=p.findIndex(v=>v.x>x);if(i>0)w.lifts.push({x:(p[i-1].x+p[i].x)/2,y0:s*WSTOREY+(s?760:600),y1:(s-1)*WSTOREY+330})}
+  for(let x=x0+rnd(2600,4200);x<end-3000;x+=rnd(3200,5200)){const i=vines.findIndex(v=>v.x>x);if(i>0)w.lifts.push({x:(vines[i-1].x+vines[i].x)/2,y0:WBAND+620,y1:-60})}
   const order=pickFrom([[-1,1,0],[1,-1,1],[-1,1,-1],[1,0,-1]]);
-  order.forEach((s,i)=>{const p=paths[s],at=p.findIndex(v=>v.x>x0+WLEN*(.24+i*.27)),a=p[at-1],b=p[at];w.idols.push({x:(a.x+b.x)/2,y:s*WSTOREY+(s>0?rnd(330,430):s?rnd(60,150):rnd(400,470)),bit:1<<i,got:!!(w.had&1<<i)})});
+  order.forEach((s,i)=>{const p=paths[s],at=p.findIndex(v=>v.x>x0+WLEN*(.24+i*.27)),b=p[at],a=vines[vines.indexOf(b)-1];w.idols.push({x:(a.x+b.x)/2,y:s*WBAND+(s>0?rnd(330,430):s?rnd(-40,60):rnd(300,400)),bit:1<<i,got:!!(w.had&1<<i)})});
  });
  vines.sort((a,b)=>a.x-b.x);bananas.forEach((b,i)=>b.id=i);
 }
@@ -5937,66 +5949,103 @@ function wildFall(){
  if(++m.hits>=maxLives()){die();return}
  sfx('splat');monkeyCall('fall',{force:true});softCut();backOnVine();
 }
+// friends stay together: whoever falls a long way behind the others comes back beside the last of them
+function groupX(x){const xs=going().filter(p=>p.buf.length&&!p.done).map(p=>last(p).x);return xs.length?Math.max(x,Math.min(...xs)-300):x}
 function backOnVine(){
- const was=m,near=vines.filter(v=>v.x>was.x-200&&hangsFrom(v)===0&&v.x<wild.end).sort((a,b)=>a.x-b.x)[0]||vines[vines.length-1],L=rnd(235,260),a=-1.05;
+ const was=m,from=rush()?groupX(was.x):was.x,near=vines.filter(v=>v.x>from-200&&v.band===0&&v.x<wild.end).sort((a,b)=>a.x-b.x)[0]||vines[vines.length-1],L=rnd(235,260),a=-1.05;
  m=freshMonkey(near.x+Math.sin(a)*L,near.y+Math.cos(a)*L);for(const k of ['counted','safeFrom','yaw','clover','paid','leafAt','armor','floated','handed','hits','leftWas','again','earned'])if(was[k]!==undefined)m[k]=was[k];m.inv=2.5;m.started=false;
  attached=near;rope=L;near.spent=false;near.end=undefined;held=false;buffer=0;airPress=false;pre=null;fingers.clear();hazards=hazards.filter(h=>h.trap);hazT=3;past=[];trail=[];
  cam=m.x-W*.27/zm;focus=H/2;pose=clonePose('hang');midPose=clonePose('hang');m.rot=-Math.atan2(m.x-near.x,m.y-near.y);
  wild.fog=Math.min(wild.fog,m.x-1900);monkeyCall('yay',{at:.3});
 }
 function wildStep(dt){
- const w=wild;
+ const w=wild;if(w.win){grabGoal(dt);return}
  if(m.rise){if(attached||m.ride)m.rise=null;else if(m.y<m.rise.y1){m.vx=560;m.vy=-740;m.rise=null}else{m.vx+=(190-m.vx)*Math.min(1,dt*9);m.vy+=(-1250-m.vy)*Math.min(1,dt*9)}}
  else if(!attached)for(const l of w.lifts)if(Math.abs(m.x-l.x)<85&&m.y>l.y0-300&&m.y<l.y0+130){m.rise=l;m.airUsed=false;sfx('boing');startFlip();break}
- // leaves break a fall from one storey to the next
- const s=Math.round((m.y+WROOF)/WSTOREY);if(!attached&&!m.rise&&m.vy<-90&&m.y+WROOF-s*WSTOREY<30&&m.y+WROOF-s*WSTOREY>-60&&s>-2&&s<2){m.vy=-90;if(w.leafAt!==s){w.leafAt=s;burst(m.x,m.y,ZONES[zoneAt(score).i].leaf,14,200)}} // too thick to jump up through: that takes an updraft
- else if(!attached&&m.vy>430&&Math.abs(m.y+WROOF-s*WSTOREY)<60&&s>-2&&s<2){m.vy=430;if(w.leafAt!==s){w.leafAt=s;burst(m.x,m.y,ZONES[zoneAt(score).i].leaf,22,240)}}else if(Math.abs(m.y+WROOF-s*WSTOREY)>200)w.leafAt=null;
- if(attached&&attached.roof!==undefined&&m.y<attached.roof+45&&m.vy<0){const k=Math.exp(-dt*22);m.vx*=k;m.vy*=k} // swinging into the leaves stops him
+ if(!attached&&m.y<WCEIL+130&&m.vy<0)m.vy*=Math.exp(-dt*14); // the leaves at the very top
  for(const q of w.idols)if(!q.got&&Math.hypot(q.x-m.x,q.y-m.y)<78){q.got=true;w.found|=q.bit;if(rush()){got+=15;tellPal({k:'idol',bit:q.bit})}confetti(24);sfx('level');monkeyCall('yay',{force:true});burst(q.x,q.y,'#ffe066',30,320);pops.push({x:q.x,y:q.y-40,life:1.6,text:rush()?'+15':'Golden idol!'});if(!rush())heal('')}
  if(w.kind===0&&m.started){w.fog=Math.max(w.fog+(430+w.hard*150)*dt,m.x-3200);if(w.fog>m.x-40){w.fog=m.x-1900;wildFall();return}}
- if(m.x>w.end){if(rush())rushEnd();else wildEnd(true)}
+ const dx=Math.abs(m.x-w.end),under=m.y-GOALY-130;if(m.x>w.end||dx<230&&under<0&&under>-420||under>=0&&dx<150+under*.9)reachGoal();
+}
+// he leaps for the giant banana, hugs it, and it lifts him up into the light. With friends, only the first one there gets it
+function reachGoal(){
+ const w=wild;w.win={t:0,x:m.x,y:m.y,mine:!w.taken};attached=null;m.ride=m.zip=m.pull=m.aim=m.rise=null;m.vx=m.vy=0;m.inv=9;held=false;buffer=0;pre=null;airPress=false;fingers.clear();
+ hazards=hazards.filter(h=>h.trap&&h.x<w.end-900);sfx('level');monkeyCall('yay',{force:true});
+ if(w.win.mine&&rush()){got+=40;w.taken='You';tellPal({k:'gold'})}
+}
+function grabGoal(dt){
+ const w=wild,q=w.win,was=q.t,to=GOALY+(q.mine?74:64);q.t+=dt;const u=ease(Math.min(1,q.t/.65)),up=q.mine?ease(Math.max(0,Math.min(1,(q.t-.8)/1.8)))*230:0;
+ m.x=q.x+(w.end-q.x)*u;m.y=q.y+(to-q.y)*u-Math.sin(u*Math.PI)*110-up;m.vx=m.vy=0;m.inv=.01;m.joy=1;m.panic=0;
+ if(was<.65&&q.t>=.65){sfx('grab');if(q.mine){confetti(70);flash=.35;say(rush()?'Golden Banana! +40':'Golden Banana!',2.4)}}
+ if(q.mine)for(const at of [.9,1.3,1.7,2.1])if(was<at&&q.t>=at){const a=at*9;burst(w.end+Math.cos(a)*230,GOALY-150+Math.sin(a)*90,['#ffd23f','#ff5d8f','#4cc9f0','#8ee000'][Math.round(at*10)%4],34,420);sfx('ready');if(at===1.3)monkeyCall('cheer',{force:true})}
+ if(q.t>(q.mine?2.9:1.1)){if(rush())rushEnd();else wildEnd(true)}
 }
 function wildEnd(won){
  const w=wild,n=w.n,harvest=w.kind===3&&got<trialNeed(n),done=won&&!harvest,first=done&&!trialDone(n),was=idolsOf(n);let pay=0;
  if(done){const fresh=[1,2,4].filter(b=>w.found&b&&!(was&b)).length;pay=(first?trialPay(n):0)+fresh*idolPay(n);save.trials[n]={done:1,idols:was|w.found}}
  settleMissions();save.bananas+=got+pay;results={d:Math.max(0,Math.min(WLEN,m.x-w.x0)/PX|0),b:got+pay,t:0,party:done};w.won=done;store();
- $('overTitle').textContent=done?'You made it!':won?'Not enough bananas':'Oh No!';$('unlock').hidden=true;$('overQuests').replaceChildren();rich($('overText'),'');
- const p=document.createElement('p');p.textContent=won&&harvest?'You needed '+trialNeed(n):done?'Golden idols: '+idolCount(n)+' / 3':'';if(p.textContent)$('overQuests').append(p);
- $('again').textContent='Try again';const next=done&&n+1<TRIALMOST,b=$('fromHere');b.hidden=!next;b.textContent='Next expedition';b.onclick=()=>startTrial(n+1);
+ $('overTitle').textContent=done?'Golden Banana!':won?'Not enough bananas':'Oh No!';$('unlock').hidden=true;$('overQuests').replaceChildren();rich($('overText'),'');
+ const p=document.createElement('p');p.textContent=won&&harvest?'You needed '+trialNeed(n):done?'Golden idols: '+idolCount(n)+' / 3':'';if(p.textContent)$('overQuests').append(p);if(first&&templeOpen()){const g=document.createElement('p');g.textContent='All temples found: Temple Gold Fur is yours!';$('overQuests').append(g)}
+ $('again').textContent=done?'GO! again':'Try again';const next=done&&n+1<TRIALMOST,b=$('fromHere');b.hidden=!next;b.textContent='GO! to the next';b.onclick=()=>startTrial(n+1);
  if(won){state='over';held=false;fingers.clear();show('over');if(done){confetti();sfx('level');monkeyCall('yay',{force:true})}}
 }
+// all expeditions lie along one trail through the jungle, and the great temple stands at its end
+const TRAILGAP=118,trailAt=n=>[86+n*TRAILGAP,50+Math.sin(n*1.15)*20+Math.sin(n*.47)*7]; // px along, and per cent down
+const templeOpen=()=>Array.from({length:TRIALMOST},(_,n)=>n).every(trialDone);
 function buildTrials(){
- const r=$('trials');r.innerHTML='';
- for(let n=0;n<TRIALMOST;n++){const open=trialOpen(n),k=TRIALKINDS[trialKind(n)],b=document.createElement('button');b.className='lvl'+(n===trialPick?' on':'')+(open?'':' lock')+(trialDone(n)?' check':'');
-  b.style.background=`linear-gradient(transparent 30%,#000a),url(${levelPic(trialZone(n))}) center/cover`;
-  b.innerHTML='<b></b><span></span><i class="gd">'+ico(k.icon)+'</i><i class="idols">'+[1,2,4].map(q=>`<em class="${idolsOf(n)&q?'on':''}"></em>`).join('')+'</i>';b.children[0].textContent=n+1;b.children[1].textContent=k.name;
-  b.onclick=()=>{if(!open)return;trialPick=n;for(const e of r.children)e.classList.toggle('on',e===b);trialInfo()};r.append(b)}
- trialInfo();
+ const r=$('trials');r.innerHTML='';const land=document.createElement('div'),wide=trailAt(TRIALMOST-1)[0]+300;land.className='land';land.style.width=wide+'px';r.append(land);
+ const R=seeded(77),pts=Array.from({length:TRIALMOST},(_,n)=>trailAt(n));pts.push([wide-120,52]);
+ let road='M-20 60';let was=[-20,60];for(const [x,y] of pts){const c=(was[0]+x)/2;road+=` C${c} ${was[1]} ${c} ${y} ${x} ${y}`;was=[x,y]}
+ let art='';for(let i=0;i<wide/26;i++){const x=R()*wide,y=R()*100,s=.7+R()*.7;if(x>wide-250||pts.some(p=>Math.abs(p[0]-x)<62&&Math.abs(p[1]-y)<27))continue;art+=`<i style="left:${x|0}px;top:${y.toFixed(1)}%;transform:scale(${s.toFixed(2)});z-index:${y|0}" class="${R()<.72?'tree':R()<.6?'rock':'bush'}"></i>`}
+ const line=(cls,to)=>`<path class="${cls}" d="${road}" pathLength="100" ${to===undefined?'':`stroke-dasharray="${to} 200"`} vector-effect="non-scaling-stroke"/>`;
+ let far=0;while(far<TRIALMOST&&trialDone(far))far++;
+ land.innerHTML=`<svg viewBox="0 0 ${wide} 100" preserveAspectRatio="none">${line('edge')}${line('road')}${line('gone',far?100*(far+.35)/(TRIALMOST+1.6):0)}</svg>${art}<div class="temple${templeOpen()?' won':''}" style="left:${wide-120}px"><canvas width="360" height="360"></canvas><b></b></div>`;
+ for(let n=0;n<TRIALMOST;n++){const open=trialOpen(n),k=TRIALKINDS[trialKind(n)],[x,y]=trailAt(n),b=document.createElement('button');b.className='stop'+(n===trialPick?' on':'')+(open?'':' lock')+(trialDone(n)?' check':'');
+  b.style.left=x+'px';b.style.top=y+'%';b.innerHTML=`<span style="background-image:url(${levelPic(trialZone(n))})"></span><b></b><i class="gd">${ico(k.icon)}</i><i class="idols">${[1,2,4].map(q=>`<em class="${idolsOf(n)&q?'on':''}"></em>`).join('')}</i>${trialDone(n)?'<i class="got">'+ico('banana')+'</i>':''}`;b.children[1].textContent=n+1;b.setAttribute('aria-label',k.name+' '+(n+1));
+  b.onclick=()=>{if(!open)return;trialPick=n;for(const e of r.querySelectorAll('.stop'))e.classList.toggle('on',e===b);standHere();trialInfo()};land.append(b)}
+ const me=document.createElement('canvas');me.width=me.height=180;me.className='here';land.append(me);paint(me,kit(),0,null,save.wear,.3);standHere();
+ const c=land.querySelector('.temple canvas').getContext('2d');c.translate(180,150);c.scale(.36,.36);const q=wild;wild={};drawTemple(c,0,0,470,true);wild=q;c.save();c.translate(0,-110);c.scale(2.7,2.7);ICONS.banana(c);c.restore();land.querySelector('.temple b').textContent=templeOpen()?'Temple Gold Fur is yours!':'Temple Gold Fur';
+ trialInfo();r.scrollLeft=Math.max(0,trailAt(trialPick)[0]-r.clientWidth*.42);
 }
-function trialInfo(){const n=trialPick,k=trialKind(n);$('trialGo').textContent='Start '+(n+1);$('trialTip').textContent=(TRIALKINDS[k].tip||'Bring '+trialNeed(n)+' bananas to the end')+' · Your '+BOUGHS[k][0]+' skills help most'}
+function standHere(){const e=$('trials').querySelector('.here'),[x,y]=trailAt(trialPick);e.style.left=x+'px';e.style.top=y+'%'}
+function trialInfo(){const n=trialPick,k=trialKind(n);$('trialGo').textContent='GO!';$('trialTip').textContent=TRIALKINDS[k].name+' '+(n+1)+' · '+(TRIALKINDS[k].tip||'Bring '+trialNeed(n)+' bananas to the temple')}
 // ---- what the storeys look like
 function drawIdol(g){facet(g,'#b8860b',[[-13,4],[-9,-6],[9,-6],[13,4]],2.5);orb(g,0,-14,9,'#ffce2e',2.4);for(const s of [-1,1])orb(g,s*11.5,-29,4.6,'#ffce2e',2.2);orb(g,0,-29,9.5,'#ffda55',2.4);disc(g,0,-26.5,5.6,'#fff0b0');for(const s of [-1,1])disc(g,s*2.8,-29.5,1.5,'#3a1b07')}
 function drawWildBack(z){
  const g=ctx,L=cam-60,R=cam+viewW()+60,T=camY-120,B=camY+viewH()+120,w=wild,deepLeaf=shade(z.leaf,-62),midLeaf=shade(z.leaf,-34),lite=shade(z.leaf,-8);
- for(let s=-1;s<2;s++){const y=s*WSTOREY-WROOF;if(y<T||y>B)continue;
-  for(let x=Math.floor(L/120)*120;x<R+120;x+=120)disc(g,x+hash(x+s)*40,y-26+hash(x+s*3)*22,82,deepLeaf);
-  stripe(g,'#6b4423',22,()=>{g.moveTo(L,y+Math.sin(L*.004+s)*12);for(let x=L;x<=R+40;x+=40)g.lineTo(x,y+Math.sin(x*.004+s)*12)},4);
-  for(let x=Math.floor(L/96)*96;x<R+96;x+=96){const o=hash(x*1.7+s);disc(g,x+o*30+Math.sin(t*1.1+x)*2,y-34+o*16,52,midLeaf);disc(g,x+o*30-10+Math.sin(t*1.1+x)*2,y-48+o*16,32,lite)}}
+ // the one roof of leaves that every vine hangs from
+ if(WCEIL>T){const y=WCEIL;g.fillStyle=deepLeaf;g.fillRect(L,T,R-L,Math.max(0,y-40-T));for(let x=Math.floor(L/96)*96;x<R+96;x+=96){const o=hash(x*1.7);disc(g,x+o*30,y-46+o*20,82,deepLeaf);disc(g,x+o*30+Math.sin(t*1.1+x)*2,y-34+o*16,52,midLeaf);disc(g,x+o*30-10+Math.sin(t*1.1+x)*2,y-48+o*16,32,lite)}}
  for(const l of w.lifts){if(l.x<L-100||l.x>R+100)continue;const h=l.y0-l.y1,q=g.createLinearGradient(0,l.y1,0,l.y0+60);q.addColorStop(0,'rgba(220,255,235,0)');q.addColorStop(.6,'rgba(220,255,235,.2)');q.addColorStop(1,'rgba(220,255,235,.42)');g.fillStyle=q;g.beginPath();g.moveTo(l.x-46,l.y1);g.lineTo(l.x+46,l.y1);g.lineTo(l.x+88,l.y0+70);g.lineTo(l.x-88,l.y0+70);g.fill();
   for(let i=0;i<14;i++){const u=(t*.55+i/14)%1,a=t*3+i*2.1,x=l.x+Math.sin(a)*(80-44*u),y=l.y0+50-u*h;if(y<T||y>B)continue;g.save();g.translate(x,y);g.rotate(a);g.globalAlpha*=Math.min(1,(1-u)*4,u*8);g.fillStyle=i%3?'#a8f07a':'#eafff0';g.beginPath();g.ellipse(0,0,9,4,0,0,7);g.fill();g.restore()}}
- // the way out: a golden gate on every storey
- if(w.end>L-300&&w.end<R+300)for(let s=-1;s<2;s++){const x=w.end,y=s*WSTOREY;glow(g,x,y+130,330,'#ffe58a',.7);for(const d of [-70,70])stripe(g,'#c98a2a',22,()=>{g.moveTo(x+d,y-WROOF);g.lineTo(x+d,y+700)},4);stripe(g,'#ffd23f',26,()=>{g.moveTo(x-86,y-150);g.quadraticCurveTo(x,y-215,x+86,y-150)},5);g.save();g.translate(x,y-190);g.scale(.6,.6);ICONS.banana(g);g.restore()}
+ if(w.end>L-1500&&w.end<R+1500)drawTemple(g,w.end,GOALY+130,B);
+}
+// a stepped temple that rises out of the deep. y is the top step, where the giant golden banana rests
+function drawTemple(g,x,y,B,plain){
+ const q=wild.win,lit=q&&q.mine?Math.min(1,q.t):0;
+ const r=700+lit*260,ray=g.createRadialGradient(x,y-130,40,x,y-130,r);ray.addColorStop(0,`rgba(255,226,120,${.3+lit*.15})`);ray.addColorStop(1,'rgba(255,226,120,0)');g.fillStyle=ray;if(!plain)for(let i=0;i<12;i++){const a=i*Math.PI/6+t*.16;g.beginPath();g.moveTo(x,y-130);g.lineTo(x+Math.cos(a-.12)*r,y-130+Math.sin(a-.12)*r);g.lineTo(x+Math.cos(a+.12)*r,y-130+Math.sin(a+.12)*r);g.fill()}
+ glow(g,x,y-130,420,'#ffe58a',.75);
+ const H1=112;for(let i=Math.min(11,Math.ceil((B-y)/H1));i>=0;i--){const w=150+i*100,Y=y+i*H1;
+  facet(g,i%2?'#b98a4c':'#c89a58',[[x-w,Y],[x+w,Y],[x+w+14,Y+H1+4],[x-w-14,Y+H1+4]],4);stripe(g,'#e6bd78',13,()=>{g.moveTo(x-w-6,Y+3);g.lineTo(x+w+6,Y+3)},3.5);
+  g.fillStyle='#7d5726';for(let k=1;k<w/78;k++)for(const s of [-1,1]){const X=x+s*(k*78+(i%2)*30);if(Math.abs(X-x)<w-24)g.fillRect(X-2,Y+16,4,H1-20)}
+  facet(g,'#dcb06a',[[x-58,Y+10],[x+58,Y+10],[x+62,Y+H1+4],[x-62,Y+H1+4]],3);g.fillStyle='#8f6530';for(let k=1;k<5;k++)g.fillRect(x-58,Y+8+k*23,116,4);
+  if(i&&i<6)for(const s of [-1,1]){const X=x+s*(w-34);stripe(g,'#6b4423',8,()=>{g.moveTo(X,Y);g.lineTo(X,Y-34)},3);const f=Math.sin(t*11+i*2+s)*3;glow(g,X,Y-50,60,'#ffb347',.7);poly(g,[[X-10,Y-34],[X+f,Y-68-f],[X+10,Y-34]],'#ff8a1c');poly(g,[[X-5,Y-34],[X+f*.6,Y-53],[X+5,Y-34]],'#ffe45c')}}
+ for(const s of [-1,1]){g.save();g.translate(x+s*112,y+4);g.scale(1.7,1.7);drawIdol(g);g.restore()} // two golden monkeys keep watch
+}
+function drawGoal(g){
+ const w=wild,q=w.win;if(w.end<cam-300||w.end>cam+viewW()+300||w.taken&&!(q&&q.mine))return;
+ const held=q&&q.mine&&q.t>.65,y=held?m.y-92:GOALY+22+Math.sin(t*2)*8;glow(g,w.end,y,210,'#ffe066',.9);g.save();g.translate(w.end,y);g.rotate(.12+(held?Math.sin(t*5)*.07:Math.sin(t*1.3)*.05));g.scale(2.7,2.7);ICONS.banana(g);g.restore();
+ for(let i=0;i<7;i++){const a=t*1.1+i*.9,k=(Math.sin(t*4+i*2)+1)/2;star(g,w.end+Math.cos(a)*(120+i%3*22),y+Math.sin(a)*78,4+k*6,'#fff6c0',false)}
 }
 function drawWildFront(){
- const g=ctx,w=wild;
+ const g=ctx,w=wild;drawGoal(g);
  for(const q of w.idols)if(!q.got&&q.x>cam-80&&q.x<cam+viewW()+80){glow(g,q.x,q.y,95,'#ffd84a',.75+.2*Math.sin(t*4));g.save();g.translate(q.x,q.y+28+Math.sin(t*2.4)*5);g.scale(1.5,1.5);drawIdol(g);g.restore()}
  if(w.kind===0&&w.fog>cam-260){const X=w.fog,top=camY-20,h=viewH()+40;const q=g.createLinearGradient(X-420,0,X+70,0);q.addColorStop(0,'rgba(24,18,48,.96)');q.addColorStop(.75,'rgba(46,36,84,.85)');q.addColorStop(1,'rgba(80,66,130,0)');g.fillStyle=q;g.fillRect(cam-40,top,X+70-cam+40,h);
   for(let i=0;i<9;i++)disc(g,X-60+Math.sin(t*1.6+i*2)*34,top+(i+.5)*h/9,84,i%2?'#2c2350':'#3b3068');if(Math.sin(t*2.3)+Math.sin(t*5.1)>1.45)g.strokeStyle='#ffe94a',g.lineWidth=7,g.beginPath(),g.moveTo(X-60,top),g.lineTo(X-20,top+h*.3),g.lineTo(X-75,top+h*.45),g.lineTo(X-10,top+h),g.stroke()}
 }
 function wildHud(){
- if(rush()){$('lives').hidden=true;$('dist').textContent=Math.max(0,(wild.end-m.x)/PX|0)+' m to go';$('lvname').textContent='';$('lvnext').textContent='★';$('lvfill').style.width=(100*Math.max(0,Math.min(1,(m.x-wild.x0)/(wild.end-wild.x0)))).toFixed(2)+'%';return}
+ if(rush()){$('lives').hidden=true;$('dist').textContent=Math.max(0,(wild.end-m.x)/PX|0)+' m to go';$('lvname').textContent='';rich($('lvnext'),'{banana}');$('lvfill').style.width=(100*Math.max(0,Math.min(1,(m.x-wild.x0)/(wild.end-wild.x0)))).toFixed(2)+'%';return}
  const w=wild,left=Math.max(0,(w.end-m.x)/PX|0);$('dist').textContent=left+' m to go';if(w.kind===3)rich($('ban'),'{banana} '+got+' / '+trialNeed(w.n));
- $('lvname').textContent=w.n+1;$('lvnext').textContent='★';$('lvfill').style.width=(100*Math.max(0,Math.min(1,(m.x-w.x0)/WLEN))).toFixed(2)+'%';
+ $('lvname').textContent=w.n+1;rich($('lvnext'),'{banana}');$('lvfill').style.width=(100*Math.max(0,Math.min(1,(m.x-w.x0)/WLEN))).toFixed(2)+'%';
 }
 
 // ---------- playing together: up to four phones, each with its own game ----------
@@ -6004,7 +6053,7 @@ function wildHud(){
 // joined to the phone that hosts (number 0), and it passes on what the others (1 to 3) say. All games build the same jungle from one
 // seed, and tell each other where their monkey is. Nothing another phone says is trusted: every message is checked, and the worst it
 // can do is move a friend's monkey about
-const DUOV=1,DUOLAG=.11,RUSHLEN=110000,PALBACK=5;
+const DUOV=2,DUOLAG=.11,RUSHLEN=110000,PALBACK=5;
 const RADIO=()=>window.MonkeyLink||null;
 let duo=null,duoNext=null,hosts=new Map();
 const pals=()=>[...duo.pals.values()],going=()=>pals().filter(p=>!p.away); // everybody, and those who are in this run
@@ -6059,6 +6108,7 @@ function heardPal(line,from){
  else if(q.k==='gone'&&from===0){palGone(num(q.id,1,3)|0)}
  else if(!duo.playing||P.away)return;
  else if(q.k==='ban'){const b=bananas.find(b=>b.id===q.id);if(b&&!b.got){b.got=true;burst(b.x,b.y,'#ffe45c',6,140)}}
+ else if(q.k==='gold'&&wild){if(!wild.taken){wild.taken=P.name;pops.push({x:m.x,y:m.y-130,life:2.4,text:P.name+' has the Golden Banana!'})}}
  else if(q.k==='idol'&&wild){const o=wild.idols.find(o=>o.bit===q.bit);if(o)o.got=true}
  else if(q.k==='note'){for(const id of ['swing','bank','clean','above','close'])if(q[id]>0)mnote(id,num(q[id],0,3000)|0,true)}
  else if(q.k==='down'){P.down=true;runCheck()}
@@ -6105,7 +6155,7 @@ function stepRest(dt){
 }
 // ---- Banana Rush: the three storeys, one set of bananas for both, and no skills, so it is a fair fight
 function rushEnd(){
- if(duo.done)return;if(!going().some(p=>p.done)){got+=20;pops.push({x:m.x,y:m.y-100,life:2,text:'First! +20'})}duo.done=true;tellPal({k:'done',got});held=false;fingers.clear();
+ if(duo.done)return;duo.done=true;tellPal({k:'done',got});held=false;fingers.clear();
  if(!(duo.ends>0))duo.ends=20;state='rest';duo.out=1e9;sfx('level');confetti(30);runCheck();
 }
 function rushOver(){
@@ -6202,7 +6252,7 @@ function show(id){
  if(id==='stand'){confirmKey='';standTab='shop';legendPick='';buildStand()}
  if(id==='friends')buildDuo();
  if(id==='over')$('over').querySelector('.back').hidden=!!duo; // with friends there is only the lobby to go back to
- if(id==='wild'){let n=0;while(n<TRIALMOST-1&&trialDone(n))n++;trialPick=n;buildTrials();reveal($('trials'))}
+ if(id==='wild'){let n=0;while(n<TRIALMOST-1&&trialDone(n))n++;trialPick=n;buildTrials()}
  if(id==='tree'){treePick='';buildTree()}
  if(id==='home'){rich($('who'),(save.legend.crown?'{crown} ':'')+kit().name+(save.leaves?' {leafy}'+save.leaves:''));$('where').textContent=(save.prestige?'P'+save.prestige+' · Level ':'Reached ')+(save.level+1);$('ranked').textContent='Missions '+[save.daily,...save.missions].filter(q=>q.done).length+' / 4';$('rankTag').textContent=rankName(save.stars);$('rankBar').style.width=(save.stars%RANKSTARS)/RANKSTARS*100+'%';$('kitTag').innerHTML=save.bare&&bareOpen()?'':save.packed.map(id=>ico(GADGET(id).icon)).join('');{const n=SKILLS.filter(q=>learned(q.id)).length;$('treeTag').textContent=save.bare&&bareOpen()?'Bare Hands':n?n+(n>1?' skills':' skill'):'Learn skills'}}
  if(id==='shop'){tab='fur';openKind='';$('myName').value=save.name;chosen=null;confirmKey='';buildShop()}
@@ -6225,7 +6275,7 @@ function buyButton(b,key,cost){
 }
 const metres=n=>Math.round(n).toLocaleString('en-US')+' m';
 // cosmetics shop
-const has=it=>it.free||it.tree&&save.house>=it.tree||it.legend&&save.legend[it.legend]||it.beat!==undefined&&save.giant[it.beat]||save.items.includes(it.slot+':'+it.id);
+const has=it=>it.free||it.temple&&templeOpen()||it.tree&&save.house>=it.tree||it.legend&&save.legend[it.legend]||it.beat!==undefined&&save.giant[it.beat]||save.items.includes(it.slot+':'+it.id);
 const THUMB={style:[-3,0,86],look:[-2,2,84],hat:[1,-22,70],face:[4,-15,46],shirt:[3,7,48],back:[-12,4,94]};
 function trailThumb(g,it,s){
  if(it.shape==='rainbow'){it.cols.forEach((col,i)=>{g.strokeStyle=col;g.lineWidth=s*.075;g.beginPath();for(let x=0;x<=1.001;x+=.05){const y=s*(.33+i*.07+Math.sin(x*5)*.1);x?g.lineTo(x*s,y):g.moveTo(0,y)}g.stroke()});return}
@@ -6261,11 +6311,11 @@ b.style.animationDelay=n*22+'ms';
 }
 function shopInfo(){
  for(const b of $('items').children){const it=b.it;if(!it)continue;const on=it.slot==='style'?styleOf()===STYLES[it.id]:save.wear[it.slot]===it.id;
-  b.classList.toggle('on',chosen===it);b.classList.toggle('worn',on);rich(b.lastChild,it.free?(on?'{check} ':'')+it.name:on?'{check} Wearing':has(it)?'Owned':it.tree?'{lock} Treehouse':it.legend?'{lock} Legends':it.beat!==undefined?'{lock} Level '+(GIANTS[it.beat].n+1):topLevel()<(it.lv||1)-1?'{lock} Level '+it.lv:priceOf(it)+' {banana}')}
+  b.classList.toggle('on',chosen===it);b.classList.toggle('worn',on);rich(b.lastChild,it.free?(on?'{check} ':'')+it.name:on?'{check} Wearing':has(it)?'Owned':it.temple?'{lock} Expeditions':it.tree?'{lock} Treehouse':it.legend?'{lock} Legends':it.beat!==undefined?'{lock} Level '+(GIANTS[it.beat].n+1):topLevel()<(it.lv||1)-1?'{lock} Level '+it.lv:priceOf(it)+' {banana}')}
  const b=$('ibuy');$('iname').textContent=chosen?chosen.name:'Pick something to try on';b.style.visibility=chosen?'visible':'hidden';if(!chosen)return;
  if(chosen.free){const on=styleOf()===STYLES[chosen.id];b.disabled=on;b.textContent=on?'In use':'Use this style'}
  else if(has(chosen)){b.disabled=false;b.textContent=save.wear[chosen.slot]===chosen.id?'Take off':'Wear'}
- else if(locked(chosen)){b.disabled=true;b.textContent=chosen.tree?'Grow the Banana Tree':chosen.legend?'Find it in Legends':'Beat the giant monkey'}
+ else if(locked(chosen)){b.disabled=true;b.textContent=chosen.temple?'Finish every expedition':chosen.tree?'Grow the Banana Tree':chosen.legend?'Find it in Legends':'Beat the giant monkey'}
  else if(topLevel()<(chosen.lv||1)-1){b.disabled=true;b.textContent='Reach Level '+chosen.lv}
  else buyButton(b,'i:'+chosen.slot+':'+chosen.id,priceOf(chosen));
 }
