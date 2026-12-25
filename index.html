@@ -393,7 +393,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 @keyframes foundin{from{opacity:0;transform:scale(.2) rotate(-8deg)}}
 #app.typing #move{justify-content:flex-start;padding-top:8px}#app.typing #move h2,#app.typing #move .row{display:none}#app.typing #move .panel{gap:6px;padding-top:8px;padding-bottom:10px}#app.typing #move p{font-size:13px} /* keep clear of the keyboard */
 #keyPad{position:absolute;left:0;right:0;bottom:0;z-index:30;box-sizing:border-box;height:max(calc(var(--h)*56),178px);padding:7px calc(8px + var(--sr)) calc(7px + var(--sb)) calc(8px + var(--sl));display:flex;flex-direction:column;gap:5px;background:repeating-linear-gradient(178deg,transparent 0 17px,rgba(60,26,6,.18) 17px 18.5px),linear-gradient(#a96b32,#7c451b);border-top:3px solid #48230b;box-shadow:0 -8px 24px #0007;touch-action:none;animation:keysin .18s ease-out}#keyPad[hidden]{display:none}@keyframes keysin{from{transform:translateY(60%);opacity:0}}
-#keyPad div{flex:1;min-height:0;display:flex;justify-content:center;gap:5px}#keyPad button{flex:1 1 0;min-width:0;max-width:calc(var(--w)*9.2);height:100%;margin:0;padding:0;border-radius:9px;border:2px solid #3a1b07;background:#5a2e10;color:#fff6df;font-size:17px;font-weight:600;line-height:1;touch-action:none}#keyPad button.down{background:#ffd62e;color:#4a2208;transform:none}#keyPad button.wide{flex-grow:1.6;max-width:none;font-size:14px}#keyPad button.space{flex-grow:6;max-width:none}#keyPad button.lit{background:#c98a3f}#keyPad button.go{background:linear-gradient(#ffe066,#ffa90f);color:#4a2208;flex-grow:2.4}
+#app input.writing{outline:3px solid #ffd62e;outline-offset:1px}#keyPad div{flex:1;min-height:0;display:flex;justify-content:center;gap:5px}#keyPad button{flex:1 1 0;min-width:0;max-width:calc(var(--w)*9.2);height:100%;margin:0;padding:0;border-radius:9px;border:2px solid #3a1b07;background:#5a2e10;color:#fff6df;font-size:17px;font-weight:600;line-height:1;touch-action:none}#keyPad button.down{background:#ffd62e;color:#4a2208;transform:none}#keyPad button.wide{flex-grow:1.6;max-width:none;font-size:14px}#keyPad button.space{flex-grow:6;max-width:none}#keyPad button.lit{background:#c98a3f}#keyPad button.go{background:linear-gradient(#ffe066,#ffa90f);color:#4a2208;flex-grow:2.4}
 #move p{margin:0;font-size:16px;max-width:440px}#moveCode{width:min(440px,calc(var(--w)*70));box-sizing:border-box;resize:none;padding:8px 12px;border-radius:12px;border:2px solid #3a1b07;background:#fff6df;color:#4a2208;font:600 14px Fredoka,system-ui;user-select:text;-webkit-user-select:text}
 #coach{position:absolute;left:50%;bottom:calc(var(--h)*13);transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:min(78%,520px);padding:9px 20px 15px 14px;border-radius:18px;color:#fff6df;background:linear-gradient(#b8773a,#8a4f20);border:3px solid #48230b;box-shadow:0 5px 0 #331705,0 10px 18px #0006;text-shadow:0 1px 2px #2b1405;pointer-events:none}
 #coach[hidden]{display:none}#coach b{display:block;font-size:22px;line-height:1.15}#coach small{font-size:14px;opacity:.95}
@@ -469,7 +469,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #homeMain{gap:min(calc(var(--h)*7),40px)}#playRow{position:relative;z-index:1}.mode{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;padding:6px 12px 7px;border-radius:14px;background:linear-gradient(#a0622c,#74401a);border:2.5px solid #48230b;box-shadow:0 4px 0 #2b1405;color:#fff6df}.mode .ico{width:22px;height:22px;display:block}.mode b{font-size:13px;white-space:nowrap}
 #home.leaving .mode{animation:godown .4s ease-in both}#home.opening .mode{animation:none;opacity:0}#home.opening.landed .mode{animation:fadein .4s .5s both}@keyframes fadein{from{opacity:0}to{opacity:1}}
 #modes,#friends{justify-content:flex-start}.duoPick{flex:1;display:flex;align-items:center;justify-content:center;gap:18px}.duoPick>button:not(.side2){width:min(calc(var(--w)*34),250px);min-height:min(calc(var(--h)*44),170px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:20px;background:linear-gradient(#a0622c,#74401a);border:3px solid #48230b;box-shadow:0 5px 0 #2b1405;color:#fff6df}.duoPick .ico{width:46px;height:46px;display:block}.short .side2 .ico{width:34px;height:34px}.duoPick b{font-size:18px}.duoPick small{font-size:12.5px;line-height:1.2;color:#ffe9b8}.duoPick button:disabled{opacity:.55}
-#duoBody{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(calc(var(--h)*3),12px)}#duoSay{min-height:16px;font-size:12.5px;color:#ffe9b8}.duoWait{margin:0;font-size:20px;font-weight:700;color:#ffe066;animation:breathe 2.4s ease-in-out infinite}.duoCode{font-size:min(calc(var(--h)*17),66px);line-height:1;letter-spacing:.16em;margin-right:-.16em;color:#ffd62e;-webkit-text-stroke:.16em #4a2208;paint-order:stroke fill}#joinRow{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:min(calc(var(--h)*8),30px)}#joinRow[hidden]{display:none}#joinCode{width:130px;box-sizing:border-box;padding:8px 10px;border-radius:14px;border:2.5px solid #3a1b07;background:#fff6df;color:#4a2208;font:700 22px Fredoka,system-ui,sans-serif;letter-spacing:.14em;text-align:center;text-transform:uppercase;user-select:text;-webkit-user-select:text;outline:none}.typing #friends #duoBody{justify-content:flex-start}.typing #duoBody>:not(.duoPick),.typing .duoPick>:not(:has(#joinRow)),.typing .side2>:not(#joinRow){display:none}.typing .duoPick{align-items:flex-start}.typing .duoPick .side2{min-height:0;padding:8px 14px}.typing .side2 #joinRow{margin:0}.typing #friends{justify-content:flex-start}
+#friends>#denStick{display:none;position:absolute;left:calc(14px + var(--sl));bottom:calc(10px + var(--sb));z-index:4;width:88px;height:88px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle,#3a1b07a0 0 45%,#5a2e10d0 47%);border:3px solid #2a1405;box-shadow:0 3px 0 #0005,inset 0 0 0 2px #c98a45;touch-action:none;pointer-events:auto}#denStick::before,#denStick::after{content:'';position:absolute;top:50%;margin-top:-6px;border:6px solid transparent;pointer-events:none}#denStick::before{left:2px;border-right-color:#ffe28a;border-left:0}#denStick::after{right:2px;border-left-color:#ffe28a;border-right:0}#denStick i{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#ffe89a,#ffb52e 60%,#d9820f);border:2.5px solid #3a1b07;box-sizing:border-box;pointer-events:none}#friends.inRoom>#denStick{display:block;position:absolute}#friends.inRoom:has(.board)>#denStick{display:none}#duoBody{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(calc(var(--h)*3),12px)}#duoSay{min-height:16px;font-size:12.5px;color:#ffe9b8}.duoWait{margin:0;font-size:20px;font-weight:700;color:#ffe066;animation:breathe 2.4s ease-in-out infinite}.duoCode{font-size:min(calc(var(--h)*17),66px);line-height:1;letter-spacing:.16em;margin-right:-.16em;color:#ffd62e;-webkit-text-stroke:.16em #4a2208;paint-order:stroke fill}#joinRow{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:min(calc(var(--h)*8),30px)}#joinRow[hidden]{display:none}#joinCode{width:130px;box-sizing:border-box;padding:8px 10px;border-radius:14px;border:2.5px solid #3a1b07;background:#fff6df;color:#4a2208;font:700 22px Fredoka,system-ui,sans-serif;letter-spacing:.14em;text-align:center;text-transform:uppercase;user-select:text;-webkit-user-select:text;outline:none}.typing #friends #duoBody{justify-content:flex-start}.typing #duoBody>:not(.duoPick),.typing .duoPick>:not(:has(#joinRow)),.typing .side2>:not(#joinRow){display:none}.typing .duoPick{align-items:flex-start}.typing .duoPick .side2{min-height:0;padding:8px 14px}.typing .side2 #joinRow{margin:0}.typing #friends{justify-content:flex-start}
 #room{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .5s;touch-action:none}#friends.enter>#room{animation:none}#friends>:not(#room){position:relative}#friends.inRoom{padding-bottom:8px;pointer-events:none}#friends.inRoom button{pointer-events:auto}#friends.inRoom #room{opacity:1;pointer-events:auto}#friends.inRoom #duoBody{flex-direction:row;flex-wrap:wrap;align-items:flex-end;align-content:flex-end;gap:8px 14px}#friends.inRoom #duoSay{min-height:0;color:#fff3d0;text-shadow:0 1px 3px #000}#friends.inRoom #duoSay:empty{display:none}#friends.inRoom .duoRow b{min-width:66px;text-shadow:0 1px 3px #000}#friends.inRoom .duoRow .big{padding:8px 24px}
 .duoFound{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .duoModes{display:flex;gap:10px}.duoModes button{display:flex;flex-direction:column;align-items:center;padding:7px 14px 8px;border-radius:14px;background:#5a2e10;border:2.5px solid #3a1b07;color:#fff0cf}.duoModes button.on{border-color:#ffd62e;background:linear-gradient(#a0622c,#74401a)}.duoModes b{font-size:14px}.duoModes button:disabled{opacity:1}
@@ -532,7 +532,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div id="wallet" hidden></div>
 <div class="screen" id="levels" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2 id="levelsName">Levels</h2><button class="big" id="levelGo"></button><small id="levelTip"></small></div><div id="grid" class="grid"></div></div>
 <div class="screen" id="modes" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Modes</h2></div><div class="duoPick"><button id="goWild"><span data-ico="map"></span><b>Expeditions</b><small>Pick a class and find the golden temple, alone or with friends</small></button><button id="goDuo"><span data-ico="monkey"></span><b>With friends</b><small>Levels, expeditions and Banana Rush for up to 4</small></button></div></div>
-<div class="screen" id="friends" hidden><canvas id="room"></canvas><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>With friends</h2></div><div id="duoBody"></div><div id="joinRow" hidden><input id="joinCode" inputmode="none" maxlength="4" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="Code of the lobby"><button class="big" id="joinGo">Join</button></div><small id="duoSay"></small></div>
+<div class="screen" id="friends" hidden><canvas id="room"></canvas><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>With friends</h2></div><div id="duoBody"></div><div id="denStick" aria-label="Joystick"><i></i></div><div id="joinRow" hidden><input id="joinCode" inputmode="none" maxlength="4" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="Code of the lobby"><button class="big" id="joinGo">Join</button></div><small id="duoSay"></small></div>
 <div class="screen" id="wild" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Expeditions</h2><span id="pieces"></span><div class="duoRow" id="tiers"><button id="tierLess" aria-label="Easier">‹</button><b id="tierName"></b><button id="tierMore" aria-label="Harder">›</button></div><button class="big" id="trialGo"></button><button id="toClass" class="clsChip" aria-label="Classes"></button></div><div id="trials"></div><button id="trialTip" aria-label="Hear the story"><canvas width="120" height="120"></canvas><span></span></button></div>
 <div id="tale" hidden><button id="taleSkip">Skip</button><div class="talk"><canvas width="640" height="640"></canvas><div class="bub"><b></b><p></p><i>›</i></div></div></div>
 <div class="screen" id="trade" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Classes</h2><span id="clsPts"></span><button id="clsReset">Start over</button></div><div id="clsBody"><div id="clsList"></div><div id="clsMap"></div><div class="side" id="clsCard"></div></div></div>
@@ -6554,12 +6554,28 @@ function denWalk(id,x){const a=den.of===duo&&den.all.get(id);if(a)a.to=denPlace(
 function denHop(id){const a=den.of===duo&&den.all.get(id);if(!a||a.hop<.5)return;a.hop=0;if(current==='friends')monkeyCall('yay',{vol:id===duo.me?1:.6,force:id===duo.me})}
 $('room').addEventListener('pointerdown',e=>{
  e.preventDefault();audioStart();const a=duo&&den.all.get(duo.me);if(!a||duo.playing)return;const [px,y0]=local(e),py=portrait()?y0+VH():y0,x=px/VW(),k=denSize(),top=denFloor()-85*k;
- if([...den.all.values()].some(b=>!b.gone&&Math.abs(b.x-x)*VW()<30*k&&py>top)){if(a.hop>.5){denHop(duo.me);tellPal({k:'hop'})}return}
- // nobody walks into somebody else: he stops beside them
- const free=x=>[...den.all].every(([id,b])=>id===duo.me||b.gone||Math.abs(b.to-x)>=DENGAP);let to=denPlace(x);
- if(!free(to)){let best=null;for(let i=0;i<=78;i++){const q=.11+i*.01;if(free(q)&&(best===null||Math.abs(q-to)<Math.abs(best-to)))best=q}if(best===null)return;to=best}
- a.to=to;tellPal({k:'at',x:Math.round(to*1000)});
+ if([...den.all.values()].some(b=>!b.gone&&Math.abs(b.x-x)*VW()<30*k&&py>top)&&a.hop>.5){denHop(duo.me);tellPal({k:'hop'})}
 });
+// ---- the joystick in the treehouse: left and right to walk, up to jump
+const walkie={id:null,x:0,up:false,sent:0,moved:false};
+function walkTo(ev){
+ const r=$('denStick').getBoundingClientRect(),dx=ev.clientX-r.left-r.width/2,dy=ev.clientY-r.top-r.height/2,[X,Y]=portrait()?[dy,-dx]:[dx,dy],d=Math.hypot(X,Y),k=Math.min(1,30/(d||1));
+ $('denStick').firstChild.style.transform=`translate(${X*k}px,${Y*k}px)`;const x=X*k/30;walkie.x=Math.abs(x)<.18?0:x;
+ const up=Y*k<-19;if(up&&!walkie.up){const a=duo&&den.all.get(duo.me);if(a&&a.hop>.5){denHop(duo.me);tellPal({k:'hop'})}}walkie.up=up;
+}
+{const e=$('denStick'),let_=ev=>{if(walkie.id!==ev.pointerId)return;walkie.id=null;walkie.x=0;walkie.up=false;e.firstChild.style.transform='';};
+ e.addEventListener('pointerdown',ev=>{ev.preventDefault();audioStart();walkie.id=ev.pointerId;try{e.setPointerCapture(ev.pointerId)}catch(x){}walkTo(ev)});
+ e.addEventListener('pointermove',ev=>{if(walkie.id===ev.pointerId)walkTo(ev)});for(const k of ['pointerup','pointercancel','lostpointercapture'])e.addEventListener(k,let_)}
+function stepWalk(now){
+ const a=den.all.get(duo.me);if(!a||a.gone||duo.playing)return;
+ if(walkie.x){a.to=denPlace(a.x+walkie.x*.084);walkie.moved=true}
+ else if(walkie.moved){ // he stops where he is, or beside whoever already stands there
+  walkie.moved=false;const free=x=>[...den.all].every(([id,b])=>id===duo.me||b.gone||Math.abs(b.to-x)>=DENGAP);let best=denPlace(a.x),far=9;
+  if(!free(best)){const at=best;for(let i=0;i<=78;i++){const q=.11+i*.01;if(free(q)&&Math.abs(q-at)<far){far=Math.abs(q-at);best=q}}}
+  a.to=best;walkie.sent=0}
+ else return;
+ if(now-walkie.sent>.11){walkie.sent=now;tellPal({k:'at',x:Math.round(a.to*1000)})}
+}
 const denSize=()=>VH()/330*1.62,denFloor=()=>VH()-VH()*.255;
 // the empty room is painted once
 function denBack(w,h,r){
@@ -6586,7 +6602,7 @@ function denBack(w,h,r){
 function paintDuo(){
  if(!duo||!duo.pals.size||current!=='friends')return;const now=performance.now()/1000,dt=Math.min(.05,Math.max(0,now-den.last));den.last=now;
  if(den.of!==duo){den.of=duo;den.all.clear()}
- const w=VW(),h=VH(),r=Math.min(2,DPR||1),cv=$('room'),k=denSize(),floor=denFloor();if(!den.pic||cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);den.pic=denBack(w,h,r)}
+ stepWalk(now);const w=VW(),h=VH(),r=Math.min(2,DPR||1),cv=$('room'),k=denSize(),floor=denFloor();if(!den.pic||cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);den.pic=denBack(w,h,r)}
  // who is here: newcomers slide down a vine, those who leave climb back up
  const here=new Map([[duo.me,{name:save.name,wear:save.wear,ready:duo.ready}],...pals().map(p=>[p.id,p])]);
  for(const [id,p] of here){let a=den.all.get(id);if(!a||a.gone){const x=denPlace(p.x??DENSPOT[id]??.5);a={x,to:x,v:0,ph:0,hop:9,in:-.25*(id===duo.me?0:1),gone:0,left:x>.5};den.all.set(id,a)}Object.assign(a,{name:p.name,wear:p.wear,tag:(duo.mode==='trip'?(CLS[id===duo.me?save.cls:p.cls]||CLASSES[0]).name+' · ':'')+(id===0?'Host':p.ready?'Ready':'Not ready'),ok:id===0||p.ready})}
@@ -6760,6 +6776,20 @@ $('clsReset').onclick=resetClass;$('toLevels').onclick=()=>{levelPick=0;confirmK
 // sideways game. The game brings its own keys instead, and asks the phone to keep its keyboard away (inputmode="none")
 const TYPEROWS=['1234567890','qwertyuiop',"asdfghjkl'",'zxcvbnm-.'];
 let typeInto=null,typeCaps=false,typeHold=0;
+// an iPhone moves the page to bring a focused box into view, and then the keys are no longer where they are drawn. So there a box is
+// never focused: it only acts as if, through the same two events
+const IPHONE=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+function ownKeys(e){
+ e.readOnly=true;e.tabIndex=-1;e.blur=()=>{if(typeInto===e)e.dispatchEvent(new Event('blur'))};e.focus=()=>{if(typeInto===e)return;if(typeInto)typeInto.blur();e.dispatchEvent(new Event('focus'))};
+ for(const k of ['touchend','mousedown'])e.addEventListener(k,ev=>{ev.preventDefault();e.focus()},{passive:false});
+}
+if(IPHONE){for(const id of ['myName','moveCode','joinCode'])ownKeys($(id));
+ document.addEventListener('click',ev=>{if(typeInto&&ev.target!==typeInto&&!ev.target.closest('#keyPad'))typeInto.blur()});
+ addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)})}
+// the key under the finger, or the nearest one when it lands on the wood between two
+function keyAt(ev){
+ const b=ev.target.closest('button');if(b)return b;let best=null,far=26;
+ for(const k of $('keyPad').querySelectorAll('button')){const r=k.getBoundingClientRect(),d=Math.hypot(Math.max(r.left-ev.clientX,0,ev.clientX-r.right),Math.max(r.top-ev.clientY,0,ev.clientY-r.bottom));if(d<far){far=d;best=k}}return best}
 function paintKeys(){
  const p=$('keyPad'),code=typeInto===$('moveCode');p.textContent='';
  const key=(row,label,act,cls='')=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.textContent=label;b.className=cls;b.dataset.act=act;row.append(b)};
@@ -6767,7 +6797,9 @@ function paintKeys(){
  const row=document.createElement('div');if(code)key(row,'Paste','paste','wide');key(row,'space','= ','space');key(row,code?'Load code':typeInto===$('joinCode')?'Join':'Done','done','wide go');p.append(row);
 }
 function typeText(c){
- const e=typeInto;if(!e)return;const a=e.selectionStart??e.value.length,b=e.selectionEnd??a,room=e.maxLength>0?e.maxLength-(e.value.length-(b-a)):1e6;
+ const e=typeInto;if(!e)return;
+ if(IPHONE){const v=e.value,n=c===null?v.slice(0,-1):v+c;e.value=e.maxLength>0?n.slice(0,e.maxLength):n;e.scrollLeft=e.scrollWidth;e.dispatchEvent(new Event('input',{bubbles:true}));return} // touching the selection would focus the box
+ const a=e.selectionStart??e.value.length,b=e.selectionEnd??a,room=e.maxLength>0?e.maxLength-(e.value.length-(b-a)):1e6;
  if(c===null){if(b>a||a>0)e.setRangeText('',b>a?a:a-1,b,'end')}else if(room>0)e.setRangeText(c.slice(0,room),a,b,'end');
  e.scrollLeft=e.scrollWidth;e.dispatchEvent(new Event('input',{bubbles:true}));
 }
@@ -6776,7 +6808,7 @@ function setCaps(on){ // only the lettering changes: the keys stay, so a finger 
 }
 // what was copied last. The app hands it over itself, because the page inside it may not look; a browser may ask first, or say no
 async function pasteCode(){
- const box=$('moveCode'),r=NEAR();let v='';try{v=r&&r.paste?String(r.paste()||''):await navigator.clipboard.readText()}catch(x){moveSay('Press and hold the box, then tap Paste.');return false}
+ const box=$('moveCode'),r=NEAR();let v='';try{v=r&&r.paste?String(r.paste()||''):await navigator.clipboard.readText()}catch(x){moveSay(IPHONE?'Tap Paste again, and then the small Paste that pops up.':'Press and hold the box, then tap Paste.');return false}
  if(!v.trim()){moveSay('Nothing is copied yet.');return false}box.value=v.trim();box.dispatchEvent(new Event('input',{bubbles:true}));moveSay('Pasted! Now tap Load code.');return true;
 }
 async function typeAct(act){
@@ -6787,14 +6819,14 @@ async function typeAct(act){
  else if(act==='done'){const e=typeInto;e.blur();if(e===$('moveCode'))$('moveLoad').click();else if(e===$('joinCode'))joinByCode()}
 }
 {const p=$('keyPad'),stop=()=>{clearTimeout(typeHold);for(const b of p.querySelectorAll('.down'))b.classList.remove('down')};
- p.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();audioStart();stop();const b=ev.target.closest('button');if(!b)return;const act=b.dataset.act;b.classList.add('down');if(act!=='done'&&act!=='paste'){sfx('tap');typeAct(act)}
+ p.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();audioStart();stop();const b=keyAt(ev);if(!b)return;const act=b.dataset.act;b.classList.add('down');if(act!=='done'&&act!=='paste'){sfx('tap');typeAct(act)}
   if(act==='back'){const again=()=>{typeAct('back');typeHold=setTimeout(again,60)};typeHold=setTimeout(again,420)}});
- p.addEventListener('mousedown',ev=>ev.preventDefault());p.addEventListener('pointerup',ev=>{ev.stopPropagation();const b=ev.target.closest('button'),go=b&&/^(done|paste)$/.test(b.dataset.act)&&b.classList.contains('down');stop();if(go)typeAct(b.dataset.act)}); // these two wait for the finger to lift: only then may a page read what was copied
+ p.addEventListener('mousedown',ev=>ev.preventDefault());p.addEventListener('pointerup',ev=>{ev.stopPropagation();const b=keyAt(ev),go=b&&/^(done|paste)$/.test(b.dataset.act)&&b.classList.contains('down');stop();if(go)typeAct(b.dataset.act)}); // these two wait for the finger to lift: only then may a page read what was copied
  p.addEventListener('pointercancel',stop);p.addEventListener('pointerleave',stop);
  p.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault()},true);
  for(const id of ['myName','moveCode','joinCode']){const e=$(id);
-  e.addEventListener('focus',()=>{typeInto=e;typeCaps=id==='joinCode'||id==='myName'&&!e.value;$('app').classList.add('typing');paintKeys();p.hidden=false});
-  e.addEventListener('blur',()=>{if(typeInto===e){typeInto=null;stop();p.hidden=true;$('app').classList.remove('typing')}})}
+  e.addEventListener('focus',()=>{typeInto=e;typeCaps=id==='joinCode'||id==='myName'&&!e.value;$('app').classList.add('typing');e.classList.add('writing');paintKeys();p.hidden=false});
+  e.addEventListener('blur',()=>{e.classList.remove('writing');if(typeInto===e){typeInto=null;stop();p.hidden=true;$('app').classList.remove('typing')}})}
  addEventListener('orientationchange',()=>{if(typeInto)typeInto.blur()})}
 function setName(n){n=cleanName(n);if(n){save.name=n;refreshKit();store()}$('myName').value=save.name}
 $('myName').addEventListener('change',e=>setName(e.target.value));$('myName').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
