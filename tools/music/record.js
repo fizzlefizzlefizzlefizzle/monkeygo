@@ -30,8 +30,11 @@ const [,,file,work,only]=process.argv,SR=48000,LEAD=.1;fs.mkdirSync(work,{recurs
  fs.writeFileSync(path.join(work,'info.json'),JSON.stringify({...(fs.existsSync(path.join(work,'info.json'))?JSON.parse(fs.readFileSync(path.join(work,'info.json'))):{}),...info}));
  // Put every recording at the end of the page, the song's opening first. The game reads them by id when it needs them.
  const all=JSON.parse(fs.readFileSync(path.join(work,'info.json'))),names=Object.keys(all).filter(n=>fs.existsSync(path.join(work,n+'.ogg'))).sort((a,b)=>'swm'.indexOf(a[0])-'swm'.indexOf(b[0])||a.localeCompare(b,'en',{numeric:true}));
- const loud=n=>+execFileSync('sh',['-c','ffmpeg -hide_banner -i "$1" -af ebur128 -f null - 2>&1 | grep "I:" | tail -1','x',path.join(work,n+'.ogg')]).toString().match(/-?[\d.]+/)[0];
- const tag=n=>'<script type="text/plain" id="tape-'+n+'" data-len="'+all[n].D+'" data-vol="'+(n[0]==='w'?Math.min(3,10**((-38-loud(n))/20)):1).toFixed(3)+'">'+fs.readFileSync(path.join(work,n+'.ogg')).toString('base64')+'</script>\n';
+ // How loud each world's ambient noise is with its slider all the way up. A phone's small speaker plays the low notes of the song far more softly,
+ // but birds, bubbles and ticks at full strength. So this measures what is left above 500 Hz, its loudest moment too, as well as the plain loudness.
+ const measure=(n,f)=>{const r=execFileSync('sh',['-c','ffmpeg -hide_banner -i "$1" -af "$2"ebur128 -f null - 2>&1','x',path.join(work,n+'.ogg'),f]).toString();return[+r.match(/I:\s+(-?[\d.]+) LUFS\s+Threshold/)[1],Math.max(...[...r.matchAll(/ M:\s*(-?[\d.]+)/g)].map(m=>+m[1]))]};
+ const ambient=n=>{const [all]=measure(n,''),[small,moment]=measure(n,'highpass=f=500,highpass=f=500,');return 10**(Math.min(-44-all,-46-small,-42-moment)/20)};
+ const tag=n=>'<script type="text/plain" id="tape-'+n+'" data-len="'+all[n].D+'" data-vol="'+(n[0]==='w'?ambient(n):1).toFixed(3)+'">'+fs.readFileSync(path.join(work,n+'.ogg')).toString('base64')+'</script>\n';
  let page=fs.readFileSync(file,'utf8').replace(/<!--tapes-->[\s\S]*<!--\/tapes-->\n?/,'');
  page=page.replace(/<\/body><\/html>\s*$/,()=>'<!--tapes-->\n'+names.map(n=>tag(n)+(n==='s0'?'<script>tapeReady()</script>\n':'')).join('')+'<!--/tapes-->\n</body></html>\n');fs.writeFileSync(file,page);console.log('page',page.length,'recordings',names.length);
 })();
