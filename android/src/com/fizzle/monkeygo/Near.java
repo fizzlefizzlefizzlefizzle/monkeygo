@@ -23,7 +23,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Two phones next to each other with no network at all, over Bluetooth. The host calls out its name and the number of its
+ * Phones next to each other with no network at all, over Bluetooth. The host calls out its name and the number of its
  * channel, the other phone hears it and opens that channel. Needs Android 10, and no pairing.
  */
 @TargetApi(29)
@@ -95,13 +95,19 @@ final class Near {
             .setTxPowerLevel(AdvertiseSettings.ADVERTISE_TX_POWER_HIGH).setConnectable(true).setTimeout(0).build();
         AdvertiseData first = new AdvertiseData.Builder().addServiceData(DOOR, new byte[] {(byte) (door >> 8), (byte) door}).build();
         AdvertiseData more = new AdvertiseData.Builder().addServiceData(NAME, cut(name, 13)).build(); // 13 bytes is all that fits
-        caller.startAdvertising(how, first, more, calling);
+        BluetoothLeAdvertiser call = caller;
+        call.startAdvertising(how, first, more, calling);
         BluetoothServerSocket s = server;
         new Thread(() -> {
             try {
-                while (!stopped) finds.opened(s.accept());
-            } catch (IOException e) {
-                // closed
+                while (!stopped) {
+                    finds.opened(s.accept());
+                    if (stopped) break;
+                    call.stopAdvertising(calling); // some phones fall silent once somebody has come in, so call out anew
+                    call.startAdvertising(how, first, more, calling);
+                }
+            } catch (IOException | RuntimeException e) {
+                // closed, or Bluetooth was switched off
             }
         }, "near-host").start();
     }

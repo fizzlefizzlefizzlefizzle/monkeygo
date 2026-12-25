@@ -16,7 +16,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 /**
- * Two phones on the same Wi-Fi, or one on the other's hotspot. The one looking asks the whole network
+ * Phones on the same Wi-Fi, or on the hotspot of one of them. The one looking asks the whole network
  * "MonkeyGo?" every second, and a host answers it directly with its name and port.
  */
 final class Lan {
@@ -40,7 +40,7 @@ final class Lan {
     void host(String name) {
         new Thread(() -> {
             try {
-                ServerSocket s = new ServerSocket(0, 1);
+                ServerSocket s = new ServerSocket(0, 4);
                 keep(s, null);
                 new Thread(() -> answer(name, s.getLocalPort()), "lan-answer").start();
                 while (!stopped) finds.opened(s.accept());

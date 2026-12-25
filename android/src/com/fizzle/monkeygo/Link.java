@@ -20,11 +20,12 @@ import java.io.OutputStream;
 import java.net.Socket;
 
 /**
- * What the game page sees as window.MonkeyLink. It looks for the other phone over Wi-Fi and over Bluetooth at the same time,
- * and whichever connects first is the line. The page hears back through linkEvent(what, text, more).
+ * What the game page sees as window.MonkeyLink. Phones look for each other over Wi-Fi and over Bluetooth at the same time.
+ * Up to three guests are joined to the host, who is number 0, and get the numbers 1 to 3. What a guest says goes to the page
+ * and on to the other guests, with the guest's number in front. The page hears back through linkEvent(what, text, more).
  */
 final class Link {
-    static final int ASKED = 71, SWITCHED = 72;
+    static final int ASKED = 71, SWITCHED = 72, MOST = 4;
 
     interface Page {
         void event(String what, String text, String more);
@@ -36,7 +37,7 @@ final class Link {
     private WifiManager.MulticastLock open;
     private Lan lan;
     private Near near;
-    private Wire wire;
+    private final Wire[] wires = new Wire[MOST]; // by the number of the player at the other end
     private boolean hosting, looking, offered;
     private String name = "";
     private int round; // goes up with every stop, so nothing late from before is taken for now
@@ -60,7 +61,7 @@ final class Link {
     @JavascriptInterface
     public void join(String id) {
         main.post(() -> {
-            if (id == null || id.isEmpty() || wire != null) return;
+            if (id == null || id.isEmpty() || hosting || wires[0] != null) return;
             if (id.charAt(0) == 'w' && lan != null) lan.join(id);
             else if (id.charAt(0) == 'b' && near != null) near.join(id);
             else page.event("failed", "", "");
@@ -70,7 +71,28 @@ final class Link {
     @JavascriptInterface
     public void send(String line) {
         main.post(() -> {
-            if (wire != null) wire.send(line);
+            if (hosting) pass(0, line);
+            else if (wires[0] != null) wires[0].send(line);
+        });
+    }
+
+    /** The host closes the lobby while a run is going, and opens it again afterwards. */
+    @JavascriptInterface
+    public void door(boolean on) {
+        main.post(() -> {
+            if (!hosting || on == looking) return;
+            if (on) search();
+            else quiet();
+        });
+    }
+
+    /** The host sends one guest away. */
+    @JavascriptInterface
+    public void drop(int id) {
+        main.post(() -> {
+            if (!hosting || id < 1 || id >= MOST || wires[id] == null) return;
+            wires[id].close();
+            wires[id] = null;
         });
     }
 
@@ -80,12 +102,20 @@ final class Link {
     }
 
     // ---- everything below runs on the main thread
+    private void pass(int from, String line) {
+        for (int i = 1; i < MOST; i++) if (i != from && wires[i] != null) wires[i].send(from + line);
+    }
+
     private void begin(boolean host, String who) {
         end();
         hosting = host;
-        looking = true;
         offered = false;
         name = who == null || who.isEmpty() ? "Monkey" : who.replaceAll("\\s+", " ");
+        search();
+    }
+
+    private void search() {
+        looking = true;
         WifiManager wifi = (WifiManager) app.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
         if (wifi != null) {
             open = wifi.createMulticastLock("monkeygo");
@@ -114,7 +144,7 @@ final class Link {
                 on(now, () -> page.event("failed", "", ""));
             }
         });
-        if (host) lan.host(name);
+        if (hosting) lan.host(name);
         else lan.find();
         bluetooth();
     }
@@ -206,7 +236,9 @@ final class Link {
 
     private void take(int now, InputStream in, OutputStream out, Closeable socket) {
         main.post(() -> {
-            if (now != round || wire != null) { // somebody else was first
+            int id = 0;
+            if (hosting) for (id = 1; id < MOST && wires[id] != null;) id++;
+            if (now != round || !looking || id == MOST || wires[id] != null) { // too late, or full
                 try {
                     socket.close();
                 } catch (IOException e) {
@@ -214,31 +246,48 @@ final class Link {
                 }
                 return;
             }
-            wire = new Wire(in, out, socket, new Wire.Ears() {
+            final int who = id;
+            wires[who] = new Wire(in, out, socket, new Wire.Ears() {
                 @Override
                 public void heard(Wire w, String line) {
                     main.post(() -> {
-                        if (w == wire) page.event("line", line, "");
+                        if (w == wires[who]) hear(who, line);
                     });
                 }
 
                 @Override
                 public void closed(Wire w) {
                     main.post(() -> {
-                        if (w != wire) return;
-                        wire = null;
-                        end();
-                        page.event("closed", "", "");
+                        if (w != wires[who]) return;
+                        wires[who] = null;
+                        if (!hosting) end();
+                        page.event("closed", "", "" + who);
                     });
                 }
             });
-            wire.open();
-            quiet();
-            page.event("open", hosting ? "host" : "guest", "");
+            wires[who].open();
+            if (hosting) {
+                wires[who].send("#" + who);
+                page.event("open", "host", "" + who);
+            } else {
+                quiet(); // the host says "#" and this phone's number next
+            }
         });
     }
 
-    /** Once two phones have each other, nobody else needs to find them. */
+    private void hear(int who, String line) {
+        if (hosting) {
+            if (line.startsWith("#")) return;
+            page.event("line", line, "" + who);
+            pass(who, line);
+        } else if (line.matches("#[1-3]")) {
+            page.event("open", "guest", line.substring(1));
+        } else if (line.length() > 1 && line.charAt(0) >= '0' && line.charAt(0) < '0' + MOST) {
+            page.event("line", line.substring(1), line.substring(0, 1));
+        }
+    }
+
+    /** Stops looking and being found. The lines that are open stay open. */
     private void quiet() {
         looking = false;
         if (lan != null) lan.stop();
@@ -252,7 +301,10 @@ final class Link {
     void end() {
         round++;
         quiet();
-        if (wire != null) wire.close();
-        wire = null;
+        for (int i = 0; i < MOST; i++) {
+            if (wires[i] != null) wires[i].close();
+            wires[i] = null;
+        }
+        hosting = false;
     }
 }

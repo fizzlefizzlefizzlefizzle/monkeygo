@@ -37,13 +37,22 @@ final class Wire {
         new Thread(this::write, "wire-out").start();
     }
 
-    /** Messages that start with "p" say where the monkey is. If the line is slow, only the newest of those matter. */
+    /** Messages that start with "p" (behind the number of the player, if there is one) say where a monkey is. */
+    private static boolean place(String line) {
+        int at = !line.isEmpty() && line.charAt(0) >= '0' && line.charAt(0) <= '9' ? 1 : 0;
+        return line.startsWith("p", at);
+    }
+
+    /** If the line is slow, only the newest places matter, so the older ones of the same player are dropped. */
     void send(String line) {
         if (line.indexOf('\n') >= 0) return;
         synchronized (queue) {
             if (closed) return;
-            if (line.startsWith("p") && queue.size() >= WAITING) {
-                for (Iterator<String> it = queue.iterator(); it.hasNext();) if (it.next().startsWith("p")) it.remove();
+            if (place(line) && queue.size() >= WAITING) {
+                for (Iterator<String> it = queue.iterator(); it.hasNext();) {
+                    String old = it.next();
+                    if (place(old) && old.charAt(0) == line.charAt(0)) it.remove();
+                }
             }
             queue.add(line);
             queue.notify();
