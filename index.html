@@ -734,7 +734,7 @@ const ZONES=[
  Z('Cactus Canyon','#46a3df','#ffe8b8','#f7d29c','#cf8d5c','#8e4a2a','#4f8f45','#a8622c','#7c6a24','desert','dust'),
  Z('Pirate Cove','#2fb4e6','#cdf6ee','#c0ece4','#6fc0bd','#1f7a72','#3fa84a','#0e7fa8','#4a7a22','palm','mist'),
  Z('Candy Land','#a7a2f4','#ffd9ec','#fbcbe6','#d5a0dc','#9a5fb0','#ff77ac','#7a3b8c','#e0568c','candy','petal'),
- Z('Haunted Woods','#15101f','#59406a','#4a355a','#392a4a','#17101f','#35294a','#0d0914','#8a7aa8','dead','spore'),
+ Z('Haunted Woods','#15101f','#59406a','#4a355a','#392a4a','#17101f','#35294a','#0d0914','#74967a','dead','spore'),
  Z('Cloud Kingdom','#4f8fe8','#fff1d6','#ffffff','#cddcfa','#9db7ea','#eef4ff','#8fb0ea','#d9a53a','cloud','sparkle'),
  Z('Aurora Pines','#041326','#1f6a62','#2a6a6a','#17454f','#0a2530','#1f6a55','#0a1c2c','#7fd8b0','pine','snow'),
  Z('Starlight Galaxy','#030014','#34155e','#2c1858','#2a1a5c','#150c34','#6a3fb0','#070320','#c77dff','space','sparkle'),
@@ -2289,6 +2289,8 @@ const SOUNDS={
  smash:()=>{hiss(.2,{f:2400,to:500,vol:.3});tone(180,.14,{to:90,type:'sawtooth',vol:.15})},
  slice:()=>hiss(.14,{f:6000,to:1800,q:4,vol:.3}),
  splat:()=>{tone(760,1.25,{to:85,type:'triangle',vol:.2});hiss(1.1,{f:900,kind:'lowpass',vol:.16,at:.15})},
+ creak:(n=0)=>{const k=n/6;hiss(.028+k*.012,{f:1500+(n*677%5)*420,q:2.4,vol:.24+k*.26,attack:.001});tone(210+(n*331%4)*55,.05,{to:120,type:'triangle',vol:.1+k*.12,attack:.002})},
+ vinesnap:()=>{hiss(.05,{f:3200,q:.9,vol:.75,attack:.001});hiss(.16,{f:1100,to:380,q:1.2,vol:.4,at:.012,attack:.002});tone(260,.13,{to:70,type:'triangle',vol:.42,attack:.002});hiss(.03,{f:2100,q:2,vol:.28,at:.07,attack:.001})},
  tick:(n=1)=>{tone(n%2?1500:1150,.045,{type:'square',vol:.1+n*.035});hiss(.03,{f:3400,q:3,vol:.12+n*.03,attack:.002})},
  snap:()=>{hiss(.13,{f:2600,to:500,q:1.2,vol:.38,attack:.002});tone(520,.28,{to:110,type:'sawtooth',vol:.13})},
  ready:()=>notes([784,1175],.09,{type:'triangle',vol:.17}),
@@ -3461,12 +3463,12 @@ const MASTER={
  grip:n=>pct(boon('grip',.75,n))+' more room for a perfect',lucky:n=>'Clovers grow '+pct(boon('lucky',1.2,n))+' faster',blade:n=>'Sharpens '+pct(boon('blade',1.2,n))+' faster',
  magnet:n=>pct(boon('magnet',1.2,n))+' more reach',stretch:n=>pct(boon('stretch',1,n))+' longer arms',moon:n=>pct(.18+boon('moon',.16,n))+' less gravity',pogo:n=>pct(boon('pogo',.6,n))+' higher jumps',
  pixel:n=>'See '+pct(boon('pixel',1.5,n))+' further',midas:n=>'Bananas count '+(2+boon('midas',1.5,n)).toFixed(1)+'×',dare:n=>pct(boon('dare',1,n))+' more bananas',comet:n=>pct(boon('comet',.8,n))+' more speed per swing',
- reel:n=>'Hold on '+boon('reel',5,n).toFixed(1)+'s longer',monkeyman:n=>pct(boon('monkeyman',.8,n))+' longer glide',tick:n=>pct(boon('tick',.8,n))+' longer slow-mo',flip:n=>pct(boon('flip',.8,n))+' longer float',
+ reel:n=>'Vines hold '+(1+boon('reel',2,n)).toFixed(1)+'s longer',monkeyman:n=>pct(boon('monkeyman',.8,n))+' longer glide',tick:n=>pct(boon('tick',.8,n))+' longer slow-mo',flip:n=>pct(boon('flip',.8,n))+' longer float',
  dice:n=>pct(boon('dice',1.2,n))+' more bananas'};
 const masterText=(it,n)=>[MASTER[it.id]&&(n||!it.tap)&&MASTER[it.id](n),it.tap&&it.id!=='reel'&&(MASTER[it.id]&&n?'recharges':'Recharges')+' in '+(it.id==='spider'?webWait(n):rest(it.k.cd,it.id,n))+'s'].filter(Boolean).join(', ');
 // at level EXTRAAT, which takes a prestige to reach, each of them also learns something new
 const EXTRAAT=2,EXTRA={
- bounce:'Every jump blasts away obstacles near you',monkeyman:'Bananas fly to you while you glide',spider:'Carry two webs, not one',slam:'Every obstacle you smash drops 2 bananas',reel:'Your grip never gives out',
+ bounce:'Every jump blasts away obstacles near you',monkeyman:'Bananas fly to you while you glide',spider:'Carry two webs, not one',slam:'Every obstacle you smash drops 2 bananas',reel:'Vines hold twice as long for you',
  dash:'Nothing can hurt you for 2s after a dash',tick:'Bananas count double in slow-mo',rewind:'Nothing can hurt you for 4s after a howl',cannon:'Your shot lays a line of 5 bananas',shroom:'Every bounce gives 2 bananas',
  dice:'One of the bananas is golden, worth 10',flip:'Bananas fly to you while you float',
  soft:'The first hit of every new swing does nothing',start:'You always start inside a bubble',grip:'Every perfect release pays a banana',scout:'Rides last 30% longer',lucky:'You always start with a clover ready',
@@ -3678,7 +3680,7 @@ const VINES={lucky:'Clover Vine',bounce:'Bungee',monkeyman:'Hero Cable',spider:'
 const POWERS={
  lucky:['Lucky Charm','Every 5 bananas grows a clover that saves you from a fall'],bounce:['Double Jump','Jump twice more in mid-air'],monkeyman:['Glider Cape','Glide forward, knocking obstacles out of the way'],
  spider:['Web Shooter','Swing on a web anywhere, but it soon snaps'],magnet:['Banana Magnet','Pulls in bananas from far away'],slam:['Power Slam','Dive through obstacles, then catch a vine for a huge launch'],
- pogo:['Spring Shoes','Jump higher, and bounce off obstacles you land on'],reel:['Climbing Gloves','Drag up or down to climb the vine'],blade:['Vine Blade','Slices an obstacle. Good releases sharpen it again'],
+ pogo:['Spring Shoes','Jump higher, and bounce off obstacles you land on'],reel:['Climbing Gloves','Drag up or down to climb. Vines hold 1 second longer'],blade:['Vine Blade','Slices an obstacle. Good releases sharpen it again'],
  dare:['Stunt Flips','Win bananas for long flips and close calls'],stretch:['Long Arms','Reach vines and bananas from further away'],dash:['Dash Boots','A fast dash. Each obstacle you smash speeds up the recharge'],
  tick:['Slow-Mo Watch','Slows time for 4 seconds and makes Perfect releases easier'],moon:['Moon Boots','Fall slower and fly further'],pixel:['Spyglass','Shows your path, and where obstacles are headed'],
  rewind:['Howl Horn','A huge howl turns obstacles into bananas'],midas:['Golden Touch','Every banana counts double'],cannon:['Pocket Cannon','Freeze, then aim a launch that smashes obstacles'],
@@ -4614,7 +4616,7 @@ function reset(){
  const top=rnd(70,125);vines=[{x:sx,y:top,seed:1+Math.random()*50}];bananas=[];parts=[];vineCount=0;wideCool=3;terr=[{x:sx-4000,b:0},{x:sx,b:0}];boss=null;resetCourse(sx);journeys=[];trip={n:0,now:null,done:startZone};bannerText='';zm=1;spdS=0;focus=bgY=H/2;camY=-OY;hazards=[];hazT=2;
  while(vines[vines.length-1].x<sx+2400)addVine();
  const a=-rnd(1,1.2),L=rnd(235,270);
- m=freshMonkey(sx+Math.sin(a)*L,top+Math.cos(a)*L);past=[];recT=0;trail=[];ghosts=[];arcs=[];pops=[];ripples=[];combo=0;comboT=0;$('fx').innerHTML='';
+ m=freshMonkey(sx+Math.sin(a)*L,top+Math.cos(a)*L);past=[];recT=0;trail=[];ghosts=[];arcs=[];pops=[];ripples=[];scraps=[];combo=0;comboT=0;$('fx').innerHTML='';
  m.safeFrom=startZone*ZLEN;resetPickups();
  attached=vines[0];rope=L;held=false;buffer=0;got=0;score=startZone*ZLEN;lastZone=startZone;banner=2.4;cam=m.x-W*.27;pose=clonePose('hang');midPose=clonePose('hang');m.rot=-Math.atan2(m.x-attached.x,m.y-attached.y);
 }
@@ -4728,27 +4730,40 @@ function release(){
  if(m.perfect&&m.vx>0&&hung>.15&&Math.hypot(m.vx,m.vy)>420){stopFlip();startTrick()}
  if(hung>.15){const speed=Math.hypot(m.vx,m.vy);sfx('release',speed);if(speed>1150)monkeyCall('bigswing',{chance:.4});else if(speed>600)monkeyCall('swing',{chance:.22})}
 }
-// a vine can be held for 8 seconds, a little less in the late levels. It ticks through the last 4, then your grip gives out
-const HOLDMAX=8,HOLDWARN=4;
-const holdMax=()=>attached&&attached.web?WEBHOLD:extra('reel')?1e6:HOLDMAX-(boss?0:late()*2.5)+(trait('reel')?boon('reel',5):0),holdWarn=()=>holdMax()-HOLDWARN;
+// a vine holds for two and a half seconds. There is no clock to look at: through the last half second it crackles and
+// trembles, then it snaps. The first lesson has no limit
+const HOLDMAX=2.5,HOLDWARN=.5,CRACKLE=[0,.13,.23,.31,.37,.42,.46];
+const holdMax=()=>coach?1e6:attached&&attached.web?WEBHOLD:(HOLDMAX+(trait('reel')?1+boon('reel',2):0))*(extra('reel')?2:1);
+const strain=()=>attached&&state==='play'?Math.max(0,Math.min(1,(m.hang-holdMax()+HOLDWARN)/HOLDWARN)):0;
 function holdClock(){
  if(m.hang>=holdMax()){slipOff();return}
- if(m.hang<holdWarn())return;
- const n=1+((m.hang-holdWarn())|0);if(n!==m.ticked){m.ticked=n;sfx('tick',n)}
+ const into=m.hang-holdMax()+HOLDWARN;m.ticked|=0;while(m.ticked<CRACKLE.length&&into>=CRACKLE[m.ticked])sfx('creak',m.ticked++);
 }
+// the piece that breaks off falls as a loose string of points, still moving the way he was
+let scraps=[];
+function snapVine(v){
+ const n=8,pts=[];for(let i=0;i<n;i++){const u=i/(n-1);pts.push({x:v.x+(m.x-v.x)*u,y:v.y+(m.y-v.y)*u,px:0,py:0});const p=pts[i];p.px=p.x-m.vx*u*.7/60;p.py=p.y-(m.vy*u*.7-40)/60}
+ scraps.push({pts,gap:Math.hypot(m.x-v.x,m.y-v.y)/(n-1),life:1.3,v,cols:SIG[save.wear.swing]?sig()[3]:null});
+ v.cut=v.y;v.wob=1.5;
+ const c=ZONES[zoneAt(v.x/PX).i].vine;for(let i=0;i<9;i++)parts.push({x:v.x+rnd(-5,5),y:v.y+rnd(-4,10),vx:rnd(-190,190)+m.vx*.15,vy:rnd(-160,60),life:rnd(.4,.7),max:.7,col:shade(c,rnd(-20,50)),r:rnd(3,5.5),a:rnd(0,6)});
+}
+function drawScraps(dt){
+ for(const q of scraps){q.life-=dt;const p=q.pts,h=Math.min(1/30,dt),drag=Math.exp(-h*.8);
+  if(h>0){for(const o of p){const vx=(o.x-o.px)*drag,vy=(o.y-o.py)*drag;o.px=o.x;o.py=o.y;o.x+=vx;o.y+=vy+1500*h*h}
+   for(let k=0;k<4;k++)for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,e=(d-q.gap)/d*.5;a.x+=dx*e;a.y+=dy*e;b.x-=dx*e;b.y-=dy*e}}
+  ctx.globalAlpha=Math.max(0,Math.min(1,q.life*2));
+  const at=u=>{const f=u*(p.length-1),i=Math.min(p.length-2,f|0),w=f-i;return[p[i].x+(p[i+1].x-p[i].x)*w,p[i].y+(p[i+1].y-p[i].y)*w]};
+  if(q.cols)for(const [w,c] of [[8,shade(q.cols[0],-50)],[5,q.cols[0]]])path(ctx,c,w,()=>{for(let i=0;i<=14;i++){const [x,y]=at(i/14);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}});
+  else worldVine(q.v,at,q.gap*(p.length-1),{tip:false});
+  fray(...at(0),-1.57,shade(ZONES[zoneAt(q.v.x/PX).i].vine,30))}
+ ctx.globalAlpha=1;scraps=scraps.filter(q=>q.life>0);
+}
+// torn fibers at a broken end
+const fray=(x,y,a,col,k=1)=>path(ctx,col,1.8,()=>{for(let i=-2;i<=2;i++){const b=a+i*.38,l=(9+(i*i*7%5)*1.8)*k;ctx.moveTo(x,y);ctx.quadraticCurveTo(x+Math.cos(a)*l*.6,y+Math.sin(a)*l*.6,x+Math.cos(b)*l,y+Math.sin(b)*l)}});
 function slipOff(){
- attached.wob=1;m.used=attached;m.letGo=attached;attached=null;m.airUsed=false;m.reelTo=null;m.clean=m.flow=0;m.vx*=.8;
+ const v=attached;settle(v);v.wob=1;if(!v.pole)snapVine(v);m.used=m.letGo=v;attached=null;m.airUsed=false;m.reelTo=null;m.clean=m.flow=0;m.vx*=.85;
  airPress=false;pre=null;buffer=0; // the finger has to lift and press again to catch the next one
- sfx('snap');monkeyCall('panic',{force:true});burst(m.x,m.y,'#fff1c0',20,230);pops.push({x:m.x,y:m.y-14,life:1,text:m.letGo.web?'Snapped!':'Slipped!'});
-}
-// the countdown around your monkey's grip
-function drawHoldClock(){
- if(state==='menu'||!attached||!(m.hang>=holdWarn()))return;
- const left=holdMax()-m.hang,u=Math.max(1,.9/zm),n=Math.ceil(left),beat=Math.max(0,1-((m.hang-holdWarn())%1)*3),r=(23+beat*5)*u,col=left>2?'#ffd23f':'#ff4d3d';
- ctx.save();ctx.lineCap='round';
- for(const [w,c,f] of [[10,'rgba(20,8,0,.6)',1],[5.5,col,left/HOLDWARN]]){ctx.strokeStyle=c;ctx.lineWidth=w*u;ctx.beginPath();ctx.arc(m.x,m.y,r,-1.5708,-1.5708+6.2832*f);ctx.stroke()}
- ctx.font=`700 ${(24+beat*6)*u}px Fredoka,system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=5*u;ctx.strokeStyle='rgba(20,8,0,.85)';ctx.fillStyle=col;
- ctx.strokeText(n,m.x,m.y-r-19*u);ctx.fillText(n,m.x,m.y-r-19*u);ctx.restore();
+ sfx(v.pole?'snap':'vinesnap');monkeyCall('panic',{force:true});
 }
 // HOLD on one half of the screen = swing. TAP the other half (picked in Settings) = power.
 // The small round badge on that side only shows how the power is doing.
@@ -4881,8 +4896,9 @@ function step(dt){
    const dir=Math.abs(q)<25&&Math.abs(ang)<.25?1:Math.sign(q)||-Math.sign(ang)||1;q+=dir*(dir>0?760:500)*pf*(trait('turbo')?1.35:1)*(1+m.flow*.25)*dt}
   else if(Math.abs(ang)<2&&energy>grav()*rope*Math.min(1.98,1.82+m.clean*.04))q*=Math.exp(-(.55-m.clean*.1)*dt); // a clean chain carries its speed through the next vine
   if(Math.abs(ang)<1.3)q*=Math.exp(-(.12+Math.max(0,m.hang-1.5)*.3)*dt);
-  if(Math.abs(ang)>2.2&&Math.abs(q)<140)q+=900*dt; // never balance upside down
-  m.stall=(Math.hypot(m.vx,m.vy)<80&&m.hang>1.1)?(m.stall||0)+dt:0;if(m.stall>1.2){m.stall=0;slipOff();return} // clinging on bleeds speed; letting go at the right moment keeps it
+  if(m.blend<=0){const over=Math.abs(ang)-1.4,out=q*ang>0; // never over the top, and never hanging upside down
+   if(over>0&&out){q*=Math.exp(-over*16*dt);if(over>.5)q=0}
+   if(over>.5)q-=Math.sign(ang)*1400*dt}
   if((m.hang+=dt)>2.4)m.clean=0;
   if(m.hang>1.0)m.flow=Math.max(0,m.flow-.7*dt); // dangling too long loses momentum // stops very fast catches looping over the vine
   m.vx=nx*r+tx*q;m.vy=ny*r+ty*q;
@@ -5088,14 +5104,14 @@ const SWINGPOSE={spider:'webswing',monkeyman:'heroswing',robo:'robotswing',lasso
 const bendTop=v=>Math.max(camY-20,v.y-110),GRIPWRAP=300; // GRIPWRAP: how much of a vine caught part way up takes on your own vine's look
 function strand(v,z){
  const q=m.reach===undefined?1:m.reach,e=1-Math.pow(1-q,3),sag=(1-e)*45,ex=v.x+(m.x-v.x)*e,ey=v.y+(m.y-v.y)*e;
- const held=v.end!==undefined,sx=v.x,sy=held?bendTop(v):v.y,cx=held?v.x:(v.x+m.x)/2,cy=held?v.y:(v.y+m.y)/2+sag;
- const whole=p=>[(1-p)*(1-p)*sx+2*p*(1-p)*cx+p*p*ex,(1-p)*(1-p)*sy+2*p*(1-p)*cy+p*p*ey];
+ const held=v.end!==undefined,sx=v.x,sy=held?bendTop(v):v.y,cx=held?v.x:(v.x+m.x)/2,cy=(held?v.y:(v.y+m.y)/2+sag),shake=strain()*Math.sin(t*78)*6;
+ const whole=p=>[(1-p)*(1-p)*sx+2*p*(1-p)*(cx+shake)+p*p*ex,(1-p)*(1-p)*sy+2*p*(1-p)*cy+p*p*ey];
  const style=sig()[0]==='vine'?null:sig()[0];
  // Caught part way up, you are holding the real vine: it stays a vine right down to your hands,
  // and only a short wrap by your grip takes on this monkey's own style.
  let from=0;
  if(held){
-  for(const [w,col,o] of [[8,shade(z.vine,-45),0],[5,z.vine,0],[1.8,shade(z.vine,55),-1.2]]){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(sx+o,sy);ctx.quadraticCurveTo(cx+o,cy,ex+o,ey);ctx.stroke()}
+  if(v.web||v.pole)path(ctx,z.vine,5,()=>{ctx.moveTo(sx,sy);ctx.quadraticCurveTo(cx,cy,ex,ey)});else worldVine(v,whole,Math.hypot(ex-sx,ey-sy),{tip:false});
   if(!style)return;
   let walked=0,prev=whole(1);for(let i=29;i>=0;i--){const q=whole(i/30);walked+=Math.hypot(q[0]-prev[0],q[1]-prev[1]);prev=q;from=i/30;if(walked>=GRIPWRAP)break}
  }
@@ -5103,7 +5119,7 @@ function strand(v,z){
  const dx=ex-ax,dy=ey-ay,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
  const line=(w,col,off=0,wave)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<=18;i++){const p=i/18,[x,y]=at(p),o=off+(wave?wave(p,i):0);i?ctx.lineTo(x+nx*o,y+ny*o):ctx.moveTo(x+nx*o,y+ny*o)}ctx.stroke()};
  const bead=(count,fn)=>{for(let i=1;i<count;i++){const [x,y]=at(i/count);fn(x,y,i)}};
- if(!style){line(8,shade(z.vine,-45));line(5,z.vine);line(1.8,shade(z.vine,55),-1.2);return}
+ if(!style){if(v.web||v.pole){line(8,shade(z.vine,-45));line(5,z.vine);line(1.8,shade(z.vine,55),-1.2)}else worldVine(v,whole,len,{tip:false});return}
  if(crewStrand(style,line,bead,at,nx,ny,len))return;
  if(style==='web'){line(7,'rgba(230,240,255,.28)');line(3,'#f4f8ff');line(1.3,'#cfd8f0',0,p=>Math.sin(p*22)*5);line(1.3,'#cfd8f0',0,p=>-Math.sin(p*22)*5);
   ctx.strokeStyle='#f4f8ff';ctx.lineWidth=2;ctx.beginPath();if(!held)for(let i=0;i<7;i++){const a=i*.9+.2;ctx.moveTo(v.x,v.y);ctx.lineTo(v.x+Math.cos(a)*21,v.y+Math.sin(a)*21)}ctx.stroke()}
@@ -5130,22 +5146,117 @@ function strandOn(g,id,x0,y0,x1,y1,k){
 function looseEnd(v,z){
  const x=m.x,y=m.y,len=v.slack,lag=Math.max(-70,Math.min(70,-m.vx*.075))+Math.sin(t*7)*4;
  const grow=Math.min(1,m.hang/.22),ex=x+lag*grow,ey=y+len-Math.abs(lag)*.25;
- ctx.lineCap='round';for(const [w,col] of [[8,shade(z.vine,-45)],[5,z.vine]]){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+lag*.1*grow,y+len*.6,ex,ey);ctx.stroke()}
- for(const d of [-1,1,0])vineLeaf(ex,ey-3,d?23:21,1.57-d*1.05,shade(z.vine,d?34:58));
+ const q0=[x+lag*.1*grow,y+len*.6];worldVine(v,p=>{const q=1-p;return[q*q*x+2*q*p*q0[0]+p*p*ex,q*q*y+2*q*p*q0[1]+p*p*ey]},Math.max(20,Math.hypot(ex-x,ey-y)));
+}
+const WORLDVINES=[
+ ['vine','leaf','leaves'],['bamboo','blade','blades'],['root','leaf','roots'],['wire','bulb','bulb','#ffd76a'],['vine','moss','moss','#a9c4a0'],
+ ['silk','dew','drop','#ffffff'],['glass','shard','gem','#d8f7ff'],['vine','frond','fronds'],['vine','moss','leaves','#5fae7a'],['kelp','kelp','kelp','#2f9e78'],
+ ['root','flower','flower','#ffb3d1'],['rope','knot','tassel','#d8323f'],['vine','spine','flower','#ff7aa8'],['rope','none','loop'],['ice','icicle','icicle','#ffffff'],
+ ['wire','cup','hook','#7de8ff'],['char','glow','drop','#ff8a2a'],['chain','none','hook'],['vine','glow','leaves','#c8ff8a'],['neon','none','bulb','#7df6ff'],
+ ['vine','bead','leaves','#d8c48a'],['cloth','none','rag','#f0dcae'],['rope','knot','hook','#e8d8b0'],['vine','moss','moss','#93a83c'],['vine','shroom','shroom','#ff8ab0'],
+ ['candy','none','gumdrop','#ffffff'],['root','leaf','leaves','#f08a2a'],['braid','none','cloud','#fff3c4'],['vine','needle','needles','#4fa888'],['braid','star','star','#fff0a8'],
+ ['hose','none','hook','#5fb0ff'],['tentacle','sucker','curl','#d9ffe8'],['wire','ball','ball','#ff5d6e'],['wire','bulb','bulb','#ff6a7a'],['chain','none','gear','#ffd98a'],
+ ['ribbon','none','tassel','#c8453a'],['paper','none','rag','#ffe3ea'],['vine','flower','flower','#ffd23f'],['honey','none','drop','#ffc83a'],['bamboo','blade','blades'],
+ ['root','moss','roots','#30b8a8'],['kelp','bead','kelp','#ffe9b8'],['ice','icicle','icicle','#ffffff'],['rope','knot','loop','#c84a3a'],['chain','none','hook','#ff7a6a'],
+ ['rope','none','lantern','#ffd23f'],['glass','bead','gem','#ffffff'],['rope','knot','hook','#e8b070'],['rainbow','none','star','#ffffff'],['vine','frond','fronds']];
+// one vine of the world it hangs in, along at(p) from p=0 at the top to p=1 at its end. Everything on it is placed by its
+// distance from the end, so nothing slides along when the view moves
+function worldVine(v,at,len,{tip=true}={}){
+ const i=zoneAt(Math.max(0,v.x/PX)).i,[body,grow,end,two]=WORLDVINES[i],ghost=v.decoy,c=ghost?'#a99bff':ZONES[i].vine,c2=ghost?'#e6e0ff':two||shade(c,40),dark=shade(c,-45),lite=shade(c,55),seed=v.seed||0;
+ const spot=d=>{const p=Math.max(0,1-d/len),[x,y]=at(p),[a,b]=at(Math.max(0,p-.04)),[e,f]=at(Math.min(1,p+.04)),q=Math.hypot(e-a,f-b)||1;return[x,y,(e-a)/q,(f-b)/q]}; // place and direction
+ const line=(w,col,wave)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();
+  if(wave){const n=Math.min(60,Math.ceil(len/9));for(let k=0;k<=n;k++){const d=len*(1-k/n),[x,y,dx,dy]=spot(d),o=wave(d);k?ctx.lineTo(x-dy*o,y+dx*o):ctx.moveTo(x-dy*o,y+dx*o)}}
+  else for(let k=0;k<=10;k++){const [x,y]=at(k/10);k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()};
+ const each=(gap,fn,from=gap)=>{for(let d=from,k=0;d<len-4&&k<48;d+=gap,k++)fn(...spot(d),k)};
+ const marks=(gap,w,col,lean)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();each(gap,(x,y,dx,dy)=>{ctx.moveTo(x-dy*3.2-dx*lean,y+dx*3.2-dy*lean);ctx.lineTo(x+dy*3.2+dx*lean,y-dx*3.2+dy*lean)},gap*.5);ctx.stroke()};
+ if(body==='vine'||body==='root'){const w=body==='root'?d=>Math.sin(d*.045+seed)*3.2:null;line(8,dark,w);line(5,c,w);line(1.6,lite,w);if(body==='root')line(2.2,shade(c,-22),d=>Math.sin(d*.045+seed+2.4)*4)}
+ else if(body==='bamboo'){line(10,dark);line(7,c);line(2,lite);marks(38,3,dark,0);marks(38,1.2,lite,1)}
+ else if(body==='rope'){line(8.5,dark);line(5.5,c);marks(9,1.7,shade(c,-34),3)}
+ else if(body==='braid'){line(8.5,dark);line(3.6,c,d=>Math.sin(d*.22)*2.4);line(3.6,c2,d=>-Math.sin(d*.22)*2.4)}
+ else if(body==='wire'){line(5.5,shade(c,-90));line(3,shade(c,-55));line(1,shade(c,20))}
+ else if(body==='chain'){line(2.5,dark);each(12,(x,y,dx,dy,k)=>{const a=Math.atan2(dy,dx);for(const [w,col] of [[5,dark],[2.6,k%2?lite:c]]){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(x,y,8,k%2?4.4:1.8,a,0,7);ctx.stroke()}},6)}
+ else if(body==='silk'){line(7,'rgba(235,238,255,.3)');line(3,'#f4f4ff');for(const o of [0,Math.PI])line(1.2,'#cfcbe6',d=>Math.sin(d*.09+o)*5)}
+ else if(body==='glass'||body==='ice'){line(9,dark);line(6.4,c);line(2.4,'rgba(255,255,255,.75)',()=>-1.4)}
+ else if(body==='kelp'){const w=d=>Math.sin(d*.03+t*1.8+seed)*4*Math.min(1,d/60);line(8,dark,w);line(5,c,w);line(1.5,lite,w)}
+ else if(body==='char'){line(9,'#1c0d0a');line(6,'#4a2015');line(2.2,ghost?c2:`rgba(255,${120+Math.sin(t*3+seed)*40|0},30,.95)`,d=>Math.sin(d*.16+seed)*2)}
+ else if(body==='neon'){line(13,alpha(c,.28));line(6,c);line(2.4,'#ffffff')}
+ else if(body==='cloth'){line(9,shade(c2,-70));line(6.4,c2);marks(11,1.6,shade(c2,-45),4)}
+ else if(body==='candy'){line(10,dark);line(7,'#ffffff');marks(12,4.6,c,3)}
+ else if(body==='hose'){line(10,'#39415c');line(7,c);marks(8,1.6,'#6a7596',0);line(1.4,c2,()=>-2)}
+ else if(body==='tentacle'){const w=d=>Math.sin(d*.03+t*2+seed)*3*Math.min(1,d/50);line(11,shade(c,-80),w);line(7.6,c,w);line(2,lite,w)}
+ else if(body==='ribbon'){const w=d=>Math.sin(d*.05+seed)*2.6;line(9,shade(c,-60),w);line(6.4,c,w);line(1.4,c2,w)}
+ else if(body==='paper'){line(2,dark);each(15,(x,y,dx,dy,k)=>{ctx.strokeStyle='#8a4a60';ctx.lineWidth=5.6;ctx.beginPath();ctx.ellipse(x,y,8.5,5,Math.atan2(dy,dx),0,7);ctx.stroke();ctx.strokeStyle=ghost?c:['#ff8fab','#8fd0ff','#ffe08a','#b8f0b0'][k%4];ctx.lineWidth=3.2;ctx.stroke()},7)}
+ else if(body==='honey'){line(10,dark);line(7,c2);line(2,'rgba(255,255,255,.7)',()=>-1.8);each(46,(x,y,dx,dy,k)=>{const l=4+Math.sin(t*1.5+k*2+seed)*2;egg(ctx,x-dy*5,y+dx*5+l*.6,3.4,5+l*.5,c2)})}
+ else if(body==='rainbow')['#ff5d6e','#ff9f3f','#ffe45c','#6fdc6a','#5db8ff','#b07dff'].forEach((q,k)=>line(2.6,ghost?c:q,()=>(k-2.5)*2));
+ // what grows on it
+ const pair=k=>k%2?1:-1,out=(dx,dy,k,lean)=>Math.atan2(dy,dx)+pair(k)*lean;
+ const flower=(x,y,r,col)=>{for(let q=0;q<5;q++)disc(ctx,x+Math.cos(q*1.257+seed)*r*.75,y+Math.sin(q*1.257+seed)*r*.75,r*.6,col);disc(ctx,x,y,r*.42,ghost?c:col==='#ffd23f'?'#7a4a1a':'#ffe08a')};
+ const bulb=(x,y,r,col,a=1)=>{if(!ghost)glow(ctx,x,y,r*3.2,col,.32*a);disc(ctx,x,y,r+1.3,dark);disc(ctx,x,y,r,col);disc(ctx,x-r*.3,y-r*.3,r*.3,'#ffffff')};
+ const drop=(x,y,l,r,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x-r,y);ctx.lineTo(x+r,y);ctx.lineTo(x,y+l);ctx.fill()};
+ const moss=(x,y,k,l)=>path(ctx,c2,2.2,()=>{for(let q=-1;q<2;q++){ctx.moveTo(x+q*4,y);ctx.quadraticCurveTo(x+q*5+Math.sin(t*1.5+k+q)*3,y+l*.5,x+q*5+Math.sin(t*1.5+k+q)*5,y+l*(1-Math.abs(q)*.3))}});
+ const leafCol=k=>ghost?c2:two||shade(c,k%2?26:8);
+ if(grow==='leaf')each(62,(x,y,dx,dy,k)=>vineLeaf(x,y,20+hash(seed*3+k)*7,out(dx,dy,k,1.05)+Math.sin(t*1.6+k+seed)*.1,leafCol(k)));
+ else if(grow==='blade')each(38,(x,y,dx,dy,k)=>{for(const o of [.7,1.15])vineLeaf(x,y,25-o*5,out(dx,dy,k,o)+Math.sin(t*1.7+k)*.07,shade(c,o>1?30:10))});
+ else if(grow==='frond')each(52,(x,y,dx,dy,k)=>{for(const o of [.55,.95,1.35])vineLeaf(x,y,21,out(dx,dy,k,o),shade(c,o*28-10))});
+ else if(grow==='kelp')each(34,(x,y,dx,dy,k)=>vineLeaf(x,y,24,out(dx,dy,k,.6)+Math.sin(t*2+k)*.2,k%2?c2:shade(c2,-20)));
+ else if(grow==='needle')each(17,(x,y,dx,dy,k)=>path(ctx,k%2?c2:shade(c2,-28),2.4,()=>{for(const o of [-1.1,-.7,.7,1.1]){const a=Math.atan2(dy,dx)+o;ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*13,y+Math.sin(a)*13)}}));
+ else if(grow==='flower')each(56,(x,y,dx,dy,k)=>{vineLeaf(x,y,17,out(dx,dy,k,1.1),shade(c,20));flower(x-dy*7*pair(k),y+dx*7*pair(k),6.5,c2)});
+ else if(grow==='moss')each(48,(x,y,dx,dy,k)=>moss(x,y,k,18+hash(seed+k)*8));
+ else if(grow==='bulb')each(40,(x,y,dx,dy,k)=>{const col=ghost?c2:i===33?['#ff6a7a','#ffe45c','#7de8ff','#a4ee6f'][k%4]:c2;bulb(x-dy*6*pair(k),y+dx*6*pair(k),4.6,col,.7+.3*Math.sin(t*3+k*2))});
+ else if(grow==='ball')each(20,(x,y,dx,dy,k)=>{disc(ctx,x,y,7.6,dark);disc(ctx,x,y,6.2,ghost?c2:['#ff5d6e','#ffd23f','#4cc9f0','#7ed957'][k%4]);disc(ctx,x-2,y-2,1.7,'#ffffff')},12);
+ else if(grow==='bead')each(44,(x,y)=>{disc(ctx,x,y,7,dark);disc(ctx,x,y,5.4,c2);disc(ctx,x-1.6,y-1.6,1.5,'#ffffff')});
+ else if(grow==='dew')each(32,(x,y,dx,dy,k)=>{disc(ctx,x,y,3.4+k%2,'rgba(210,225,255,.95)');disc(ctx,x-1,y-1,1.2,'#ffffff')});
+ else if(grow==='shard')each(42,(x,y,dx,dy,k)=>{const s=pair(k);for(const [l,q,col] of [[17,0,c2],[12,7,c]])tri(ctx,x-dx*4,y-dy*4+q,x+dx*5,y+dy*5+q,x-dy*l*s+dx*6,y+dx*l*s+dy*6+q,col)});
+ else if(grow==='icicle')each(36,(x,y,dx,dy,k)=>drop(x+pair(k)*5,y,15+k%3*4,3.6,k%2?'#ffffff':'#d2f0ff'));
+ else if(grow==='spine')each(15,(x,y,dx,dy,k)=>path(ctx,'#f6efc8',1.7,()=>{for(const o of [-1.2,1.2]){const a=Math.atan2(dy,dx)+o;ctx.moveTo(x+Math.cos(a)*3,y+Math.sin(a)*3);ctx.lineTo(x+Math.cos(a)*10,y+Math.sin(a)*10)}}));
+ else if(grow==='knot')each(58,(x,y,dx,dy)=>{ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(dy,dx));for(const [w,h,col] of [[7.5,8,dark],[5.6,6.2,c2]]){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,0,w,h,0,0,7);ctx.fill()}ctx.restore()});
+ else if(grow==='cup')each(54,(x,y,dx,dy,k)=>{disc(ctx,x,y,7,'#3c4c5c');disc(ctx,x,y,5,'#e8f2f8');if(!ghost&&Math.sin(t*2+k*3+seed)>.93)glow(ctx,x,y,20,c2,.7)});
+ else if(grow==='glow')each(40,(x,y,dx,dy,k)=>{if(i===18)vineLeaf(x,y,20,out(dx,dy,k,1),shade(c,10));if(!ghost)glow(ctx,x-dy*6*pair(k),y+dx*6*pair(k),13,c2,.45+.2*Math.sin(t*2.4+k*2));disc(ctx,x-dy*6*pair(k),y+dx*6*pair(k),2.6,c2)});
+ else if(grow==='shroom')each(50,(x,y,dx,dy,k)=>{const q=pair(k),X=x+q*9;path(ctx,'#fff0dc',3,()=>{ctx.moveTo(x,y+4);ctx.quadraticCurveTo(X,y+4,X,y-3)});ctx.fillStyle=k%2?c2:'#ffd0e4';ctx.strokeStyle='#5a2a44';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(X,y-3,7,Math.PI,0);ctx.closePath();ctx.fill();ctx.stroke()});
+ else if(grow==='star')each(38,(x,y,dx,dy,k)=>{ctx.fillStyle=c2;starPath(ctx,x-dy*5*pair(k),y+dx*5*pair(k),5+Math.sin(t*3+k)*1.2);ctx.fill()});
+ else if(grow==='sucker')each(15,(x,y,dx,dy)=>{disc(ctx,x-dy*3.4,y+dx*3.4,2.5,c2)});
+ if(!tip)return;
+ // its end, where your hands go
+ const [x,y]=at(1),sw=Math.sin(t*1.8+seed)*.07;
+ if(end==='leaves')for(const d of [-1,1,0])vineLeaf(x,y-3,d?23:21,1.57-d*1.05+sw,ghost?c2:two&&grow==='leaf'?shade(two,d?0:22):shade(c,d?34:58));
+ else if(end==='blades')for(const d of [-1.5,1.5,-.6,.6])vineLeaf(x,y-3,26,1.57-d*.55+sw,shade(c,30-Math.abs(d)*8));
+ else if(end==='fronds')for(const d of [-1.6,1.6,-.8,.8,0])vineLeaf(x,y-3,25,1.57-d*.62+sw,shade(c,34-Math.abs(d)*14));
+ else if(end==='kelp')for(const d of [-1,1,0])vineLeaf(x,y-3,27,1.57-d*.6+sw*3,d?c2:shade(c2,26));
+ else if(end==='needles')path(ctx,c2,2.8,()=>{for(let d=-4;d<5;d++){const a=1.57+d*.3;ctx.moveTo(x,y-3);ctx.lineTo(x+Math.cos(a)*18,y-3+Math.sin(a)*18)}});
+ else if(end==='roots')path(ctx,shade(c,-20),3,()=>{for(const d of [-1.6,-.6,.5,1.5]){ctx.moveTo(x,y-2);ctx.quadraticCurveTo(x+d*8,y+7,x+d*7+sw*30,y+19-Math.abs(d)*3)}});
+ else if(end==='moss'){moss(x,y-4,3,30);vineLeaf(x,y-3,18,2.5,shade(c,18));vineLeaf(x,y-3,18,.65,shade(c,18))}
+ else if(end==='flower'){vineLeaf(x,y-4,19,2.4,shade(c,24));vineLeaf(x,y-4,19,.75,shade(c,24));flower(x,y+3,11,c2)}
+ else if(end==='bulb'){disc(ctx,x,y-3,5,dark);bulb(x,y+6,8,c2)}
+ else if(end==='ball'){disc(ctx,x,y+3,11,dark);disc(ctx,x,y+3,9.4,c2);disc(ctx,x-3,y,2.8,'#ffffff')}
+ else if(end==='shroom'){path(ctx,'#fff0dc',6,()=>{ctx.moveTo(x,y-2);ctx.lineTo(x,y+7)});ctx.fillStyle=c2;ctx.strokeStyle='#5a2a44';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y+7,14,Math.PI,0);ctx.closePath();ctx.fill();ctx.stroke();disc(ctx,x-5,y+1,2.4,'#fff');disc(ctx,x+4,y-1,1.9,'#fff')}
+ else if(end==='drop'){ctx.fillStyle=c2;ctx.strokeStyle=body==='silk'?'#a8a4c8':dark;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y-9);ctx.quadraticCurveTo(x+9,y+4,x,y+13);ctx.quadraticCurveTo(x-9,y+4,x,y-9);ctx.fill();ctx.stroke();disc(ctx,x-2,y+4,1.8,'#ffffff')}
+ else if(end==='gem'){ctx.strokeStyle=dark;ctx.lineWidth=1.8;ctx.fillStyle=c2;ctx.beginPath();for(const [k,q] of [[0,-10],[8,0],[0,17],[-8,0]])ctx.lineTo(x+k,y+q);ctx.closePath();ctx.fill();ctx.stroke();tri(ctx,x,y-10,x+8,y,x,y+17,alpha(c,.7))}
+ else if(end==='icicle')for(const [o,l] of [[-6,15],[6,17],[0,26]])drop(x+o,y-4,l,4.6,o?'#c8ecfb':'#ffffff');
+ else if(end==='tassel'){disc(ctx,x,y,6.5,dark);disc(ctx,x,y,4.8,ghost?c2:'#ffd23f');path(ctx,c2,3,()=>{for(const d of [-1.5,-.5,.5,1.5]){ctx.moveTo(x+d*2,y+5);ctx.lineTo(x+d*5+sw*40,y+22)}})}
+ else if(end==='loop')for(const [w,col] of [[8,dark],[5,c]])path(ctx,col,w,()=>{ctx.ellipse(x,y+12,10,13,0,-1.5,4.75)});
+ else if(end==='hook')for(const [w,col] of [[8,'#2b3340'],[4.6,ghost?c2:body==='rope'?'#b8c2cc':c2===shade(c,40)?lite:shade(c,20)]])path(ctx,col,w,()=>{ctx.moveTo(x,y-4);ctx.lineTo(x,y+5);ctx.arc(x-7,y+7,7,0,2.7)});
+ else if(end==='rag')for(const [d,l] of [[-1,17],[1,21]]){ctx.fillStyle=c2;ctx.strokeStyle=shade(c2,-70);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x-4,y-4);ctx.lineTo(x+4,y-4);ctx.lineTo(x+d*8+5+sw*30,y+l);ctx.lineTo(x+d*8-5+sw*30,y+l-5);ctx.closePath();ctx.fill();ctx.stroke()}
+ else if(end==='gumdrop'){ctx.fillStyle=ghost?c2:'#7de0a8';ctx.strokeStyle='#2a7a52';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-10,y+13);ctx.quadraticCurveTo(x-10,y-8,x,y-8);ctx.quadraticCurveTo(x+10,y-8,x+10,y+13);ctx.closePath();ctx.fill();ctx.stroke();disc(ctx,x-3,y,2.2,'#ffffff')}
+ else if(end==='cloud'){for(const [o,q,r] of [[-9,6,7],[9,6,7],[0,2,9.5]])disc(ctx,x+o,y+q,r+1.6,'#a8bcd8');for(const [o,q,r] of [[-9,6,7],[9,6,7],[0,2,9.5]])disc(ctx,x+o,y+q,r,'#ffffff')}
+ else if(end==='star'){for(const [r,col] of [[15,dark],[11.5,c2]]){ctx.fillStyle=col;starPath(ctx,x,y+3,r);ctx.fill()}}
+ else if(end==='curl')for(const [w,col] of [[10,shade(c,-80)],[6.6,c]])path(ctx,col,w,()=>{ctx.moveTo(x,y-4);ctx.bezierCurveTo(x+2,y+20,x+22,y+16,x+15,y+4);ctx.quadraticCurveTo(x+11,y+1,x+9,y+7)});
+ else if(end==='gear'){ctx.save();ctx.translate(x,y+5);ctx.rotate(t*.6);ctx.fillStyle=dark;for(let k=0;k<8;k++){ctx.rotate(.785);ctx.fillRect(-3,-15,6,8)}disc(ctx,0,0,11,dark);disc(ctx,0,0,8.6,c2);disc(ctx,0,0,3.6,dark);ctx.restore()}
+ else if(end==='lantern'){path(ctx,'#3a2a14',2.5,()=>{ctx.moveTo(x,y-4);ctx.lineTo(x,y+3)});if(!ghost)glow(ctx,x,y+12,34,c2,.4);ctx.fillStyle='#3a2a14';ctx.fillRect(x-9,y+2,18,4);ctx.fillRect(x-9,y+20,18,4);ctx.fillStyle=ghost?c2:'#ffe08a';ctx.fillRect(x-7,y+6,14,14);ctx.fillStyle='#3a2a14';ctx.fillRect(x-1,y+6,2,14)}
 }
 function vine(v,z,tg){
  settle(v);
  // a tugged vine springs back and settles; its curve always eases, so nothing jumps at a catch or a release
  v.wob=Math.max(0,(v.wob||0)-frameDt*1.05);
- const curve=v===attached?Math.max(-26,Math.min(26,(m.omega||0)*-7)):Math.sin(t*1.4+v.seed)*7+Math.sin((1-v.wob)*13)*v.wob*v.wob*20;
+ const curve=v===attached?Math.max(-26,Math.min(26,(m.omega||0)*-7)):Math.sin(t*1.4+v.seed)*7+Math.sin((1-v.wob)*13)*v.wob*v.wob*20;const plain=v.pole||v.web;
  v.sm=v.sm===undefined?curve:v.sm+(curve-v.sm)*(1-Math.exp(-frameDt*16));
  const sway=v.sm,bend=0;
  const mx=v.x+sway+bend,top=camY-20,my=(top+v.y)/2;
- const held=v===attached&&state!=='menu'&&v.end!==undefined,low=held?bendTop(v):v.y,lx=held?v.x:mx,ly=held?(top+low)/2:my; // lowest still point
+ const held=v===attached&&state!=='menu'&&v.end!==undefined,low=v.cut!==undefined?v.cut:held?bendTop(v):v.y,lx=held?v.x:mx,ly=held?(top+low)/2:my; // lowest still point
  const aim=v===tg&&fromAbove(v)?Math.max(camY+30,m.y):v.y; // where the marker goes
  const far=Math.max(0,Math.min(1,(.95-zm)/.35)),u=Math.max(1,.95/zm); // 0 up close, 1 zoomed right out
  if(v.web)z=Object.assign({},z,{vine:'#e4e8f4'});
- if(v.decoy)z=Object.assign({},z,{vine:'#a99bff'});
+ else z=Object.assign({},z,{vine:v.decoy?'#a99bff':ZONES[zoneAt(Math.max(0,v.x/PX)).i].vine}); // a vine keeps the colors of the world it hangs in
+ const tense=v===attached?strain():0,shiver=tense*Math.sin(t*78)*3.2;
  ctx.lineCap='round';
  if(v.pole){ // a hand-hold sticking out of whatever is being climbed
   drawHold(v);
@@ -5155,14 +5266,16 @@ function vine(v,z,tg){
  if(v===tg){ // light up the whole vine you are about to catch
   const beat=.5+Math.sin(t*9)*.5;
   for(const [w,a] of [[24,.16+beat*.08+far*.14],[13,.34+far*.26]]){ctx.strokeStyle=`rgba(255,238,90,${a})`;ctx.lineWidth=w*u;ctx.beginPath();ctx.moveTo(v.x,top);ctx.quadraticCurveTo(mx,my,v.x,v.y);ctx.stroke()}}
- for(const [w,col,o] of [[17,'rgba(255,255,255,.2)',0],[8,shade(z.vine,-45),0],[5,z.vine,0],[1.8,shade(z.vine,55),-1.2]]){
-  ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(v.x+o,top);ctx.quadraticCurveTo(lx+o,ly,v.x+o,low);ctx.stroke()}
+ const hang=p=>{const q=1-p;return[q*q*v.x+2*q*p*(lx+shiver)+p*p*v.x,q*q*top+2*q*p*ly+p*p*low]};
+ if(low>top+4){
+  if(!v.decoy){ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=16;ctx.beginPath();ctx.moveTo(v.x,top);ctx.quadraticCurveTo(lx,ly,v.x,low);ctx.stroke()} // keeps it clear of what is behind it
+  if(plain){for(const [w,col,o] of [[8,shade(z.vine,-45),0],[5,z.vine,0],[1.8,shade(z.vine,55),-1.2]]){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(v.x+o,top);ctx.quadraticCurveTo(lx+o,ly,v.x+o,low);ctx.stroke()}}
+  else worldVine(v,hang,low-top,{tip:v!==attached&&v.cut===undefined});
+  if(v.cut!==undefined)fray(v.x,low,1.57,shade(z.vine,30),1.2)}
  if(v===attached&&state!=='menu'){strand(v,z);if(v.slack>12)looseEnd(v,z)}
- const lc=shade(z.vine,26);
- for(let i=1;i<5;i++){const q=i/5+(hash(v.seed+i)-.5)*.08,x=v.x+(held?0:(sway+bend)*2*q*(1-q)),y=top+(low-top)*q,d=i%2?1:-1;vineLeaf(x+d*2,y,19+hash(v.seed*3+i)*7,(d>0?.55:2.59)+Math.sin(t*1.6+i+v.seed)*.1,i%2?lc:shade(z.vine,8))}
  }
  if(v.web){ctx.strokeStyle='rgba(240,245,255,.85)';ctx.lineWidth=1.6;ctx.beginPath();for(let i=0;i<8;i++){const a=i*.785;ctx.moveTo(v.x,v.y);ctx.lineTo(v.x+Math.cos(a)*22,v.y+Math.sin(a)*22)}for(const r of [9,17]){ctx.moveTo(v.x+r,v.y);for(let i=1;i<=8;i++)ctx.lineTo(v.x+Math.cos(i*.785)*r,v.y+Math.sin(i*.785)*r)}ctx.stroke()}
- else if(!v.pole&&!(v===attached&&v.slack>12))for(const d of [-1,1,0])vineLeaf(v.x,v.y-3,d?23:21,1.57-d*1.05+Math.sin(t*1.8+v.seed+d)*.07,shade(z.vine,d?34:58));
+ if(tense>0&&!v.pole)fray(v.x,v.y,.4,shade(z.vine,45),tense*1.1),fray(v.x,v.y,2.7,shade(z.vine,45),tense*1.1); // fibers giving way
  if(v.decoy)for(let i=0;i<6;i++){const q=(t*.45+i/6+v.seed)%1;disc(ctx,v.x+Math.sin(i*2.6+t*1.6)*20,v.y+14-q*230,(1-q)*5+1,'#f1ecff')} // wisps rising off a ghost vine
  if(v===tg){ // glow, spinning ring and a bouncing arrow on the knot
   const beat=.5+Math.sin(t*6)*.5,r=34+far*16,lit=ctx.createRadialGradient(v.x,aim,2,v.x,aim,r*u);lit.addColorStop(0,`rgba(255,250,190,${.5+far*.35})`);lit.addColorStop(1,'rgba(255,230,90,0)');ctx.fillStyle=lit;ctx.fillRect(v.x-r*u,aim-r*u,r*2*u,r*2*u);
@@ -5191,6 +5304,7 @@ function draw(dt){
  for(const p of posts)drawLandmark(p.theme,p.x-p.w/2,p.x+p.w/2,p.top,p.seed,z,.62);
  for(const w of towers)drawTower(w,z);
  drawBoss(dt);
+ if(scraps.length)drawScraps(dt);
  for(const v of vines)if(v.x>cam-80&&v.x<cam+viewW()+80){const old=v.spent&&v!==attached,fade=v.decoy?.5+.16*Math.sin(t*5+v.seed):old?.5:1;ctx.globalAlpha*=fade;vine(v,z,tg);ctx.globalAlpha/=fade}
  drawRideRails();
  for(const b of bananas){glow(ctx,b.x,b.y,46,'#fff0a0',.5);if(b.gold){glow(ctx,b.x,b.y,86,'#ffb21a',.8);ctx.save();ctx.translate(b.x,b.y);ctx.scale(1.55,1.55);ctx.translate(-b.x,-b.y)}banana(b.x,b.y);if(b.gold)ctx.restore()}
@@ -5324,7 +5438,7 @@ const low=state==='fall'||state==='play'&&!m.ride&&!attached&&m.started&&!m.aim&
  }
  if(molten==='volcano'){const g=ctx.createLinearGradient(0,H*.8,0,bottom);g.addColorStop(0,'rgba(255,90,0,0)');g.addColorStop(1,'rgba(255,110,0,.38)');ctx.fillStyle=g;ctx.fillRect(0,H*.8,W,bottom-H*.8)}
  ctx.restore();
- ctx.save();ctx.scale(zm,zm);ctx.translate(-cam,-camY);drawWarnings();drawHoldClock();ctx.restore();
+ ctx.save();ctx.scale(zm,zm);ctx.translate(-cam,-camY);drawWarnings();ctx.restore();
  if(m.panic>.03){const pg=ctx.createLinearGradient(0,H*.68,0,H+OY*2);pg.addColorStop(0,'rgba(255,40,30,0)');pg.addColorStop(1,`rgba(255,40,30,${m.panic*(.3+Math.sin(t*15)*.08)})`);ctx.fillStyle=pg;ctx.fillRect(0,H*.68,W,H*.32+OY*2)}
  if(m.slowT>0){ctx.fillStyle='rgba(255,205,90,.14)';ctx.fillRect(0,0,W,H+OY*2)}
  if(flash>0){ctx.fillStyle=`rgba(235,215,255,${flash})`;ctx.fillRect(0,0,W,H+OY*2);flash-=dt*1.6}
@@ -5776,7 +5890,7 @@ function stepCoach(dt){
   const gold=id==='perfect';
   if(c.stop){c.say=held?['Now let go!',gold?'Right here is a Perfect: it makes you faster':'Let go on the way up to fly']:['Press, then let go!',gold?'Right here is a Perfect: it makes you faster':'Let go on the way up to fly'];
    if(!attached){c.stop='';nextLesson();if(!gold)c.n=0;return false}return true}
-  c.say=attached?[held?'Keep holding':'Press and hold',gold?'Wait for the golden moment on the way up':'Holding makes the swing bigger']:['Hold to catch the glowing vine',''];
+  c.say=attached?[held?'Keep holding':'Press and hold',gold?'Wait for the golden moment on the way up':'Holding makes the swing bigger. Later on, vines snap if you hold too long']:['Hold to catch the glowing vine',''];
   if(!attached&&!gold){nextLesson();return false}
   if(attached&&m.vx>0&&m.hang>.25&&m.blend<=0&&(gold?isPerfect(m.vx,m.vy):up>31&&up<50&&Math.hypot(m.vx,m.vy)>380))c.stop='go';
   return !!c.stop;
