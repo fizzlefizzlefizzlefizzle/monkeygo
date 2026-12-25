@@ -4,9 +4,11 @@
 
 Swing through the jungle, one vine at a time.
 
-**[Play it now](https://fizzlefizzlefizzlefizzle.github.io/monkeygo/)** in any phone browser.
+**[Play it now](https://fizzlefizzlefizzlefizzle.github.io/monkeygo/)** on iPhone or Android. To keep it on your phone like an app:
 
-- **iPhone:** open the link in Safari, tap Share, then Add to Home Screen.
-- **Android:** play in the browser, or [download the app](https://fizzlefizzlefizzlefizzle.github.io/monkeygo/MonkeyGo.apk).
+- **iPhone or iPad:** open the link in Safari, tap Share, then Add to Home Screen.
+- **Android:** open the link in Chrome, tap the ⋮ menu, then Add to Home screen or Install app.
+
+It opens from its own icon and works without internet after the first time.
 
 © 2026 Fizzle. All rights reserved. The Fredoka font is used under the SIL Open Font License.

@@ -41,6 +41,7 @@ final class Link {
     private Lan lan;
     private Near near;
     private final Wire[] wires = new Wire[MOST]; // by the number of the player at the other end
+    private final boolean[] held = new boolean[MOST]; // numbers of guests that the page reached by itself
     private boolean hosting, looking, offered;
     private String name = "";
     private int round; // goes up with every stop, so nothing late from before is taken for now
@@ -77,6 +78,21 @@ final class Link {
         main.post(() -> {
             if (hosting) pass(0, line);
             else if (wires[0] != null) wires[0].send(line);
+        });
+    }
+
+    /** What a guest said that the page reached by itself, for the guests of this phone. */
+    @JavascriptInterface
+    public void sendAs(int from, String line) {
+        main.post(() -> {
+            if (hosting && from > 0 && from < MOST) pass(from, line);
+        });
+    }
+
+    @JavascriptInterface
+    public void hold(int id, boolean on) {
+        main.post(() -> {
+            if (hosting && id > 0 && id < MOST) held[id] = on;
         });
     }
 
@@ -258,7 +274,7 @@ final class Link {
     private void take(int now, InputStream in, OutputStream out, Closeable socket) {
         main.post(() -> {
             int id = 0;
-            if (hosting) for (id = 1; id < MOST && wires[id] != null;) id++;
+            if (hosting) for (id = 1; id < MOST && (wires[id] != null || held[id]);) id++;
             if (now != round || !looking || id == MOST || wires[id] != null) { // too late, or full
                 try {
                     socket.close();
@@ -325,6 +341,7 @@ final class Link {
         for (int i = 0; i < MOST; i++) {
             if (wires[i] != null) wires[i].close();
             wires[i] = null;
+            held[i] = false;
         }
         hosting = false;
     }

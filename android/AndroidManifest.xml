@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.fizzle.monkeygo" android:versionCode="35" android:versionName="5.0" android:compileSdkVersion="35" android:compileSdkVersionCodename="15">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.fizzle.monkeygo" android:versionCode="38" android:versionName="5.3" android:compileSdkVersion="35" android:compileSdkVersionCodename="15">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35"/>
     <!-- playing with friends: same Wi-Fi, or Bluetooth. Nothing else uses a connection -->
     <uses-permission android:name="android.permission.INTERNET"/>

@@ -468,7 +468,8 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #homeMain{gap:min(calc(var(--h)*7),40px)}#playRow{position:relative;z-index:1}.mode{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;padding:6px 12px 7px;border-radius:14px;background:linear-gradient(#a0622c,#74401a);border:2.5px solid #48230b;box-shadow:0 4px 0 #2b1405;color:#fff6df}.mode .ico{width:22px;height:22px;display:block}.mode b{font-size:13px;white-space:nowrap}
 #home.leaving .mode{animation:godown .4s ease-in both}#home.opening .mode{animation:none;opacity:0}#home.opening.landed .mode{animation:fadein .4s .5s both}@keyframes fadein{from{opacity:0}to{opacity:1}}
 #modes,#friends{justify-content:flex-start}.duoPick{flex:1;display:flex;align-items:center;justify-content:center;gap:18px}.duoPick button{width:min(calc(var(--w)*34),250px);min-height:min(calc(var(--h)*44),170px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:20px;background:linear-gradient(#a0622c,#74401a);border:3px solid #48230b;box-shadow:0 5px 0 #2b1405;color:#fff6df}.duoPick .ico{width:46px;height:46px;display:block}.duoPick b{font-size:18px}.duoPick small{font-size:12.5px;line-height:1.2;color:#ffe9b8}.duoPick button:disabled{opacity:.55}
-#duoBody{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(calc(var(--h)*3),12px)}#duoSay{min-height:16px;font-size:12.5px;color:#ffe9b8}.duoWait{margin:0;font-size:20px;font-weight:700;color:#ffe066;animation:breathe 2.4s ease-in-out infinite}.duoFound{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#duoBody{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(calc(var(--h)*3),12px)}#duoSay{min-height:16px;font-size:12.5px;color:#ffe9b8}.duoWait{margin:0;font-size:20px;font-weight:700;color:#ffe066;animation:breathe 2.4s ease-in-out infinite}.duoCode{font-size:min(calc(var(--h)*17),66px);line-height:1;letter-spacing:.16em;margin-right:-.16em;color:#ffd62e;-webkit-text-stroke:.16em #4a2208;paint-order:stroke fill}#joinRow{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:min(calc(var(--h)*8),30px)}#joinRow[hidden]{display:none}#joinCode{width:130px;box-sizing:border-box;padding:8px 10px;border-radius:14px;border:2.5px solid #3a1b07;background:#fff6df;color:#4a2208;font:700 22px Fredoka,system-ui,sans-serif;letter-spacing:.14em;text-align:center;text-transform:uppercase;user-select:text;-webkit-user-select:text;outline:none}.typing #friends #duoBody{display:none}.typing #friends{justify-content:flex-start}
+.duoFound{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .duoTwo{display:flex;gap:min(calc(var(--w)*3),30px)}.duoTwo div{display:flex;flex-direction:column;align-items:center;line-height:1.15}.duoTwo canvas{width:min(calc(var(--h)*24),110px);height:min(calc(var(--h)*24),110px)}.duoTwo b{font-size:14px}.duoTwo small{font-size:11.5px;color:#ffc79a}.duoTwo small.yes{color:#a8ffcb}
 .duoModes{display:flex;gap:10px}.duoModes button{display:flex;flex-direction:column;align-items:center;padding:7px 14px 8px;border-radius:14px;background:#5a2e10;border:2.5px solid #3a1b07;color:#fff0cf}.duoModes button.on{border-color:#ffd62e;background:linear-gradient(#a0622c,#74401a)}.duoModes b{font-size:14px}.duoModes small{font-size:11px;opacity:.9}.duoModes button:disabled{opacity:1}
 .duoRow{display:flex;align-items:center;gap:12px}.duoRow b{min-width:74px;font-size:15px}.duoRow button:not(.big){width:38px;height:38px;padding:0;border-radius:12px;font-size:22px;background:#5a2e10;border:2px solid #3a1b07;color:#fff0cf}.duoRow .big{padding:8px 34px;font-size:18px}
@@ -513,8 +514,8 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div id="shelf"><div id="tabs"></div><div id="items" class="grid"></div></div></div>
 <div id="wallet" hidden></div>
 <div class="screen" id="levels" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2 id="levelsName">Levels</h2><button class="big" id="levelGo"></button><small id="levelTip"></small></div><div id="grid" class="grid"></div></div>
-<div class="screen" id="modes" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Modes</h2></div><div class="duoPick"><button id="goWild"><span data-ico="map"></span><b>Expeditions</b><small>Reach the end. Your skills count most here</small></button><button id="goDuo"><span data-ico="monkey"></span><b>With friends</b><small>Up to 4 phones, no internet needed</small></button></div></div>
-<div class="screen" id="friends" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>With friends</h2></div><div id="duoBody"></div><small id="duoSay"></small></div>
+<div class="screen" id="modes" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Modes</h2></div><div class="duoPick"><button id="goWild"><span data-ico="map"></span><b>Expeditions</b><small>Reach the end. Your skills count most here</small></button><button id="goDuo"><span data-ico="monkey"></span><b>With friends</b><small>Up to 4 phones, iPhone and Android</small></button></div></div>
+<div class="screen" id="friends" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>With friends</h2></div><div id="duoBody"></div><div id="joinRow" hidden><input id="joinCode" inputmode="none" maxlength="4" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="Code of the lobby"><button class="big" id="joinGo">Join</button></div><small id="duoSay"></small></div>
 <div class="screen" id="wild" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Expeditions</h2><button class="big" id="trialGo"></button><small id="trialTip"></small></div><div id="trials"></div></div>
 <div class="screen" id="over" hidden><div class="panel"><h2 id="overTitle"></h2><p id="overText"></p><div id="overQuests"></div><div id="unlock" hidden><span id="unlockPic"></span><b id="unlockText"></b></div><div class="row"><button class="big" id="again">GO! again</button><button class="big" id="fromHere" hidden></button><button class="back">Menu</button></div></div></div>
 <div class="screen" id="missions" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Missions</h2><small id="streak"></small><small id="bestTag"></small></div>
@@ -2312,15 +2313,23 @@ const MASCOT_HAND=.68; // the CSS vine above the canvas lines up with this
 // how it hangs there: the opening ends in exactly this pose
 function mascotPose(time){const p=clonePose('hang'),w=Math.sin(time*2.6);p.l1=[p.l1[0]+w*5,p.l1[1]];p.l2=[p.l2[0]+w*4,p.l2[1]-Math.abs(w)*2];p.a2=[p.a2[0]-w*3,p.a2[1]];p.a1=[23,-34];return p} // reach out past the face
 let poke=null,frameGap=.016; // a tap on the menu's monkey, and how long ago
-const TUMMY=[53,69],FACE=[52,41]; // where they are in his picture, out of 100
+// How ticklish he feels right now: it swells and fades instead of jumping, and the wriggling never starts over between two tickles
+const tick={e:0,want:0,hold:0,ph:0,foot:'l1'};
+function tickOn(dt){tick.hold-=dt;if(tick.hold<0)tick.want=0;tick.e+=(tick.want-tick.e)*(1-Math.exp(-dt*(tick.want>tick.e?11:4.5)));if(tick.e<.004&&!tick.want)tick.e=0;tick.ph+=dt*(12+tick.e*5)}
+// the tickled foot is snatched up and paddles, the other one kicks along, and the free hand reaches down for it
+function ticklePose(p){
+ const e=Math.min(1,tick.e),w=Math.sin(tick.ph),v=Math.sin(tick.ph*.5+1),near=tick.foot,far=near==='l1'?'l2':'l1',out=near==='l1'?1:-1;if(!e)return p;
+ p[near]=mixPt(p[near],[out*13+w*4,20+Math.cos(tick.ph)*3],e);p[far]=mixPt(p[far],[p[far][0]-w*5,p[far][1]-2+v*3],e);p.a2=mixPt(p.a2,[2+w*1.5,17+v*2],e*.9);p.lean=(p.lean||0)+w*.03*e;return p}
+const tickRock=()=>Math.sin(tick.ph*.5)*.075*tick.e,tickBreath=()=>Math.sin(tick.ph)*.016*tick.e;
+const footAt=n=>{const f=mascotPose(t)[n];return[MASCOT_HAND*100-19.5+f[0]*.9,47+f[1]*.9]}; // where a foot is in his picture, out of 100
 const mascotYaw=time=>Math.sin(time*1.15)*.34;
 function paintMascot(c,k,time,wear){
  const g=c.getContext('2d'),s=c.width,u=s/100,vine=6*s/(c.clientWidth||s);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,s,s);
- const p=mascotPose(time);
+ tickOn(frameGap);const p=ticklePose(mascotPose(time));
  const handY=s*.2;g.lineCap='butt';
  for(const [col,lw] of [['#1f4a14',vine],['#6fae38',vine*.55]]){g.strokeStyle=col;g.lineWidth=lw;g.beginPath();g.moveTo(s*MASCOT_HAND,0);g.lineTo(s*MASCOT_HAND,handY+4*u);g.stroke()}
- if(poke&&(poke.t+=frameGap)>.9)poke=null;const q=poke?poke.t:0,jolt=!poke?0:poke.kind==='boop'?Math.sin(q*24)*Math.exp(-q*5):Math.sin(q*34)*(.5+poke.n*.3)*Math.min(1,(.9-q)*2.5);
- g.translate(s*MASCOT_HAND,handY);g.rotate(jolt*.13);g.translate(-19.5*u,27*u);g.scale(u*.9*(1+jolt*.04),u*.9*(1-jolt*.05));drawMonkey(g,k,p,time,.1,{wear,yaw:mascotYaw(time),pin:'a1',joy:poke?1:0});
+ if(poke&&(poke.t+=frameGap)>.9)poke=null;const q=poke?poke.t:0,jolt=poke?Math.sin(q*24)*Math.exp(-q*5):0,b=tickBreath();
+ g.translate(s*MASCOT_HAND,handY);g.rotate(jolt*.13+tickRock());g.translate(-19.5*u,27*u);g.scale(u*.9*(1+jolt*.04-b),u*.9*(1-jolt*.05+b));drawMonkey(g,k,p,time,.1,{wear,yaw:mascotYaw(time),pin:'a1',joy:poke||tick.e>.12?1:0});
 }
 // All sound effects are made on the spot with Web Audio: no files to load.
 let AC=null,masterOut=null,sfxOut=null,voiceOut=null,ambOut=null,sfxBus=null,sfxNoise=null,sfxCount={};
@@ -2824,7 +2833,7 @@ function tickMusic(){
   musicAt=barStart+(i===7?BEAT*4:eighthAt(i+1));
  }
 }
-const musicLevel=()=>.78*Math.pow(save.musicVol||0,1.5)*musicDuck;
+const musicLevel=()=>1.3*Math.pow(save.musicVol||0,1.5)*musicDuck;
 function setMusicLevel(glide=.08){if(ambOut)ambOut.gain.setTargetAtTime(ambLevel(),AC.currentTime,glide);if(musicOut)musicOut.gain.setTargetAtTime(musicLevel(),AC.currentTime,glide)}
 // quieter while paused or after a splat
 function duckMusic(d){if(d===musicDuck)return;musicDuck=d;setMusicLevel(.18)}
@@ -2860,7 +2869,8 @@ function tape(name){ // the recording if it is ready, or null while it is on its
  }catch(x){noTape(name)}
  return null;
 }
-function noTape(name){if(name==='s0'&&tapes.s0&&tapes.s0.tries>2&&!deck)playLive()}
+function noTape(name){const q=tapes[name];if(q&&q.tries<3)q.asked=performance.now()-3600; // try twice more, soon
+ if(name==='s0'&&tapes.s0&&tapes.s0.tries>2&&!deck)playLive()}
 function tapeReady(){if(AC&&musicOut)tickTapes()} // called by the page as soon as the opening has loaded
 function playLive(){
  clearInterval(musicTimer);musicOut.disconnect();musicOut=AC.createGain();musicOut.gain.value=musicLevel();addDepth(musicOut,sfxBus);
@@ -4873,7 +4883,7 @@ function layout(){const a=$('app'),w=VW(),h=VH();a.style.width=w+'px';a.style.he
  a.style.transform=portrait()?`translateX(${window.innerWidth}px) rotate(90deg)`:'none';
  a.classList.toggle('turned',portrait());
  a.style.setProperty('--w',w/100+'px');a.style.setProperty('--h',h/100+'px');a.classList.toggle('short',h<=360)}
-function resize(){if(document.activeElement&&/^(myName|moveCode)$/.test(document.activeElement.id))return; /* the keyboard is only visiting */layout();DPR=Math.min(devicePixelRatio||1,IN_APP&&(navigator.hardwareConcurrency||0)>=8&&(navigator.deviceMemory||0)>=6?2.5:2);/* sharper than this costs frames */const nw=Math.round(VW()*DPR*sharp),nh=Math.round(VH()*DPR*sharp);if(cv.width!==nw)cv.width=nw;if(cv.height!==nh)cv.height=nh;
+function resize(){if(document.activeElement&&/^(myName|moveCode|joinCode)$/.test(document.activeElement.id))return; /* the keyboard is only visiting */layout();DPR=Math.min(devicePixelRatio||1,IN_APP&&(navigator.hardwareConcurrency||0)>=8&&(navigator.deviceMemory||0)>=6?2.5:2);/* sharper than this costs frames */const nw=Math.round(VW()*DPR*sharp),nh=Math.round(VH()*DPR*sharp);if(cv.width!==nw)cv.width=nw;if(cv.height!==nh)cv.height=nh;
  S=Math.min(cv.height/H,cv.width/1170);const full=S/sharp;if(Math.abs(full-S0)>.01){cache.clear();jobs.clear()}S0=full;W=cv.width/S;OY=Math.max(0,cv.height/S-H)/2}
 addEventListener('resize',resize);
 // phones settle into their new size a moment after turning or hiding their bars
@@ -6049,12 +6059,12 @@ function wildHud(){
 }
 
 // ---------- playing together: up to four phones, each with its own game ----------
-// The Android app finds the other phones and carries lines of text (window.MonkeyLink, which answers through linkEvent). Everybody is
+// The hub (below) finds the other phones and carries lines of text, and answers through linkSays. Everybody is
 // joined to the phone that hosts (number 0), and it passes on what the others (1 to 3) say. All games build the same jungle from one
 // seed, and tell each other where their monkey is. Nothing another phone says is trusted: every message is checked, and the worst it
 // can do is move a friend's monkey about
 const DUOV=2,DUOLAG=.11,RUSHLEN=110000,PALBACK=5;
-const RADIO=()=>window.MonkeyLink||null;
+const RADIO=()=>window.MonkeyLink||WEBPLAY?hub:null;
 let duo=null,duoNext=null,hosts=new Map();
 const pals=()=>[...duo.pals.values()],going=()=>pals().filter(p=>!p.away); // everybody, and those who are in this run
 const duoOn=()=>!!(duo&&duo.playing),rush=()=>duoOn()&&duo.mode==='rush';
@@ -6064,7 +6074,7 @@ const names=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length
 function duoStop(){const r=RADIO();if(duo&&duo.up)tellPal({k:'bye'});if(r)r.stop();duo=null;hosts.clear()}
 function duoStart(host){const r=RADIO();if(!r)return;duo={host,up:false,playing:false,mode:'team',level:0,say:'',pals:new Map(),ready:false};hosts.clear();if(host)r.host(save.name);else r.find();buildDuo()}
 const hello=()=>{for(const p of duo.pals.values())p.told=true;tellPal({k:'hi',v:DUOV,name:save.name,wear:save.wear,level:save.level,prestige:save.prestige,ready:duo.ready})};
-function linkEvent(what,text,more){
+function linkSays(what,text,more){
  if(!duo)return;const id=num(parseInt(more,10),0,3,0);
  if(what==='found'){const name=cleanName(more)||'Monkey';hosts.set(String(text),{name,at:performance.now()});if(!duo.up)buildDuo()}
  else if(what==='wifi'){duo.say=text==='no'?'Without the nearby devices permission, all phones need the same Wi-Fi':text==='off'?'Turn on Bluetooth, or use the same Wi-Fi':text==='old'?'This phone needs the same Wi-Fi as your friends':'';if(!duo.up)buildDuo()}
@@ -6073,7 +6083,77 @@ function linkEvent(what,text,more){
  else if(what==='closed'){if(duo.host)palGone(id);else lobbyGone()}
  else if(what==='line'&&(duo.host?id>0:true))heardPal(String(text),id);
 }
-window.linkEvent=linkEvent;
+// ---- two ways to reach each other, and one hub that joins them. The Android app finds phones nearby by itself (window.MonkeyLink).
+// Every version, on iPhone too, can also meet by a code of four letters: a small public meeting point (PeerJS) introduces the two
+// phones to each other, and from then on they talk directly (WebRTC). A lobby can hold both kinds at once: the host hands out the
+// numbers 1 to 3 and passes on what each guest says. Everything comes out as linkSays, whichever way it came in
+const MEETING='wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.4',ROOM='monkeygo-play-',CODEABC='BCDFGHJKMNPQRTVWXY';
+const NEAR=()=>window.MonkeyLink||null;
+const WEBPLAY='RTCPeerConnection' in window&&(IN_APP||/(^|\.)github\.io$|^localhost$/.test(location.hostname));
+const hub={hosting:false,open:false,near:new Set(),far:new Map(),up:'',ws:null,code:'',token:'',round:0,
+ host(name){this.stop();this.hosting=this.open=true;const n=NEAR();if(n)n.host(name);if(WEBPLAY){this.code=this.newCode();this.meet(ROOM+this.code)}},
+ find(){this.stop();const n=NEAR();if(n)n.find()},
+ join(id){if(id[0]==='c')this.call(id.slice(1));else if(NEAR())NEAR().join(id)},
+ send(line){if(this.hosting){if(NEAR())NEAR().send(line);for(const p of this.far.values())this.tell(p,'0'+line)}else if(this.up==='near')NEAR().send(line);else for(const p of this.far.values())this.tell(p,line)},
+ door(on){this.open=on;if(NEAR())NEAR().door(on);if(on&&WEBPLAY&&!this.ws)this.meet(ROOM+this.code)},
+ drop(id){if(this.near.delete(id))NEAR().drop(id);const p=this.far.get(id);if(p)this.hangUp(p)},
+ stop(){this.round++;const n=NEAR();if(n)n.stop();for(const p of [...this.far.values()])this.hangUp(p);this.far.clear();this.near.clear();this.hosting=this.open=false;this.up=this.code='';this.leaveMeeting()},
+ newCode:()=>Array.from({length:4},()=>CODEABC[Math.random()*CODEABC.length|0]).join(''),
+ // ---- what the app says
+ heardNear(what,text,more){const id=parseInt(more,10);
+  if(this.hosting){
+   if(what==='open'){if(this.far.has(id)){NEAR().drop(id);return}this.near.add(id)}
+   else if(what==='line'){if(!this.near.has(id))return;for(const p of this.far.values())this.tell(p,id+text)}
+   else if(what==='closed'&&!this.near.delete(id))return}
+  else if(what==='open')this.up='near';else if(this.up==='far')return;
+  linkSays(what,text,more)},
+ // ---- the meeting point
+ leaveMeeting(){const w=this.ws;this.ws=null;clearInterval(this.beat);if(w){w.onclose=w.onmessage=w.onerror=null;w.close()}},
+ post(type,dst,payload){if(this.ws&&this.ws.readyState===1)this.ws.send(JSON.stringify({type,dst,payload}))},
+ meet(id,then){
+  this.leaveMeeting();const now=this.round;this.token=this.token||Math.random().toString(36).slice(2);let w;try{w=this.ws=new WebSocket(`${MEETING}&id=${id}&token=${this.token}`)}catch(e){this.noMeeting();return}
+  this.beat=setInterval(()=>{if(w.readyState===1)w.send('{"type":"HEARTBEAT"}')},5000);
+  w.onmessage=e=>{if(now!==this.round)return;let q;try{q=JSON.parse(e.data)}catch(x){return}if(!q)return;
+   if(q.type==='OPEN'){if(this.hosting){if(duo){duo.code=this.code;duo.offline=false;buildDuo()}}else if(then)then()}
+   else if(q.type==='ID-TAKEN'){if(this.hosting){this.code=this.newCode();this.meet(ROOM+this.code)}}
+   else if(q.type==='EXPIRE'||q.type==='LEAVE'){if(!this.hosting&&!this.up)this.failed('No lobby has that code')}
+   else if(q.type==='ERROR')this.noMeeting();
+   else if(typeof q.src==='string'&&q.payload&&typeof q.payload==='object')this.deal(q).catch(()=>{if(!this.hosting)this.failed('That did not work. Try again')})};
+  w.onclose=()=>{if(this.ws!==w)return;clearInterval(this.beat);this.ws=null;if(this.hosting){if(duo&&!duo.playing){duo.code='';duo.offline=true;buildDuo()}if(this.open)setTimeout(()=>{if(now===this.round&&this.open&&!this.ws)this.meet(ROOM+this.code)},3000)}else if(!this.up)this.failed('The internet is needed to find a code')};
+ },
+ noMeeting(){if(this.hosting){if(duo){duo.offline=true;buildDuo()}}else if(!this.up)this.failed('The internet is needed to find a code')},
+ failed(say){for(const p of [...this.far.values()])this.hangUp(p);this.leaveMeeting();linkSays('failed','','');if(duo){duo.say=say;buildDuo()}},
+ calls:new Map(), // by the name at the meeting point, while two phones are still finding each other
+ line(who){
+  const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]}),p={who,pc,m:null,p:null,id:-1,wait:[],now:this.round};this.calls.set(who,p);
+  pc.onicecandidate=e=>{if(e.candidate)this.post('CANDIDATE',who,{ice:e.candidate.toJSON()})};
+  pc.onconnectionstatechange=()=>{if(/failed|closed/.test(pc.connectionState))this.lost(p)};setTimeout(()=>{if(p.id<0)this.lost(p)},20000);return p},
+ wire(p,c){c.onmessage=e=>{if(p.now===this.round&&typeof e.data==='string'&&e.data.length<16384)this.heardFar(p,e.data)};c.onclose=()=>this.lost(p);if(c.label==='p')p.p=c;else p.m=c;const go=()=>{if(p.m&&p.p&&p.m.readyState==='open'&&p.p.readyState==='open')this.linked(p)};c.onopen=go;go()},
+ async call(code){
+  for(const p of [...this.far.values(),...this.calls.values()])this.hangUp(p);const now=this.round;
+  this.meet(ROOM+'g'+Math.random().toString(36).slice(2,12),async()=>{const p=this.line(ROOM+code);this.wire(p,p.pc.createDataChannel('m'));this.wire(p,p.pc.createDataChannel('p',{maxRetransmits:0}));await p.pc.setLocalDescription(await p.pc.createOffer());if(now===this.round)this.post('OFFER',p.who,{sdp:p.pc.localDescription.sdp})})},
+ async deal(q){
+  let p=this.calls.get(q.src);
+  if(q.type==='OFFER'&&this.hosting&&typeof q.payload.sdp==='string'){
+   if(!this.open||this.slot()<0||this.calls.size>8){this.post('ANSWER',q.src,{full:true});return}
+   if(p)this.lost(p);p=this.line(q.src);p.pc.ondatachannel=e=>this.wire(p,e.channel);await p.pc.setRemoteDescription({type:'offer',sdp:q.payload.sdp});p.ready=true;await p.pc.setLocalDescription(await p.pc.createAnswer());this.post('ANSWER',q.src,{sdp:p.pc.localDescription.sdp})}
+  else if(q.type==='ANSWER'&&!this.hosting&&p){if(q.payload.full){this.failed('That lobby is full, or already going');return}await p.pc.setRemoteDescription({type:'answer',sdp:String(q.payload.sdp)});p.ready=true}
+  else if(q.type==='CANDIDATE'&&p&&q.payload.ice&&p.wait.length<60)p.wait.push(q.payload.ice);
+  if(p&&p.ready)for(const c of p.wait.splice(0))await p.pc.addIceCandidate(c).catch(()=>{})},
+ slot(){for(let i=3;i>0;i--)if(!this.near.has(i)&&!this.far.has(i))return i;return -1},
+ linked(p){
+  if(p.id>=0)return;if(!this.hosting){p.id=0;this.far.set(0,p);return}
+  const id=this.slot();if(id<0||!this.open){this.hangUp(p);return}p.id=id;this.far.set(id,p);const n=NEAR();if(n&&n.hold)n.hold(id,true);p.m.send('#'+id);linkSays('open','host',''+id)},
+ tell(p,text){const place=text[0]==='p'||text[1]==='p',c=place?p.p:p.m;if(c&&c.readyState==='open'&&!(place&&c.bufferedAmount>4000))try{c.send(text)}catch(e){}},
+ heardFar(p,text){
+  if(p.id<0)return;
+  if(this.hosting){if(text[0]==='#')return;for(const o of this.far.values())if(o!==p)this.tell(o,p.id+text);const n=NEAR();if(n&&n.sendAs)n.sendAs(p.id,text);linkSays('line',text,''+p.id)}
+  else if(/^#[1-3]$/.test(text)){this.up='far';this.leaveMeeting();const n=NEAR();if(n)n.stop();linkSays('open','guest',text[1])}
+  else if(/^[0-3]./.test(text))linkSays('line',text.slice(1),text[0])},
+ hangUp(p){const id=p.id;p.id=-2;this.calls.delete(p.who);if(id>=0&&this.far.get(id)===p){this.far.delete(id);const n=NEAR();if(this.hosting&&n&&n.hold)n.hold(id,false)}setTimeout(()=>p.pc.close(),400)}, // time for the last words
+ lost(p){if(p.id===-2||p.now!==this.round)return;const id=p.id;this.hangUp(p);if(id>=0)linkSays('closed','',''+id);else if(!this.hosting&&!this.up)this.failed('That did not work. Use the same Wi-Fi and try again')}
+};
+window.linkEvent=(what,text,more)=>hub.heardNear(what,text,more);
 // one friend is gone. The host tells the others; without the host there is no lobby
 function palGone(id){
  if(!duo)return;const p=duo.pals.get(id);if(!p)return;duo.pals.delete(id);if(duo.host){tellPal({k:'gone',id});const r=RADIO();if(r)r.drop(id);if(!duo.pals.size)duo.ready=false}
@@ -6205,16 +6285,21 @@ function duoHud(){
   const x=Math.max(40,Math.min(w-40,X)),y=Math.max(70,Math.min(h-60,Y)),d=P.name+' '+Math.round(Math.hypot(p.x-m.x,p.y-m.y)/PX)+' m';a.style.transform=`translate(${x}px,${y+(Math.abs(x-X)>1?(i-1)*34*(all.length>1):0)}px)`;a.firstChild.style.transform=`rotate(${Math.atan2(Y-y,X-x)}rad)`;if(a.lastChild.textContent!==d)a.lastChild.textContent=d}
 }
 // ---- the page: host or join, then the lobby
+function joinByCode(){
+ const e=$('joinCode'),code=e.value.toUpperCase().replace(/[^A-Z]/g,'');e.blur();if(!duo||duo.joining)return;if(code.length!==4){duo.say='A code has four letters';buildDuo();return}
+ duo.joining='c'+code;duo.say='';RADIO().join('c'+code);buildDuo();
+}
+$('joinGo').onclick=joinByCode;$('joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinByCode()});$('joinCode').addEventListener('blur',()=>refit());
 function buildDuo(){
- const box=$('duoBody'),radio=RADIO();if(current!=='friends'&&current!==null)return;box.innerHTML='';const sayIt=$('duoSay');sayIt.textContent=duo?duo.say:'';
+ const box=$('duoBody'),radio=RADIO();if(current!=='friends'&&current!==null)return;$('joinRow').hidden=!(duo&&!duo.host&&!duo.up&&WEBPLAY);$('joinGo').disabled=!!(duo&&duo.joining);$('joinGo').textContent=duo&&(duo.joining||'')[0]==='c'?'Joining…':'Join';box.innerHTML='';const sayIt=$('duoSay');sayIt.textContent=duo?duo.say:'';
  const add=(tag,cls,text,to=box)=>{const e=document.createElement(tag);e.className=cls;if(text!==undefined)e.textContent=text;to.append(e);return e};
  if(!duo){
   const row=add('div','duoPick');for(const [host,icon,name,text] of [[true,'gift','Host','Start a lobby for up to 4 players'],[false,'radar','Join','Find a friend who is hosting']]){const b=add('button','',undefined,row);b.innerHTML=ico(icon)+'<b></b><small></small>';b.children[1].textContent=name;b.lastChild.textContent=text;b.disabled=!radio;b.onclick=()=>{goFull();duoStart(host)}}
-  sayIt.textContent=radio?'Keep the phones close together. No internet needed':'Playing with friends works in the Android app, not here in the browser';return}
+  sayIt.textContent=!radio?'Playing with friends works on the MonkeyGo! website and in the Android app, not here':NEAR()?'Keep the phones close together':'Use the same Wi-Fi if you can';return}
  if(duo.host?!duo.pals.size:!duo.up||!duo.pals.has(0)){
-  if(duo.host||duo.up){add('p','duoWait',duo.host?'Waiting for your friends…':'Connecting…');add('small','',duo.host?'On the other phones: Modes, With friends, Join':'');return}
+  if(duo.host||duo.up){add('p','duoWait',duo.host?'Waiting for your friends…':'Connecting…');if(duo.host){if(duo.code)add('b','duoCode',duo.code);add('small','',duo.code?'On the other phones: Modes, With friends, Join, then this code':duo.offline?(NEAR()?'No internet, so only Android phones nearby can join':'No internet: a lobby needs it to begin'):'On the other phones: Modes, With friends, Join')}return}
   const now=performance.now(),list=[...hosts].filter(([,q])=>now-q.at<6000),seen=list.filter(([id,q])=>id[0]==='w'||!list.some(([o,p])=>o[0]==='w'&&p.name.startsWith(q.name)));
-  if(!seen.length){add('p','duoWait','Looking for a lobby…');add('small','','On the other phone: Modes, With friends, Host');return}
+  if(!seen.length){add('p','duoWait',NEAR()?'Looking for a lobby…':'Type the code from the other phone');if(NEAR())add('small','',WEBPLAY?'Or type the code from the other phone':'On the other phone: Modes, With friends, Host');return}
   const row=add('div','duoFound');for(const [id,q] of seen){const b=add('button','big',duo.joining===id?'Joining…':'Join '+q.name,row);b.disabled=!!duo.joining;b.onclick=()=>{duo.joining=id;duo.say='';RADIO().join(id);buildDuo()}}return}
  const all=pals().sort((a,b)=>a.id-b.id),top=add('div','duoTwo');for(const [name,ready,host] of [[save.name,duo.ready,duo.host],...all.map(p=>[p.name,p.ready,p.id===0])]){const d=add('div','',undefined,top),c=add('canvas','',undefined,d);c.width=c.height=200;add('b','',name,d);add('small',ready||host?'yes':'',host?'Host':ready?'Ready':'Not ready',d)}
  paintDuo();
@@ -6224,7 +6309,7 @@ function buildDuo(){
  const b=add('button','big',duo.host?'GO!':duo.busy?'They are still going':duo.ready?'Waiting for GO!':'Ready',row);
  if(duo.host){b.disabled=!all.every(p=>p.ready);b.onclick=()=>{const o={mode:duo.mode,seed:1+Math.floor(Math.random()*1e8),level:duo.level,prestige:save.prestige};tellPal({k:'go',...o});duoGo(o)}}
  else{b.disabled=!!duo.busy;b.onclick=()=>{duo.ready=!duo.ready;tellPal({k:'ready',on:duo.ready});buildDuo()}}
- if(duo.host&&all.length<3&&!duo.say)sayIt.textContent='Room for '+(3-all.length)+' more';
+ if(duo.host&&all.length<3&&!duo.say)sayIt.textContent='Room for '+(3-all.length)+' more'+(duo.code?'  ·  Code '+duo.code:'');
 }
 function paintDuo(){const c=document.querySelectorAll('#duoBody canvas');if(!c.length||!duo)return;paint(c[0],kit(),t,null,save.wear,.3);pals().sort((a,b)=>a.id-b.id).forEach((p,i)=>c[i+1]&&paint(c[i+1],kit(),t+1.3*(i+1),null,p.wear,-.3))}
 
@@ -6381,7 +6466,7 @@ function paintKeys(){
  const p=$('keyPad'),code=typeInto===$('moveCode');p.textContent='';
  const key=(row,label,act,cls='')=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.textContent=label;b.className=cls;b.dataset.act=act;row.append(b)};
  TYPEROWS.forEach((r,i)=>{const row=document.createElement('div');if(i===3)key(row,'⇧','caps','wide'+(typeCaps?' lit':''));for(const c of r)key(row,typeCaps?c.toUpperCase():c,'='+(typeCaps?c.toUpperCase():c));if(i===3)key(row,'⌫','back','wide');p.append(row)});
- const row=document.createElement('div');if(code)key(row,'Paste','paste','wide');key(row,'space','= ','space');key(row,code?'Load code':'Done','done','wide go');p.append(row);
+ const row=document.createElement('div');if(code)key(row,'Paste','paste','wide');key(row,'space','= ','space');key(row,code?'Load code':typeInto===$('joinCode')?'Join':'Done','done','wide go');p.append(row);
 }
 function typeText(c){
  const e=typeInto;if(!e)return;const a=e.selectionStart??e.value.length,b=e.selectionEnd??a,room=e.maxLength>0?e.maxLength-(e.value.length-(b-a)):1e6;
@@ -6393,15 +6478,15 @@ function setCaps(on){ // only the lettering changes: the keys stay, so a finger 
 }
 // what was copied last. The app hands it over itself, because the page inside it may not look; a browser may ask first, or say no
 async function pasteCode(){
- const box=$('moveCode'),r=RADIO();let v='';try{v=r&&r.paste?String(r.paste()||''):await navigator.clipboard.readText()}catch(x){moveSay('Press and hold the box, then tap Paste.');return false}
+ const box=$('moveCode'),r=NEAR();let v='';try{v=r&&r.paste?String(r.paste()||''):await navigator.clipboard.readText()}catch(x){moveSay('Press and hold the box, then tap Paste.');return false}
  if(!v.trim()){moveSay('Nothing is copied yet.');return false}box.value=v.trim();box.dispatchEvent(new Event('input',{bubbles:true}));moveSay('Pasted! Now tap Load code.');return true;
 }
 async function typeAct(act){
- if(act[0]==='='){typeText(act.slice(1));if(typeCaps&&typeInto!==$('moveCode'))setCaps(false)}
+ if(act[0]==='='){typeText(act.slice(1));if(typeCaps&&typeInto===$('myName'))setCaps(false)}
  else if(act==='back'){typeText(null);if(typeInto===$('myName')&&!typeInto.value&&!typeCaps)setCaps(true)}
  else if(act==='caps')setCaps(!typeCaps)
  else if(act==='paste')await pasteCode()
- else if(act==='done'){const e=typeInto;e.blur();if(e===$('moveCode'))$('moveLoad').click()}
+ else if(act==='done'){const e=typeInto;e.blur();if(e===$('moveCode'))$('moveLoad').click();else if(e===$('joinCode'))joinByCode()}
 }
 {const p=$('keyPad'),stop=()=>{clearTimeout(typeHold);for(const b of p.querySelectorAll('.down'))b.classList.remove('down')};
  p.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();audioStart();stop();const b=ev.target.closest('button');if(!b)return;const act=b.dataset.act;b.classList.add('down');if(act!=='done'&&act!=='paste'){sfx('tap');typeAct(act)}
@@ -6409,8 +6494,8 @@ async function typeAct(act){
  p.addEventListener('mousedown',ev=>ev.preventDefault());p.addEventListener('pointerup',ev=>{ev.stopPropagation();const b=ev.target.closest('button'),go=b&&/^(done|paste)$/.test(b.dataset.act)&&b.classList.contains('down');stop();if(go)typeAct(b.dataset.act)}); // these two wait for the finger to lift: only then may a page read what was copied
  p.addEventListener('pointercancel',stop);p.addEventListener('pointerleave',stop);
  p.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault()},true);
- for(const id of ['myName','moveCode']){const e=$(id);
-  e.addEventListener('focus',()=>{typeInto=e;typeCaps=id==='myName'&&!e.value;$('app').classList.add('typing');paintKeys();p.hidden=false});
+ for(const id of ['myName','moveCode','joinCode']){const e=$(id);
+  e.addEventListener('focus',()=>{typeInto=e;typeCaps=id==='joinCode'||id==='myName'&&!e.value;$('app').classList.add('typing');paintKeys();p.hidden=false});
   e.addEventListener('blur',()=>{if(typeInto===e){typeInto=null;stop();p.hidden=true;$('app').classList.remove('typing')}})}
  addEventListener('orientationchange',()=>{if(typeInto)typeInto.blur()})}
 function setName(n){n=cleanName(n);if(n){save.name=n;refreshKit();store()}$('myName').value=save.name}
@@ -6447,7 +6532,7 @@ $('wipeAll').onclick=()=>{const now=performance.now();if(!wipeAt){wipeAt=now;$('
  try{localStorage.removeItem('vinerush');moved=true;location.reload()}catch(e){calmWipe()}};$('moveBack').onclick=()=>show('settings');
 $('moveCopy').onclick=async()=>{
  moveReady=null;$('moveLoad').textContent='Load code';const box=$('moveCode'),code=packSave();box.value=code;let ok=false;
- try{const r=RADIO();if(r&&r.copy)r.copy(code);else await navigator.clipboard.writeText(code);ok=true}catch(e){try{box.focus();box.setSelectionRange(0,code.length);ok=document.execCommand('copy')}catch(e){}box.blur()}
+ try{const r=NEAR();if(r&&r.copy)r.copy(code);else await navigator.clipboard.writeText(code);ok=true}catch(e){try{box.focus();box.setSelectionRange(0,code.length);ok=document.execCommand('copy')}catch(e){}box.blur()}
  moveSay(ok?'Copied! Now paste it in the other version.':'Press and hold the code to copy it.');
 };
 $('moveCode').addEventListener('input',()=>{moveReady=null;$('moveLoad').textContent='Load code'});$('moveCode').addEventListener('blur',()=>refit());
@@ -6458,6 +6543,8 @@ $('moveLoad').onclick=async()=>{
  if(!moveReady){moveReady=v;$('moveLoad').textContent='Yes, replace';moveSay(`Best ${Math.round(v.best)} m and ${Math.round(v.bananas)} bananas. This replaces the progress here.`);return}
  try{localStorage.setItem('vinerush',JSON.stringify(moveReady));moved=true;location.reload()}catch(e){moveSay("This phone wouldn't save it.")}
 };
+// on its own website the game keeps a copy on the phone, for playing without internet (sw.js)
+if('serviceWorker' in navigator&&location.hostname.endsWith('.github.io')||window.TESTSW)navigator.serviceWorker.register('sw.js').catch(()=>{});
 // ---- what the Android app calls ----
 function appInsets(l,t0,r,b){const a=$('app').style;a.setProperty('--sl',l+'px');a.setProperty('--st',t0+'px');a.setProperty('--sr',r+'px');a.setProperty('--sb',b+'px');refit()}
 // the phone's back button. Says whether the game dealt with it; from the main menu it leaves the app
@@ -6491,7 +6578,7 @@ $('try').addEventListener('pointerdown',()=>{audioStart();celebrate('try')});
 // tap the monkey on the home screen: what happens depends on where
 $('mascot').addEventListener('pointerdown',e=>{
  audioStart();if(intro||tickled||launch)return;const k=100/$('mascot').clientWidth,x=e.offsetX*k,y=e.offsetY*k,at=(a,b)=>Math.hypot(x-a,y-b);
- if(at(...TUMMY)<13){const now=performance.now();giggles=now-giggleAt<2600?giggles+1:1;giggleAt=now;if(giggles>=TICKLES){giggles=0;tickle()}else{poke={t:0,kind:'tickle',n:giggles};monkeyCall('tickled',{force:true})}}else{poke={t:0,kind:'boop'};monkeyCall('tap',{force:true})}
+ const feet=['l1','l2'].map(n=>[n,at(...footAt(n))]).sort((a,b)=>a[1]-b[1])[0];if(feet[1]<13){const now=performance.now();giggles=now-giggleAt<2600?giggles+1:1;giggleAt=now;if(giggles>=TICKLES){giggles=0;tickle()}else{tick.foot=feet[0];tick.want=.5+giggles*.16;tick.hold=.55;monkeyCall('tickled',{force:true})}}else{poke={t:0};monkeyCall('tap',{force:true})}
 });
 // the letters of the title are a little xylophone
 $('title').addEventListener('pointerdown',e=>{const o=e.target.closest('.drop');if(!o||!$('title').classList.contains('still'))return;audioStart();sfx('banana',[...$('title').querySelectorAll('.drop')].indexOf(o));o.classList.remove('poke');void o.offsetWidth;o.classList.add('poke')});
@@ -6669,10 +6756,10 @@ function drawLaunch(dt){
  const p=clonePose('hang');for(const n of ['a1','a2','l1','l2'])p[n]=mixPt(L.rest[n],pose[n],e);p.a1=mixPt(p.a1,[24,-14],air);p.a2=mixPt(p.a2,[-20,-16],air*.8);p.l1=mixPt(p.l1,[13,24],air);p.l2=mixPt(p.l2,[-3,26],air);
  g.save();g.translate(x,y);g.rotate(r);g.scale(kk,kk);drawMonkey(g,kit(),p,t,.1+air*.5,{wear:save.wear,joy:1});g.restore();
 }
-// ---- tickle his tummy on the menu: he laughs so hard that he lets go, drops off the screen, and swings back in ----
+// ---- tickle his feet on the menu: he laughs so hard that he lets go, drops off the screen, and swings back in ----
 let tickled=null;
 let giggles=0,giggleAt=-1e9;const TICKLES=4; // it takes this many quick tickles to make him let go
-const LAUGH=1.05,GONE=4.9,BACKAT=1.42; // laughing, out of sight, and where on the opening's path he comes back in
+const LAUGH=1.35,GONE=4.9,BACKAT=1.42; // laughing, out of sight, and where on the opening's path he comes back in
 function tickle(){
  poke=null;tickled={t:0,part:0};tickled.seat=introSeat(VW(),VH());tickled.a=-tickled.seat.a;tickled.rest=mascotPose(t);$('swinger').style.visibility='hidden';$('intro').hidden=false;$('intro').style.pointerEvents='none';monkeyCall('tickled',{force:true});drawTickle(0);
 }
@@ -6685,13 +6772,12 @@ function drawTickle(dt){
  if(E.part===0&&E.t>=LAUGH){E.part=1;E.t-=LAUGH;const b=hungAt(seat.x,seat.y,seat.L,E.a,k,-E.a);E.x=b.x;E.y=b.y;E.r=b.r;sfx('release',900);monkeyCall('dropped',{force:true});bandStop()}
  if(E.part===1&&E.t>=GONE){E.part=2;E.t-=GONE;E.path=introPath(w,h,{...seat,a:0},k)}
  if(E.part===0){ // holding his sides and shaking all over
-  const u=E.t/LAUGH,s=Math.sin(E.t*34)*Math.min(1,u*5),A=E.a+Math.sin(E.t*5)*.1*u,p=clonePose('hang');for(const n of ['a1','a2','l1','l2'])p[n]=E.rest[n];
-  p.a2=mixPt(p.a2,[4,16],Math.min(1,u*5));p.l1=mixPt(p.l1,[13+s*3,20],Math.min(1,u*4)*(.6+.4*Math.sin(E.t*13)));p.l2=mixPt(p.l2,[-3-s*3,22],Math.min(1,u*4)*(.6-.4*Math.sin(E.t*13)));E.pose=p;
-  E.a+=0;const b=hungAt(seat.x,seat.y,seat.L,A,k,-A+s*.035);vine(A);him(b.x,b.y+Math.abs(s)*1.5,b.r,p,{joy:1});if(E.t+dt>=LAUGH)E.a=A;return}
+  tick.want=1;tick.hold=1;tickOn(dt);const u=E.t/LAUGH,A=E.a+Math.sin(E.t*4.6)*.1*u,slip=ease(Math.max(0,(u-.72)/.28)),p=clonePose('hang');for(const n of ['a1','a2','l1','l2'])p[n]=E.rest[n];
+  ticklePose(p);E.pose=p;const b=hungAt(seat.x,seat.y,seat.L,A,k,-A+tickRock());vine(A);him(b.x,b.y+slip*5*k,b.r,p,{joy:1,yaw:mascotYaw(t),pin:'a1'});if(E.t+dt>=LAUGH)E.a=A;return} // laughing until his hand slips
  if(E.part===1){ // the vine springs back while he drops
-  const u=E.t,p=clonePose('hang'),f=Math.min(1,u*6),wave=Math.sin(u*30);vine(E.a+.16*Math.sin(u*9)*Math.exp(-u*2));
+  const u=E.t,p=clonePose('hang'),f=ease(Math.min(1,u*3.2)),wave=Math.sin(u*15);vine(E.a+.16*Math.sin(u*9)*Math.exp(-u*2));
   p.a1=mixPt(E.pose.a1,[24,-20+wave*8],f);p.a2=mixPt(E.pose.a2,[-24,-20-wave*8],f);p.l1=mixPt(E.pose.l1,[14,24+wave*5],f);p.l2=mixPt(E.pose.l2,[-8,24-wave*5],f);
-  him(E.x-u*26,E.y+(-60*u+h*3.1*u*u/1.6),E.r-u*u*3.2,p,{joy:0});return}
+  him(E.x-u*26,E.y+(5*k-46*u+h*3.1*u*u/1.6),E.r-u*u*2.6,p,{joy:0,yaw:mascotYaw(t)*Math.max(0,1-u*3)});tick.e=tick.want=0;return}
  const q=BACKAT+E.t;if(!E.landed&&q>=LAND){E.landed=1;sfx('grab');sfx('clean',3);monkeyCall('happy',{force:true,at:.1})}
  if(!E.glad&&q>=LAND+.85){E.glad=1;monkeyCall('happy',{force:true})}
  E.path=introPath(w,h,introSeat(w,h),k);drawSwinger(g,E.path,q,seat,h,k);if(q>=LAND+1.15)endTickle(true);
