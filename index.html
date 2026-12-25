@@ -5127,8 +5127,9 @@ function softCut(){
  c.width=Math.max(1,src.width>>5);c.height=Math.max(1,src.height>>5);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
  w.classList.remove('go');void w.offsetWidth;w.classList.add('go');
 }
-// skipping ahead gets dearer by 30% with every level
-const headCost=i=>i?Math.round(50*1.3**i/5)*5:0;
+// skipping ahead gets dearer with every level: by 30% up to level 10, 20% up to level 20, then 10%
+const HEADRISE=[1.3,1.2,1.1,1.1,1.1];
+const headCost=i=>{if(!i)return 0;let c=50;for(let n=1;n<=i;n++)c*=HEADRISE[Math.min(4,n/10|0)];return Math.round(c/5)*5};
 function start(from=0){startZone=from;softCut();setPace();reset();freshRunMissions();if(save.ride){m.pendingRide=save.ride;save.ride=''}
  m.shield=!!save.boost.shield;m.feast=!!save.boost.feast;save.boost={};if(from)m.twistT=2.4;state='play';show(null);save.runs++;store();
  try{const p=document.documentElement.requestFullscreen?.();p?.then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}
