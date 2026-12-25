@@ -6497,18 +6497,21 @@ function tellPlace(dt){
 function hearPlace(P,line,from){
  if(!P)return;let a;try{a=JSON.parse(line.slice(line.indexOf('[')))}catch(e){return}if(!Array.isArray(a)||!a.every(Number.isFinite))return;const now=performance.now();
  if(line[1]==='q'){if(a[0]===duo.me)RADIO().send('pr['+from+','+num(a[1],0,1e10)+']');return} // how long is the way there and back?
- if(line[1]==='r'){if(a[0]===duo.me){const way=now-a[1];if(way>=0&&way<5000)P.way=P.way===undefined?way:Math.min(way,P.way*1.1+3)}return}
+ if(line[1]==='r'){if(a[0]===duo.me){const way=now-a[1];if(way>=0&&way<5000)P.way=P.way===undefined?way:Math.min(way,P.way*1.02+1)}return}
  if(!duo.playing||a.length<14||P.sent!==undefined&&a[0]<=P.sent)return;P.sent=a[0]; // overtaken by a newer one
  // both clocks run alike, so the quickest message so far tells how they differ
  const lag=now-a[0];P.clock=P.clock===undefined||lag<P.clock?lag:Math.min(lag,P.clock+1.5);
  const old=P.buf.length&&P.shown?palGuess(P,now):null;
- P.buf.push({t:a[0],x:num(a[1],-1e7,1e9),y:num(a[2],-1e5,1e5),r:num(a[3],-1e4,1e4),arm:a[4]?1:0,kind:a[5]|0,on:a[5]===1,ax:num(a[6],-1e7,1e9),ay:num(a[7],-1e5,1e5),vx:num(a[8],-3000,3000),vy:num(a[9],-3000,3000),down:!!a[11],pull:num(a[12],-3000,3000),spin:num(a[13],-30,30)});if(P.buf.length>3)P.buf.shift();P.got=num(a[10],0,1e6)|0;
+ P.buf.push({t:a[0],x:num(a[1],-1e7,1e9),y:num(a[2],-1e5,1e5),r:num(a[3],-1e4,1e4),arm:a[4]?1:0,kind:a[5]|0,on:a[5]===1,ax:num(a[6],-1e7,1e9),ay:num(a[7],-1e5,1e5),vx:num(a[8],-3000,3000),vy:num(a[9],-3000,3000),since:a[5]===1&&P.buf.length&&last(P).on&&last(P).ax===a[6]?last(P).since:a[0],down:!!a[11],pull:num(a[12],-3000,3000),spin:num(a[13],-30,30)});if(P.buf.length>3)P.buf.shift();P.got=num(a[10],0,1e6)|0;
  const is=palGuess(P,now),e=P.off||(P.off={x:0,y:0,r:0});if(old&&!old.down){e.x+=old.x-is.x;e.y+=old.y-is.y;const T=Math.PI*2;e.r=((e.r+old.r-is.r+Math.PI)%T+T)%T-Math.PI}if(!old||Math.hypot(e.x,e.y)>900)e.x=e.y=e.r=0;
 }
 function palGuess(P,now){
  const s=last(P),q={...s},age=Math.max(0,Math.min(AHEAD,(now-s.t-P.clock+Math.min(400,P.way||0)/2)/1000));
- if(s.kind===1){const dx=s.x-s.ax,dy=s.y-s.ay,L=Math.max(40,Math.hypot(dx,dy));let a=Math.atan2(dx,dy),w=(s.vx*Math.cos(a)-s.vy*Math.sin(a))/L;const was=a,n=Math.ceil(age*90),h=n?age/n:0;for(let i=0;i<n;i++){w-=G/L*Math.sin(a)*h;a+=w*h}
-  q.x=s.ax+Math.sin(a)*L;q.y=s.ay+Math.cos(a)*L;q.vx=Math.cos(a)*w*L;q.vy=-Math.sin(a)*w*L;q.r=s.r-(a-was)}
+ if(s.kind===1){ // the same swing as in step: right after a catch the speed away from the vine still turns into swing
+  const dx=s.x-s.ax,dy=s.y-s.ay;let L=Math.max(40,Math.hypot(dx,dy)),a=Math.atan2(dx,dy),u=s.vx*Math.cos(a)-s.vy*Math.sin(a),r=s.vx*Math.sin(a)+s.vy*Math.cos(a);if(Math.abs(r)<12)r=0;const was=a,dir=u>=0||s.vx>0?1:-1,n=Math.ceil(age*90),h=n?age/n:0;
+  let left=s.since===undefined?.3:.3-(s.t-s.since)/1000; // so long the vine still gives way (m.blend)
+  for(let i=0;i<n;i++){if((left-=h)<0)r=0;if(r){r+=(u*u/L+G*Math.cos(a))*h;const nr=r*Math.exp(-14*h);u+=dir*Math.max(0,Math.hypot(r,u)-Math.hypot(nr,u));L+=(r+nr)/2*h;r=nr}u-=G*Math.sin(a)*h;a+=u/L*h}
+  q.x=s.ax+Math.sin(a)*L;q.y=s.ay+Math.cos(a)*L;q.vx=Math.cos(a)*u+Math.sin(a)*r;q.vy=-Math.sin(a)*u+Math.cos(a)*r;q.r=s.r-(a-was)}
  else{const g=s.kind?0:s.pull;q.x+=s.vx*age;q.y+=s.vy*age+g*age*age/2;q.vy+=g*age;q.r+=s.kind?0:s.spin*age}
  return q;
 }
