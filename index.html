@@ -5167,7 +5167,7 @@ function worldVine(v,at,len,{tip=true}={}){
  const line=(w,col,wave)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();
   if(wave){const n=Math.min(60,Math.ceil(len/9));for(let k=0;k<=n;k++){const d=len*(1-k/n),[x,y,dx,dy]=spot(d),o=wave(d);k?ctx.lineTo(x-dy*o,y+dx*o):ctx.moveTo(x-dy*o,y+dx*o)}}
   else for(let k=0;k<=10;k++){const [x,y]=at(k/10);k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()};
- const each=(gap,fn,from=gap)=>{for(let d=from,k=0;d<len-4&&k<48;d+=gap,k++)fn(...spot(d),k)};
+ const each=(gap,fn,from=gap)=>{for(let d=from,k=0;d<len-4&&k<130;d+=gap,k++)fn(...spot(d),k)};
  const marks=(gap,w,col,lean)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();each(gap,(x,y,dx,dy)=>{ctx.moveTo(x-dy*3.2-dx*lean,y+dx*3.2-dy*lean);ctx.lineTo(x+dy*3.2+dx*lean,y-dx*3.2+dy*lean)},gap*.5);ctx.stroke()};
  if(body==='vine'||body==='root'){const w=body==='root'?d=>Math.sin(d*.045+seed)*3.2:null;line(8,dark,w);line(5,c,w);line(1.6,lite,w);if(body==='root')line(2.2,shade(c,-22),d=>Math.sin(d*.045+seed+2.4)*4)}
  else if(body==='bamboo'){line(10,dark);line(7,c);line(2,lite);marks(38,3,dark,0);marks(38,1.2,lite,1)}
@@ -5243,6 +5243,14 @@ function worldVine(v,at,len,{tip=true}={}){
  else if(end==='gear'){ctx.save();ctx.translate(x,y+5);ctx.rotate(t*.6);ctx.fillStyle=dark;for(let k=0;k<8;k++){ctx.rotate(.785);ctx.fillRect(-3,-15,6,8)}disc(ctx,0,0,11,dark);disc(ctx,0,0,8.6,c2);disc(ctx,0,0,3.6,dark);ctx.restore()}
  else if(end==='lantern'){path(ctx,'#3a2a14',2.5,()=>{ctx.moveTo(x,y-4);ctx.lineTo(x,y+3)});if(!ghost)glow(ctx,x,y+12,34,c2,.4);ctx.fillStyle='#3a2a14';ctx.fillRect(x-9,y+2,18,4);ctx.fillRect(x-9,y+20,18,4);ctx.fillStyle=ghost?c2:'#ffe08a';ctx.fillRect(x-7,y+6,14,14);ctx.fillStyle='#3a2a14';ctx.fillRect(x-1,y+6,2,14)}
 }
+// a vine nobody holds is painted once and then only leaned a little, so a screen full of them costs next to nothing
+const PICLEN=900;
+function vinePic(v,tip){
+ if(v.pic&&v.pic.tip===tip&&v.pic.s===S)return v.pic;
+ const k=Math.min(2,S),c=document.createElement('canvas'),was=ctx;c.width=Math.ceil(100*k);c.height=Math.ceil((PICLEN+44)*k);
+ ctx=c.getContext('2d');ctx.scale(k,k);ctx.translate(50,PICLEN);try{worldVine(v,p=>[0,-PICLEN*(1-p)],PICLEN,{tip})}finally{ctx=was}
+ return v.pic={c,tip,s:S};
+}
 function vine(v,z,tg){
  settle(v);
  // a tugged vine springs back and settles; its curve always eases, so nothing jumps at a catch or a release
@@ -5270,7 +5278,8 @@ function vine(v,z,tg){
  if(low>top+4){
   if(!v.decoy){ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=16;ctx.beginPath();ctx.moveTo(v.x,top);ctx.quadraticCurveTo(lx,ly,v.x,low);ctx.stroke()} // keeps it clear of what is behind it
   if(plain){for(const [w,col,o] of [[8,shade(z.vine,-45),0],[5,z.vine,0],[1.8,shade(z.vine,55),-1.2]]){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(v.x+o,top);ctx.quadraticCurveTo(lx+o,ly,v.x+o,low);ctx.stroke()}}
-  else worldVine(v,hang,low-top,{tip:v!==attached&&v.cut===undefined});
+  else if(v===attached&&state!=='menu')worldVine(v,hang,low-top,{tip:false});
+  else{ctx.save();ctx.transform(1,0,-(sway+bend)*2/Math.max(200,low-top),1,v.x,low);ctx.drawImage(vinePic(v,v.cut===undefined).c,-50,-PICLEN,100,PICLEN+44);ctx.restore()}
   if(v.cut!==undefined)fray(v.x,low,1.57,shade(z.vine,30),1.2)}
  if(v===attached&&state!=='menu'){strand(v,z);if(v.slack>12)looseEnd(v,z)}
  }
