@@ -3007,7 +3007,13 @@ const levelBonus=n=>Math.round(((n-1)%ZONES.length+1)*(1+Math.min(10,prestigeAt(
 const PRESTIGESTEP=12;
 let runPrestige=0; // the prestige this run started on. A run that goes past level 50 carries straight on into the next
 const prestigeAt=n=>runPrestige+((n/ZONES.length)|0),tough=(d=score)=>Math.min(8,prestigeAt(zoneAt(d).n));
-const topLevel=()=>save.prestige?ZONES.length-1:save.level; // what you unlocked by getting far stays unlocked
+// There are two ways through the game, and both open everything. An expedition is about as long as two levels, so each one you finish
+// counts for two, and an expedition level finished to the end counts as much as a prestige does
+const TRIALMOST=24,TIERMOST=5,trialBook=(k=trialTier)=>k?save.deep[k]||(save.deep[k]={}):save.trials; // 24 expeditions, in levels 0 to TIERMOST
+const wentFar=()=>save.prestige?ZONES.length-1:save.level,tripsDone=(k=0)=>Object.values(trialBook(k)).filter(q=>q&&q.done).length;
+const standing=()=>{let k=0;while(k<=TIERMOST&&tripsDone(k)>=TRIALMOST)k++;return Math.max(save.prestige|0,k)};
+const topLevel=()=>standing()?ZONES.length-1:Math.min(ZONES.length-1,Math.max(save.level,tripsDone()*2)); // what you unlocked by getting far stays unlocked
+const farText=lv=>'Level '+lv+' or Expedition '+Math.max(1,lv>>1);
 const prestigePay=p=>Math.min(10,p)*500;
 function markReached(){const n=zoneAt(score).n;if(prestigeAt(n)===save.prestige)reached(n%ZONES.length)}
 function prestigeUp(){
@@ -3551,15 +3557,15 @@ const goldNeed=leafCost; // what growTree counts old golden growths in
 
 // Legends: for players who have been to the far levels. The level has to be reached before the bananas count
 const LEGENDS=[
- {id:'star',lv:10,cost:6000,on:1,icon:'star',name:'Shooting Star',text:'A shooting star drops golden bananas at every new level'},
+ {id:'star',lv:10,cost:6000,on:1,icon:'star',name:'Shooting Star',text:'A shooting star drops golden bananas at every new level and camp'},
  {id:'thunder',lv:15,cost:8000,on:1,icon:'slam',name:'Thunderclap',text:'4 perfect releases in a row blast away every obstacle in sight'},
  {id:'rain',lv:20,cost:9000,on:1,icon:'banana',name:'Golden Rain',text:'Far more golden bananas along the way'},
  {id:'trail',lv:25,cost:12000,icon:'star',name:'Galaxy Trail',text:'A trail of gems and starlight. Find it under Effects'},
  {id:'hand',lv:28,cost:18000,on:1,icon:'monkey',name:'Giant Hand',text:'Once every GO!, a giant hand catches you and throws you back up'},
- {id:'heart',lv:30,cost:20000,on:1,icon:'heart',name:'Giant Heart',text:'Win back every life at every 10th level, and when you beat a giant monkey'},
+ {id:'heart',lv:30,cost:20000,on:1,icon:'heart',name:'Giant Heart',text:'Win back every life at every 10th level, halfway through an expedition, and when you beat a giant monkey'},
  {id:'ride',lv:35,cost:28000,on:1,icon:'gift',name:'Royal Rides',text:'Every ride takes 2 more hits'},
  {id:'wings',lv:40,cost:38000,icon:'moon',name:'Galaxy Wings',text:'Glowing wings full of stars. Find them under Clothes'},
- {id:'bonus',lv:45,cost:50000,on:1,icon:'map',name:'Flawless',text:'Finish a level without a hit for a triple bonus'},
+ {id:'bonus',lv:45,cost:50000,on:1,icon:'map',name:'Flawless',text:'Get through a level, or from camp to camp, without a hit for a triple bonus'},
  {id:'crown',lv:50,cost:90000,icon:'crown',name:'Jungle King',text:'A blazing crown, and another by your name on the main menu'},
 ];
 const legend=id=>!!save.legend[id]&&!save.off['L'+id]; // bought and switched on
@@ -3599,16 +3605,16 @@ const SKILLS=[
  ['seed',2,1,-1,'slow','Quick Paws','Your root skill recharges faster'],
  ['vine',2,1,1,'reel','Firm Grip','Vines hold longer before they snap'],
  ['bloom',2,2,-1,'bubble','Lucky Bloom','Sometimes a hit does not count'],
- ['leaf',2,2,1,'leafy','Healing Leaf','Sometimes a new level gives back a life'],
+ ['leaf',2,2,1,'leafy','Healing Leaf','Sometimes a new level or camp gives back a life'],
  ['second',2,3,-1,'heart','Second Wind','On your last life, a hit sometimes does not count'],
  ['lucky',2,3,1,'save','Lucky Clover','Bananas grow a clover that saves you from a fall'],
  ['shield',2,4,0,'leafshield','Leaf Armor','Blocks a hit, then grows back about a level later'],
  ['fruit',3,0,0,'tree1','Ripe Fruit','Bananas drop to you halfway through every level'],
  ['dare',3,1,-1,'dare','Show-Off','Long flips and close calls earn bananas'],
- ['sap',3,1,1,'syrup','Sweet Sap','Level bonuses pay more'],
+ ['sap',3,1,1,'syrup','Sweet Sap','Level and camp bonuses pay more'],
  ['magnet',3,2,-1,'magnet','Banana Call','Nearby bananas fly to you'],
  ['bunches',3,2,1,'bunch','Big Bunches','More bananas grow between the vines'],
- ['scout',3,3,-1,'radar','Ride Whistle','Rides show up more often, and an arrow points to them'],
+ ['scout',3,3,-1,'radar','Ride Whistle','Rides show up more often. An arrow points to them, and to idols'],
  ['golden',3,3,1,'gold','Golden Fruit','Golden bananas grow along the way, worth 10 each'],
  ['midas',3,4,0,'crown','Golden Touch','Every banana counts for a lot more'],
 ].map(([id,bough,row,side,icon,name,text])=>({id,bough,row,side,icon,name,text}));
@@ -3699,16 +3705,16 @@ function buildTree(){
   const it=GADGET(treePick.slice(2)),mine=save.gear.includes(it.id),up=rootOf(it),out=swapsOut(it),lv=mastery(it.id);
   card(it.icon,it.name,it.text,(lv?'Level '+lv+' · ':'')+gadgetNote(it));masterInfo(it,o);o.onclick=()=>masterAction(it.id);
   if(mine){b.disabled=false;rich(b,gadget(it.id)?'Take off':out?'Swap for '+GADGET(out).name:'Use this one')}
-  else if(!unlocked(it)){b.disabled=true;rich(b,'Reach Level '+it.lv)}
+  else if(!unlocked(it)){b.disabled=true;rich(b,farText(it.lv))}
   else if(!rootOpen(it)){b.disabled=true;rich(b,'Get '+up.name+' first')}
   else buyButton(b,'r:'+it.id,it.cost);return}
- const q=SKILL[treePick],n=learned(q.id),asleep=!!save.off['S'+q.id];o.disabled=false;card(q.icon,q.name,q.text,n&&asleep&&on>=room&&!(q.row===4&&awake().some(a=>a.row===4))?'Turn another skill off first':q.row===4?'Only one jewel can be on at a time':n>2&&EXTRA[q.id]&&save.prestige?EXTRA[q.id]:!n&&crowd(q)>1?'You know '+SKILLS.filter(o=>learned(o.id)).length+' skills, so new ones cost more':'');
+ const q=SKILL[treePick],n=learned(q.id),asleep=!!save.off['S'+q.id];o.disabled=false;card(q.icon,q.name,q.text,n&&asleep&&on>=room&&!(q.row===4&&awake().some(a=>a.row===4))?'Turn another skill off first':q.row===4?'Only one jewel can be on at a time':n>2&&EXTRA[q.id]&&standing()?EXTRA[q.id]:!n&&crowd(q)>1?'You know '+SKILLS.filter(o=>learned(o.id)).length+' skills, so new ones cost more':'');
  $('treeSteps').innerHTML=[0,1,2].map(i=>`<em class="${i<n?'on':''}"></em>`).join('');
  if(n){o.hidden=false;o.textContent=asleep?'Turn on':'Turn off';o.onclick=()=>{const k='S'+q.id;let no=false;if(save.off[k])no=!wake(q.id);else save.off[k]=1;sfx('tap');confirmKey='';refreshKit();store();buildTree();if(no)$('treeRoom').classList.add('no')}}
  if(n>2){b.disabled=true;rich(b,'Fully learned')}
  else if(!reachable(q)){b.disabled=true;rich(b,'Learn '+below(q)[0].name+' first')}
  else if(missingSteps(q)){const k=missingSteps(q);b.disabled=true;rich(b,k+' more '+BOUGHS[q.bough][0]+(k>1?' steps':' step'))}
- else if(!skillOpen(q)){b.disabled=true;rich(b,'Reach Level '+SKILLLV[q.row])}
+ else if(!skillOpen(q)){b.disabled=true;rich(b,farText(SKILLLV[q.row]))}
  else buyButton(b,q.id,skillCost(q));
 }
 const spentOn=()=>save.paid|0;
@@ -3859,7 +3865,7 @@ function drawHut(g,T){
 // ---------- mastery: every gadget and perk can be leveled up, one level further for each prestige ----------
 // e climbs towards 1 and never reaches it, so every level adds a little less than the one before
 const mastery=id=>save.master[id]|0,boon=(id,most,n=mastery(id))=>most*(1-Math.pow(.82,n));
-const masterMost=()=>save.prestige+1,masterCost=n=>[3000,5000,8000][n]||8000+4000*(n-2);
+const masterMost=()=>standing()+1,masterCost=n=>[3000,5000,8000][n]||8000+4000*(n-2);
 const pct=v=>Math.round(v*100)+'%',CHARGECUT=.45;
 // what a level does, in words, at level n. Gadgets with nothing else here recharge faster
 const MASTER={
@@ -3878,7 +3884,7 @@ const EXTRAAT=2,EXTRA={
  soft:'The first hit of every GO! does nothing',start:'You always start inside a bubble',grip:'Every perfect release pays a banana',scout:'Rides last 30% longer',lucky:'You always start with a clover ready',
  magnet:'Some bananas turn golden as they fly to you',feet:'Bouncing off an obstacle drops 3 bananas',blade:'Nothing can hurt you for 2s after a slice',dare:'GO! for a third flip, worth another banana',
  stretch:'Every vine you catch pulls you in faster',moon:'Float back up from one fall every GO!',pixel:'Obstacles warn you much earlier',midas:'Far more golden bananas grow',comet:'At full speed, bananas fly to you'};
-const extra=id=>SKILL[id]?rank(id)>2&&save.prestige>0:trait(id)&&mastery(id)>=EXTRAAT; // a skill learned to the end gains something new after a prestige
+const extra=id=>SKILL[id]?rank(id)>2&&standing()>0:trait(id)&&mastery(id)>=EXTRAAT; // a skill learned to the end gains something new after a prestige
 const dropBananas=(x,y,n)=>{for(let i=0;i<n;i++)bananas.push({x:x+rnd(-26,26),y:y+rnd(-26,26),pulled:true})};
 const roughly=v=>(v|0)+(Math.random()<v%1?1:0); // a part of a banana is a chance of a whole one
 // using a gadget or perk teaches you: so many metres with it before each level can be bought
@@ -3913,7 +3919,7 @@ function buildLegends(){
   if(mine&&q.on)c.append(switchOn('L'+q.id));if(save.off['L'+q.id])c.classList.add('off');c.onclick=()=>{legendPick=q.id;confirmKey='';buildStand()};r.append(c)}}
  pickCard(it.id);$('standPic').innerHTML=ico(it.icon);$('standName').textContent=it.name;$('standText').textContent=it.text;
  offButton(it.on&&!!save.legend[it.id],'L'+it.id);
- if(save.legend[it.id]){b.disabled=true;b.textContent='Yours'}else if(!open(it)){b.disabled=true;b.textContent='Reach Level '+it.lv}else buyButton(b,'g:'+it.id,it.cost);
+ if(save.legend[it.id]){b.disabled=true;b.textContent='Yours'}else if(!open(it)){b.disabled=true;b.textContent=farText(it.lv)}else buyButton(b,'g:'+it.id,it.cost);
 }
 function legendAction(){
  const q=LEGENDS.find(q=>q.id===legendPick),key='g:'+q.id;if(save.legend[q.id]||topLevel()<q.lv-1)return;
@@ -3960,19 +3966,22 @@ const MISSIONS={
  clean:{icon:'dash',goals:[6,14,24,36,45,60,80,100],text:g=>`Make ${g} perfect releases`},
  levels:{icon:'map',one:true,goals:[1,2,3,3,4,5,6,8],text:g=>`Finish ${g} level${g>1?'s':''} in one GO!`},
  close:{icon:'dare',goals:[3,6,10,15,20,30,40,55],text:g=>`Have ${g} close calls`},
+ trips:{icon:'crown',goals:[1,1,2,2,3,4,5,6],text:g=>g>1?`Finish ${g} expeditions`:'Finish an expedition'},
  guard:{icon:'target',from:24,goals:[1,1,1,1,1,1,2,3],text:g=>g>1?`Beat the giant monkey ${g} times`:'Beat the giant monkey'},
 };
 // eight steps, each asking for more and paying more. How far you have been moves you up as well as how many you have done
 const MISSIONPAY=[10,20,30,45,75,120,180,260];
+// save.habit follows what you have been playing lately, from 0 (levels) to 1 (expeditions), so that every mission can be done there
+const missionFits=id=>{const h=save.habit||0;return id==='trips'?h>.05:!(wentFar()<MISSIONS[id].from)&&(h<.7||!['levels','run','safe','guard'].includes(id))};
 const missionStep=()=>Math.min(7,Math.max((save.finished/4)|0,Math.min(5,(topLevel()/4)|0)));
 // one extra challenge a day. Doing it several days in a row makes it pay more
-const DAILY=['run','banana','clean','levels','close','safe'];
+const DAILY=['run','banana','clean','levels','close','safe','trips'];
 const dayName=(back=0)=>{const d=new Date();d.setDate(d.getDate()-back);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const streakNow=()=>save.streak&&(save.streak.day===dayName()||save.streak.day===dayName(1))?save.streak.n:0;
 const dailyPay=()=>Math.round((150+missionStep()*50)*(1+Math.min(10,streakNow())*.1)/5)*5;
 function readyDaily(){
  const day=dayName();if(save.daily&&save.daily.day===day&&MISSIONS[save.daily.id])return;
- let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))%9973;const id=DAILY[h%DAILY.length];
+ let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))%9973;const list=DAILY.filter(missionFits),id=list[h%list.length];
  save.daily={day,id,goal:MISSIONS[id].goals[Math.min(7,missionStep()+1)],have:0,done:false,paid:false};
 }
 const RANKS=['Sprout','Climber','Swinger','Daredevil','Acrobat','Vine Ace','Canopy Captain','Jungle Legend'];
@@ -3991,14 +4000,14 @@ function readySave(){
  // Extra Fuel is gone: its bananas come back
  if(save.gear.includes('fuel')){save.gear=save.gear.filter(id=>id!=='fuel');save.bananas+=70}
  if(!save.up||typeof save.up!=='object')save.up={};for(const u of STAND)if(u.costs)save.up[u.id]=Math.max(0,Math.min(u.costs.length,save.up[u.id]|0));if(!save.off||typeof save.off!=='object')save.off={};if(!save.used||typeof save.used!=='object')save.used={};if(save.house===undefined)growTree();if(!save.boost||typeof save.boost!=='object')save.boost={};save.tree=Math.max(0,save.tree|0);if(!save.been||typeof save.been!=='object')save.been={};if(!save.legend||typeof save.legend!=='object')save.legend={};if(!save.giant||typeof save.giant!=='object')save.giant={};delete save.beat;if(!save.master||typeof save.master!=='object')save.master={};save.prestige=Math.max(0,save.prestige|0);
- growSkills();moveHouse();splitSetups();fitSkills();if(!save.trials||typeof save.trials!=='object')save.trials={};if(!save.deep||typeof save.deep!=='object')save.deep={};if(!save.idol||typeof save.idol!=='object')save.idol={};for(const id in save.idol)save.idol[id]=Math.max(0,Math.min(3,save.idol[id]|0));
+ if(!save.trials||typeof save.trials!=='object')save.trials={};if(!save.deep||typeof save.deep!=='object')save.deep={};growSkills();moveHouse();splitSetups();fitSkills();if(!save.idol||typeof save.idol!=='object')save.idol={};for(const id in save.idol)save.idol[id]=Math.max(0,Math.min(3,save.idol[id]|0));
  moveIn();clearWardrobe();tidyPack();if(!cleanName(save.name))save.name=rollName();refreshKit();
  if(!Array.isArray(save.missions))save.missions=[];
- save.missions=save.missions.filter(q=>q&&MISSIONS[q.id]&&(q.pay||q.done)&&!(topLevel()<MISSIONS[q.id].from)); // older missions were made for a much smaller game
+ save.missions=save.missions.filter(q=>q&&MISSIONS[q.id]&&(q.pay||q.done)&&!(wentFar()<MISSIONS[q.id].from)); // older missions were made for a much smaller game
  while(save.missions.length<3)save.missions.push(newMission());readyDaily();
 }
 function newMission(){
- const used=save.missions.map(q=>q.id),free=Object.keys(MISSIONS).filter(id=>!(topLevel()<MISSIONS[id].from)&&!used.includes(id)&&id!==save.lastMission);
+ const used=save.missions.map(q=>q.id),free=Object.keys(MISSIONS).filter(id=>missionFits(id)&&!used.includes(id)&&id!==save.lastMission);
  // the very first three are friendly ones
  const first=['swing','banana','clean'].find(id=>free.includes(id));
  const id=save.finished<1&&first?first:free[(Math.random()*free.length)|0],level=missionStep();
@@ -4020,6 +4029,7 @@ function settleMissions(){
   lines.push(`{star} ${MISSIONS[q.id].text(q.goal)}  +${q.pay||q.stars*8} {banana}`);
   if(((save.stars/RANKSTARS)|0)>before){const gift=40+before*10;save.bananas+=gift;lines.push(`New rank: ${rankName(save.stars)}!  +${gift} {banana}`)}
   save.lastMission=q.id;save.missions.splice(i,1);save.missions.splice(i,0,newMission())}
+ for(let i=0;i<save.missions.length;i++)if(!missionFits(save.missions[i].id))save.missions[i]=newMission();
  return lines;
 }
 function missionCard(q){
@@ -5940,7 +5950,7 @@ function paintLives(){
 // lengths differ, so you can go high or low wherever you like. At the end stands a temple with a giant golden banana on top. Three golden
 // idols are hidden on the way, and here the skills from the tree work at full strength (see by). The whole place is laid out at once
 // and is the same every time
-const WBAND=430,WCEIL=-1420,GOALY=170,WLEN=90000,TRIALMOST=24;
+const WBAND=430,WCEIL=-1420,GOALY=170,WLEN=90000;
 const TRIALKINDS=[
  {icon:'zap',name:'Storm',say:'Outrun the storm!',tip:'Keep ahead of the storm behind you'},
  {icon:'cloudy',name:'Long jumps',say:'Mind the gaps!',tip:'The vines hang far apart'},
@@ -5948,13 +5958,14 @@ const TRIALKINDS=[
  {icon:'crown',name:'Harvest',say:'',tip:''}];
 // The 24 expeditions come in levels. Level 1 (tier 0) is for everybody and asks for no skills. Every prestige opens one more level:
 // new maps with new idols, and much harder, so that is where a good set of skills is needed
-const TIERMOST=5;let trialTier=0;
-const tiersOpen=()=>Math.min(TIERMOST,save.prestige|0),trialBook=(k=trialTier)=>k?save.deep[k]||(save.deep[k]={}):save.trials;
+let trialTier=0;
+const tiersOpen=()=>Math.min(TIERMOST,standing());
 const trialKind=n=>n%4,trialZone=(n,k=trialTier)=>(n*7+1+k*11)%46,trialNeed=(n,k=trialTier)=>Math.round((30+n*.7+k*6)*(1-.1*(save.idol.basket|0)));
 const trialHard=(n,k)=>k?Math.min(1.7,.32+k*.22+n/(TRIALMOST-1)*.45):n/(TRIALMOST-1)*.5;
 const trialPlan=(n,k)=>({n,tier:k,seed:1009+n*37+k*5003,kind:trialKind(n),hard:trialHard(n,k),had:idolsOf(n,k),found:0,need:trialNeed(n,k),calm:k?1:Math.max(1,1.45-n*.03)}); // calm: the first ones leave more room between obstacles
 const trialDone=(n,k)=>!!(trialBook(k)[n]||0).done,trialOpen=(n,k=trialTier)=>k<=tiersOpen()&&(!n||trialDone(n-1,k)||trialDone(n,k)),idolsOf=(n,k)=>(trialBook(k)[n]||0).idols|0,idolCount=(n,k)=>[1,2,4].filter(b=>idolsOf(n,k)&b).length;
-const trialPay=(n,k=trialTier)=>Math.round((200+75*n)*(1+.5*k)),idolPay=(n,k=trialTier)=>Math.round((100+20*n)*(1+.5*k));
+// all 24 together pay about what the 50 levels do. Idols are worth powers, not bananas
+const trialPay=(n,k=trialTier)=>Math.round((100+25*n)*(1+.25*k)/5)*5;
 // ---- idol powers: golden idols buy them, bananas never do, and they only work out here
 const IDOLCOST=[4,10,20],IDOLS=[
  {id:'sense',name:'Idol Sense',icon:'radar',text:'An arrow points to golden idols',by:n=>n>2?'However far away they are':'Up to '+[150,400][n-1]+' m away'},
@@ -6013,6 +6024,8 @@ function growWild(){
   const order=pickFrom([[-1,1,0],[1,-1,1],[-1,1,-1],[1,0,-1]]);
   order.forEach((s,i)=>{const p=paths[s],at=p.findIndex(v=>v.x>x0+WLEN*(.24+i*.27)),b=p[at],a=vines[vines.indexOf(b)-1];w.idols.push({x:(a.x+b.x)/2,y:s*WBAND+(s>0?rnd(330,430):s?rnd(-40,60):rnd(300,400)),bit:1<<i,got:!!(w.had&1<<i)})});
  });
+ // your own skills add to what grows here, for you alone. In Banana Rush everybody shares one set
+ if(kind>=0)for(const b of [...bananas]){if(Math.random()<by('bunches',.1,.2,.35))bananas.push({x:b.x+rnd(34,46),y:b.y+rnd(-14,14),gold:false});if(!b.gold&&Math.random()<by('golden',.02,.035,.06)+(legend('rain')?.05:0))b.gold=true}
  vines.sort((a,b)=>a.x-b.x);bananas.forEach((b,i)=>b.id=i);
 }
 let wildNext=null,trialPick=0;
@@ -6027,12 +6040,21 @@ function wildFall(){
 function groupX(x){const xs=going().filter(p=>p.buf.length&&!p.done).map(p=>last(p).x);return xs.length?Math.max(x,Math.min(...xs)-300):x}
 function backOnVine(){
  const was=m,from=duoOn()?groupX(was.x):was.x,near=vines.filter(v=>v.x>from-200&&v.band===0&&v.x<wild.end).sort((a,b)=>a.x-b.x)[0]||vines[vines.length-1],L=rnd(235,260),a=-1.05;
- m=freshMonkey(near.x+Math.sin(a)*L,near.y+Math.cos(a)*L);for(const k of ['counted','safeFrom','yaw','clover','paid','leafAt','armor','floated','handed','hits','leftWas','again','earned'])if(was[k]!==undefined)m[k]=was[k];m.inv=2.5;m.started=false;
+ m=freshMonkey(near.x+Math.sin(a)*L,near.y+Math.cos(a)*L);for(const k of ['counted','safeFrom','yaw','clover','paid','touched','leafAt','armor','floated','handed','hits','leftWas','again','earned'])if(was[k]!==undefined)m[k]=was[k];m.inv=2.5;m.started=false;
  attached=near;rope=L;near.spent=false;near.end=undefined;held=false;buffer=0;airPress=false;pre=null;fingers.clear();hazards=hazards.filter(h=>h.trap);hazT=3;past=[];trail=[];
  cam=m.x-W*.27/zm;focus=H/2;pose=clonePose('hang');midPose=clonePose('hang');m.rot=-Math.atan2(m.x-near.x,m.y-near.y);
  wild.fog=Math.min(wild.fog,m.x-1900);monkeyCall('yay',{at:.3});
 }
+// three camps lie along the way. To the skills and legends a camp is what a new level is in the normal game, so all of them work here
+// too, and it pays like a level that is just as hard
+const campPay=()=>Math.round(1.8*(1+wild.hard*40)*(1+by('sap',.1,.2,.35))*(legend('bonus')&&!m.touched?3:1));
+function reachCamp(half){
+ const w=wild;w.bonus=(w.bonus|0)+campPay();m.touched=false;sfx('ready');monkeyCall('cheer',{force:true,at:.3});burst(m.x,m.y,'#6ee74a',18,260);pops.push({x:m.x,y:m.y-84,life:1.5,text:half?'Halfway!':'Camp '+w.camp});
+ if(half&&legend('heart')&&m.hits>0){m.hits=0;livesKey='';sfx('saved')}else if(m.hits>0&&Math.random()<by('leaf',.24,.4,.6))heal('');
+ if(legend('star'))shootingStar();if(gadget('start')){m.flow=Math.max(m.flow,by('start',.4,.7,1));if(!attached)m.vx+=by('start',60,120,200)}
+}
 function wildStep(dt){
+ if(!rush()&&!wild.win){const c=Math.min(3,Math.floor((m.x-wild.x0)/WLEN*4));if(c>(wild.camp|0)){wild.camp=c;reachCamp(c===2)}}
  const w=wild;if(w.win){grabGoal(dt);return}
  if(!attached&&m.y<WCEIL+130&&m.vy<0)m.vy*=Math.exp(-dt*14); // the leaves at the very top
  for(const q of w.idols)if(!q.got&&Math.hypot(q.x-m.x,q.y-m.y)<78){q.got=true;w.found|=q.bit;if(duoOn())tellPal({k:'idol',bit:q.bit});if(rush())got+=15;confetti(24);sfx('level');monkeyCall('yay',{force:true});burst(q.x,q.y,'#ffe066',30,320);pops.push({x:q.x,y:q.y-40,life:1.6,text:rush()?'+15':'Golden idol!'});if(!rush())heal('')}
@@ -6052,16 +6074,16 @@ function grabGoal(dt){
  if(q.mine)for(const at of [.9,1.3,1.7,2.1])if(was<at&&q.t>=at){const a=at*9;burst(w.end+Math.cos(a)*230,GOALY-150+Math.sin(a)*90,['#ffd23f','#ff5d8f','#4cc9f0','#8ee000'][Math.round(at*10)%4],34,420);sfx('ready');if(at===1.3)monkeyCall('cheer',{force:true})}
  if(q.t>(q.mine?2.9:1.1)){if(rush())rushEnd();else if(co())tripDone();else wildEnd(true)}
 }
-// what reaching the temple is worth: bananas the first time, and for every idol nobody had to find again
+// what reaching the temple is worth: most of it the first time, and every new idol is yours to keep
 function wildPay(){
- const w=wild,n=w.n,k=w.tier,was=idolsOf(n,k),fresh=[1,2,4].filter(b=>w.found&b&&!(was&b)).length,pay=(trialDone(n,k)?0:trialPay(n,k))+fresh*idolPay(n,k);
- trialBook(k)[n]={done:1,idols:was|w.found};return pay;
+ const w=wild,n=w.n,k=w.tier,was=idolsOf(n,k),pay=trialDone(n,k)?0:trialPay(n,k);
+ const open=topLevel();trialBook(k)[n]={done:1,idols:was|w.found};w.news=topLevel()>open?topLevel()+1:0;mnote('trips',1);w.bonus=(w.bonus|0)+campPay();return pay;
 }
 function wildEnd(won){
- const w=wild,n=w.n,harvest=w.kind===3&&got<w.need,done=won&&!harvest,first=done&&!trialDone(n,w.tier),pay=done?wildPay():0;
+ const w=wild,n=w.n,harvest=w.kind===3&&got<w.need,done=won&&!harvest,first=done&&!trialDone(n,w.tier),pay=(done?wildPay():0)+(w.bonus|0);w.bonus=0;
  settleMissions();save.bananas+=got+pay;results={d:Math.max(0,Math.min(WLEN,m.x-w.x0)/PX|0),b:got+pay,t:0,party:done};w.won=done;store();
  $('overTitle').textContent=done?'Golden Banana!':won?'Not enough bananas':'Oh No!';$('unlock').hidden=true;$('overQuests').replaceChildren();rich($('overText'),'');
- const p=document.createElement('p');p.textContent=won&&harvest?'You needed '+w.need:done?'Golden idols: '+idolCount(n,w.tier)+' / 3':'';if(p.textContent)$('overQuests').append(p);if(first&&!w.tier&&templeOpen()){const g=document.createElement('p');g.textContent='All temples found: Temple Gold Fur is yours!';$('overQuests').append(g)}
+ const p=document.createElement('p');p.textContent=won&&harvest?'You needed '+w.need:done?'Golden idols: '+idolCount(n,w.tier)+' / 3':'';if(p.textContent)$('overQuests').append(p);if(first&&w.news){const g=document.createElement('p');g.textContent='Skills and items up to Level '+w.news+' are open now';$('overQuests').append(g)}if(first&&!w.tier&&templeOpen()){const g=document.createElement('p');g.textContent='All temples found: Temple Gold Fur is yours!';$('overQuests').append(g)}
  $('again').textContent=done?'GO! again':'Try again';const next=done&&n+1<TRIALMOST,b=$('fromHere');b.hidden=!next;b.textContent='GO! to the next';b.onclick=()=>startTrial(n+1);
  if(won){state='over';held=false;fingers.clear();show('over');if(done){confetti();sfx('level');monkeyCall('yay',{force:true})}}
 }
@@ -6088,7 +6110,7 @@ function standHere(){const e=$('trials').querySelector('.here'),[x,y]=trailAt(tr
 function pickTrial(){let n=0;while(n<TRIALMOST-1&&trialDone(n))n++;trialPick=n;buildTrials()}
 $('tierLess').onclick=()=>{if(trialTier>0){trialTier--;pickTrial()}};$('tierMore').onclick=()=>{if(trialTier<Math.min(TIERMOST,tiersOpen()+1)){trialTier++;pickTrial()}};$('toIdols').onclick=openIdols;
 function trialInfo(){const n=trialPick,k=trialKind(n),open=trialOpen(n);$('trialGo').textContent='GO!';$('trialGo').disabled=!open;$('tierLess').disabled=!trialTier;$('tierMore').disabled=trialTier>=Math.min(TIERMOST,tiersOpen()+1);rich($('tierName'),(open?'':'{lock} ')+'Level '+(trialTier+1));rich($('toIdols'),'{idol} '+idolBag());
- $('trialTip').textContent=!open?'Harder expeditions. Opens at Prestige '+trialTier:TRIALKINDS[k].name+' '+(n+1)+' · '+(TRIALKINDS[k].tip||'Bring '+trialNeed(n)+' bananas to the temple')}
+ $('trialTip').textContent=!open?'Opens at Prestige '+trialTier+', or once Level '+trialTier+' is finished':TRIALKINDS[k].name+' '+(n+1)+' · '+(TRIALKINDS[k].tip||'Bring '+trialNeed(n)+' bananas to the temple')}
 // ---- what the storeys look like
 function drawIdol(g){facet(g,'#b8860b',[[-13,4],[-9,-6],[9,-6],[13,4]],2.5);orb(g,0,-14,9,'#ffce2e',2.4);for(const s of [-1,1])orb(g,s*11.5,-29,4.6,'#ffce2e',2.2);orb(g,0,-29,9.5,'#ffda55',2.4);disc(g,0,-26.5,5.6,'#fff0b0');for(const s of [-1,1])disc(g,s*2.8,-29.5,1.5,'#3a1b07')}
 function drawWildBack(z){
@@ -6117,7 +6139,7 @@ function drawGoal(g){
 function drawWildFront(){
  const g=ctx,w=wild;drawGoal(g);
  // Idol Sense: a small arrow beside him, until the idol itself comes into view
- const far=[0,3000,8000,1e9][ipow('sense')],q0=far&&state==='play'&&w.idols.find(q=>!q.got&&q.x>m.x-300&&Math.hypot(q.x-m.x,q.y-m.y)<far);
+ const far=Math.max([0,3000,8000,1e9][ipow('sense')],by('scout',2000,4000,8000)),q0=far&&state==='play'&&w.idols.find(q=>!q.got&&q.x>m.x-300&&Math.hypot(q.x-m.x,q.y-m.y)<far);
  if(q0&&(q0.x>cam+viewW()-30||q0.y<camY||q0.y>camY+viewH())){const a=Math.atan2(q0.y-m.y,q0.x-m.x),k=1/zm,d=92*k+Math.sin(t*6)*5*k;g.save();g.translate(m.x+Math.cos(a)*d,m.y+Math.sin(a)*d);g.save();g.rotate(a);facet(g,'#ffd62e',[[8*k,-10*k],[26*k,0],[8*k,10*k]],3*k);g.restore();g.translate(-6*k*Math.cos(a),-6*k*Math.sin(a)+8*k);g.scale(.5*k,.5*k);drawIdol(g);g.restore()}
  for(const q of w.idols)if(!q.got&&q.x>cam-80&&q.x<cam+viewW()+80){glow(g,q.x,q.y,95,'#ffd84a',.75+.2*Math.sin(t*4));g.save();g.translate(q.x,q.y+28+Math.sin(t*2.4)*5);g.scale(1.5,1.5);drawIdol(g);g.restore()}
  if(w.kind===0&&w.fog>cam-260){const X=w.fog,top=camY-20,h=viewH()+40;const q=g.createLinearGradient(X-420,0,X+70,0);q.addColorStop(0,'rgba(24,18,48,.96)');q.addColorStop(.75,'rgba(46,36,84,.85)');q.addColorStop(1,'rgba(80,66,130,0)');g.fillStyle=q;g.fillRect(cam-40,top,X+70-cam+40,h);
@@ -6297,7 +6319,7 @@ const TRIPWAIT=45;
 function tripDone(){if(duo.done)return;duo.done=true;tellPal({k:'done',got});held=false;fingers.clear();if(!(duo.ends>0))duo.ends=TRIPWAIT;state='rest';duo.out=1e9;runCheck()}
 function tripOver(there,all=teamGot()){
  if(!co())return;const w=wild,need=teamNeed(),short=there&&w.kind===3&&all<need;if(duo.host)tellPal({k:'end',won:there,got:all});
- const pay=there&&!short?wildPay():0,had=got;got+=pay;bank();duoIdle();state='over';held=false;fingers.clear();$('ohno').hidden=true;
+ const pay=there&&!short?wildPay():0,had=got+(w.bonus|0);got+=pay;bank();duoIdle();state='over';held=false;fingers.clear();$('ohno').hidden=true;
  overDuo(short?'Not enough bananas':there?'Golden Banana!':'Oh No!',short?'You brought '+all+' of '+need+' together':(there?'Golden idols: '+idolCount(w.n,w.tier)+' / 3  ·  ':'')+'+'+(had+pay)+' bananas');if(there&&!short){confetti();sfx('level');monkeyCall('yay',{force:true})}
 }
 function overDuo(title,line){
@@ -6464,7 +6486,7 @@ function paintDuo(){
 // ---------- menus ----------
 let current=null,results=null,countdown=0,tab='look',chosen=null,confirmKey='';
 // bananas from a run you quit still count
-function bank(){if(wild){settleMissions();save.bananas+=got;got=0;store();return}logDistance();settleMissions();save.bananas+=got;got=0;save.best=Math.max(save.best,score);markReached();store()}
+function bank(){if(wild){settleMissions();save.bananas+=got+(wild.bonus|0);wild.bonus=0;got=0;store();return}logDistance();settleMissions();save.bananas+=got;got=0;save.best=Math.max(save.best,score);markReached();store()}
 function pause(){
  if(duoOn()&&!duo.pausing){duo.pausing=true;duoPause('');duo.pausing=false;return}
  if(launch){if(launch.part===0)return;launchDone()}
@@ -6549,7 +6571,7 @@ function shopInfo(){
  if(chosen.free){const on=styleOf()===STYLES[chosen.id];b.disabled=on;b.textContent=on?'In use':'Use this style'}
  else if(has(chosen)){b.disabled=false;b.textContent=save.wear[chosen.slot]===chosen.id?'Take off':'Wear'}
  else if(locked(chosen)){b.disabled=true;b.textContent=chosen.temple?'Finish every expedition':chosen.tree?'Grow the Banana Tree':chosen.legend?'Find it in Legends':'Beat the giant monkey'}
- else if(topLevel()<(chosen.lv||1)-1){b.disabled=true;b.textContent='Reach Level '+chosen.lv}
+ else if(topLevel()<(chosen.lv||1)-1){b.disabled=true;b.textContent=farText(chosen.lv)}
  else buyButton(b,'i:'+chosen.slot+':'+chosen.id,priceOf(chosen));
 }
 function shopAction(){
@@ -6600,7 +6622,7 @@ function softCut(){
  c.width=Math.max(1,src.width>>5);c.height=Math.max(1,src.height>>5);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
  w.classList.remove('go');void w.offsetWidth;w.classList.add('go');
 }
-function start(from=0,lesson=false){if(!save.tut||lesson)from=0;bare=false;wild=wildNext;wildNext=null;refreshKit();startZone=from;runPrestige=wild?0:duoNext?duoNext.prestige:save.prestige;if(rush())bare=true;refreshKit();softCut();setPace();if(duoOn())fixedLuck(duo.seed,reset);else reset();duoNext=null;freshRunMissions();if(save.ride&&!wild&&!duoOn()){m.pendingRide=save.ride;save.ride=''}
+function start(from=0,lesson=false){if(!save.tut||lesson)from=0;bare=false;wild=wildNext;wildNext=null;refreshKit();startZone=from;runPrestige=wild?0:duoNext?duoNext.prestige:save.prestige;if(rush())bare=true;refreshKit();softCut();setPace();if(duoOn())fixedLuck(duo.seed,reset);else reset();duoNext=null;if(!lesson)save.habit=(save.habit||0)+((wild?1:0)-(save.habit||0))*.25;freshRunMissions();if(save.ride&&!wild&&!duoOn()){m.pendingRide=save.ride;save.ride=''}
  m.shield=!wild&&!!save.boost.shield||extra('start');m.clover=extra('lucky');m.feast=!wild&&!!save.boost.feast;if(!wild)save.boost={};state='play';coach=null;if(!save.tut||lesson)startCoach();else if(tapPower())save.tapped=(save.tapped|0)+1;show(null);save.runs++;store();
  try{const p=document.documentElement.requestFullscreen?.();p?.then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}
 $('again').onclick=()=>{if(duo){leaveRun();return}if(wild)startTrial(wild.n);else $('play').onclick()};$('play').onclick=()=>{goFull();launchRun(0);monkeyCall('yay',{force:true})};
