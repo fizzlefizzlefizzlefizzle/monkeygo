@@ -3206,7 +3206,7 @@ function spawnHazard(){
 }
 const twist=()=>wild?'':quirkOf(zoneAt(score).n).twist;
 const steepen=()=>Math.max(0,Math.min(1,(zoneAt(score).h-5)/20)); // 0 up to level 6, 1 from level 26
-const hazGap=()=>m.ride?rnd(4,6):(wild?wild.kind===2?1.05:1.5:1)*Math.max(1.75-late()*.45-steepen()*.35,rnd(.78,1.22)*(5.8-heat()*2.4)*(.78-.24*steepen()+.3*Math.max(0,1-zoneAt(score).h/5)))*(1-Math.min(6,tough())*.05)*(1-.03*upOn('luck'))*(twist()==='calm'?1.7:twist()==='busy'?.75:1);
+const hazGap=()=>m.ride?rnd(4,6):(wild?wild.kind===2?.95:1.1:1)*Math.max(1.75-late()*.45-steepen()*.35,rnd(.78,1.22)*(5.8-heat()*2.4)*(.78-.24*steepen()+.3*Math.max(0,1-zoneAt(score).h/5)))*(1-Math.min(6,tough())*.05)*(1-.03*upOn('luck'))*(twist()==='calm'?1.7:twist()==='busy'?.75:1);
 function stepHazards(dt){
  m.inv=Math.max(0,m.inv-dt);
  if(!hazOn)return;
@@ -5953,15 +5953,15 @@ const trialPay=n=>200+75*n,idolPay=n=>100+20*n;
 const WILDFALL=1.6,WILDHIGH=-20,WILDROPE=170,WILDUP=230;
 const wildTop=v=>Math.max(WCEIL+90,base(v.x)+(v.band||0)-WILDUP); // no swing in the open jungle hangs from higher than this
 
-function wildUp(){let S=WBAND;for(const v of vines)if(v.x>m.x-250&&v.x<m.x+520&&v.band!==undefined)S=Math.min(S,v.band);return m.rise?0:WILDHIGH-(m.y-base(m.x)-S)}
+function wildUp(){let S=WBAND;for(const v of vines)if(v.x>m.x-250&&v.x<m.x+520&&v.band!==undefined)S=Math.min(S,v.band);return WILDHIGH-(m.y-base(m.x)-S)}
 const floorAt=()=>wild?Math.max(-WBAND,Math.min(WBAND,m.y-base(m.x)-250)):0;
 // while fn runs, chance itself follows a seed, so the same number always builds the same place
 function fixedLuck(seed,fn){const was=Math.random,R=seeded(1+Math.abs(seed*48271+11)%2147483000);R();R();Math.random=R;try{return fn()}finally{Math.random=was}}
 function growWild(){
  const w=wild,x0=startZone*ZLEN*PX,end=w.end=x0+(w.n<0?RUSHLEN:WLEN),hard=w.hard,kind=w.kind;
- Object.assign(w,{x0,lifts:[],idols:[],fog:x0-1900,passed:0});
+ Object.assign(w,{x0,idols:[],fog:x0-1900,passed:0});
  fixedLuck(w.seed,()=>{
-  const paths={'-1':[],0:[],1:[]},name=ZONES[startZone].name;let x=x0,trap=x0+3200,i=0,up=0,turns=0;
+  const paths={'-1':[],0:[],1:[]},name=ZONES[startZone].name,fits=rosterOf(name).filter(k=>FLYERS.includes(k)&&k!=='marlin'),fly=fits.length?fits:DARKZONES.includes(ZONES[startZone].type)?['bat']:['hawk'];let x=x0,trap=x0+2200,i=0,up=0,turns=0;
   while(x<end-260){
    const s=i?i%2?1:up=up===0?-1:Math.random()<.55?0:-1:0,S=s*WBAND,v={x,y:S+(i?rnd(60,200):rnd(80,125)),seed:1+Math.random()*50,band:S};vines.push(v);paths[s].push(v);i++;
    const x2=x+rnd(255,300)*(1+hard*.1)*(kind===1?1.14:1),mid=(x+x2)/2;
@@ -5971,13 +5971,13 @@ function growWild(){
     // Higher and lower lines take turns, so there is always one to go for, and the golden one waits at the hard end
     if(luck<.3*more){const n=3+(Math.random()*3|0),gap=rnd(88,112),lo=-WBAND*2+60,hi=WBAND+300-gap*(n-1),u=(turns++%3+Math.random())/3,y0=lo+(hi-lo)*u,lean=pickFrom([-22,0,0,22]);
      for(let k=0;k<n;k++)bananas.push({x:mid+(k-(n-1)/2)*lean,y:y0+k*gap,gold:u<.34?k===0&&Math.random()<.4:u>.67&&k===n-1&&Math.random()<.25})}
-    if(x>trap&&hazOn){trap=x+rnd(2500,4300)*(kind===2?.55:1)*(1.95-hard*1.2);
-     if(Math.random()<.35)hazards.push({type:leapHead(name),trap:'leap',warn:0,x:mid,y:-9999,ax:mid,base:0,vx:0,vy:0,hit:false,floor:WBAND+DEATH+70,top:rnd(520,640),every:3-hard*.7,age:rnd(0,3),k:1.1});
-     else{const L=pickFrom([-WBAND,0,WBAND])+rnd(250,330)-WCEIL;hazards.push({type:swingHead(name),trap:'swing',warn:0,x:mid,y:-9999,ax:mid,base:0,vx:0,vy:0,hit:false,py:WCEIL,L,arc:(150+hard*70)/L,speed:1.5+hard*.6,phase:rnd(0,6),age:0,k:1.1})}}
+    // something hangs, leaps or hovers here, but never in the same gap as the bananas. The hovering ones keep to the height of a vine
+    else if(x>trap&&hazOn){trap=x+rnd(1150,2000)*(kind===2?.75:1)*(1.6-hard*.5);const what=Math.random();
+     if(what<.28)hazards.push({type:leapHead(name),trap:'leap',warn:0,x:mid,y:-9999,ax:mid,base:0,vx:0,vy:0,hit:false,floor:WBAND+DEATH+70,top:rnd(560,820),every:3-hard*.7,age:rnd(0,3),k:1.1});
+     else if(what<.64){const L=pickFrom([-WBAND,0,WBAND])+rnd(250,330)-WCEIL;hazards.push({type:swingHead(name),trap:'swing',warn:0,x:mid,y:-9999,ax:mid,base:0,vx:0,vy:0,hit:false,py:WCEIL,L,arc:(150+hard*70)/L,speed:1.5+hard*.6,phase:rnd(0,6),age:0,k:1.1})}
+     else{const y=pickFrom([-WBAND,-WBAND/2,0,WBAND/2])+rnd(60,300);for(let k=0,n=hard>.35&&Math.random()<.45?2:1;k<n;k++)hazards.push({type:pickFrom(fly),trap:'sky',warn:0,x:mid,y:-9999,ax:mid,ay:y+k*(y>0?-330:330),base:0,vx:-60,vy:0,age:rnd(0,6),hit:false,k:1.05})}}
    }
    x=x2}
-  // updrafts begin low between two vines, so they catch you when you dip or when you miss
-  for(let x=x0+rnd(2600,4200);x<end-3000;x+=rnd(3200,5200)){const i=vines.findIndex(v=>v.x>x);if(i>0)w.lifts.push({x:(vines[i-1].x+vines[i].x)/2,y0:WBAND+620,y1:-60})}
   const order=pickFrom([[-1,1,0],[1,-1,1],[-1,1,-1],[1,0,-1]]);
   order.forEach((s,i)=>{const p=paths[s],at=p.findIndex(v=>v.x>x0+WLEN*(.24+i*.27)),b=p[at],a=vines[vines.indexOf(b)-1];w.idols.push({x:(a.x+b.x)/2,y:s*WBAND+(s>0?rnd(330,430):s?rnd(-40,60):rnd(300,400)),bit:1<<i,got:!!(w.had&1<<i)})});
  });
@@ -6002,8 +6002,6 @@ function backOnVine(){
 }
 function wildStep(dt){
  const w=wild;if(w.win){grabGoal(dt);return}
- if(m.rise){if(attached||m.ride)m.rise=null;else if(m.y<m.rise.y1){m.vx=560;m.vy=-740;m.rise=null}else{m.vx+=(190-m.vx)*Math.min(1,dt*9);m.vy+=(-1250-m.vy)*Math.min(1,dt*9)}}
- else if(!attached)for(const l of w.lifts)if(Math.abs(m.x-l.x)<85&&m.y>l.y0-300&&m.y<l.y0+130){m.rise=l;m.airUsed=false;sfx('boing');startFlip();break}
  if(!attached&&m.y<WCEIL+130&&m.vy<0)m.vy*=Math.exp(-dt*14); // the leaves at the very top
  for(const q of w.idols)if(!q.got&&Math.hypot(q.x-m.x,q.y-m.y)<78){q.got=true;w.found|=q.bit;if(rush()){got+=15;tellPal({k:'idol',bit:q.bit})}confetti(24);sfx('level');monkeyCall('yay',{force:true});burst(q.x,q.y,'#ffe066',30,320);pops.push({x:q.x,y:q.y-40,life:1.6,text:rush()?'+15':'Golden idol!'});if(!rush())heal('')}
  if(w.kind===0&&m.started){w.fog=Math.max(w.fog+(430+w.hard*150)*dt,m.x-3200);if(w.fog>m.x-40){w.fog=m.x-1900;wildFall();return}}
@@ -6011,7 +6009,7 @@ function wildStep(dt){
 }
 // he leaps for the giant banana, hugs it, and it lifts him up into the light. With friends, only the first one there gets it
 function reachGoal(){
- const w=wild;w.win={t:0,x:m.x,y:m.y,mine:!w.taken};attached=null;m.ride=m.zip=m.pull=m.aim=m.rise=null;m.vx=m.vy=0;m.inv=9;held=false;buffer=0;pre=null;airPress=false;fingers.clear();
+ const w=wild;w.win={t:0,x:m.x,y:m.y,mine:!w.taken};attached=null;m.ride=m.zip=m.pull=m.aim=null;m.vx=m.vy=0;m.inv=9;held=false;buffer=0;pre=null;airPress=false;fingers.clear();
  hazards=hazards.filter(h=>h.trap&&h.x<w.end-900);sfx('level');monkeyCall('yay',{force:true});
  if(w.win.mine&&rush()){got+=40;w.taken='You';tellPal({k:'gold'})}
 }
@@ -6057,8 +6055,6 @@ function drawWildBack(z){
  const g=ctx,L=cam-60,R=cam+viewW()+60,T=camY-120,B=camY+viewH()+120,w=wild,deepLeaf=shade(z.leaf,-62),midLeaf=shade(z.leaf,-34),lite=shade(z.leaf,-8);
  // the one roof of leaves that every vine hangs from
  if(WCEIL>T){const y=WCEIL;g.fillStyle=deepLeaf;g.fillRect(L,T,R-L,Math.max(0,y-40-T));for(let x=Math.floor(L/96)*96;x<R+96;x+=96){const o=hash(x*1.7);disc(g,x+o*30,y-46+o*20,82,deepLeaf);disc(g,x+o*30+Math.sin(t*1.1+x)*2,y-34+o*16,52,midLeaf);disc(g,x+o*30-10+Math.sin(t*1.1+x)*2,y-48+o*16,32,lite)}}
- for(const l of w.lifts){if(l.x<L-100||l.x>R+100)continue;const h=l.y0-l.y1,q=g.createLinearGradient(0,l.y1,0,l.y0+60);q.addColorStop(0,'rgba(220,255,235,0)');q.addColorStop(.6,'rgba(220,255,235,.2)');q.addColorStop(1,'rgba(220,255,235,.42)');g.fillStyle=q;g.beginPath();g.moveTo(l.x-46,l.y1);g.lineTo(l.x+46,l.y1);g.lineTo(l.x+88,l.y0+70);g.lineTo(l.x-88,l.y0+70);g.fill();
-  for(let i=0;i<14;i++){const u=(t*.55+i/14)%1,a=t*3+i*2.1,x=l.x+Math.sin(a)*(80-44*u),y=l.y0+50-u*h;if(y<T||y>B)continue;g.save();g.translate(x,y);g.rotate(a);g.globalAlpha*=Math.min(1,(1-u)*4,u*8);g.fillStyle=i%3?'#a8f07a':'#eafff0';g.beginPath();g.ellipse(0,0,9,4,0,0,7);g.fill();g.restore()}}
  if(w.end>L-1500&&w.end<R+1500)drawTemple(g,w.end,GOALY+130,B);
 }
 // a stepped temple that rises out of the deep. y is the top step, where the giant golden banana rests
@@ -6095,7 +6091,7 @@ function wildHud(){
 // joined to the phone that hosts (number 0), and it passes on what the others (1 to 3) say. All games build the same jungle from one
 // seed, and tell each other where their monkey is. Nothing another phone says is trusted: every message is checked, and the worst it
 // can do is move a friend's monkey about
-const DUOV=3,DUOLAG=.11,RUSHLEN=110000,PALBACK=5;
+const DUOV=4,DUOLAG=.11,RUSHLEN=110000,PALBACK=5;
 const RADIO=()=>window.MonkeyLink||WEBPLAY?hub:null;
 let duo=null,duoNext=null,hosts=new Map();
 const pals=()=>[...duo.pals.values()],going=()=>pals().filter(p=>!p.away); // everybody, and those who are in this run
