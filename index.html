@@ -3079,21 +3079,6 @@ function placeSky(last,v,was,b){
   const u=rnd(.15,.85),x=last.x+(v.x-last.x)*u;
   hazards.push({type:fly.length?pickFrom(fly):DARKZONES.includes(ZONES[zoneAt(d).i].type)?'bat':'hawk',trap:'sky',warn:0,x,y:-9999,ax:x,ay:was+(b-was)*u-rnd(lo,hi),base:0,vx:-60,vy:0,age:rnd(0,6),hit:false,k:1+Math.min(5,tough(d))*.06})}
 }
-// the roof: brambles from end to end, tangled into the tops of the vines
-function thornRoof(){
- if(m.ride||m.zip||rel()>-ROOF+62)return;
- m.y=base(m.x)-ROOF+62;const hurt=!coach&&hazOn&&m.inv<=0;
- if(attached){attached.wob=1;m.used=attached;attached=null;held=false}
- if(hurt)hitHazard({type:'thorn',trap:'roof',x:m.x,y:m.y-46});m.vy=Math.max(m.vy,430);
-}
-function drawRoof(){
- const x0=cam-60,x1=cam+viewW()+60;let near=1e9;for(let x=x0;x<=x1;x+=200)near=Math.min(near,camY-(base(x)-ROOF));if(near>40)return;
- const z=ZONES[zoneAt(Math.max(0,m.x/PX)).i],dark=shade(z.vine,-85),mid=shade(z.vine,-50),step=46,from=Math.floor(x0/step)*step,at=(x,k)=>base(x)-ROOF+Math.sin(x*.011+k*2.1)*13+Math.sin(x*.027+k)*7-k*20;
- ctx.fillStyle=shade(z.leaf,-95);ctx.beginPath();ctx.moveTo(x0,camY-40);for(let x=from;x<=x1+step;x+=step)ctx.lineTo(x,at(x,1)-6);ctx.lineTo(x1+step,camY-40);ctx.closePath();ctx.fill();
- for(let x=from;x<=x1+step;x+=step){const r=26+hash(x)*20;disc(ctx,x,at(x,2)-14,r+3,shade(z.leaf,-110));disc(ctx,x,at(x,2)-14,r,shade(z.leaf,-60))}
- for(const k of [2,1,0]){for(const [w,col] of [[15,dark],[9,mid],[2.5,shade(z.vine,-10)]])path(ctx,col,w,()=>{for(let x=from;x<=x1+step;x+=step/2)x===from?ctx.moveTo(x,at(x,k)):ctx.lineTo(x,at(x,k))});
-  ctx.fillStyle='#fff0cf';ctx.strokeStyle=dark;ctx.lineWidth=2;for(let x=from+k*15;x<=x1+step;x+=step){const y=at(x,k),n=k===1?-1:1,h=17+hash(x+k)*11;ctx.beginPath();ctx.moveTo(x-6,y+n*3);ctx.lineTo(x+2,y+n*(h+5));ctx.lineTo(x+7,y+n*3);ctx.closePath();ctx.fill();ctx.stroke()}}
-}
 const LEAPTIME=1.5;
 function stepTrap(h){
  if(h.trap==='swing'){const a=h.arc*Math.sin(h.age*h.speed+h.phase);h.x=h.ax+Math.sin(a)*h.L;h.y=h.py+Math.cos(a)*h.L}
@@ -3138,7 +3123,7 @@ function pickHazard(level,dark,name){
 const flyerOf=name=>rosterOf(name).find(id=>FLYERS.includes(id))||rosterOf(name)[0];
 function makeHazard(type,y,delay=0){
  const k=HAZKINDS[type],floor=base(m.x+700);
- return {type,warn:(k.warn||.9)*(extra('pixel')?1.7:1)+delay,x:0,y:0,base:Math.max(floor-ROOF+190,Math.min(floor+540,y))-(k.lead||0),vx:-rnd(...k.v)*(1+heat()*.35)*(1+tough()*.07),k:1+Math.min(5,tough())*.06,age:0,hit:false,splits:!m.ride&&SPLITS.includes(type)&&zoneAt(score).h>=5&&Math.random()<.2+heat()*.4};
+ return {type,warn:(k.warn||.9)*(extra('pixel')?1.7:1)+delay,x:0,y:0,base:Math.max(floor-810,Math.min(floor+540,y))-(k.lead||0),vx:-rnd(...k.v)*(1+heat()*.35)*(1+tough()*.07),k:1+Math.min(5,tough())*.06,age:0,hit:false,splits:!m.ride&&SPLITS.includes(type)&&zoneAt(score).h>=5&&Math.random()<.2+heat()*.4};
 }
 // rides get their own, busier kinds of trouble, laid out across the whole height you can fly at
 function spawnRideWave(level,dark,zn){
@@ -4838,7 +4823,7 @@ let bakeView=null; // set while a piece of a landmark is being painted off scree
 const viewW=()=>bakeView?bakeView.w:W/zm,viewH=()=>bakeView?bakeView.h:(H+OY*2)/zm;
 const ZOOMS=[[280,1.12],[600,.93],[900,.76],[1200,.65],[1650,.57],[2200,.52]];
 function speedZoom(s){let a=ZOOMS[0];if(s<=a[0])return a[1];for(const b of ZOOMS){if(s<=b[0])return a[1]+(b[1]-a[1])*(s-a[0])/(b[0]-a[0]||1);a=b}return a[1]}
-const SKYROOM=.27,SKYSTOP=-1100,HIGHUP0=-480,HIGHPIVOT=-520,ROOF=1000; // above HIGHUP0 he gets heavier, and a vine caught higher than HIGHPIVOT lets him slide back down. ROOF: how high the thorns hang. SKYSTOP is a last safety
+const SKYROOM=.27,SKYSTOP=-1100,HIGHUP0=-340,HIGHPIVOT=-410; // above HIGHUP0 he gets heavier, and a vine caught higher than HIGHPIVOT lets him slide back down. The flyers up there do the rest. SKYSTOP is a last safety
 // zoom out as you speed up, zoom back in when slow, and follow the climbs and drops
 // before the first press he swings gently on his vine, and nothing else happens. Pressing takes hold of that swing as it
 // is; letting go is up to you, so a bad moment is a fall and a good one is a flying start
@@ -4956,7 +4941,7 @@ function grab(to){
  m.arm=m.arm?0:1; // the other hand takes this one
  sfx('grab');monkeyCall('grab',{chance:.12});stopFlip();dropTrick();m.trickWait=0;v.wob=1;m.blend=.3;m.reel=0;m.reach=0;m.push=null;m.stretchT=0;m.moonT=0;m.bubbleT=0;m.pogo=false;m.dashT=0;m.glideT=0;buffer=0; // the vine bends your path into the swing
  const hy=slid?m.y:v.y;burst(v.x,hy,ZONES[zoneAt(score).i].leaf,6);sigBurst(v.x,hy,6,150);crewCaught();
- m.sqV=Math.min(4.2,1.6+Math.hypot(m.vx,m.vy)/340);m.hoverT=0;m.give=v.pole||v.web?0:Math.min(slid?170:85,(slid?70:25)+Math.max(0,m.vy)*.12+Math.hypot(m.vx,m.vy)*.05);if(extra('stretch'))m.vx+=90;arcs.push({v,life:1}); // stretch into the catch
+ m.sqV=Math.min(4.2,1.6+Math.hypot(m.vx,m.vy)/340);m.hoverT=0;m.tug=v.pole||v.web?0:Math.min(slid?9:5,2+Math.hypot(m.vx,m.vy)*(slid?.009:.004));m.tugT=0;if(extra('stretch'))m.vx+=90;arcs.push({v,life:1}); // stretch into the catch
  return true;
 }
 // legends that show up while you swing
@@ -5170,7 +5155,6 @@ function step(dt){
  if(!attached&&!(m.dashT>0||m.rocketT>0||m.hoverT>0)){const up=(coach?-150:HIGHUP0)-rel();if(up>0)m.vy+=grav()*Math.min(HEAVY,up/170)*dt;else floatOn(dt)}
  m.x+=m.vx*dt;m.y+=m.vy*dt;
  if(attached){
-  if(m.give>0&&m.reelTo===null){const d=Math.min(m.give,(m.give*6+30)*dt);m.give-=d;m.y+=d;if(attached.end!==undefined)attached.y+=d;else if(m.blend<=0)rope+=d}
   if(attached.end!==undefined){const up=(coach?-280:HIGHPIVOT)-(attached.y-base(attached.x));if(up>0){const down=Math.min(SINK,up*5)*dt;attached.y+=down;m.y+=down}}
   let dx=m.x-attached.x,dy=m.y-attached.y,d=Math.hypot(dx,dy),nx=dx/d,ny=dy/d;
   let r=m.vx*nx+m.vy*ny,tx=ny,ty=-nx,q=m.vx*tx+m.vy*ty; // q>0 swings forward
@@ -5201,7 +5185,6 @@ function step(dt){
   if(m.blend<=0){m.x=attached.x+nx*rope;m.y=attached.y+ny*rope}
  }
  if(attached)holdClock();
- thornRoof();
  if(!attached&&rel()<SKYSTOP){m.y=base(m.x)+SKYSTOP;m.vy=Math.max(0,m.vy)}
  worldStep(dt);
 }
@@ -5463,9 +5446,9 @@ function worldVine(v,at,len,{tip=true}={}){
  const i=zoneAt(Math.max(0,v.x/PX)).i,[body,grow,end,two]=WORLDVINES[i],ghost=v.decoy,c=ghost?'#a99bff':ZONES[i].vine,c2=ghost?'#e6e0ff':two||shade(c,40),dark=shade(c,-45),lite=shade(c,55),seed=v.seed||0;
  const spot=d=>{const p=Math.max(0,1-d/len),[x,y]=at(p),[a,b]=at(Math.max(0,p-.04)),[e,f]=at(Math.min(1,p+.04)),q=Math.hypot(e-a,f-b)||1;return[x,y,(e-a)/q,(f-b)/q]}; // place and direction
  const slim=v.kind==='thin'?.45:1,line=(w,col,wave)=>{ctx.strokeStyle=col;ctx.lineWidth=w*slim;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();
-  if(wave){const n=Math.min(60,Math.ceil(len/9));for(let k=0;k<=n;k++){const d=len*(1-k/n),[x,y,dx,dy]=spot(d),o=wave(d);k?ctx.lineTo(x-dy*o,y+dx*o):ctx.moveTo(x-dy*o,y+dx*o)}}
+  if(wave){const n=Math.min(300,Math.ceil(len/9));for(let k=0;k<=n;k++){const d=len*(1-k/n),[x,y,dx,dy]=spot(d),o=wave(d);k?ctx.lineTo(x-dy*o,y+dx*o):ctx.moveTo(x-dy*o,y+dx*o)}}
   else for(let k=0;k<=10;k++){const [x,y]=at(k/10);k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()};
- const each=(gap,fn,from=gap)=>{for(let d=from,k=0;d<len-4&&k<130;d+=gap,k++)fn(...spot(d),k)};
+ const each=(gap,fn,from=gap)=>{for(let d=from,k=0;d<len-4&&k<420;d+=gap,k++)fn(...spot(d),k)};
  const marks=(gap,w,col,lean)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();each(gap,(x,y,dx,dy)=>{ctx.moveTo(x-dy*3.2-dx*lean,y+dx*3.2-dy*lean);ctx.lineTo(x+dy*3.2+dx*lean,y-dx*3.2+dy*lean)},gap*.5);ctx.stroke()};
  if(body==='vine'||body==='root'){const w=body==='root'?d=>Math.sin(d*.045+seed)*3.2:null;line(8,dark,w);line(5,c,w);line(1.6,lite,w);if(body==='root')line(2.2,shade(c,-22),d=>Math.sin(d*.045+seed+2.4)*4)}
  else if(body==='bamboo'){line(10,dark);line(7,c);line(2,lite);marks(38,3,dark,0);marks(38,1.2,lite,1)}
@@ -5545,12 +5528,13 @@ function worldVine(v,at,len,{tip=true}={}){
  if(v.kind==='roam')each(64,(x,y,dx,dy,k)=>{path(ctx,'#4a1a10',11,()=>{ctx.moveTo(x-dx*5,y-dy*5);ctx.lineTo(x+dx*5,y+dy*5)});path(ctx,k%2?'#fff3d8':'#ff5a45',8,()=>{ctx.moveTo(x-dx*4,y-dy*4);ctx.lineTo(x+dx*4,y+dy*4)})},34);
 }
 // a vine nobody holds is painted once and then only leaned a little, so a screen full of them costs next to nothing
-const PICLEN=900;
-function vinePic(v,tip){
- if(v.pic&&v.pic.tip===tip&&v.pic.s===S)return v.pic;
- const k=Math.min(2,S),c=document.createElement('canvas'),was=ctx;c.width=Math.ceil(100*k);c.height=Math.ceil((PICLEN+44)*k);
- ctx=c.getContext('2d');ctx.scale(k,k);ctx.translate(50,PICLEN);try{worldVine(v,p=>[0,-PICLEN*(1-p)],PICLEN,{tip})}finally{ctx=was}
- return v.pic={c,tip,s:S};
+const PICLEN=900,PICMORE=800; // a picture grows in steps when the view climbs and more of the vine comes into sight
+function vinePic(v,tip,need=PICLEN){
+ const len=need<=PICLEN?PICLEN:PICLEN+Math.ceil((need-PICLEN)/PICMORE)*PICMORE;
+ if(v.pic&&v.pic.tip===tip&&v.pic.s===S&&v.pic.len>=len)return v.pic;
+ const k=Math.min(len>PICLEN?1.4:2,S),c=document.createElement('canvas'),was=ctx;c.width=Math.ceil(100*k);c.height=Math.ceil((len+44)*k);
+ ctx=c.getContext('2d');ctx.scale(k,k);ctx.translate(50,len);try{worldVine(v,p=>[0,-len*(1-p)],len,{tip})}finally{ctx=was}
+ return v.pic={c,tip,s:S,len};
 }
 function vine(v,z,tg){
  settle(v);
@@ -5580,7 +5564,7 @@ function vine(v,z,tg){
   if(!v.decoy){ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=16;ctx.beginPath();ctx.moveTo(v.x,top);ctx.quadraticCurveTo(lx,ly,v.x,low);ctx.stroke()} // keeps it clear of what is behind it
   if(plain){for(const [w,col,o] of [[8,shade(z.vine,-45),0],[5,z.vine,0],[1.8,shade(z.vine,55),-1.2]]){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(v.x+o,top);ctx.quadraticCurveTo(lx+o,ly,v.x+o,low);ctx.stroke()}}
   else if(v===attached&&state!=='menu')worldVine(v,hang,low-top,{tip:false});
-  else{ctx.save();ctx.transform(1,0,-(sway+bend)*2/Math.max(200,low-top),1,v.x,low);ctx.drawImage(vinePic(v,v.cut===undefined).c,-50,-PICLEN,100,PICLEN+44);ctx.restore()}
+  else{ctx.save();ctx.transform(1,0,-(sway+bend)*2/Math.max(200,low-top),1,v.x,low);const pic=vinePic(v,v.cut===undefined,low-top);ctx.drawImage(pic.c,-50,-pic.len,100,pic.len+44);ctx.restore()}
   if(v.cut!==undefined)fray(v.x,low,1.57,shade(z.vine,30),1.2)}
  if(v===attached&&state!=='menu'){strand(v,z);if(v.slack>12)looseEnd(v,z)}
  }
@@ -5616,7 +5600,6 @@ function draw(dt){
  drawBoss(dt);
  if(scraps.length)drawScraps(dt);drawHand();
  for(const v of vines)if(v.x>cam-80&&v.x<cam+viewW()+80){const fade=v.decoy?.5+.16*Math.sin(t*5+v.seed):1;ctx.globalAlpha*=fade;vine(v,z,tg);ctx.globalAlpha/=fade}
- drawRoof();
  drawRideRails();
  for(const b of bananas){glow(ctx,b.x,b.y,46,'#fff0a0',.5);if(b.gold){glow(ctx,b.x,b.y,86,'#ffb21a',.8);ctx.save();ctx.translate(b.x,b.y);ctx.scale(1.55,1.55);ctx.translate(-b.x,-b.y)}banana(b.x,b.y);if(b.gold)ctx.restore()}
  drawPickups();
@@ -6315,7 +6298,7 @@ function loop(now){
  if(state==='play'&&!launch&&!(coach&&stepCoach(dt))){
   const slow=m.slowT>0;m.slowT=Math.max(0,m.slowT-dt);acc+=dt*(slow?attached?.6:.4:1);while(acc>=STEP&&state==='play'){m.px=m.x;m.py=m.y;step(STEP);acc-=STEP}
   if(state==='play'&&m.px!==undefined){real=[m.x,m.y];const a=acc/STEP;m.x=m.px+(m.x-m.px)*a;m.y=m.py+(m.y-m.py)*a}
-  banner-=dt;aimCamera(dt);moveSeam(dt);
+  banner-=dt;aimCamera(dt);moveSeam(dt);if(real&&attached&&m.tug){m.tugT+=dt;const u=m.tugT/.5;if(u<1)m.y+=m.tug*Math.sin(u*Math.PI)*(1-u)*1.7;else m.tug=0} // the vine gives a touch as he grabs it. Drawn only: the swing itself never feels it
   const next=(zoneAt(score).n+1)%ZONES.length;paintAhead(score%ZLEN>300?next:zoneAt(score).i)}
  else{acc=0;if(state==='fall')stepFall(dt)}
  draw(state==='over'||state==='paused'||state==='count'?0:dt);if(real){m.x=real[0];m.y=real[1]}hud();
