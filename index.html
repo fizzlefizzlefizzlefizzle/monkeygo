@@ -108,7 +108,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #items .card.worn span{color:#fff}
 #shelf,#gearShelf{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px}
 #tabs,#gearTabs{display:flex;gap:3px;flex:none;padding:3px;border-radius:30px;background:var(--glass);border:1px solid var(--line)}
-#tabs button,#gearTabs button{flex:1;min-width:0;padding:6px 2px;font-size:13px;border:0;background:transparent;box-shadow:none;border-radius:24px}
+#tabs button{flex:1 1 auto!important}#tabs button,#gearTabs button{flex:1;min-width:0;padding:6px 2px;font-size:13px;border:0;background:transparent;box-shadow:none;border-radius:24px}
 #tabs button.on,#gearTabs button.on{background:linear-gradient(#ffe066,#ffa90f);color:var(--ink);font-weight:700}
 #items{flex:1}
 .enter .grid .card,.enter .lvl{animation:rise .4s var(--ease) both}
@@ -360,12 +360,12 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #home{background:radial-gradient(70% 90% at 64% 46%,rgba(4,24,17,.42),rgba(4,22,16,0))}
 #leafFrame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 #mascot{pointer-events:auto}
-#sign{position:absolute;left:calc(var(--w)*3.2 + var(--sl));bottom:calc(var(--h)*5 + var(--sb));width:min(calc(var(--w)*25),230px);box-sizing:border-box;padding:7px 12px 9px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px}
-#sign b{font-size:17px;white-space:nowrap}#sign small{font-size:12px;color:#ffe9b8}
+#sign{position:absolute;left:calc(var(--w)*3.2 + var(--sl));bottom:calc(var(--h)*5 + var(--sb));width:min(calc(var(--w)*23.5),230px);box-sizing:border-box;padding:7px 10px 9px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px}
+#sign b{font-size:17px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}#sign small{font-size:12px;color:#ffe9b8}
 #sign>i{flex:1 0 100%;height:7px;border-radius:5px;background:#2b1405aa;overflow:hidden}#sign>i>em{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#8bdc3a,#d8f26a)}
 #sign .ico{width:21px;height:21px;vertical-align:middle;margin:0 1px}#kitTag:empty{display:none}
 #sign,.tile{color:#fff6df;background:repeating-linear-gradient(178deg,transparent 0 13px,rgba(60,26,6,.2) 13px 14.5px),linear-gradient(#b8773a,#8a4f20);border:3px solid #48230b;border-radius:15px;box-shadow:0 5px 0 #331705,0 10px 18px #0006,inset 0 2px 0 rgba(255,225,170,.45);text-shadow:0 1px 2px #2b1405cc}
-.tile{width:min(calc(var(--w)*13.2),122px);padding:8px 4px 9px}
+.tile{width:min(calc(var(--w)*12 - var(--sl)*.2 - var(--sr)*.2),122px);padding:8px 4px 9px}
 .tile small{color:#ffe28a}
 .tile:nth-child(odd){transform:rotate(-1.2deg)}.tile:nth-child(even){transform:rotate(1deg)}.tile:active{transform:scale(.94)}
 .tile span .ico{width:36px;height:36px}
@@ -578,8 +578,9 @@ function drawMonkey(c,k,p,t,wind=0,o={}){
  const wrapOn=(x0,r,f)=>{if(flatOn){c.save();f();c.restore();return}const q0=Math.asin(x0/r),a=yaw+q0,q=Math.cos(a);if(q<.17)return;c.save();c.translate(r*Math.sin(a),0);c.scale(q/Math.cos(q0),1);c.translate(-x0,0);f();c.restore()};
  // something that goes all the way round, like a hat: narrows a touch side on
  const round=f=>{c.save();if(!flatOn)c.scale((.84+.16*Math.abs(cy))*(cy<0?-1:1),1);f();c.restore()};
- const drag=o.drag||0,joy=o.joy>.5,wear=o.wear,hat=worn(wear,'hat'),face=worn(wear,'face'),shirt=worn(wear,'shirt'),neck=worn(wear,'neck'),back=worn(wear,'back'),scared=o.panic>.35,coat=worn(wear,'look');
- if(coat)k=coat.k;
+ const drag=o.drag||0,joy=o.joy>.5,wear=o.wear,hat=worn(wear,'hat'),face=worn(wear,'face'),shirt=worn(wear,'shirt'),neck=worn(wear,'neck'),back=worn(wear,'back'),scared=o.panic>.35,coat=worn(wear,'look'),costume=worn(wear,'costume');
+ // a costume brings its own fur, unless you picked a color: then it goes on over yours
+ if(costume)k=coat?Object.assign({},costume.k,{fur:coat.k.fur,dark:coat.k.dark,skin:coat.k.skin}):costume.k;else if(coat)k=coat.k;
  const sway=Math.sin(t*5)*3, hi=shade(k.fur,35),L=LOOK[k.id];
  LIMBLINE=st.line;LIMBPLAIN=!!st.plain;
  c.save();c.rotate(p.lean*.5);
@@ -1954,7 +1955,7 @@ function crewGear(c,k,t,done){
 // ---------- special powers ----------
 function crewPower(a){
  if(a==='gravflip'){m.flipT=FLOAT;m.vy=Math.min(m.vy,0)*.3-60;m.vx=Math.min(m.vx,900);burst(m.x,m.y-60,'#ffffff',12,160)}
- if(a==='howl'){m.howlT=.7;for(const h of hazards)if(h.warn<=0&&h.x<cam+viewW()+80&&(!h.trap||h.y<camY+viewH())){h.gone=true;burst(h.x,h.y,'#ffe0a8',14,240);if(h.trap!=='gate'||h.lead)bananas.push({x:h.x,y:h.y,pulled:true})}hazards=hazards.filter(h=>h.warn<=0&&!h.gone);hazT=4;m.vy=Math.min(m.vy,-160);m.sqV=5}
+ if(a==='howl'){m.howlT=.7;for(const h of hazards)if(h.warn<=0&&h.x<cam+viewW()+80&&(!h.trap||h.y<camY+viewH())){h.gone=true;burst(h.x,h.y,'#ffe0a8',14,240);bananas.push({x:h.x,y:h.y,pulled:true})}hazards=hazards.filter(h=>h.warn<=0&&!h.gone);hazT=4;m.vy=Math.min(m.vy,-160);m.sqV=5}
  if(a==='bunch'){const w=rnd(0,6);const shake={left:3};for(let i=0;i<5;i++){const x=m.x+330+i*95;bananas.push({x,y:base(x)+270+Math.sin(w+i*.6)*90,shake})}burst(m.x+330,camY+40,'#8fd14f',26,300);m.vy=Math.min(m.vy,-120)}
  if(a==='cannon'){m.aim={t:0,ang:-.7,finger:false,x0:0,y0:0};burst(m.x,m.y+20,'#ffffff',14,150);bannerText='Drag to aim, let go to fire!';banner=2.2}
  if(a==='shroom'){m.shroom={x:m.x+Math.max(40,m.vx*.38),y:Math.min(m.y+205,ground(m.x)+DEATH-80),life:4,sq:0,used:false,n:1};burst(m.shroom.x,m.shroom.y+20,'#ffd1e8',20,220)}
@@ -2853,23 +2854,19 @@ function say(text,time=2.2){bannerText=text;banner=time}
 function heal(text='Healed!'){if(m.hits>0){m.hits--;pops.push({x:m.x,y:m.y-84,life:1.8,text});burst(m.x,m.y+20,'#ff8ab0',22,240);sfx('saved')}}
 // ---------- traps: trouble that belongs to a place instead of flying at you ----------
 // from: how many levels in (counting parts of a level) before it joins. call: said the first time you ever meet one.
-const TRAPS={gate:{from:1.6,call:'Thorn gate: fly through the gap!'},fray:{from:1.25,call:'Frayed vine: let go before it snaps!'},swing:{from:2,call:'Swinging trap: time your jump!'},leap:{from:3.3,call:'Something leaps from below!'}};
+const TRAPS={decoy:{from:1.25,call:'Ghost vine: it vanishes if you grab it!'},swing:{from:2,call:'Swinging trap: time your jump!'},leap:{from:3.3,call:'Something leaps from below!'}};
 const zoneType=name=>(ZONES.find(z=>z.name===name)||ZONES[0]).type;
 const swingHead=name=>({city:'saw',factory:'saw',neon:'saw',ice:'snowball',pine:'snowball',palm:'cannonball',west:'cannonball',candy:'mint',reef:'jelly',dead:'spore',webcave:'spore',shroom:'spore',moon:'asteroid',alien:'jelly',fair:'mint',clock:'saw',library:'saw',sunken:'jelly',berg:'snowball',fjord:'cannonball',castle:'cannonball',skyship:'cannonball',rainbow:'mint',mine:'log'})[zoneType(name)]||'thorn';
 const leapHead=name=>({reef:'marlin',palm:'marlin',falls:'marlin',volcano:'fireball',sunken:'marlin',berg:'marlin',fjord:'marlin',castle:'fireball',geyser:'fireball',moon:'fireball',banana:'fireball',skyship:'marlin'})[zoneType(name)]||'chomper';
 let trapNext=0,lastTrap='';
-const FRAYHOLD=2.2;
 // one may be put between the last vine and the new one
 function placeTrap(last,v,was,b){
  const x=(last.x+v.x)/2,d=x/PX,mid=(was+b)/2,far=d/ZLEN,h=heat(d);
  if(!hazOn||m&&m.ride||x<trapNext||d<hazFrom()+60||v.x-last.x<430||Math.abs(b-was)>95)return;
- const open=Object.keys(TRAPS).filter(k=>far>=TRAPS[k].from),fresh=open.filter(k=>k!==lastTrap),kind=pickFrom(fresh.length?fresh:open);
+ const open=Object.keys(TRAPS).filter(k=>far>=TRAPS[k].from&&!(k==='decoy'&&(v.pole||last.pole||Math.random()<.35))),fresh=open.filter(k=>k!==lastTrap),kind=pickFrom(fresh.length?fresh:open);
  trapNext=x+Math.max(1500,rnd(.7,1.35)*(4100-h*1700)*(rushing(d)?.75:1))*(quirkOf(zoneAt(d).n).twist==='traps'?.6:1);if(!kind)return;lastTrap=kind;
  const name=ZONES[zoneAt(d).i].name,add=(type,o)=>{const q=Object.assign({type,trap:kind,warn:0,x,y:-9999,ax:x,base:0,vx:0,vy:0,age:0,hit:false},o);hazards.push(q);return q};
- if(kind==='fray')v.fray=true;
- else if(kind==='gate'){const c=mid+rnd(235,295),half=225-h*24,n=far<8?1:2; // a wide way through, right where a normal jump goes. Later levels narrow it a little
-  for(const s of [-1,1])for(let i=0;i<n;i++)add('thorn',{base:c+s*(half+i*52),y:c+s*(half+i*52),lead:!i,ay:c+s*(half+(n-1)*52)});
-  bananas=bananas.filter(q=>Math.abs(q.x-x)>120);bananas.push({x,y:c+22})}
+ if(kind==='decoy')vines.splice(vines.length-1,0,{x,y:(last.y+v.y)/2+rnd(-15,35),seed:Math.random()*9,decoy:true}); // an extra vine halfway to the real one
  else if(kind==='swing'){const L=rnd(500,600);add(swingHead(name),{py:mid-270,L,arc:.3+h*.2,speed:1.7+h*.75,phase:rnd(0,6),k:1.15})}
  else add(leapHead(name),{floor:Math.max(was,b)+DEATH+70,top:rnd(520,640),every:3.1-h*.7,age:rnd(0,3),k:1.15});
 }
@@ -2882,7 +2879,6 @@ function stepTrap(h){
 function drawTrap(h){
  if(h.x<cam-400||h.x>cam+viewW()+400)return;
  if(h.trap==='swing'){const dx=h.ax-h.x,dy=h.py-h.y,n=26;for(const [w,col] of [[8,OUT],[4,'#b9a184']])path(ctx,col,w,()=>{ctx.moveTo(h.ax,h.py);ctx.lineTo(h.x,h.y)});for(let i=2;i<n;i++)egg(ctx,h.x+dx*i/n,h.y+dy*i/n,i%2?6:4,i%2?6:4,i%2?'#6d5638':'#e0cba6')}
- else if(h.trap==='gate'&&h.lead)for(const [w,col] of [[11,'#28500f'],[6,'#6fae3a']])path(ctx,col,w,()=>{ctx.moveTo(h.x,h.y);ctx.quadraticCurveTo(h.x+13,(h.y+h.ay)/2,h.x,h.ay)});
  else if(h.trap==='leap'){
   if(h.type==='chomper'&&h.up)for(const [w,col] of [[15,'#1f4d18'],[9,'#4fa83a'],[2.5,'#a8e070']])path(ctx,col,w,()=>{ctx.moveTo(h.x,h.y+26);ctx.quadraticCurveTo(h.x+Math.sin(h.age*4)*26,(h.y+h.floor)/2,h.x,h.floor+60)});
   const next=h.every-h.age%h.every;if(!h.up&&next<.95){const y=Math.min(h.floor-60,camY+viewH()-70/zm),k=1/zm;glow(ctx,h.x,y,60*k,'#ff6a4a',.75);for(let i=0;i<5;i++){const q=(t*2.2+i*.2)%1;disc(ctx,h.x+(i-2)*13*k,y+20*k-q*62*k,(6-q*4)*k,'#ffe0b0')}}}
@@ -2892,7 +2888,7 @@ function meetTraps(){
  const known=save.known&&typeof save.known==='object'?save.known:save.known={},edge=cam+viewW()-60;
  const meet=k=>{if(known[k])return;known[k]=1;store();say(TRAPS[k].call,3)};
  for(const h of hazards)if(h.trap&&h.x<edge&&h.x>m.x)meet(h.trap);
- if(!known.fray)for(const v of vines)if(v.fray&&v.x<edge&&v.x>m.x)meet('fray');
+ if(!known.decoy)for(const v of vines)if(v.decoy&&v.x<edge&&v.x>m.x)meet('decoy');
 }
 // some kinds burst in two just before they reach you: the way through is the middle
 const SPLITS=['pod','spore','snowball','asteroid','coconut','mint','jelly'];
@@ -2977,9 +2973,9 @@ function stepHazards(dt){
   h.y=h.base+(h.flat?0:k.wave(h));
   if(h.splits&&h.x-m.x<620&&h.x>m.x){splitHazard(h);continue}}
   if(h.hit||h.gone||m.zip)continue;
-  const room=Math.hypot(h.x-cx,h.y-cy)-hazRadius(h)-(m.ride?34:h.trap==='gate'?11:19); // thorns forgive a near thing
+  const room=Math.hypot(h.x-cx,h.y-cy)-hazRadius(h)-(m.ride?34:19);
   if(room<0)hitHazard(h);
-  else if(!m.ride&&h.trap!=='gate'){h.near=Math.min(h.near??999,room);if(h.x<cx-50&&!h.past){h.past=true;if(h.near<34&&m.inv<=0)closeCall(h)}}
+  else if(!m.ride){h.near=Math.min(h.near??999,room);if(h.x<cx-50&&!h.past){h.past=true;if(h.near<34&&m.inv<=0)closeCall(h)}}
  }
  hazards=hazards.filter(h=>h.warn>0&&!h.gone||(h.x>m.x-W*1.1&&!h.gone&&!(h.scared&&h.x>cam+viewW()+150)));
 }
@@ -3028,7 +3024,7 @@ const FINDEVERY=5000,FINDODDS=.1,FINDREACH=86,FOUNDTIME=1.75;
 let pickups=[],lastRide='',findAt=0;
 function resetPickups(){pickups=[];findAt=startZone*ZLEN}
 function hideRide(x){ // midway between two vines, at a height a normal jump passes through
- let i=vines.findIndex(v=>v.x>x);if(i>0)x=(vines[i-1].x+vines[i].x)/2;
+ const real=vines.filter(v=>!v.decoy),i=real.findIndex(v=>v.x>x);if(i>0)x=(real[i-1].x+real[i].x)/2;
  pickups.push({x,y:base(x)+rnd(150,290),type:pickRide(),seed:rnd(0,9),seen:false});
 }
 function stepPickups(dt){
@@ -3293,7 +3289,7 @@ function readySave(){
  if(save.gear.includes('fuel')){save.gear=save.gear.filter(id=>id!=='fuel');save.bananas+=70}
  if(!save.up||typeof save.up!=='object')save.up={};for(const u of STAND)if(u.costs)save.up[u.id]=Math.max(0,Math.min(u.costs.length,save.up[u.id]|0));
  if(!save.boost||typeof save.boost!=='object')save.boost={};
- moveIn();tidyPack();if(!cleanName(save.name))save.name=rollName();refreshKit();
+ moveIn();splitLooks();tidyPack();if(!cleanName(save.name))save.name=rollName();refreshKit();
  if(!Array.isArray(save.missions))save.missions=[];
  save.missions=save.missions.filter(q=>q&&MISSIONS[q.id]);
  while(save.missions.length<3)save.missions.push(newMission());
@@ -3394,14 +3390,16 @@ const perkSlots=()=>1+save.up.pocket; // one gadget to tap, and one perk that wo
 const packedTap=()=>save.packed.find(id=>GADGET(id)&&GADGET(id).tap),packedPerks=()=>save.packed.filter(id=>GADGET(id)&&!GADGET(id).tap);
 
 // ---- the new wardrobe ----
+const PLAIN_FUR=MONKEYS.find(k=>k.id==='coco');
 const addItem=it=>{ITEMS.push(it);ITEM[it.slot+':'+it.id]=it};
-for(const k of MONKEYS)if(COSTUME[k.id])addItem({slot:'look',id:k.id,name:COSTUME[k.id],price:Math.max(20,Math.round(k.cost*.5/5)*5),k});
-for(const [id,name,price,fur,dark,skin] of [['sand','Sandy Fur',10,'#d9b26f','#a47c3c','#fff0cf'],['coal','Midnight Fur',12,'#3a3d4c','#20222e','#e3c3a4'],['snow','Snowy Fur',15,'#eef2f8','#b4bfd0','#ffdcc6'],['rust','Ginger Fur',15,'#d4632a','#8f3a12','#ffe0b8'],['sky','Sky Fur',22,'#4aa8e8','#23699f','#ffe6cf'],['mint','Mint Fur',22,'#4fc99a','#248262','#fff0d2'],['berry','Berry Fur',25,'#c0408a','#7c1f57','#ffdbe6'],['grape','Grape Fur',25,'#8a5be0','#53309a','#f2dcff']])
+for(const k of MONKEYS)if(COSTUME[k.id])addItem({slot:'costume',id:k.id,name:COSTUME[k.id],price:Math.max(20,Math.round(k.cost*.5/5)*5),k});
+for(const [id,name,price,fur,dark,skin] of [['brown','Classic Brown',0,PLAIN_FUR.fur,PLAIN_FUR.dark,PLAIN_FUR.skin],['sand','Sandy Fur',10,'#d9b26f','#a47c3c','#fff0cf'],['coal','Midnight Fur',12,'#3a3d4c','#20222e','#e3c3a4'],['snow','Snowy Fur',15,'#eef2f8','#b4bfd0','#ffdcc6'],['rust','Ginger Fur',15,'#d4632a','#8f3a12','#ffe0b8'],['sky','Sky Fur',22,'#4aa8e8','#23699f','#ffe6cf'],['mint','Mint Fur',22,'#4fc99a','#248262','#fff0d2'],['berry','Berry Fur',25,'#c0408a','#7c1f57','#ffdbe6'],['grape','Grape Fur',25,'#8a5be0','#53309a','#f2dcff'],
+ ['choco','Chocolate Fur',10,'#5b3420','#36190c','#e6b88c'],['silver','Silver Fur',18,'#9aa4b2','#5f6978','#f4e3d6'],['peach','Peach Fur',18,'#ffb38a','#cf7550','#fff0e0'],['lime','Lime Fur',28,'#9bd63c','#5c8f1c','#fbf6d2'],['cherry','Cherry Fur',28,'#d8323f','#8a1523','#ffdccb'],['bubblegum','Bubblegum Fur',30,'#ff8fc4','#cc4f8c','#fff0f4'],['ocean','Ocean Fur',30,'#2456c9','#142f7a','#dbe8ff'],['teal','Teal Fur',32,'#1fa3a3','#0f6068','#dcf7ee'],['lemon','Lemon Fur',35,'#ffd93b','#c9930f','#fff8dc'],['lilac','Lilac Fur',35,'#c7a6f5','#8a68c4','#fdeeff'],['gold','Golden Fur',75,'#f0b41e','#a06c00','#fff3c0']])
  addItem({slot:'look',id,name,price,k:{id:'me',fur,dark,skin,acc:'#c9a27a',gear:'none'}});
 for(const k of MONKEYS)if(VINES[k.id])addItem({slot:'swing',id:k.id,name:VINES[k.id],price:Math.max(15,Math.round(k.cost*.4/5)*5)});
 for(const id in STYLES)addItem({slot:'style',id,name:STYLES[id].name,price:Object.keys(STYLES).indexOf(id)-9,free:true});
 for(const it of ITEMS)if(!it.free)it.price=Math.round(it.price*4/5)*5; // everything to wear costs four times what its table says
-SLOTS.unshift(['style','Style'],['look','Looks']);SLOTS.push(['swing','Vines']);
+SLOTS.unshift(['style','Style'],['look','Looks'],['costume','Costumes']);SLOTS.push(['swing','Vines']);
 
 // ---- names ----
 const NAMES1=['Captain','Sir','Professor','Baron','Lady','Doctor','Princess','King','Queen','Major','Sergeant','Chef','DJ','Little','Big','Turbo','Fuzzy','Lucky','Wild','Sneaky','Dizzy','Speedy','Jolly','Funky','Mighty','Zippy','Rowdy','Cosmic','Sleepy','Golden'];
@@ -3416,21 +3414,26 @@ const rest=cd=>+(cd*(1-.1*save.up.charge)).toFixed(1); // Quick Recharge
 const KIT={id:'me',vid:'coco',name:'',fur:PLAIN.fur,dark:PLAIN.dark,skin:PLAIN.skin,acc:PLAIN.acc,gear:'none',abil:'none',cd:0,passive:false,label:'',gid:''};
 function refreshKit(){
  const tap=packedTap(),k=tap&&GADGET(tap).k; // the corner button belongs to the gadget alone; perks have nothing to show there
- KIT.name=save.name;KIT.vid=save.wear.look&&VOICES[save.wear.look]?save.wear.look:'coco';
+ KIT.name=save.name;KIT.vid=save.wear.costume&&VOICES[save.wear.costume]?save.wear.costume:'coco';
  KIT.gid=k?k.id:'';KIT.abil=k?k.abil:'none';KIT.cd=k&&tap?rest(k.cd):0;KIT.passive=!tap&&!!k;KIT.label=k?GADGET(k.id).name:'';
 }
 // drop anything that no longer fits: unknown gadgets, a second power, a third perk
 function tidyPack(){
  let taps=0,perks=0;save.packed=[...new Set(save.packed)].filter(id=>{const g=GADGET(id);return g&&save.gear.includes(id)&&(g.tap?taps++<1:perks++<perkSlots())});
 }
+// costumes used to sit among the looks: move the ones already owned or worn, and everyone has plain brown
+function splitLooks(){
+ save.items=[...new Set(save.items.map(key=>key.startsWith('look:')&&COSTUME[key.slice(5)]?'costume:'+key.slice(5):key).concat('look:brown'))];
+ if(COSTUME[save.wear.look]){save.wear.costume=save.wear.costume||save.wear.look;delete save.wear.look}
+}
 // moving in from the days of many monkeys: everything that was paid for comes along
 function moveIn(){
  if(save.gear.includes('pull')){save.gear=save.gear.filter(id=>id!=='pull');save.bananas+=55} // the Banana Magnet does this now
  if(save.me)return;save.me=1;
  const own=(save.owned||[]).filter(id=>POWERS[id]),give=key=>{if(!save.items.includes(key))save.items.push(key)};
- for(const id of own){if(!save.gear.includes(id))save.gear.push(id);if(COSTUME[id])give('look:'+id);if(VINES[id])give('swing:'+id)}
+ for(const id of own){if(!save.gear.includes(id))save.gear.push(id);if(COSTUME[id])give('costume:'+id);if(VINES[id])give('swing:'+id)}
  const now=save.id;
- if(own.includes(now)){save.packed=[now,...save.packed];save.wear.look=now;if(VINES[now])save.wear.swing=now}
+ if(own.includes(now)){save.packed=[now,...save.packed];save.wear.costume=now;if(VINES[now])save.wear.swing=now}
  const old=MONKEYS.find(k=>k.id===now);if(!save.name)save.name=hadSave&&old?old.name:rollName();
 }
 // How the course is put together. Everything here is rolled fresh each run, inside limits
@@ -4299,11 +4302,11 @@ function slideGrip(v){
 }
 // Picks the vine that gives the best swing, not just the closest one:
 // forward progress, a path that flows into the swing, and a comfortable rope length.
-function target(){
+function target(real){
  const reach=trait('stretch')?RANGE+130:RANGE,px=m.x+m.vx*.08,py=m.y+m.vy*.08,sp=Math.hypot(m.vx,m.vy)||1;
  let best=null,bs=-1e9;
  for(const v of vines){settle(v);const dx=v.x-m.x,above=fromAbove(v),d=Math.hypot(dx,above?0:v.y-m.y);
-  if(v===m.used||v.spent||dx<-30&&!(above&&dx>=HIGH.back)||d>(above?HIGH.front+reach-RANGE:reach)||!above&&v.y>m.y-10)continue;
+  if(real&&v.decoy||v===m.used||v.spent||dx<-30&&!(above&&dx>=HIGH.back)||d>(above?HIGH.front+reach-RANGE:reach)||!above&&v.y>m.y-10)continue;
   const top=above?m.y-gripLength(dx):v.y; // where it would swing from
   const ax=v.x-px,len=Math.hypot(ax,py-top)||1,nx=-ax/len,ny=(py-top)/len;
   const flow=(m.vx*ny-m.vy*nx)/sp;            // 1 = already moving along the new swing, forwards
@@ -4343,8 +4346,16 @@ function collect(b){
  const done=()=>{e.remove();const c=$('ban');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')};
  if(e.animate)e.animate([{transform:`translate(${x0}px,${y0}px) scale(1.3)`},{transform:`translate(${(x0+r.left)/2+40}px,${Math.max(10,y0-110)}px) scale(1.8) rotate(200deg)`,offset:.4},{transform:`translate(${r.left}px,${r.top}px) scale(.8) rotate(360deg)`}],{duration:650,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=done;else done();
 }
+// a ghost vine was never there: it goes up in smoke, and you need a fresh press for the real one.
+// A little hop buys the time for that
+function fooled(v){
+ vines=vines.filter(o=>o!==v);buffer=0;airPress=false;pre=null;m.clean=0;m.flow*=.6;m.vy=Math.min(m.vy,-190);
+ sfx('snap');monkeyCall('panic',{chance:.6});for(let i=0;i<5;i++)burst(v.x,v.y-i*46,i%2?'#cfc4ff':'#ffffff',7,130);
+ pops.push({x:v.x,y:v.y-30,life:1.1,text:'Fake!'});
+}
 function grab(to){
  const v=to||target();if(!v)return false;
+ if(v.decoy){fooled(v);return false}
  const slid=fromAbove(v)?slideGrip(v):null;m.slid=slid;
  attached=v;v.spent=true;m.lock=false;m.hang=0;m.ticked=0;m.zip=null;m.rocketT=0;rope=Math.hypot(m.x-v.x,m.y-v.y);
  m.arm=m.arm?0:1; // the other hand takes this one
@@ -4387,7 +4398,7 @@ function release(){
 }
 // a vine can be held for 8 seconds. It ticks through the last 4, then your grip gives out
 const HOLDMAX=8,HOLDWARN=4;
-const holdMax=()=>attached&&attached.web?WEBHOLD:attached&&attached.fray?FRAYHOLD:HOLDMAX,holdWarn=()=>holdMax()-HOLDWARN;
+const holdMax=()=>attached&&attached.web?WEBHOLD:HOLDMAX,holdWarn=()=>holdMax()-HOLDWARN;
 function holdClock(){
  if(m.hang>=holdMax()){slipOff();return}
  if(m.hang<holdWarn())return;
@@ -4396,7 +4407,7 @@ function holdClock(){
 function slipOff(){
  attached.wob=1;m.used=attached;m.letGo=attached;attached=null;m.airUsed=false;m.reelTo=null;m.clean=m.flow=0;m.vx*=.8;
  airPress=false;pre=null;buffer=0; // the finger has to lift and press again to catch the next one
- sfx('snap');monkeyCall('panic',{force:true});burst(m.x,m.y,'#fff1c0',20,230);pops.push({x:m.x,y:m.y-14,life:1,text:m.letGo.web||m.letGo.fray?'Snapped!':'Slipped!'});
+ sfx('snap');monkeyCall('panic',{force:true});burst(m.x,m.y,'#fff1c0',20,230);pops.push({x:m.x,y:m.y-14,life:1,text:m.letGo.web?'Snapped!':'Slipped!'});
 }
 // the countdown around your monkey's grip
 function drawHoldClock(){
@@ -4443,7 +4454,7 @@ function lift(cancelled){
  if(m.age<.3)return; // a quick first tap should not drop you
  release();
 }
-const hookTarget=()=>vines.filter(v=>v!==m.used&&!v.spent&&v.x>m.x+60&&v.x<m.x+900).sort((a,b)=>b.x-a.x).find(v=>v.x<m.x+760)||null;
+const hookTarget=()=>vines.filter(v=>!v.decoy&&v!==m.used&&!v.spent&&v.x>m.x+60&&v.x<m.x+900).sort((a,b)=>b.x-a.x).find(v=>v.x<m.x+760)||null;
 const DASH={time:.56,speed:1450,out:850};
 const CD=30,WEBS=1,WEBWAIT=20,WEBHOLD=2.4; // one web that soon snaps: enough to save one mistake, not to live on
 // the magnet: bananas a good way off still come to you. That is all it does.
@@ -4505,7 +4516,7 @@ function step(dt){
  if(m.pull){const q=m.pull;q.t+=dt/.32;const k=Math.min(1,q.t),e=k*k*(3-2*k);q.v.x=q.x+(q.tx-q.x)*e;q.v.y=q.y+(q.ty-q.y)*e;if(k>=1){m.pull=null;vines.sort((a,b)=>a.x-b.x)}}
  if(m.zip){const q=m.zip;q.t+=dt/.38;const k=Math.min(1,q.t),e=k*k*(3-2*k);
   m.x=q.x+(q.v.x-190-q.x)*e;m.y=q.y+(q.v.y+170-q.y)*e;m.vx=0;m.vy=0;score=Math.max(score,(m.x/PX)|0);
-  if(k>=1){grab();held=false;fingers.clear()}return}
+  if(k>=1){const v=target(true);if(v)grab(v);held=false;fingers.clear()}return}
  if(!attached&&m.flipT>0){m.vy=Math.max(-330,m.vy-grav()*.5*dt);m.vx+=(Math.max(400,m.vx)-m.vx)*Math.min(1,dt*3)}
  else if(!attached&&m.dashT>0){m.dashT-=dt;m.vx=DASH.speed;m.vy=-60;if(m.dashT<=0){m.vx=m.dashOut||DASH.out;m.vy=-230}
   if(Math.random()<dt*70)parts.push({x:m.x-30,y:m.y+rnd(0,52),vx:-rnd(80,260),vy:rnd(-30,30),life:.35,max:.35,col:'#ffe0e6',r:rnd(2,4.5),a:0,dot:true})}
@@ -4611,7 +4622,7 @@ function stepFall(dt){
 const contCost=()=>100*2**(m.again||0);
 function keepGoing(){
  if(state!=='over'||!buy(contCost()))return;store();softCut();
- const was=m,v=vines.filter(v=>v.x>m.x-150&&!v.fray&&!v.pole).sort((a,b)=>a.x-b.x)[0]||vines[vines.length-1],L=rnd(235,260),a=-1.05;
+ const was=m,v=vines.filter(v=>v.x>m.x-150&&!v.decoy&&!v.pole).sort((a,b)=>a.x-b.x)[0]||vines[vines.length-1],L=rnd(235,260),a=-1.05;
  m=freshMonkey(v.x+Math.sin(a)*L,v.y+Math.cos(a)*L);for(const k of ['counted','safeFrom','rush','feast','yaw','clover'])m[k]=was[k];m.again=(was.again||0)+1;m.earned=(was.earned||0)+got;m.inv=2.5;got=0;
  attached=v;rope=L;v.spent=false;v.end=undefined;held=false;buffer=0;airPress=false;pre=null;fingers.clear();hazards=hazards.filter(h=>h.trap&&h.x>m.x+900);hazT=4;past=[];trail=[];pops=[];
  cam=m.x-W*.27/zm;focus=base(m.x)+H/2;pose=clonePose('hang');midPose=clonePose('hang');m.rot=-Math.atan2(m.x-v.x,m.y-v.y);
@@ -4785,7 +4796,7 @@ function vine(v,z,tg){
  const aim=v===tg&&fromAbove(v)?Math.max(camY+30,m.y):v.y; // where the marker goes
  const far=Math.max(0,Math.min(1,(.95-zm)/.35)),u=Math.max(1,.95/zm); // 0 up close, 1 zoomed right out
  if(v.web)z=Object.assign({},z,{vine:'#e4e8f4'});
- if(v.fray)z=Object.assign({},z,{vine:'#c99a55'});
+ if(v.decoy)z=Object.assign({},z,{vine:'#a99bff'});
  ctx.lineCap='round';
  if(v.pole){ // a hand-hold sticking out of whatever is being climbed
   drawHold(v);
@@ -4803,8 +4814,7 @@ function vine(v,z,tg){
  }
  if(v.web){ctx.strokeStyle='rgba(240,245,255,.85)';ctx.lineWidth=1.6;ctx.beginPath();for(let i=0;i<8;i++){const a=i*.785;ctx.moveTo(v.x,v.y);ctx.lineTo(v.x+Math.cos(a)*22,v.y+Math.sin(a)*22)}for(const r of [9,17]){ctx.moveTo(v.x+r,v.y);for(let i=1;i<=8;i++)ctx.lineTo(v.x+Math.cos(i*.785)*r,v.y+Math.sin(i*.785)*r)}ctx.stroke()}
  else if(!v.pole&&!(v===attached&&v.slack>12))for(const d of [-1,1,0])vineLeaf(v.x,v.y-3,d?23:21,1.57-d*1.05+Math.sin(t*1.8+v.seed+d)*.07,shade(z.vine,d?34:58));
- if(v.fray&&!(v.spent&&v!==attached)){const bad=v===attached?m.hang/FRAYHOLD:.35,shake=v===attached?Math.sin(t*60)*bad*3:0; // torn threads sticking out, more of them as it gives way
-  for(let i=0;i<5;i++){const y=(held?low:v.y)-34-i*27,l=9+hash(v.seed+i)*9+bad*9;for(const [w,col] of [[5,'#4a2c10'],[2.4,'#ffe2a8']])path(ctx,col,w,()=>{for(const d of [-1,1]){ctx.moveTo(v.x+shake,y);ctx.quadraticCurveTo(v.x+d*l*.7,y+2,v.x+d*l+shake,y+9+hash(i+v.seed)*8)}})}}
+ if(v.decoy)for(let i=0;i<6;i++){const q=(t*.45+i/6+v.seed)%1;disc(ctx,v.x+Math.sin(i*2.6+t*1.6)*20,v.y+14-q*230,(1-q)*5+1,'#f1ecff')} // wisps rising off a ghost vine
  if(v===tg){ // glow, spinning ring and a bouncing arrow on the knot
   const beat=.5+Math.sin(t*6)*.5,r=34+far*16,lit=ctx.createRadialGradient(v.x,aim,2,v.x,aim,r*u);lit.addColorStop(0,`rgba(255,250,190,${.5+far*.35})`);lit.addColorStop(1,'rgba(255,230,90,0)');ctx.fillStyle=lit;ctx.fillRect(v.x-r*u,aim-r*u,r*2*u,r*2*u);
   for(const [w,col] of [[4.5+far*1.5,`rgba(70,45,0,${.35+far*.3})`],[2.2+far*1.1,'rgba(255,244,140,.95)']]){ctx.strokeStyle=col;ctx.lineWidth=w*u;ctx.beginPath();ctx.arc(v.x,aim,(17+far*4+beat*2)*u,0,7);ctx.stroke()}}
@@ -4825,13 +4835,13 @@ function draw(dt){
  particlesFx(A.fx,1-zv.k);if(zv.k>0)particlesFx(B.fx,zv.k);
 
  if(attached&&m.reach!==undefined)m.reach=Math.min(1,m.reach+dt/.07);
- const k=kit(),tg=state==='play'&&!attached&&!m.ride&&!m.found?target():null;
+ const k=kit(),tg=state==='play'&&!attached&&!m.ride&&!m.found?target(true):null; // the marker never points at a ghost vine
  ctx.save();ctx.translate(0,-OY);ctx.scale(zm,zm);ctx.translate(-cam,-camY);
  // landmarks standing along the way, then the big one being climbed
  lmSpare=1;
  for(const p of posts)drawLandmark(p.theme,p.x-p.w/2,p.x+p.w/2,p.top,p.seed,z,.3);
  for(const w of towers)drawTower(w,z);
- for(const v of vines)if(v.x>cam-80&&v.x<cam+viewW()+80){const old=v.spent&&v!==attached;if(old)ctx.globalAlpha*=.5;vine(v,z,tg);if(old)ctx.globalAlpha/=.5}
+ for(const v of vines)if(v.x>cam-80&&v.x<cam+viewW()+80){const old=v.spent&&v!==attached,fade=v.decoy?.5+.16*Math.sin(t*5+v.seed):old?.5:1;ctx.globalAlpha*=fade;vine(v,z,tg);ctx.globalAlpha/=fade}
  drawRideRails();
  for(const b of bananas)banana(b.x,b.y);
  drawPickups();
@@ -5046,7 +5056,7 @@ function buyButton(b,key,cost){
 const metres=n=>Math.round(n).toLocaleString('en-US')+' m';
 // cosmetics shop
 const has=it=>it.free||save.items.includes(it.slot+':'+it.id);
-const THUMB={style:[-3,0,86],look:[-2,2,84],hat:[1,-22,70],face:[4,-15,46],shirt:[3,7,48],neck:[2,3,46],back:[-12,4,94]};
+const THUMB={style:[-3,0,86],look:[-2,2,84],costume:[-2,2,84],hat:[1,-22,70],face:[4,-15,46],shirt:[3,7,48],neck:[2,3,46],back:[-12,4,94]};
 function trailThumb(g,it,s){
  if(it.shape==='rainbow'){g.lineCap='round';it.cols.forEach((col,i)=>{g.strokeStyle=col;g.lineWidth=s*.07;g.beginPath();g.arc(s*.5,s*.72,s*(.42-i*.055),Math.PI*1.04,Math.PI*1.96);g.stroke()});return}
  [[.22,.72,.07,.4],[.4,.5,.1,2],[.68,.62,.13,.9],[.66,.27,.085,3.6]].forEach(([x,y,r,a],i)=>trailShape(g,it.shape,s*x,s*y,s*r,it.cols[i%it.cols.length],a));
@@ -5056,7 +5066,7 @@ function thumb(c,it){
  if(it.slot==='trail'){trailThumb(g,it,s);return}
  if(it.slot==='swing'){const [, ,shape,cols]=SIG[it.id];g.lineCap='round';for(const [w,col] of [[.15,OUT],[.095,cols[0]],[.03,cols[1]||'#fff']]){g.strokeStyle=col;g.lineWidth=s*w;g.beginPath();g.moveTo(s*.3,s*.08);g.quadraticCurveTo(s*.34,s*.5,s*.68,s*.9);g.stroke()}[[.66,.3,.1,.4],[.2,.6,.085,2],[.82,.58,.07,1]].forEach(([x,y,q,a],n)=>trailShape(g,shape,s*x,s*y,s*q,cols[n%cols.length],a));return}
  if(it.slot==='back'){centred(g,s/2,s/2,s*.9,s*.9,q=>{q.scale(2.1,2.1);q.translate(12,-3);it.draw(q,1,.15)});return} // on its own, so none of it hides behind the monkey
- const [x,y,z]=THUMB[it.slot];g.translate(s/2,s/2);g.scale(s/z,s/z);g.translate(-x,-y);drawMonkey(g,kit(),clonePose('idle'),1,.1,{wear:it.slot==='style'?{...save.wear,style:it.id}:{[it.slot]:it.id}});
+ const [x,y,z]=THUMB[it.slot];g.translate(s/2,s/2);g.scale(s/z,s/z);g.translate(-x,-y);drawMonkey(g,kit(),clonePose('idle'),1,.1,{wear:it.slot==='style'?{...save.wear,style:it.id}:it.slot==='costume'?{look:save.wear.look,costume:it.id}:{[it.slot]:it.id}});
 }
 function buildShop(){
  const tabs=$('tabs');tabs.innerHTML='';
@@ -5117,7 +5127,8 @@ function softCut(){
  c.width=Math.max(1,src.width>>5);c.height=Math.max(1,src.height>>5);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
  w.classList.remove('go');void w.offsetWidth;w.classList.add('go');
 }
-const headCost=i=>i*8;
+// skipping ahead gets dearer by 13% with every level
+const headCost=i=>i?Math.round(50*1.13**i/5)*5:0;
 function start(from=0){startZone=from;softCut();setPace();reset();freshRunMissions();if(save.ride){m.pendingRide=save.ride;save.ride=''}
  m.shield=!!save.boost.shield;m.feast=!!save.boost.feast;save.boost={};if(from)m.twistT=2.4;state='play';show(null);save.runs++;store();
  try{const p=document.documentElement.requestFullscreen?.();p?.then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}
