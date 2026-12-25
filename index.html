@@ -382,7 +382,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 .card.on,.lvl.on{border-color:#ffd62e;box-shadow:0 0 0 2px #ffd62e88,0 3px 0 #2b1405}.card.worn{background:linear-gradient(#4f9a35,#2f6a22)}.card.lock,.lvl.lock{background:linear-gradient(#5d3c22,#432610)}
 #found{position:absolute;left:24%;right:0;top:calc(var(--h)*9);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}#found[hidden]{display:none}
 #found small{font-size:22px;font-weight:700;color:#fff}#found b{font-size:min(15vmin,58px);line-height:1.05}#found em{font-style:normal;font-size:18px;font-weight:600;margin-top:4px;text-shadow:0 2px 3px #000c}
-#found.go small{animation:foundin .4s .15s cubic-bezier(.2,1.6,.4,1) both}#found.go b{animation:foundin .5s .6s cubic-bezier(.2,1.7,.4,1) both}#found.go em{animation:foundin .35s .95s both}
+#found.go small{animation:foundin .4s .15s cubic-bezier(.2,1.6,.4,1) both}#found.go b{animation:foundin .4s .1s cubic-bezier(.2,1.7,.4,1) both}#found.go em{animation:foundin .3s .35s both}
 @keyframes foundin{from{opacity:0;transform:scale(.2) rotate(-8deg)}}
 #move:focus-within{justify-content:flex-start}#move:focus-within h2{display:none} /* keep clear of the keyboard */
 #move p{margin:0;font-size:16px;max-width:440px}#moveCode{width:min(440px,calc(var(--w)*70));box-sizing:border-box;resize:none;padding:8px 12px;border-radius:12px;border:2px solid #3a1b07;background:#fff6df;color:#4a2208;font:600 14px Fredoka,system-ui;user-select:text;-webkit-user-select:text}
@@ -394,6 +394,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 @keyframes coachup{0%,30%{transform:scale(.72)}70%,100%{transform:scale(1.12)}}@keyframes coachdown{0%,30%{transform:scale(1.12)}70%,100%{transform:scale(.72)}}@keyframes coachring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
 #coach em{position:absolute;left:0;right:0;bottom:5px;display:flex;justify-content:center;gap:5px}#coach em i{width:7px;height:7px;border-radius:50%;background:#48230b}#coach em i.on{background:#8bdc3a}#coach em i.now{background:#ffd23f}
 #items h3{grid-column:1/-1;margin:2px 4px 0;font-size:14px;color:#ffe9b8;text-align:left}#items .card.star{grid-column:span 2;border-color:#ffd23f;box-shadow:0 0 16px #ffc93d88}#items .card.star>i{position:absolute;top:6px;left:8px;width:24px;height:24px}#items .card.star>i .ico{width:24px;height:24px}
+#banner small{display:block;font-size:.72em;min-height:1em;margin-top:2px}#banner small .ico{width:1.1em;height:1.1em;vertical-align:-.2em}
 </style>
 </head>
 <body>
@@ -402,12 +403,12 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div id="hud" hidden>
 <div id="top"><button id="pauseBtn" aria-label="Pause"><i></i><i></i></button><div id="stat" class="chip"><span id="ban"></span></div><div id="lives" class="chip" role="img"><canvas id="lifeCv" width="200" height="84"></canvas></div></div>
 <div id="ohno" hidden>Oh No!</div>
-<div id="found" hidden><small>Rare ride!</small><b id="foundName"></b><em id="foundHow"></em></div>
+<div id="found" hidden><b id="foundName"></b><em id="foundHow"></em></div>
 <div id="distBox" class="chip"><span id="dist"></span></div>
 <div id="prog"><b id="lvname"></b><div id="track"><i id="lvfill"><span id="lvdot"><span data-ico="monkey"></span></span></i></div><b id="lvnext"></b></div>
 <div id="power" role="button" aria-label="Power"><span id="picon"></span><span id="pips"></span></div>
 <div id="ridebar" hidden><div class="chip"><b id="ridename"></b><i><em id="ridefill"></em></i></div><small id="ridehow"></small></div>
-<div id="banner"></div><div id="hint"></div><div id="coach" hidden><span></span><div><b></b><small></small></div><em></em></div></div>
+<div id="banner"><span></span><small></small></div><div id="hint"></div><div id="coach" hidden><span></span><div><b></b><small></small></div><em></em></div></div>
 <div id="count" hidden></div>
 <div class="screen" id="pause" hidden><div class="panel"><h2>Paused</h2><p id="pauseInfo"></p><div id="pauseQuests" class="quests"></div><button class="big" id="resume">Resume</button><div class="row"><button id="restart">Restart</button><button class="back">Menu</button></div><button id="pauseSettings">Settings</button></div></div>
 <div class="screen" id="settings" hidden><div class="panel"><h2>Settings</h2><div class="opt vol all"><span>All sounds</span><div class="slider" id="optMaster" role="slider" aria-label="All sounds volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i><em></em></div><output></output></div><div class="opt vol"><span>Monkey sounds</span><div class="slider" id="optVoice" role="slider" aria-label="Monkey sounds volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i><em></em></div><output></output></div><div class="opt vol"><span>Music</span><div class="slider" id="optMusic" role="slider" aria-label="Music volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i><em></em></div><output></output></div><div class="opt vol"><span>Ambient noise</span><div class="slider" id="optAmb" role="slider" aria-label="Ambient noise volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i><em></em></div><output></output></div><div class="opt"><span>Gadget side</span><div class="seg" id="optSide"><button data-v="left">Left</button><button data-v="right">Right</button></div></div><div class="row"><button id="toTutorial">How to play</button><button id="toMove">Move progress</button><button class="big" id="setDone">Done</button></div></div></div>
@@ -1475,7 +1476,7 @@ const LIFE={
 const MOOD={'Moonlit Canopy':'night','Autumn Woods':'autumn','Cherry Blossom':'cherry'};
 function living(zi,layerName){
  const zone=ZONES[zi],fn=(LIFE[MOOD[zone.name]||zone.type]||{})[layerName];if(!fn)return;
- ctx.save();ctx.translate(0,Math.max(-70,Math.min(70,(bgY-focus)*.22)));fn(ctx);ctx.restore();
+ ctx.save();ctx.translate(0,Math.max(-70,Math.min(70,(bgY-focus)*.22)));ctx.globalAlpha=layerName==='near'?.5:.7;fn(ctx);ctx.restore();
 }
 // ---------- skies: only places that would really have a sun or moon get one ----------
 const SKY={'Sunny Jungle':'sun','Bamboo Grove':'sun','Sunset Cliffs':'set','Rooftop City':'moon','Haunted Woods':'moon','Spider Cave':'none','Crystal Caverns':'none',
@@ -2824,7 +2825,7 @@ const HAZKINDS={
  asteroid:{lv:1,r:19,v:[130,180],wave:()=>0,fall:95,lead:190},
  marlin:{lv:1,r:17,v:[230,300],wave:h=>Math.sin(h.age*4)*14,warn:1.1},
  chomper:{lv:99,r:25,v:[0,0],wave:()=>0}, // lives below and leaps up between the vines
- thorn:{lv:99,r:20,v:[20,40],wave:()=>0}, // only ever shows up in walls during rides
+ thorn:{lv:99,r:20,v:[20,40],wave:()=>0}, // the head of a swinging trap
 };
 const puffUp=h=>.5+.5*Math.sin(h.age*2.4);
 const HAZR=Object.fromEntries(Object.entries(HAZKINDS).map(([k,v])=>[k,v.r]));
@@ -2850,20 +2851,11 @@ const rosterOf=name=>(ZONEHAZ[name]||ZONEHAZ['Sunny Jungle']).split(' ');
 const GUESTS=['toucan','bee','hawk','bat','boomerang','rocket','cannonball','leafblade','wisp','comet','asteroid','snowball','spore','ufo','saw','thunder','coconut','ghost'];
 const FLYERS=['toucan','bee','dragonfly','bat','hawk','wisp','ghost','marlin','ufo'];
 // ---------- how trouble builds up ----------
-// Each level tells a small story: one kind of obstacle to begin with, then a second, then all of them, then a rush, then a
-// breather. Heat starts at 0 and grows with the level, with how far through it you are, and with how long the run is.
+// Each level tells a small story: one kind of obstacle to begin with, then a second, then all of them. Heat starts at 0 and grows with the level, with how far through it you are, and with how long the run is.
 const partOf=d=>d%ZLEN/ZLEN;
 // It is 1 around level 16 and keeps climbing to about 1.6 at level 50.
 const late=(d=score)=>Math.max(0,Math.min(1,(zoneAt(d).h-12)/32)); // 0 up to level 13, 1 from level 45
 const heat=(d=score)=>Math.min(1.6+late(d)*.6,late(d)*.6+Math.pow(Math.min(50,zoneAt(d).h)/50,.62)*1.2+partOf(d)*.22+Math.max(0,Math.min(1,(d-startZone*ZLEN)/9000))*.18);
-const RUSH=[.6,.8],rushing=(d=score)=>!boss&&zoneAt(d).h>0&&partOf(d)>=RUSH[0]&&partOf(d)<RUSH[1];
-function stepRush(){
- const n=zoneAt(score).n;
- if(rushing()&&m.rush!==n&&!m.ride&&score-startZone*ZLEN>400){m.rush=n;m.rushHits=m.hits;m.rushOn=true;hazT=Math.min(hazT,.4);say('Rush! Hold on!');sfx('level')}
- if(m.rushOn&&!rushing()){m.rushOn=false;hazT=Math.max(hazT,3);
-  if(m.hits<=m.rushHits){const n=3+Math.min(10,zoneAt(score).h/5|0);earn(n,'rush cleared!')}}
-}
-function earn(n,why){got+=n;mnote('banana',got-(m.paid||0));mnote('bank',n);sfx('mission');burst(m.x,m.y,'#ffe45c',26,320);pops.push({x:m.x,y:m.y-40,life:1.7,icon:'banana',text:'+'+n+' '+why})}
 // every fifth level you finish in a run gives a life back, or bananas if none are missing
 const lifeEvery=()=>treeAt()>=8?4:5;
 // finishing a level pays more the further in it is: 4 bananas times its number (5 once the Banana Tree says so)
@@ -2878,26 +2870,27 @@ function markReached(){const n=zoneAt(score).n;if(prestigeAt(n)===save.prestige)
 function prestigeUp(){
  const p=prestigeAt(lastZone);if(p<=save.prestige)return false;
  save.prestige=p;save.level=0;const pay=prestigePay(p);got+=pay;m.paid=(m.paid||0)+pay;m.hits=0;
- pops.push({x:m.x,y:m.y-134,life:3,icon:'banana',text:'+'+pay+' prestige!'});say('Prestige '+p+'! Back to level 1',4);
+ say('Prestige '+p+'! Back to level 1',4);
  sfx('mission');confetti();flash=.35;for(let k=0;k<4;k++)burst(m.x+rnd(-90,90),m.y+rnd(-90,90),['#ffd23f','#ffffff','#ff8ab0','#8fe0ff'][k],26,460);store();return true;
 }
 function levelDone(){
- const spot=lastZone%ZONES.length,up=prestigeUp();if(spot)save.been[spot]=(save.been[spot]|0)+1;
+ const spot=lastZone%ZONES.length;prestigeUp();if(spot)save.been[spot]=(save.been[spot]|0)+1;
  mnote('levels',lastZone-startZone);
  const pay=levelBonus(lastZone);got+=pay;m.paid=(m.paid||0)+pay; // missions only count the bananas you grabbed
- pops.push({x:m.x,y:m.y-104,life:2.2,icon:'banana',text:'+'+pay+' level '+((lastZone-1)%ZONES.length+1)+' done!'});burst(m.x,m.y,'#ffe45c',22,300);
- m.twistT=up?0:2.4;const done=lastZone-startZone;if(done%lifeEvery())return;
- if(m.hits>0)heal(done+' levels done! +1 life');else earn(10,done+' levels done!');
+ let sub=pay;const done=lastZone-startZone,gift=done%lifeEvery()===0,life=gift&&m.hits>0;
+ if(life)heal('');else if(gift){got+=10;m.paid+=10;sub+=10}
+ bannerSub='+'+sub+' {banana}'+(life?'  +1 {heart}':'');
 }
-function say(text,time=2.2){bannerText=text;banner=time}
-function heal(text='Healed!'){if(m.hits>0){m.hits--;pops.push({x:m.x,y:m.y-84,life:1.8,text});burst(m.x,m.y+20,'#ff8ab0',22,240);sfx('saved')}}
+let bannerSub='';
+function say(text,time=2.2){bannerText=text;bannerSub='';banner=time}
+function heal(text='Healed!'){if(m.hits>0){m.hits--;if(text)pops.push({x:m.x,y:m.y-84,life:1.5,text,size:.8});burst(m.x,m.y+20,'#ff8ab0',22,240);sfx('saved')}}
 // ---------- the giant monkey: he climbs up beside you in levels 25, 35 and 50 ----------
 // He throws things far bigger than anything else in the game. A good release or a banana hits back, and a perfect
 // release hits twice as hard. While he is up the way is clear: no pillars, towers or traps, and high vines with long swings.
 const GIANTS=[
- {n:24,name:'Bongo',title:'Big Bongo',fur:'#5d6477',dark:'#3c4152',skin:'#c9a58a',throws:['boulder'],k:2.7,hp:20,pay:300},
- {n:34,name:'Rusty',title:'Bongo is back!',fur:'#b4522a',dark:'#7c3216',skin:'#f0bd8c',hat:'hardhat',throws:['saw','boulder'],k:2.9,hp:28,pay:500},
- {n:49,name:'Royal',title:'King Bongo',fur:'#e2a320',dark:'#a56c08',skin:'#ffe3ae',hat:'crown',throws:['coconut','boulder','coconut'],k:3.1,hp:38,pay:800}];
+ {n:24,name:'Bongo',title:'Big Bongo',fur:'#5d6477',dark:'#3c4152',skin:'#c9a58a',throws:['boulder'],k:2.7,hp:26,pay:300},
+ {n:34,name:'Rusty',title:'Bongo is back!',fur:'#b4522a',dark:'#7c3216',skin:'#f0bd8c',hat:'hardhat',throws:['saw','boulder'],k:2.9,hp:37,pay:500},
+ {n:49,name:'Royal',title:'King Bongo',fur:'#e2a320',dark:'#a56c08',skin:'#ffe3ae',hat:'crown',throws:['coconut','boulder','coconut'],k:3.1,hp:50,pay:800}];
 const GIANTSIZE=8.4,GIANTBODY={name:'Giant',head:1,body:[19,19],limb:1.55,eye:.9,line:.62,up:7};
 POSES.gstand={a1:[27,17],a2:[-27,15],l1:[13,34],l2:[-13,34],lean:0};POSES.gwind={a1:[11,-43],a2:[-29,6],l1:[13,34],l2:[-13,34],lean:-.3};
 POSES.gthrow={a1:[38,-3],a2:[-25,-8],l1:[13,34],l2:[-13,34],lean:.42};POSES.gdrum={a1:[7,5],a2:[-27,-4],l1:[13,34],l2:[-13,34],lean:-.08};POSES.gdrum2={a1:[27,-5],a2:[-5,6],l1:[13,34],l2:[-13,34],lean:.08};
@@ -2920,7 +2913,7 @@ function stepBoss(dt){
  for(const q of b.shots)if(q.t>=1&&!b.out){b.hp-=q.n;b.shake=1;sfx('smash');const e=giantSpot(b);burst(e.x-40/zm,e.y-120/zm,'#fff3a0',16,320);if(b.hp<=0){beatBoss();return}}
  b.shots=b.shots.filter(q=>q.t<1);
  if(b.out){if(b.out>1.6)boss=null;return}
- if(m.ride)return;b.age+=dt;
+ b.age+=dt*(m.ride?.3:1);
  if(b.age>60||journeyAt(m.x,900,0)){b.out=.01;say('He got away!',2.4);hazT=3;return}
  b.mad=b.wind>0||b.cast>0||b.age<1.9;
  if(b.wind>0){if((b.wind-=dt)<=0)bossThrow();return}
@@ -2952,7 +2945,7 @@ function drawBoss(dt){
 }
 function drawBossTop(){
  const b=boss;if(!b)return;const k=1/zm;
- for(const q of b.shots){const e=giantSpot(b),x=q.x+(e.x-40*k-q.x)*q.t,y=q.y+(e.y-110*k-q.y)*q.t-Math.sin(q.t*Math.PI)*90;ctx.save();ctx.translate(x,y);ctx.rotate(t*16);const z=(q.n>1?1.9:1.3)*k;ctx.scale(z,z);stamp(ctx,spriteOf('banana',26,26,bananaArt),0,0,1.1);ctx.restore()}
+ for(const q of b.shots){const e=giantSpot(b),x=q.x+(e.x-40*k-q.x)*q.t,y=q.y+(e.y-110*k-q.y)*q.t-Math.sin(q.t*Math.PI)*90;ctx.save();ctx.translate(x,y);ctx.rotate(t*16);const z=(1+q.n*.3)*k;ctx.scale(z,z);stamp(ctx,spriteOf('banana',26,26,bananaArt),0,0,1.1);ctx.restore()}
  if(b.out)return;
  ctx.save();ctx.translate(cam+viewW()/2,camY+72*k);ctx.scale(k*b.inn,k*b.inn);ctx.fillStyle='#2b1405';ctx.beginPath();ctx.roundRect(-190,-17,380,34,17);ctx.fill();const w=364*Math.max(0,b.hp/b.max);if(w>12){ctx.fillStyle=b.hp<b.max/2?'#ff5a3c':'#8bdc3a';ctx.beginPath();ctx.roundRect(-182,-9,w,18,9);ctx.fill()}
  ctx.translate(-196,8);ctx.scale(1.45,1.45);drawGiant(ctx,GIANTS[b.i],POSES.gstand,1,{head:true});ctx.restore();
@@ -2969,10 +2962,10 @@ function placeTrap(last,v,was,b){if(boss)return;
  const x=(last.x+v.x)/2,d=x/PX,mid=(was+b)/2,far=d/ZLEN,h=heat(d);
  if(!hazOn||m&&m.ride||x<trapNext||d<hazFrom()+60||v.x-last.x<430||Math.abs(b-was)>95)return;
  const open=Object.keys(TRAPS).filter(k=>far>=TRAPS[k].from&&!(k==='decoy'&&(v.pole||last.pole||Math.random()<.35))),fresh=open.filter(k=>k!==lastTrap),kind=pickFrom(fresh.length?fresh:open);
- trapNext=x+Math.max(1500-late(d)*300,rnd(.7,1.35)*(4100-h*1700)*(rushing(d)?.75:1))*(1-Math.min(6,tough(d))*.05)*(quirkOf(zoneAt(d).n).twist==='traps'?.6:1);if(!kind)return;lastTrap=kind;
+ trapNext=x+Math.max(1500-late(d)*300,rnd(.7,1.35)*(4100-h*1700))*(1-Math.min(6,tough(d))*.05)*(quirkOf(zoneAt(d).n).twist==='traps'?.6:1);if(!kind)return;lastTrap=kind;
  const name=ZONES[zoneAt(d).i].name,add=(type,o)=>{const q=Object.assign({type,trap:kind,warn:0,x,y:-9999,ax:x,base:0,vx:0,vy:0,age:0,hit:false},o);hazards.push(q);return q};
  if(kind==='decoy')vines.splice(vines.length-1,0,{x,y:(last.y+v.y)/2+rnd(-15,35),seed:Math.random()*9,decoy:true}); // an extra vine halfway to the real one
- else if(kind==='swing'){const L=rnd(500,600);add(swingHead(name),{py:mid-270,L,arc:.3+h*.2,speed:1.7+h*.75,phase:rnd(0,6),k:1.15})}
+ else if(kind==='swing'){const L=rnd(500,600),up=900;add(swingHead(name),{py:mid-270-up,L:L+up,arc:(.3+h*.2)*L/(L+up),speed:1.7+h*.75,phase:rnd(0,6),k:1.15})}
  else add(leapHead(name),{floor:Math.max(was,b)+DEATH+70,top:rnd(520,640),every:Math.max(1.9,3.1-h*.7),age:rnd(0,3),k:1.15});
 }
 const LEAPTIME=1.5;
@@ -2983,7 +2976,7 @@ function stepTrap(h){
 // chains, brambles and stems, drawn behind the obstacle itself
 function drawTrap(h){
  if(h.x<cam-400||h.x>cam+viewW()+400)return;
- if(h.trap==='swing'){const dx=h.ax-h.x,dy=h.py-h.y,n=26;for(const [w,col] of [[8,OUT],[4,'#b9a184']])path(ctx,col,w,()=>{ctx.moveTo(h.ax,h.py);ctx.lineTo(h.x,h.y)});for(let i=2;i<n;i++)egg(ctx,h.x+dx*i/n,h.y+dy*i/n,i%2?6:4,i%2?6:4,i%2?'#6d5638':'#e0cba6')}
+ if(h.trap==='swing'){const dx=h.ax-h.x,dy=h.py-h.y,n=66;for(const [w,col] of [[8,OUT],[4,'#b9a184']])path(ctx,col,w,()=>{ctx.moveTo(h.ax,h.py);ctx.lineTo(h.x,h.y)});for(let i=2;i<n;i++)egg(ctx,h.x+dx*i/n,h.y+dy*i/n,i%2?6:4,i%2?6:4,i%2?'#6d5638':'#e0cba6')}
  else if(h.trap==='leap'){
   if(h.type==='chomper'&&h.up)for(const [w,col] of [[15,'#1f4d18'],[9,'#4fa83a'],[2.5,'#a8e070']])path(ctx,col,w,()=>{ctx.moveTo(h.x,h.y+26);ctx.quadraticCurveTo(h.x+Math.sin(h.age*4)*26,(h.y+h.floor)/2,h.x,h.floor+60)});
   const next=h.every-h.age%h.every;if(!h.up&&next<.95){const y=Math.min(h.floor-60,camY+viewH()-70/zm),k=1/zm;glow(ctx,h.x,y,60*k,'#ff6a4a',.75);for(let i=0;i<5;i++){const q=(t*2.2+i*.2)%1;disc(ctx,h.x+(i-2)*13*k,y+20*k-q*62*k,(6-q*4)*k,'#ffe0b0')}}}
@@ -3005,8 +2998,7 @@ function splitHazard(h){
 function closeCall(h){
  mnote('close',1);
  m.flow=Math.min(1,m.flow+.15);if(!attached&&m.vx>0)m.vx+=45;if(m.cd>0){m.cd=Math.max(0,m.cd-1);if(!m.cd)powerReady()}
- sfx('great');let text='Close call!';if(trait('dare')){const won=roughly(1+boon('dare',1));got+=won;mnote('banana',got-(m.paid||0));mnote('bank',won);text='Close call! +'+won}
- pops.push({x:m.x,y:m.y-34,life:.8,text,icon:trait('dare')?'banana':undefined});
+ sfx('great');if(trait('dare')){const won=roughly(1+boon('dare',1));got+=won;mnote('banana',got-(m.paid||0));mnote('bank',won);pops.push({x:m.x,y:m.y-34,life:.8,text:'+'+won,icon:'banana',size:.8})}
 }
 function pickHazard(level,dark,name){
  const p=partOf(score),kinds=(p<.22?1:p<.45?2:9)+(level>30?2:level>15?1:0),guest=quirkOf(zoneAt(score).n).guest,roster=rosterOf(name).slice(0,kinds),pool=[];
@@ -3024,11 +3016,7 @@ function makeHazard(type,y,delay=0){
 function spawnRideWave(level,dark,zn){
  const floor=base(m.x+700),at=h=>floor+h,roll=Math.random(),add=h=>{hazards.push(h);return h};
  const bug=flyerOf(zn);
- if(roll<.24){ // a wall of thorns with a gap to fly through
-  const gi=(Math.random()*5)|0,gapMid=-60+(gi+1)*110+55-55;let first=true;
-  for(let i=0;i<6;i++){if(i===gi||i===gi+1)continue;
-   const h=makeHazard('thorn',at(-60+i*110),0);h.base=at(-60+i*110);h.warn=1.25;h.vx=-rnd(20,40);if(first){h.mark=at(-60+(gi+.5)*110);first=false}else h.quiet=true;hazards.push(h)}
- }else if(roll<.54){ // a flock in a V
+ if(roll<.54){ // a flock in a V
   const mid=at(rnd(60,420)),n=level>=12&&Math.random()<.4?2:1;
   add(makeHazard(bug,mid,0)).flock=true;
   for(let i=1;i<=n;i++)for(const d of [-1,1]){const h=makeHazard(bug,mid+d*i*85,i*.28);h.quiet=true;hazards.push(h)}
@@ -3058,12 +3046,12 @@ function spawnHazard(){
  sfx('warn');
 }
 const twist=()=>quirkOf(zoneAt(score).n).twist;
-const hazGap=()=>m.ride?rnd(4,6):Math.max((rushing()?1.25:1.9)-late()*.45,rnd(.78,1.22)*(5.8-heat()*2.4)*(rushing()?.46:1))*(1-Math.min(6,tough())*.05)*(twist()==='calm'?1.7:twist()==='busy'?.75:1);
+const hazGap=()=>m.ride?rnd(4,6):Math.max(1.8-late()*.45,rnd(.78,1.22)*(5.8-heat()*2.4)*.9)*(1-Math.min(6,tough())*.05)*(twist()==='calm'?1.7:twist()==='busy'?.75:1);
 function stepHazards(dt){
  m.inv=Math.max(0,m.inv-dt);
  if(!hazOn)return;
  stepBoss(dt);if(!boss&&score>=hazFrom()&&!towerAt(m.x,900)&&!journeyAt(m.x,900,500)&&(hazT-=dt)<=0){spawnHazard();hazT=hazGap()*(m.ride?.62:1)}
- stepRush();meetTraps();
+ meetTraps();
  const cx=m.x+(m.ox===undefined?0:m.ox),cy=m.y+(m.oy===undefined?26:m.oy)+4;
  for(const h of hazards){
   if(state!=='play')break;
@@ -3086,19 +3074,19 @@ function stepHazards(dt){
  hazards=hazards.filter(h=>h.warn>0&&!h.gone||(h.x>m.x-W*1.1&&!h.gone&&!(h.scared&&h.x>cam+viewW()+150)));
 }
 const maxLives=()=>3+save.up.heart+(save.legend.heart?1:0),SHARPEN=5,CLOVER=5; // SHARPEN: good releases to sharpen the blade (a perfect one counts as two). CLOVER: bananas for a lucky clover
-function smash(h,text){h.gone=true;burst(h.x,h.y,'#ffffff',22,300);sfx('smash');if(text)pops.push({x:h.x,y:h.y,life:.8,text})}
+function smash(h){h.gone=true;burst(h.x,h.y,'#ffffff',22,300);sfx('smash')}
 function hitHazard(h){
- if(m.ride){h.gone=true;burst(h.x,h.y,'#ffffff',18,300);endRide(true);return} // the ride takes this one for you
+ if(m.ride){const r=m.ride;if(r.safe>0||h.blown)return;h.gone=true;burst(h.x,h.y,'#ffffff',18,300);if(--r.left>0){r.safe=1.2;sfx('bonk');return}endRide(true);return} // the ride takes this one for you
  if(m.dashT>0||m.rocketT>0){smash(h);if(m.dashT>0&&m.cd>0)m.cd=Math.max(1,m.cd-3);return} // dashing smashes through, and each one brings the next dash closer
  if(m.slam&&extra('slam'))dropBananas(h.x,h.y,2);
  if(m.slam||m.shotT>0||m.glideT>0&&kit().abil==='cape'){smash(h);return}
- if(m.flipT>0){smash(h,'Pop!');m.flipT=0;m.inv=Math.max(m.inv,.9);return} // the balloons take it
- if(trait('pogo')&&!attached&&m.vy>0&&h.y>m.y+34){smash(h,'Boing!');if(extra('pogo'))dropBananas(h.x,h.y,3);m.vy=-620*(1+boon('pogo',.25));m.vx=Math.max(m.vx,430);m.airUsed=false;m.sqV=-5;startFlip();sfx('boing');return}
- if(trait('comet')&&m.streak>=5){m.streak=0;smash(h,'Comet smash!');return}
- if(trait('blade')&&!m.dull){m.dull=SHARPEN;if(extra('blade'))m.inv=Math.max(m.inv,2);m.vx=Math.min(1500,m.vx+80);h.gone=true;burst(h.x,h.y,'#ffffff',18,320);pops.push({x:h.x,y:h.y,life:.7,text:'Slice!'});sfx('slice');return}
+ if(m.flipT>0){smash(h);m.flipT=0;m.inv=Math.max(m.inv,.9);return} // the balloons take it
+ if(trait('pogo')&&!attached&&m.vy>0&&h.y>m.y+34){smash(h);if(extra('pogo'))dropBananas(h.x,h.y,3);m.vy=-620*(1+boon('pogo',.25));m.vx=Math.max(m.vx,430);m.airUsed=false;m.sqV=-5;startFlip();sfx('boing');return}
+ if(trait('comet')&&m.streak>=5){m.streak=0;smash(h);return}
+ if(trait('blade')&&!m.dull){m.dull=SHARPEN;if(extra('blade'))m.inv=Math.max(m.inv,2);m.vx=Math.min(1500,m.vx+80);h.gone=true;burst(h.x,h.y,'#ffffff',18,320);sfx('slice');return}
  if(m.inv>0)return;
- if(m.shield){m.shield=false;smash(h,'Bubble popped!');m.inv=1;sfx('saved');return}
- if(extra('soft')&&!m.armor){m.armor=true;smash(h,'Tough Fur!');m.inv=1.5;return}
+ if(m.shield){m.shield=false;smash(h);m.inv=1;sfx('saved');return}
+ if(extra('soft')&&!m.armor){m.armor=true;smash(h);m.inv=1.5;return}
  h.hit=true;m.inv=gadget('soft')?2.4+boon('soft',2.5):1.2;m.safeFrom=score;sfx('bonk');monkeyCall('hurt',{force:true,at:.08});
  if(attached){attached.wob=1;attached=null}
  m.flipT=0;m.slam=m.charged=false;m.pending=m.streak=m.clean=0;m.jump2=false;m.aim=null;m.reelTo=null;
@@ -3107,7 +3095,6 @@ function hitHazard(h){
  held=false;airPress=false;pre=null;buffer=0;fingers.clear();m.miss=.28;
  stopFlip();m.carry=false;startFlip();
  burst(h.x,h.y,'#fff3a0',20,260);flash=.22;
- pops.push({x:m.x,y:m.y,life:.8,text:'Bonk!'});
  if(++m.hits>=maxLives())die(); // out of lives: nothing saves this one
 }
 // "!" at the screen edge just before something flies in
@@ -3117,18 +3104,41 @@ function drawWarnings(){
   ctx.fillStyle='#fff';ctx.font='700 30px Fredoka,system-ui';ctx.textAlign='center';ctx.fillText('!',0,13);ctx.restore()}
 }
 // ---------- rides: grab a crate and your one touch does something new for a little while ----------
-// A ride soaks up one hit and then breaks, and it runs out on its own, so no ride makes anyone unbeatable.
+// A ride soaks up two hits and then breaks, and it runs out on its own, so no ride makes anyone unbeatable.
+// Every ride has its own way to deal with obstacles, and the same trick hurts a giant monkey.
 const RIDES={
- parrot:{name:'Parrot Glider',how:'Hold to flap',speed:640},
- barrel:{name:'Barrel Blaster',how:'Hold to rise, let go to drop',speed:900},
- copter:{name:'Leaf Kite',how:'Drag up and down to steer',speed:700},
- coconut:{name:'Gravity Coconut',how:'Tap to flip gravity',speed:760},
+ parrot:{name:'Parrot Glider',how:'Hold to fly up. It spits seeds at obstacles!',speed:660},
+ barrel:{name:'Barrel Blaster',how:'Hold to blast up and smash through!',speed:920},
+ copter:{name:'Leaf Kite',how:'Drag to steer. Wind blows obstacles away!',speed:720},
+ coconut:{name:'Gravity Coconut',how:'Tap to flip. Each flip smashes what is near!',speed:780},
 };
+const RIDEHITS=2; // the first hit cracks a ride, the second breaks it
+let seeds=[],rings=[];
+function rideSmash(h){if(h.gone)return;smash(h);dropBananas(h.x,h.y,1);m.ride.v*=.98}
+function ridePower(dt){
+ const r=m.ride,fight=boss&&!boss.out&&boss.inn>=1;r.act=Math.max(0,(r.act||0)-dt);r.safe=Math.max(0,(r.safe||0)-dt);
+ const near=(R,ahead=-R)=>hazards.filter(h=>h.warn<=0&&!h.gone&&h.x-m.x>ahead&&Math.hypot(h.x-m.x,h.y-m.y-26)<R);
+ if(r.type==='parrot'&&!r.act){
+  const h=near(900,60).sort((a,b)=>a.x-b.x)[0];if(h||fight){r.act=h?.45:.8;sfx('tap');seeds.push({x:m.x+70,y:m.y-60,h,t:0});if(!h)hitBoss(1)}}
+ if(r.type==='barrel'&&held){if(fight&&!r.act){r.act=.8;hitBoss(1)}for(const h of near(125))rideSmash(h)}
+ if(r.type==='copter'){
+  for(const h of near(250))if(!h.blown){h.blown=true;h.trap=undefined;h.flat=true;h.drift=(h.y<m.y+26?-1:1)*520;h.vx=Math.max(m.vx+420,900);dropBananas(h.x,h.y,1);sfx('release',900);hitBoss(2)}
+  for(const b of bananas)if(!b.got&&Math.hypot(b.x-m.x,b.y-m.y)<420)b.pulled=true}
+ for(const q of seeds){q.t+=dt;if(!q.h||q.h.gone||q.t>1.2){q.dead=true;continue}const dx=q.h.x-q.x,dy=q.h.y-q.y,d=Math.hypot(dx,dy),v=1900*dt;if(d<v+20){q.dead=true;rideSmash(q.h)}else{q.x+=dx/d*v;q.y+=dy/d*v}}
+ seeds=seeds.filter(q=>!q.dead);
+}
+function rideFlip(){const r=m.ride;rings.push({t:0});for(const h of hazards)if(h.warn<=0&&!h.gone&&Math.hypot(h.x-m.x,h.y-m.y-26)<330)rideSmash(h);if(!r.act){r.act=.7;hitBoss(2)}}
+function drawRidePower(dt){
+ for(const q of seeds){ctx.fillStyle='#2a1608';ctx.beginPath();ctx.ellipse(q.x,q.y,14,9,0,0,7);ctx.fill();ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.ellipse(q.x,q.y,10,5.5,0,0,7);ctx.fill()}
+ for(const q of rings){q.t+=dt;const u=Math.min(1,q.t/.35);ctx.strokeStyle=alpha('#d9a6ff',.8*(1-u));ctx.lineWidth=14*(1-u)+2;ctx.beginPath();ctx.arc(m.x,m.y+26,70+260*u,0,7);ctx.stroke()}
+ rings=rings.filter(q=>q.t<.35);
+}
 const RIDETIME=16,RIDETOP=-80,RIDEBOT=560;
 // ---------- finding one ----------
-// Rides are very rare. Every 5,000 m travelled, added up across runs, there is a 1 in 10 chance that a golden bubble
-// with a ride inside turns up along the way, and you still have to swing through it to get it.
-const FINDEVERY=5000,FINDODDS=.1,FINDREACH=86,FOUNDTIME=1.75;
+// Every 5,000 m travelled (two levels), added up across runs, there is a 1 in 3 chance that a golden bubble with a ride
+// inside turns up along the way, and you still have to swing through it to get it. In every fight with a giant monkey
+// one always turns up when he is down to half his health.
+const FINDEVERY=5000,FINDODDS=.34,FINDREACH=86,FOUNDTIME=1.2;
 let pickups=[],lastRide='',findAt=0;
 function resetPickups(){pickups=[];findAt=startZone*ZLEN}
 function hideRide(x){ // midway between two vines, at a height a normal jump passes through
@@ -3139,6 +3149,7 @@ function stepPickups(dt){
  if(score>findAt){save.rideM=(save.rideM||0)+score-findAt;findAt=score}
  while(save.rideM>=FINDEVERY){save.rideM-=FINDEVERY;if(Math.random()<FINDODDS*(gadget('scout')?2+boon('scout',2):1))save.rideDue=1}
  const ahead=m.x+viewW()+500;
+ if(boss&&!boss.out&&!boss.ride&&boss.hp<=boss.max/2&&!m.ride&&!pickups.length){boss.ride=true;hideRide(m.x+viewW()*.8)}
  if(save.rideDue&&!m.ride&&!pickups.length&&!towerAt(ahead,1500)&&!journeyAt(ahead,2200,900)){save.rideDue=0;hideRide(ahead)}
  for(const p of pickups){
   if(!p.seen&&p.x<cam+viewW()-40){p.seen=true;sfx('shine')}
@@ -3156,22 +3167,18 @@ function findRide(p){
 const foundEase=(a,b)=>{const u=Math.max(0,Math.min(1,(m.found.t-a)/(b-a)));return u*u*(3-2*u)};
 function stepFound(dt){
  const f=m.found;f.t+=dt;const to=base(f.x)+270;m.x=f.x+foundEase(0,FOUNDTIME)*40;m.y=f.y+(to-f.y)*foundEase(0,.8);m.vx=300;m.vy=0;
- if(!f.burst&&f.t>.62){f.burst=true;flash=.35;for(const c of ['#ffd62e','#a4ee3f','#ffffff'])burst(m.x,m.y+26,c,20,520);confetti(26)}
+ if(!f.burst&&f.t>.3){f.burst=true;burst(m.x,m.y+26,'#ffd62e',30,480)}
  if(f.t<FOUNDTIME)return;
  m.found=null;$('found').hidden=true;startRide(f.type);mnote('rides',1);burst(m.x,m.y+26,'#fff3a0',26,560);
 }
-// golden light turning behind you, dimming everything else
-function rays(x,y,R,n,a,turn){
- const g=ctx.createRadialGradient(x,y,R*.05,x,y,R);g.addColorStop(0,`rgba(255,240,150,${a})`);g.addColorStop(1,'rgba(255,200,40,0)');ctx.fillStyle=g;ctx.beginPath();
- for(let i=0;i<n;i++){const b=turn+i*Math.PI*2/n,w=Math.PI/n*.52;ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(b-w)*R,y+Math.sin(b-w)*R);ctx.lineTo(x+Math.cos(b+w)*R,y+Math.sin(b+w)*R)}ctx.fill();
-}
+// a quiet moment: everything else dims while the ride appears around you
 function drawFound(front){
  const f=m.found;if(!f)return;const cx=m.x,cy=m.y+26,out=1-foundEase(FOUNDTIME-.22,FOUNDTIME),u=Math.max(1,.9/zm);
  if(!front){
-  ctx.fillStyle=`rgba(8,20,30,${.58*foundEase(0,.25)*out})`;ctx.fillRect(cam-60,camY-60,viewW()+120,viewH()+120);
-  const k=foundEase(.05,.6);rays(cx,cy,760*k*u,12,.6*out,t*.5);rays(cx,cy,460*k*u,9,.55*out,-t*.8);
+  ctx.fillStyle=`rgba(8,20,30,${.35*foundEase(0,.25)*out})`;ctx.fillRect(cam-60,camY-60,viewW()+120,viewH()+120);
+  const k=foundEase(.05,.4);
   const g=ctx.createRadialGradient(cx,cy,10,cx,cy,190*u);g.addColorStop(0,`rgba(255,252,220,${.95*out*k})`);g.addColorStop(1,'rgba(255,225,90,0)');disc(ctx,cx,cy,190*u,g)}
- const p=Math.max(0,Math.min(1,(f.t-.6)/.5));if(p<=0)return;
+ const p=Math.max(0,Math.min(1,(f.t-.25)/.4));if(p<=0)return;
  const s=1.12*(1+Math.sin(p*Math.PI)*.38)*(1-Math.pow(1-p,3)); // swells past its size, then settles
  ctx.save();ctx.translate(cx,cy);ctx.scale(s,s);paintRide(ctx,f.type,front,t,{wing:0,on:false},rideCols(f.type));ctx.restore();
  if(front)for(let i=0;i<10;i++){const a=i*.628+t*1.6,d=(120+Math.sin(t*5+i*2)*16)*u;ctx.fillStyle=i%2?'#ffffff':'#ffe45c';starPath(ctx,cx+Math.cos(a)*d,cy+Math.sin(a)*d*.8,(7+Math.sin(t*9+i*1.7)*4)*u,4,.24);ctx.fill()}
@@ -3184,11 +3191,11 @@ function startRide(type){
  m.flow=m.clean=m.pending=m.streak=0;past=[];vines.sort((a,c)=>a.x-c.x);airPress=false;pre=null;buffer=0;m.miss=0;
  const time=RIDETIME*(1+.2*save.up.ride)*(extra('scout')?1.3:1),h=rel();
  // a finger that is already down keeps working: holding carries straight on into the ride
- m.ride={type,t:time,max:time,h,v:Math.max(-300,Math.min(220,m.vy)),g:1,want:Math.max(120,Math.min(420,h)),flapT:0,wing:0,puff:0,sound:0,age:0,tick:0,drag:null,bs:base(m.x),acc:0};
+ m.ride={type,t:time,max:time,h,v:Math.max(-300,Math.min(220,m.vy)),g:1,want:Math.max(120,Math.min(420,h)),flapT:0,wing:0,puff:0,sound:0,age:0,tick:0,drag:null,bs:base(m.x),acc:0,left:RIDEHITS};seeds=[];rings=[];
  m.vx=Math.max(m.vx,420);m.inv=Math.max(m.inv,.5);
  hazT=Math.min(hazT,1.5);sfx('crate');monkeyCall('cheer',{force:true,at:.15});flash=.25;
  // a trail of bananas to scoop up on the way
- const wave=rnd(0,6);for(let i=0;i<12;i++){const x=m.x+800+i*150+(i/4|0)*900;bananas.push({x,y:base(x)+270+Math.sin(wave+(i/4|0)*2.1+(i%4)*.6)*150})}
+ const wave=rnd(0,6);for(let i=0;i<20;i++){const x=m.x+800+i*150+(i/4|0)*1300;bananas.push({x,y:base(x)+270+Math.sin(wave+(i/4|0)*2.1+(i%4)*.6)*150})}
 }
 function endRide(broke){
  const r=m.ride;if(!r)return;m.ride=null;const keep=!broke&&held;
@@ -3205,7 +3212,7 @@ function endRide(broke){
  if(!vines.some(v=>Math.abs(v.x-x)<150&&v.y<m.y-60&&v.y>m.y-330)){vines.push({x,y:Math.min(m.y-130,Math.max(b+45,Math.min(b+215,m.y-230))),seed:3});vines.sort((a,c)=>a.x-c.x)}
 }
 // ---------- controls: while riding, the whole screen is the ride's control ----------
-function ridePress(){const r=m.ride;if(r.age<.12)return;if(r.type==='coconut'){r.g=-r.g;r.v*=.2;sfx('gravflip');burst(m.x,m.y+26,'#d9a6ff',16,250)}if(r.type==='parrot'){r.v=Math.min(r.v,-170);r.flapT=0}}
+function ridePress(){const r=m.ride;if(r.age<.12)return;if(r.type==='coconut'){r.g=-r.g;r.v*=.2;rideFlip();sfx('gravflip');burst(m.x,m.y+26,'#d9a6ff',16,250)}if(r.type==='parrot'){r.v=Math.min(r.v,-170);r.flapT=0}}
 function rideTouch(e){const r=m.ride;if(r&&r.type==='copter'&&!r.drag)r.drag={id:e.pointerId,y:local(e)[1],from:r.want}}
 function rideDrag(e){const r=m.ride;if(!r||r.type!=='copter')return;
  // a finger that was already down when the ride began starts steering from wherever it is
@@ -3217,6 +3224,7 @@ function rideStep(dt){
  const r=m.ride,def=RIDES[r.type];r.t-=dt;r.age+=dt;r.wing=Math.max(0,r.wing-dt*3.2);
  if(r.t<=0){endRide(false);return}
  if(r.t<3){const n=Math.ceil(r.t);if(n!==r.tick){r.tick=n;sfx('tick',4-n)}}
+ ridePower(dt);
  m.vx+=(def.speed-m.vx)*Math.min(1,dt*2.6);
  if(!held)r.drag=null;
  if(r.type==='parrot'){
@@ -3292,7 +3300,7 @@ function paintRide(g,type,front,time,r,cols){
 function drawRide(front){
  const r=m.ride;if(!r||state==='menu')return;
  // blink during the last three seconds
- if(r.t<3&&Math.sin(r.t*(r.t<1.3?30:17))>.55)return;
+ if((r.t<3||r.safe>0)&&Math.sin(r.t*(r.t<1.3?30:17))>.55)return;
  const pop=Math.min(1,r.age*3);ctx.save();ctx.translate(m.x,m.y+26);
  ctx.rotate(r.type==='coconut'?0:Math.max(-.32,Math.min(.32,r.v/1700)));
  const e=1-Math.pow(1-pop,3),s=1.12*(.35+.65*e+Math.sin(pop*Math.PI)*.12);ctx.scale(s,s);
@@ -3314,7 +3322,6 @@ function drawPickups(){
    ctx.fillStyle='#ffd62e';ctx.strokeStyle='#4a2208';ctx.lineWidth=5*u;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x+24*u,y);ctx.lineTo(x-8*u,y-22*u);ctx.lineTo(x-1*u,y);ctx.lineTo(x-8*u,y+22*u);ctx.closePath();ctx.stroke();ctx.fill();continue}
   if(p.x<cam-160)continue;
   const y=p.y+Math.sin(t*2.2+p.seed)*9,beat=1+Math.sin(t*4+p.seed)*.03;
-  rays(p.x,y,190*u,10,.5,t*.45);
   ctx.save();ctx.translate(p.x,y);ctx.scale(u*beat,u*beat);
   const halo=ctx.createRadialGradient(0,0,20,0,0,104);halo.addColorStop(0,'rgba(255,244,170,.85)');halo.addColorStop(1,'rgba(255,215,60,0)');disc(ctx,0,0,104,halo);
   const glass=ctx.createRadialGradient(-16,-20,6,0,0,58);glass.addColorStop(0,'#fffbe0');glass.addColorStop(.6,'#ffdf5e');glass.addColorStop(1,'#f0a312');disc(ctx,0,0,57,'#4a2208');disc(ctx,0,0,52,glass);
@@ -3333,7 +3340,7 @@ function drawRideRails(){
 // gadgets are bought with bananas. These are the plain perks; me.js adds the powers.
 const GADGETS=[
  {id:'start',name:'Running Start',text:'Start every run fast, and get a burst of speed at each new level',icon:'run',tap:false},
- {id:'scout',name:'Ride Radar',text:'Doubles your chance of a rare ride, and points to it',icon:'radar',tap:false},
+ {id:'scout',name:'Ride Radar',text:'Doubles your chance of a ride, and points to it',icon:'radar',tap:false},
  {id:'soft',name:'Tough Fur',text:'Hits barely slow you down, and you stay safe for longer',icon:'fur',tap:false},
  {id:'grip',name:'Chalk Hands',text:'Perfect releases are much easier to hit',icon:'chalk',tap:false},
 ];
@@ -3347,7 +3354,7 @@ const STAND=[
  {id:'pocket',name:'Extra Pocket',icon:'crate',costs:[1800],text:'Equip two perks instead of one',now:n=>1+n+(n?' perks':' perk')},
  {id:'charge',name:'Quick Recharge',icon:'slow',costs:[250,600,1100,1800],text:'Gadgets recharge 10% faster per step',now:n=>n*10+'% faster'},
  {id:'luck',name:'Banana Trees',icon:'bunch',costs:[250,600,1100,1800],text:'More bananas grow along the way',now:n=>'+'+n*20+'% bananas'},
- {id:'ride',name:'Longer Rides',icon:'gift',costs:[250,600,1200],text:'Rare rides last 20% longer per step',now:n=>'+'+n*20+'% ride time'},
+ {id:'ride',name:'Longer Rides',icon:'gift',costs:[250,600,1200],text:'Rides last 20% longer per step',now:n=>'+'+n*20+'% ride time'},
  {id:'shield',name:'Bubble Wrap',icon:'bubble',cost:60,text:'A bubble takes the first hit of your next run'},
  {id:'feast',name:'Banana Feast',icon:'gold',cost:150,text:'Every banana counts double in your next run'},
  {id:'ticket',name:'Ride Ticket',icon:'token',cost:120,text:'Begin your next run on a surprise ride'},
@@ -3424,7 +3431,7 @@ const EXTRAAT=2,EXTRA={
  bounce:'Every jump blasts away obstacles near you',monkeyman:'Bananas fly to you while you glide',spider:'Carry two webs, not one',slam:'Every obstacle you smash drops 2 bananas',reel:'Your grip never gives out',
  dash:'Nothing can hurt you for 2s after a dash',tick:'Bananas count double in slow-mo',rewind:'Nothing can hurt you for 4s after a howl',cannon:'Your shot lays a line of 5 bananas',shroom:'Every bounce gives 2 bananas',
  dice:'One of the bananas is golden, worth 10',flip:'Bananas fly to you while you float',
- soft:'The first hit of every run does nothing',start:'Every run starts inside a bubble',grip:'Every perfect release pays a banana',scout:'Rare rides last 30% longer',lucky:'Every run starts with a clover ready',
+ soft:'The first hit of every run does nothing',start:'Every run starts inside a bubble',grip:'Every perfect release pays a banana',scout:'Rides last 30% longer',lucky:'Every run starts with a clover ready',
  magnet:'Some bananas turn golden as they fly to you',pogo:'Bouncing off an obstacle drops 3 bananas',blade:'Nothing can hurt you for 2s after a slice',dare:'Go for a third flip, worth another banana',
  stretch:'Every vine you catch pulls you in faster',moon:'Float back up from one fall every run',pixel:'Obstacles warn you much earlier',midas:'Far more golden bananas grow',comet:'At full speed, bananas fly to you'};
 const extra=id=>trait(id)&&mastery(id)>=EXTRAAT;
@@ -3557,7 +3564,7 @@ function newMission(){
 function mnote(id,n){
  for(const q of [...save.missions,save.daily]){if(q.id!==id||q.done)continue;
   q.have=MISSIONS[id].one?Math.max(q.have,n):q.have+n;
-  if(q.have>=q.goal){q.have=q.goal;q.done=true;sfx('mission');pops.push({x:m.x+40,y:m.y-60,life:1.5,text:q===save.daily?'Daily done!':'Mission done!',icon:'target'});store()}}
+  if(q.have>=q.goal){q.have=q.goal;q.done=true;store()}}
 }
 function freshRunMissions(){readyDaily();for(const q of [...save.missions,save.daily])if(MISSIONS[q.id].one&&!q.done)q.have=0}
 // at the end of a run, finished missions pay out and new ones take their places
@@ -3778,7 +3785,7 @@ const MOODS=['normal','normal','tight','sparse','zigzag','high','low','waves','b
 // how much each world rolls up and down: some are flat country, some are all cliffs
 const HILLS={'Pirate Cove':.35,'Candy Land':1,'Haunted Woods':1.2,'Aurora Pines':1.4,'Cloud Kingdom':1.7,'Starlight Galaxy':1.6,'Coral Reef':.25,'Murky Swamp':.3,'Pyramid Sands':.45,'Dino Valley':.5,'Sunny Jungle':.6,'Cherry Blossom':.6,'Mushroom Hollow':.7,'Bamboo Grove':.8,'Moonlit Canopy':.8,'Autumn Woods':.9,'Lost Temple':.9,'Dojo Gardens':1,'Spider Cave':1,'Neon Arcade':1.1,'Robot Factory':1.1,'Wild West':1.2,'Crystal Caverns':1.2,'Misty Falls':1.5,'Rooftop City':1.5,'Cactus Canyon':1.5,'Volcano Wilds':1.6,'Sunset Cliffs':1.8,'Storm Ridge':1.8,'Frozen Peaks':1.9};
 // from level 3 on, many levels come with a twist, rolled fresh every run
-const TWISTS={busy:'Twist: double trouble!',traps:'Twist: trap alley!',wild:'Twist: wild hills!',feast:'Twist: banana party!',light:'Twist: light as a feather!',gaps:'Twist: big jumps!',calm:'Twist: quiet skies!'};
+const TWISTS=['busy','traps','wild','feast','light','gaps','calm'];
 let leapIn=8,runShift=0; // runShift: which stretch of the scenery a run begins in front of
 const quirks=new Map();
 function quirkOf(n){
@@ -3793,7 +3800,7 @@ function quirkOf(n){
   busy:.65+R()*.9,                           // how often the ground does something
   climbing:usual.climbing*(.6+R()*1.1),      // how often there is something big to climb
   hills:(HILLS[zname]??1)*(.85+R()*.3)};                // how strongly it wanders up and down
- if(n>1&&R()<.4+Math.min(.45,n/60)){q.twist=any(Object.keys(TWISTS));if(q.twist==='wild'){q.hills*=1.7;q.busy*=2;q.climbing*=1.6}if(q.twist==='gaps')q.spread+=.12}
+ if(n>1&&R()<.4+Math.min(.45,n/60)){q.twist=any(TWISTS);if(q.twist==='wild'){q.hills*=1.7;q.busy*=2;q.climbing*=1.6}if(q.twist==='gaps')q.spread+=.12}
  if(n>7)q.guest=any(GUESTS);
  q.steep=1+Math.min(.5,n/50*.5)+(q.twist==='wild'?.15:0);q.busy*=1+Math.min(1,n/40);q.climbing*=1+Math.min(.6,n/60); // the further in, the more it climbs and plunges
  quirks.set(n,q);return q;
@@ -4600,7 +4607,7 @@ function target(real){
   if(score>bs){bs=score;best=v}}
  return best;
 }
-function burst(x,y,col,n,sp=140){for(let i=0;i<n;i++){const a=Math.random()*7,v=rnd(.3,1)*sp;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rnd(.35,.7),max:.7,col,r:rnd(2,6),a})}}
+function burst(x,y,col,n,sp=140){n=Math.ceil(n*.5);for(let i=0;i<n;i++){const a=Math.random()*7,v=rnd(.3,1)*sp;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rnd(.35,.7),max:.7,col,r:rnd(2,6),a})}}
 // m.spin counts a flip down from 1 to 0
 const FLIP=.74;
 const flipAngle=()=>{if(!(m.spin>0))return 0;const p=1-m.spin;return Math.PI*2*(p-Math.sin(p*Math.PI*2)/(Math.PI*2)*.55)};
@@ -4620,15 +4627,15 @@ function spring(key,target,w,dt,angle){
 }
 function collect(b){
  if(b.shake&&!--b.shake.left)heal();
- if(trait('lucky')&&!m.clover&&(m.luck=(m.luck||0)+1+boon('lucky',1.2))>=CLOVER){m.luck=0;m.clover=true;sfx('ready');pops.push({x:m.x,y:m.y-70,life:1.2,text:'Clover ready!',icon:'save'})}
+ if(trait('lucky')&&!m.clover&&(m.luck=(m.luck||0)+1+boon('lucky',1.2))>=CLOVER){m.luck=0;m.clover=true;sfx('ready')}
  mnote('banana',got-(m.paid||0));mnote('bank',1);hitBoss(1);
  combo=comboT>0?combo+1:1;comboT=4;sfx('banana',combo);if(combo>=3)monkeyCall('happy',{chance:.3});
- burst(b.x,b.y,'#ffe45c',18,230);burst(b.x,b.y,'#fffbe0',8,120);
- pops.push({x:b.x,y:b.y,life:1,text:'+'+b.worth+(combo>1?'  x'+combo+' streak!':'')});
+ burst(b.x,b.y,'#ffe45c',9,190);
+ if(b.worth>=10)pops.push({x:b.x,y:b.y,life:1,text:'+'+b.worth,size:.8}); // the counter shows the small ones
  const e=document.createElement('div');e.className='flyb';e.innerHTML=ico('banana');$('fx').append(e);
  const x0=(b.x-cam)*zm*S/DPR,y0=(b.y-camY)*zm*S/DPR,r={left:$('top').offsetLeft+$('stat').offsetLeft+$('ban').offsetLeft,top:$('top').offsetTop+$('stat').offsetTop+$('ban').offsetTop};
  const done=()=>{e.remove();const c=$('ban');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')};
- if(e.animate)e.animate([{transform:`translate(${x0}px,${y0}px) scale(1.3)`},{transform:`translate(${(x0+r.left)/2+40}px,${Math.max(10,y0-110)}px) scale(1.8) rotate(200deg)`,offset:.4},{transform:`translate(${r.left}px,${r.top}px) scale(.8) rotate(360deg)`}],{duration:650,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=done;else done();
+ if(e.animate)e.animate([{transform:`translate(${x0}px,${y0}px) scale(.7)`},{transform:`translate(${(x0+r.left)/2+40}px,${Math.max(10,y0-110)}px) scale(.8) rotate(120deg)`,offset:.4},{transform:`translate(${r.left}px,${r.top}px) scale(.5) rotate(200deg)`}],{duration:650,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=done;else done();
 }
 // a ghost vine was never there: it goes up in smoke, and you need a fresh press for the real one.
 // A little hop buys the time for that
@@ -4650,31 +4657,34 @@ function grab(to){
 }
 // letting go at just the right moment of the upswing is a perfect release: it adds speed, chains, and takes
 // a few seconds off a power's recharge. The angle is how steeply you are heading up as you let go.
-const CLEAN={lo:37.6,hi:41.4,min:600,max:5,boost:.052,kick:72,cap:165,first:.055,shove:75},LIMIT=1620,CRUISE=1280,PUSH=.14,REFUND=1;
-// just outside that is a great release: a smaller push, and it keeps a perfect chain alive without adding to it
-const GREAT={lo:19,hi:61,min:420,boost:.055,kick:45};
+const CLEAN={lo:37.6,hi:41.4,min:600,max:5,boost:.052,kick:72,cap:165,first:.11,shove:135},LIMIT=1680,CRUISE=1270,PUSH=.14,REFUND=1;
+// just outside that is a great release: a smaller push, and it keeps a perfect chain alive without adding to it.
+// Around that is a good one, which still picks up a little speed
+const GREAT={lo:28,hi:52,min:420,boost:.105,kick:95},GOOD={lo:13,hi:66,min:360,boost:.05,kick:42};
+const isGood=(vx,vy)=>{const a=Math.atan2(-vy,vx)*180/Math.PI;return vx>0&&Math.hypot(vx,vy)>GOOD.min&&a>=GOOD.lo&&a<=GOOD.hi};
 const isGreat=(vx,vy)=>{const a=Math.atan2(-vy,vx)*180/Math.PI;return vx>0&&Math.hypot(vx,vy)>GREAT.min&&a>=GREAT.lo&&a<=GREAT.hi};
 // the perfect angle is a thin slice. At top speed it sits a little later and opens a touch, because a fast catch is already well up the arc
 const isPerfect=(vx,vy)=>{const a=Math.atan2(-vy,vx)*180/Math.PI,sp=Math.hypot(vx,vy),mid=(CLEAN.lo+CLEAN.hi)/2+Math.max(0,Math.min(6,(sp-1300)*.007)),half=Math.min(3.6,Math.max((CLEAN.hi-CLEAN.lo)/2,sp/Math.max(80,rope)*57.3*.0095))+(gadget('grip')?1.6+boon('grip',1.2):0)+(m.slowT>0?1.4:0);return vx>0&&sp>CLEAN.min&&Math.abs(a-mid)<=half};
 function judge(){
  if(m.letGo&&m.letGo.web)return; // a web is a rescue, not a springboard
  if(isPerfect(m.vx,m.vy)){m.perfect=true;m.clean=Math.min(CLEAN.max,m.clean+1);if(m.clean>1)mnote('clean',1);if(extra('grip'))dropBananas(m.x-30,m.y-50,1);
-  pops.push({x:m.x,y:m.y-6,life:.65,text:m.clean>1?'Perfect ×'+m.clean:'Perfect!'});sfx('clean',m.clean);if(m.clean>=3)monkeyCall('bigswing',{chance:.35});
+  pops.push({x:m.x,y:m.y-6,life:.65,text:m.clean>1?'Perfect ×'+m.clean:'Perfect!',size:1});sfx('clean',m.clean);if(m.clean>=3)monkeyCall('bigswing',{chance:.35});
   if(m.cd>0){m.cd=Math.max(0,m.cd-REFUND);if(!m.cd)powerReady()}}
- else if(isGreat(m.vx,m.vy)){m.great=true;pops.push({x:m.x,y:m.y-6,life:.5,text:'Great!'});sfx('great')}
+ else if(isGreat(m.vx,m.vy)){m.great=true;pops.push({x:m.x,y:m.y-6,life:.5,text:'Great!',size:.8});sfx('great')}
+ else if(isGood(m.vx,m.vy)){m.good=true;m.clean=Math.max(0,m.clean-1);pops.push({x:m.x,y:m.y-6,life:.4,text:'Good',size:.62})}
  else m.clean=Math.max(0,m.clean-2);
 }
 // how much forward speed letting go is worth
-const releasePush=(perfect,great)=>{const n=perfect?m.clean:0,g=great?m.clean*.5:0;return m.vx*((trait('turbo')?.14:.07)+m.flow*.08+n*CLEAN.boost+(perfect?CLEAN.first:0)+g*.044+(great?GREAT.boost:0))+30+m.flow*50+n*CLEAN.kick+(perfect?CLEAN.shove:0)+g*62+(great?GREAT.kick:0)};
+const releasePush=(perfect,great,good)=>{const n=perfect?m.clean:0,g=great?m.clean*.5:0;return m.vx*((trait('turbo')?.14:.07)+m.flow*.08+n*CLEAN.boost+(perfect?CLEAN.first:0)+g*.044+(great?GREAT.boost:0)+(good?GOOD.boost:0))+30+m.flow*50+n*CLEAN.kick+(perfect?CLEAN.shove:0)+g*62+(great?GREAT.kick:0)+(good?GOOD.kick:0)};
 function release(){
  if(!attached)return;
  const old=attached;attached.wob=1;const hoist=attached.pole,hung=m.hang;m.used=attached;attached=null;m.airUsed=false;
  m.letGo=old;
- m.perfect=m.great=false;if(hung>.15){judge();hitBoss(m.perfect?2:m.great?1:0);if(m.dull&&(m.perfect||m.great)&&!(m.dull=Math.max(0,m.dull-(m.perfect?2:1)*(1+boon('blade',1.2))))){sfx('ready');pops.push({x:m.x,y:m.y-60,life:1,text:'Blade sharp!',icon:'slice'})}if(m.slid)mnote('above',1)}
+ m.perfect=m.great=m.good=false;if(hung>.15){judge();hitBoss(m.perfect?3:m.great?2:m.good?1:0);if(m.dull&&(m.perfect||m.great||m.good)&&!(m.dull=Math.max(0,m.dull-(m.perfect?2:1)*(1+boon('blade',1.2))))){sfx('ready')}if(m.slid)mnote('above',1)}
  if(m.vx>240)m.sqV=-3.2;
  if(m.vx>0){
-  if(m.vx>430)m.flow=Math.min(1,m.flow+(m.perfect?.34:m.great?.17:.07)); // momentum mostly comes from perfect releases
-  const kx=releasePush(m.perfect,m.great),ky=m.vy*.04-(trait('pogo')?150*(1+boon('pogo',.6)):110)-(hoist?190:0);
+  if(m.vx>430)m.flow=Math.min(1,m.flow+(m.perfect?.42:m.great?.24:m.good?.1:.05)); // momentum mostly comes from perfect releases
+  const kx=releasePush(m.perfect,m.great,m.good),ky=m.vy*.04-(trait('pogo')?150*(1+boon('pogo',.6)):110)-(hoist?190:0);
   m.push={x:kx,y:ky,t:0};if(m.vy<-420&&!m.perfect&&Math.random()<.3)startFlip()}
  crewReleased(hung);
  if(m.perfect&&m.vx>0&&hung>.15&&Math.hypot(m.vx,m.vy)>420){stopFlip();startTrick()}
@@ -4812,7 +4822,7 @@ function step(dt){
  else{m.vy+=grav()*dt*(trait('finn')&&!attached&&rel()>430&&m.vy>0?.5:1);if(trait('finn')&&!attached&&rel()>430&&m.vy>330)m.vy+=(330-m.vy)*Math.min(1,dt*9);if(trait('breeze')&&!attached&&m.vy>340)m.vy+=(340-m.vy)*Math.min(1,dt*9)}
  if(m.push){ // the shove of letting go, spread over a few frames
   const q=m.push,ease=p=>p*p*(3-2*p),a=ease(q.t);q.t=Math.min(1,q.t+dt/PUSH);const k=ease(q.t)-a;m.vx+=q.x*k;m.vy+=q.y*k;if(q.t>=1||attached)m.push=null}
- {const v=Math.hypot(m.vx,m.vy),over=v-CRUISE-(m.clean||0)*150;if(over>0&&!attached&&!(m.dashT>0||m.rocketT>0)){const k=1-over/v*Math.min(1,dt*.4);m.vx*=k;m.vy*=k}} // the air pushes back gently the faster you go, so there is no hard wall
+ {const v=Math.hypot(m.vx,m.vy),over=v-CRUISE-(m.perfect?280:m.great?170:m.good?-60:-150)-(m.clean||0)*150;if(over>0&&!attached&&!(m.dashT>0||m.rocketT>0)){const k=1-over/v*Math.min(1,dt*.9);m.vx*=k;m.vy*=k}} // the air pushes back gently the faster you go. How fast you can keep going depends on how good your last release was
  const sp=Math.hypot(m.vx,m.vy),lim=LIMIT+(m.streak||0)*55+(m.clean||0)*CLEAN.cap;if(sp>lim){m.vx*=lim/sp;m.vy*=lim/sp}
  m.x+=m.vx*dt;m.y+=m.vy*dt;
  if(attached){
@@ -4866,8 +4876,7 @@ function worldStep(dt){
  while(terr.length>3&&terr[1].x<m.x-4000)terr.shift();
  vines=vines.filter(v=>v.x>m.x-W*1.2||v===attached);
  bananas=bananas.filter(b=>b.x>m.x-W*1.2&&!b.got);
- const zn=(score/ZLEN)|0;if(zn>lastZone){lastZone=zn;sfx('level');monkeyCall('cheer',{force:true,at:.45});banner=2.6;bannerText='';levelDone();if(gadget('start')&&!m.ride){m.flow=1;if(!attached)m.vx+=200+boon('start',200);burst(m.x,m.y,'#6ee74a',18,260)}}
- if(m.twistT>0&&(m.twistT-=dt)<=0){const w=quirkOf(zoneAt(score).n).twist;if(w)say(TWISTS[w],2.4)}
+ const zn=(score/ZLEN)|0;if(zn>lastZone){lastZone=zn;sfx('level');monkeyCall('cheer',{force:true,at:.45});banner=2.6;bannerText='';bannerSub='';levelDone();if(gadget('start')&&!m.ride){m.flow=1;if(!attached)m.vx+=200+boon('start',200);burst(m.x,m.y,'#6ee74a',18,260)}}
  if(!attached&&!m.ride&&deep()>DEATH){
   const float=extra('moon')&&!m.floated;if(trait('lucky')&&m.clover||float){if(trait('lucky')&&m.clover)m.clover=false;else m.floated=true;sfx('saved');monkeyCall('yay',{force:true,at:.2});pops.push({x:m.x,y:ground(m.x)+DEATH-260,life:1.1,text:m.floated&&float?'Floated up!':'Lucky!'});m.flow=m.clean=0;attached=null;m.y=ground(m.x)+DEATH-30;m.vy=-1120;m.vx=460;m.dashT=m.glideT=m.rocketT=m.hoverT=0;m.sqV=-5;m.pogo=false;m.used=null;startFlip();burst(m.x,m.y,'#ffd60a',40,300)}
   else if(coach)backUp();
@@ -4908,10 +4917,10 @@ const contCost=()=>{const free=treeAt()>=6?1:0,n=(m.again||0)-free;return n<0?0:
 function keepGoing(){
  if(state!=='over'||!buy(contCost()))return;store();softCut();
  const was=m,v=vines.filter(v=>v.x>m.x-150&&!v.decoy&&!v.pole).sort((a,b)=>a.x-b.x)[0]||vines[vines.length-1],L=rnd(235,260),a=-1.05;
- m=freshMonkey(v.x+Math.sin(a)*L,v.y+Math.cos(a)*L);for(const k of ['counted','safeFrom','rush','feast','yaw','clover','boss','paid','armor','floated'])m[k]=was[k];m.again=(was.again||0)+1;m.earned=(was.earned||0)+got;m.inv=2.5;got=0;
+ m=freshMonkey(v.x+Math.sin(a)*L,v.y+Math.cos(a)*L);for(const k of ['counted','safeFrom','feast','yaw','clover','boss','paid','armor','floated'])m[k]=was[k];m.again=(was.again||0)+1;m.earned=(was.earned||0)+got;m.inv=2.5;got=0;
  attached=v;rope=L;v.spent=false;v.end=undefined;held=false;buffer=0;airPress=false;pre=null;fingers.clear();hazards=hazards.filter(h=>h.trap&&h.x>m.x+900);hazT=4;past=[];trail=[];pops=[];if(boss){boss.shots=[];boss.wind=0;boss.next=3}
  cam=m.x-W*.27/zm;focus=base(m.x)+H/2;pose=clonePose('hang');midPose=clonePose('hang');m.rot=-Math.atan2(m.x-v.x,m.y-v.y);
- bannerText='';banner=0;state='play';show(null);$('ohno').hidden=true;monkeyCall('yay',{force:true});
+ bannerText=bannerSub='';banner=0;state='play';show(null);$('ohno').hidden=true;monkeyCall('yay',{force:true});
 }
 function endFall(){
  if(state!=='fall')return;state='over';$('ohno').hidden=true;show('over');if(results.party)confetti();
@@ -5013,8 +5022,8 @@ function scenery(v){
 }
 const mod=(a,n)=>((a%n)+n)%n;
 function particlesFx(type,a){
- if(a<=.02)return;ctx.globalAlpha=a;
- const many=type==='rain'||type==='snow'||type==='bubble'?30:type==='leaf'||type==='autumn'||type==='petal'?13:24;
+ if(a<=.02)return;ctx.globalAlpha=a*.5; // faint and few: this is only weather, and must never look like something to grab or dodge
+ const many=type==='rain'||type==='snow'||type==='bubble'?18:8;
  for(let s=0;s<many;s++){
   const h=Math.abs(Math.sin(s*127.1)*43758.5)%1,v=Math.abs(Math.sin(s*311.7)*15731.7)%1,depth=.4+h;
   const fall={rain:620,bubble:-60,autumn:45,petal:30,sparkle:-6,leaf:35,mist:0,spore:-14,dust:6,firefly:0,ember:-75,snow:55}[type];
@@ -5146,11 +5155,11 @@ function draw(dt){
  for(const h of hazards)if(h.warn<=0&&!(h.trap==='leap'&&!h.up)){if(h.splits&&h.x-m.x<1500){const q=.5+.5*Math.sin(t*22);ctx.strokeStyle=`rgba(255,240,150,${.35+q*.6})`;ctx.lineWidth=4;ctx.setLineDash([11,8]);ctx.beginPath();ctx.arc(h.x,h.y,hazRadius(h)+25+q*5,0,7);ctx.stroke();ctx.setLineDash([])}drawHazard(h)}
  drawBossTop();drawShroom();
  // Scout sees where a jump would go, in gold when letting go now would be perfect
- if((trait('pixel')||coach&&coach.stop==='go')&&state==='play'&&m.started){const gold=attached&&isPerfect(m.vx,m.vy);let x=m.x,y=m.y,vx=m.vx,vy=m.vy;if(attached&&vx>0){vx+=releasePush(gold,!gold&&isGreat(vx,vy));vy=vy*1.04-110}
+ if((trait('pixel')||coach&&coach.stop==='go')&&state==='play'&&m.started){const gold=attached&&isPerfect(m.vx,m.vy);let x=m.x,y=m.y,vx=m.vx,vy=m.vy;if(attached&&vx>0){const great=!gold&&isGreat(vx,vy);vx+=releasePush(gold,great,!gold&&!great&&isGood(vx,vy));vy=vy*1.04-110}
   if(!attached||m.vx>60)for(let i=1;i<=22;i++){for(let j=0;j<4;j++){vy+=G/120;x+=vx/120;y+=vy/120}if(y>ground(x)+DEATH)break;ctx.fillStyle=gold?`rgba(255,200,30,${1-i/30})`:`rgba(255,250,215,${.95-i/26})`;ctx.beginPath();ctx.arc(x,y+22,(gold?9:6.5)-i*.14,0,7);ctx.fill();ctx.strokeStyle=`rgba(60,30,8,${.8-i/30})`;ctx.lineWidth=2;ctx.stroke()}}
  // pick a pose and ease toward it
  let want='hang';const own=SIG[save.wear.swing]?sig()[1]:null;
- if(m.ride||m.found&&m.found.t>.55)want='ride';
+ if(m.ride||m.found&&m.found.t>.25)want='ride';
  else if(!attached&&m.started)want=m.dashT>0||m.rocketT>0||m.zip||m.hoverT>0?'dash':m.glideT>0?'glide':'air';
  // two-stage easing so limbs accelerate and settle smoothly
  // a change of pose starts a little slower and settles into the normal pace, so nothing snaps
@@ -5202,7 +5211,7 @@ const low=state==='fall'||state==='play'&&!m.ride&&!attached&&m.started&&!m.aim&
   // he turns as he goes: shoulder first into each swing, right round in a twirl, and tumbling when he falls
   {const T=Math.PI*2,near=a=>Math.atan2(Math.sin(a),Math.cos(a));
    if(m.trick&&!attached){if(m.yaw0===null)m.yaw0=near(m.yaw);m.yaw=m.yaw0*(1-ease(m.trick.u/.4))+trickYaw()}
-   else if(m.found){m.yaw0=null;m.yaw=foundEase(.05,.75)*T}
+   else if(m.found){m.yaw0=null;m.yaw=foundEase(.05,.6)*T}
    else if(state==='fall')m.yaw+=dt*4.2;
    else{m.yaw0=null;m.yaw=near(m.yaw);const to=m.ride?0:attached?(m.arm?-.42:.42)+m.sway*.16:Math.max(-.3,Math.min(.3,m.vyS/1500))+(m.spin>0?Math.sin(m.spin*Math.PI)*.6:0);m.yaw+=(to-m.yaw)*(1-Math.exp(-dt*7.5))}}
   if(low&&m.panic>.5&&(m.sweatT=(m.sweatT||0)-dt)<=0){m.sweatT=.09;parts.push({x:m.x+rnd(-16,16),y:m.y-6,vx:rnd(-190,90),vy:rnd(-170,-60),life:.45,max:.45,col:'#bdeeff',r:rnd(2.5,4.5),a:0,dot:false})}}
@@ -5214,9 +5223,10 @@ const low=state==='fall'||state==='play'&&!m.ride&&!attached&&m.started&&!m.aim&
  ctx.globalAlpha=1;parts=parts.filter(p=>p.life>0);
  ripples=ripples.filter(r=>r.life>0);
  comboT=Math.max(0,comboT-dt);ctx.textAlign='center';ctx.lineJoin='round';
+ if(pops.length>2)pops=pops.slice(-2); // never more than two at once
  for(const p of pops){p.life-=dt*1.1;const y=p.y-(1-p.life)*70;ctx.globalAlpha=Math.max(0,Math.min(1,p.life*2));
   p.age=(p.age||0)+dt;const u=Math.min(1,p.age/.2),big=(u<1?1+Math.sin(u*Math.PI)*.35:1)*(.4+.6*Math.min(1,u*1.6)),good=/^Perfect/.test(p.text);
-  ctx.save();ctx.translate(p.x,y-24);ctx.scale(big,big);ctx.rotate(-.05);ctx.font='700 30px Fredoka,system-ui';ctx.lineWidth=9;ctx.strokeStyle='#4a2208';ctx.strokeText(p.text,0,2);ctx.strokeText(p.text,0,0);ctx.fillStyle=good?'#a4ee3f':'#ffd62e';ctx.fillText(p.text,0,0);ctx.restore();
+  ctx.save();ctx.translate(p.x,y-24);ctx.scale(big*(p.size||.9),big*(p.size||.9));ctx.rotate(-.05);ctx.font='700 30px Fredoka,system-ui';ctx.lineWidth=9;ctx.strokeStyle='#4a2208';ctx.strokeText(p.text,0,2);ctx.strokeText(p.text,0,0);ctx.fillStyle=good?'#a4ee3f':'#ffd62e';ctx.fillText(p.text,0,0);ctx.restore();
   if(p.icon)drawIcon(ctx,p.icon,p.x-ctx.measureText(p.text).width/2-22,y-34,36)}
  ctx.globalAlpha=1;pops=pops.filter(p=>p.life>0);
  if(dt>0&&state==='play'){trail.push([m.x,m.y+22]);if(trail.length>22)trail.shift()}
@@ -5226,7 +5236,7 @@ const low=state==='fall'||state==='play'&&!m.ride&&!attached&&m.started&&!m.aim&
  if(m.stretchT>0){ctx.strokeStyle='rgba(120,245,245,.4)';ctx.lineWidth=3;ctx.setLineDash([12,14]);ctx.beginPath();ctx.arc(m.x,m.y,780,-1.7,.1);ctx.stroke();ctx.setLineDash([])}
  drawCrewFx();
  rideSpin.a=m.ride&&m.ride.type==='coconut'?rideSpin.a+((m.ride.g<0?Math.PI:0)-rideSpin.a)*(1-Math.exp(-dt*12)):0;
- drawFound(false);drawRide(false);
+ drawFound(false);drawRidePower(dt);drawRide(false);
  if(state!=='over'&&state!=='menu'&&!launch)glow(ctx,m.x,m.y+22,104,'#fff6d8',.42); // a soft light around him, so he is easy to follow anywhere
  // hands sit exactly on the vine while hanging
  ctx.save();ctx.translate(m.x,m.y);
@@ -5279,7 +5289,7 @@ function hud(){
  $('dist').textContent=score+' m';rich($('ban'),'{banana} '+got);
  paintRideBar();
  const lv=(score/ZLEN)|0,pr=prestigeAt(lv);const part=(score%ZLEN)/ZLEN;$('lvname').textContent=(pr?'P'+pr+' · ':'')+(lv%ZONES.length+1);$('lvnext').textContent=(lv+1)%ZONES.length+1;$('lvfill').style.width=(part*100).toFixed(2)+'%';
- $('banner').textContent=bannerText||ZONES[lv%ZONES.length].name;$('banner').classList.toggle('low',!!m.ride);$('banner').style.opacity=state==='count'||coach?0:Math.max(0,Math.min(1,banner));
+ {const b=$('banner'),key=(bannerText||ZONES[lv%ZONES.length].name)+'|'+bannerSub;if(b.dataset.key!==key){b.dataset.key=key;b.firstChild.textContent=key.slice(0,key.lastIndexOf('|'));rich(b.lastChild,bannerSub)}}$('banner').classList.toggle('low',!!m.ride);$('banner').style.opacity=state==='count'||coach?0:Math.max(0,Math.min(1,banner));
  $('hint').hidden=state==='fall'||!!m.ride||!!coach||m.age>3.5||save.runs>3&&!(tapPower()&&save.tapped<=3);
  const onL=save.side==='left',how=tapPower()?`Hold ${onL?'right':'left'} side to swing · Tap ${onL?'left':'right'} side for gadget`:trait('reel')?'Hold to swing · Drag up or down to climb':'Hold to swing · Let go to fly';if($('hint').textContent!==how)$('hint').textContent=how;
  paintLives();paintCoach();
@@ -5442,7 +5452,7 @@ const headFull=i=>(i-checkpoint(i))*45*(1+((checkpoint(i)+1)/10|0));
 const headOff=i=>Math.min(5,save.been[i]|0)*10;
 const headCost=i=>Math.round(headFull(i)*(1-headOff(i)/100)/5)*5;
 function start(from=0,lesson=false){if(!save.tut||lesson)from=0;bare=!!save.bare&&bareOpen();refreshKit();startZone=from;runPrestige=save.prestige;softCut();setPace();reset();freshRunMissions();if(save.ride||save.legend.ride){m.pendingRide=save.ride||pickRide();save.ride=''}
- m.shield=!!save.boost.shield||extra('start');m.clover=extra('lucky');m.feast=!!save.boost.feast;save.boost={};if(from)m.twistT=2.4;state='play';coach=null;if(!save.tut||lesson)startCoach();else if(tapPower())save.tapped=(save.tapped|0)+1;show(null);save.runs++;store();
+ m.shield=!!save.boost.shield||extra('start');m.clover=extra('lucky');m.feast=!!save.boost.feast;save.boost={};state='play';coach=null;if(!save.tut||lesson)startCoach();else if(tapPower())save.tapped=(save.tapped|0)+1;show(null);save.runs++;store();
  try{const p=document.documentElement.requestFullscreen?.();p?.then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}
 $('play').onclick=$('again').onclick=()=>{goFull();launchRun(0);monkeyCall('yay',{force:true})};
 $('toLevels').onclick=()=>{levelPick=0;confirmKey='';show('levels')};$('levelGo').onclick=levelAction;$('bareBtn').onclick=()=>{save.bare=save.bare?0:1;store();bareInfo()};$('toStand').onclick=()=>show('stand');$('standBuy').onclick=standAction;$('cont').onclick=keepGoing;
