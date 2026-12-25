@@ -38,6 +38,7 @@ final class Link {
     private final Page page;
     private final Handler main = new Handler(Looper.getMainLooper());
     private WifiManager.MulticastLock open;
+    private WifiManager.WifiLock quick;
     private Lan lan;
     private Near near;
     private final Wire[] wires = new Wire[MOST]; // by the number of the player at the other end
@@ -103,6 +104,24 @@ final class Link {
             if (!hosting || on == looking) return;
             if (on) search();
             else quiet();
+        });
+    }
+
+    /** Keeps the Wi-Fi from dozing between two messages, which would hold every one of them up. */
+    @JavascriptInterface
+    public void awake(boolean on) {
+        main.post(() -> {
+            if (quick != null && quick.isHeld()) quick.release();
+            quick = null;
+            WifiManager wifi = (WifiManager) app.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+            if (!on || wifi == null) return;
+            try {
+                quick = wifi.createWifiLock(Build.VERSION.SDK_INT >= 29 ? WifiManager.WIFI_MODE_FULL_LOW_LATENCY : WifiManager.WIFI_MODE_FULL_HIGH_PERF, "monkeygo");
+                quick.setReferenceCounted(false);
+                quick.acquire();
+            } catch (RuntimeException e) {
+                quick = null; // it only gets slower
+            }
         });
     }
 
@@ -232,7 +251,11 @@ final class Link {
             @Override
             public void opened(BluetoothSocket s) {
                 try {
-                    take(now, s.getInputStream(), s.getOutputStream(), s);
+                    Closeable hurry = hosting ? null : Near.hurry(app, s.getRemoteDevice());
+                    take(now, s.getInputStream(), s.getOutputStream(), () -> {
+                        if (hurry != null) hurry.close();
+                        s.close();
+                    });
                 } catch (IOException e) {
                     failed();
                 }

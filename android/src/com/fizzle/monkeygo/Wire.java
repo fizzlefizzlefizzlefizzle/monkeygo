@@ -9,6 +9,8 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /** One open line to the other phone, whatever carries it. A message is one line of text. */
 final class Wire {
@@ -17,12 +19,15 @@ final class Wire {
         void closed(Wire wire);
     }
 
-    private static final int LONGEST = 16384, WAITING = 12;
+    private static final int LONGEST = 16384, AWAY = 4, PATIENCE = 1000;
     private final InputStream in;
     private final OutputStream out;
     private final Closeable socket;
     private final Ears ears;
     private final ArrayDeque<String> queue = new ArrayDeque<>();
+    private final Map<String, String> places = new LinkedHashMap<>();
+    private int away, answers; // places the other phone has not answered yet, and answers we still owe
+    private long asked;
     private boolean closed;
 
     Wire(InputStream in, OutputStream out, Closeable socket, Ears ears) {
@@ -43,32 +48,43 @@ final class Wire {
         return line.startsWith("p", at);
     }
 
-    /** If the line is slow, only the newest places matter, so the older ones of the same player are dropped. */
+    /**
+     * Only the newest place of every player ever waits. The other phone answers each place with a "~", and no more than AWAY of
+     * them are on their way at once. Otherwise a slow line would store up seconds of old places in buffers that nobody can empty.
+     */
     void send(String line) {
         if (line.indexOf('\n') >= 0) return;
         synchronized (queue) {
             if (closed) return;
-            if (place(line) && queue.size() >= WAITING) {
-                for (Iterator<String> it = queue.iterator(); it.hasNext();) {
-                    String old = it.next();
-                    if (place(old) && old.charAt(0) == line.charAt(0)) it.remove();
-                }
-            }
-            queue.add(line);
-            queue.notify();
+            int body = line.indexOf('[');
+            if (place(line) && body > 0) places.put(line.substring(0, body), line);
+            else queue.add(line);
+            queue.notifyAll();
         }
     }
 
     private void write() {
         try {
             while (true) {
-                String line;
+                StringBuilder say = new StringBuilder(); // everything that is ready goes out together
                 synchronized (queue) {
-                    while (queue.isEmpty() && !closed) queue.wait();
-                    if (queue.isEmpty()) return; // closed, and everything has been said
-                    line = queue.poll();
+                    while (true) {
+                        long now = System.nanoTime() / 1000000;
+                        if (away > 0 && now - asked > PATIENCE) away = 0;
+                        for (; answers > 0; answers--) say.append("~\n");
+                        while (!queue.isEmpty()) say.append(queue.poll()).append('\n');
+                        for (Iterator<String> it = places.values().iterator(); away < AWAY && !closed && it.hasNext(); away++) {
+                            say.append(it.next()).append('\n');
+                            it.remove();
+                            asked = now;
+                        }
+                        if (say.length() > 0) break;
+                        if (closed) return; // everything has been said
+                        if (places.isEmpty()) queue.wait();
+                        else queue.wait(50);
+                    }
                 }
-                out.write((line + "\n").getBytes(StandardCharsets.UTF_8));
+                out.write(say.toString().getBytes(StandardCharsets.UTF_8));
                 out.flush();
             }
         } catch (IOException | InterruptedException e) {
@@ -79,12 +95,29 @@ final class Wire {
         }
     }
 
+    private void take(String line) {
+        if (line.equals("~")) {
+            synchronized (queue) {
+                if (away > 0) away--;
+                queue.notifyAll();
+            }
+            return;
+        }
+        if (place(line)) {
+            synchronized (queue) {
+                answers++;
+                queue.notifyAll();
+            }
+        }
+        ears.heard(this, line);
+    }
+
     private void read() {
         try {
             ByteArrayOutputStream line = new ByteArrayOutputStream();
             for (int b; (b = in.read()) >= 0;) {
                 if (b == '\n') {
-                    ears.heard(this, new String(line.toByteArray(), StandardCharsets.UTF_8));
+                    take(new String(line.toByteArray(), StandardCharsets.UTF_8));
                     line.reset();
                 } else if (line.size() >= LONGEST) {
                     break; // not one of ours
@@ -108,7 +141,7 @@ final class Wire {
     void close() {
         synchronized (queue) {
             closed = true;
-            queue.notify();
+            queue.notifyAll();
         }
     }
 

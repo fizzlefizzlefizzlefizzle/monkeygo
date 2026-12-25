@@ -3,6 +3,9 @@ package com.fizzle.monkeygo;
 import android.annotation.TargetApi;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothGatt;
+import android.bluetooth.BluetoothGattCallback;
+import android.bluetooth.BluetoothProfile;
 import android.bluetooth.BluetoothServerSocket;
 import android.bluetooth.BluetoothSocket;
 import android.bluetooth.le.AdvertiseCallback;
@@ -15,7 +18,9 @@ import android.bluetooth.le.ScanFilter;
 import android.bluetooth.le.ScanRecord;
 import android.bluetooth.le.ScanResult;
 import android.bluetooth.le.ScanSettings;
+import android.content.Context;
 import android.os.ParcelUuid;
+import java.io.Closeable;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
@@ -110,6 +115,21 @@ final class Near {
                 // closed, or Bluetooth was switched off
             }
         }, "near-host").start();
+    }
+
+    /** Two phones on Bluetooth usually talk about 20 times a second. This asks for a lot more often, for as long as they play. */
+    static Closeable hurry(Context app, BluetoothDevice who) {
+        try {
+            BluetoothGatt line = who.connectGatt(app, false, new BluetoothGattCallback() {
+                @Override
+                public void onConnectionStateChange(BluetoothGatt g, int status, int now) {
+                    if (now == BluetoothProfile.STATE_CONNECTED) g.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH);
+                }
+            }, BluetoothDevice.TRANSPORT_LE);
+            return line == null ? null : line::close;
+        } catch (RuntimeException e) {
+            return null; // it works without, only slower
+        }
     }
 
     static byte[] cut(String name, int most) {

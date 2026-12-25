@@ -3539,13 +3539,13 @@ const STAND=[
 // The treehouse: what bananas are for once the skills are paid. Every part is built onto the tree for all to see and brings
 // something no shop sells: a look, or room to have one more skill on
 const HUT=[
- ['Platform',1000,'Leafy Fur'],['Rope Ladder',3000,'Firefly Trail'],['Cozy Walls',8000,1],['Leaf Roof',15000,'Cosmic Fur'],['Lanterns',30000,'Blue Flame Trail'],
- ['Swing',50000,1],['Banana Flag',80000,'Diamond Fur'],['Telescope',120000,'Treetop Wings'],['Golden Roof',180000,1],['Monkey Statue',300000,'Treetop Crown']];
+ ['Platform',500,'Leafy Fur'],['Rope Ladder',1500,'Firefly Trail'],['Cozy Walls',3500,1],['Leaf Roof',7000,'Cosmic Fur'],['Lanterns',12000,'Blue Flame Trail'],
+ ['Swing',20000,1],['Banana Flag',32000,'Diamond Fur'],['Telescope',50000,'Treetop Wings'],['Golden Roof',75000,1],['Monkey Statue',120000,'Treetop Crown']];
 // and when it is finished, golden branches: they never end, each dearer than the last, and are counted next to your name
-const leafCost=n=>Math.round(100*1.25**n)*1000;
+const leafCost=n=>Math.round(100*1.2**n)*500;
 const hutNext=()=>HUT[save.house]||['Golden Branch',leafCost(save.leaves),0];
 // How many skills can be on at once. Everything can be learned, but never used together, so there is always a choice to make
-const ROOMAT=[10,20,30,40],roomFor=()=>5+ROOMAT.filter(n=>topLevel()+1>=n).length+HUT.slice(0,save.house).filter(q=>q[2]===1).length;
+const ROOMAT=[10,20,30,40],roomFor=()=>7+ROOMAT.filter(n=>topLevel()+1>=n).length+HUT.slice(0,save.house).filter(q=>q[2]===1).length;
 // before 4.2 the tree was fed, and gave a gift whenever a meter was full. The gifts stay as parts of the house, and bananas fed beyond them come back
 const FEDNEED=[400,2300,7800,25000,78000];
 function moveHouse(){
@@ -3553,7 +3553,7 @@ function moveHouse(){
  let left=save.tree|0,n=0;while(n<5&&left>=FEDNEED[n])left-=FEDNEED[n++];
  save.house=[0,1,2,4,5,7][n];save.bananas+=Math.min(left,Math.max(0,(save.tree|0)-(save.skillMost|0)));delete save.tree;delete save.treeV;delete save.skillMost;
 }
-const goldNeed=leafCost; // what growTree counts old golden growths in
+const goldNeed=n=>Math.round(100*1.25**n)*1000; // what growTree counts old golden growths in
 
 // Legends: for players who have been to the far levels. The level has to be reached before the bananas count
 const LEGENDS=[
@@ -3580,7 +3580,7 @@ function growTree(){
 let standTab='shop';
 // The Banana Tree is where bananas buy skills. Below the ground are the roots: skills you tap to use, one at a time. It grows up from the ground in four boughs, and each one is a way to play:
 // racing, floating, taking a beating, or getting rich. The small stuff hangs low and is cheap. The further up a bough, the
-// stronger and dearer it gets, and a row only opens once enough steps have been learned below it. Only so many can be
+// stronger and dearer it gets and only grows out of what is learned below it. Only so many can be
 // on at the same time (roomFor), and of the four jewels at the very top only one, so that is where a style is chosen
 const BOUGHS=[['Speed','#5cc2ff','#1b6fb8'],['Float','#c79bff','#6a3fc0'],['Tough','#ff9068','#b83a1e'],['Bananas','#ffdf5a','#c98a08']];
 const SKILLS=[
@@ -3618,27 +3618,26 @@ const SKILLS=[
  ['golden',3,3,1,'gold','Golden Fruit','Golden bananas grow along the way, worth 10 each'],
  ['midas',3,4,0,'crown','Golden Touch','Every banana counts for a lot more'],
 ].map(([id,bough,row,side,icon,name,text])=>({id,bough,row,side,icon,name,text}));
-const SKILL=Object.fromEntries(SKILLS.map(q=>[q.id,q])),SKILLLV=[1,3,8,15,24],SKILLCOST=[150,600,2000,6000,15000],STEPUP=[1,2,4],ROWNEED=[0,0,3,7,12]; // ROWNEED: steps learned on the bough before a row opens
+const SKILL=Object.fromEntries(SKILLS.map(q=>[q.id,q])),SKILLCOST=[150,600,2000,6000,15000],STEPUP=[1,2,4];
 const learned=id=>save.skill[id]|0,skillCost=q=>Math.round(SKILLCOST[q.row]*STEPUP[learned(q.id)]*crowd(q)/50)*50;
 // the first eight skills cost what they cost. After that every new one is far dearer than the last, so nobody has them all.
 // Learning a skill further always keeps its price
 const crowd=q=>learned(q.id)?1:Math.pow(1.7,Math.max(0,SKILLS.filter(o=>learned(o.id)).length-7));
-const stepsOn=b=>SKILLS.reduce((a,q)=>a+(q.bough===b?learned(q.id):0),0);
 // where every skill sits on the map, and the skills it can be reached from. Paths fork, loop back together, and a few bridges
 // lead from one way of playing into the next
 const TREEW=1200,CROWNH=850,TREEH=1330,TREEMAP={
- start:[452,655],pixel:[322,712,'start'],arms:[338,580,'start','hang'],grip:[186,668,'pixel'],slip:[208,528,'arms'],comet:[72,586,'grip','slip'],blade:[238,408,'slip','moon'],storm:[82,432,'comet','blade'],
- pogo:[512,482],hang:[402,402,'pogo','arms'],stretch:[548,350,'pogo','vine'],moon:[288,300,'hang'],feet:[440,272,'hang','stretch'],glide:[158,276,'moon'],draft:[334,166,'moon','feet'],cloud:[186,122,'glide','draft'],
- soft:[690,482],vine:[656,338,'soft','stretch'],seed:[804,408,'soft','dare'],bloom:[762,254,'vine','seed'],leaf:[912,322,'seed'],lucky:[628,186,'vine','bloom'],second:[902,176,'bloom','leaf'],shield:[766,98,'lucky','second'],
- fruit:[748,655],dare:[866,574,'fruit','seed'],sap:[884,712,'fruit'],magnet:[998,500,'dare'],bunches:[1016,652,'sap','dare'],scout:[1040,366,'magnet','leaf'],golden:[1132,556,'bunches','magnet'],midas:[1134,414,'scout','golden']};
+ start:[452,655],pixel:[322,712,'start'],arms:[338,580,'start','hang','pixel'],grip:[186,668,'pixel'],slip:[208,528,'arms','grip'],comet:[72,586,'grip','slip'],blade:[238,408,'slip','moon','arms'],storm:[122,470,'comet','blade','slip'],
+ pogo:[512,482],hang:[402,402,'pogo','arms'],stretch:[548,350,'pogo','vine'],moon:[288,300,'hang'],feet:[440,272,'hang','stretch','moon'],glide:[158,276,'moon','blade'],draft:[334,166,'moon','feet'],cloud:[228,150,'glide','draft','moon'],
+ soft:[690,482],vine:[656,338,'soft','stretch'],seed:[804,408,'soft','dare'],bloom:[762,254,'vine','seed'],leaf:[912,322,'seed','magnet'],lucky:[628,186,'vine','bloom','draft'],second:[902,176,'bloom','leaf','scout'],shield:[764,130,'lucky','second','bloom'],
+ fruit:[748,655],dare:[866,574,'fruit','seed'],sap:[884,712,'fruit','dare'],magnet:[998,500,'dare'],bunches:[1016,652,'sap','dare'],scout:[1040,366,'magnet','leaf'],golden:[1132,556,'bunches','magnet'],midas:[1084,450,'scout','golden','magnet']};
 // the roots: every root skill, and the one it grows out of
 const ROOTMAP={bounce:[322,985],monkeyman:[200,1084,'bounce'],flip:[82,1184,'monkeyman'],dice:[498,1010],shroom:[424,1130,'dice'],rewind:[322,1248,'shroom'],
  slam:[702,1010],dash:[776,1130,'slam'],cannon:[878,1248,'dash'],reel:[878,985],tick:[1000,1084,'reel'],spider:[1118,1184,'tick']};
 const rootOf=it=>GADGET(ROOTMAP[it.id][2]),rootOpen=it=>unlocked(it)&&(!rootOf(it)||save.gear.includes(rootOf(it).id));
 const placeOf=id=>id==='house'?[600,660]:id.startsWith('r:')?ROOTMAP[id.slice(2)]:TREEMAP[id];
 const below=q=>TREEMAP[q.id].slice(2).map(id=>SKILL[id]).filter(o=>o.row<=q.row); // what it grows out of
-const reachable=q=>!q.row||below(q).some(o=>learned(o.id)>0),missingSteps=q=>learned(q.id)?0:Math.max(0,ROWNEED[q.row]-stepsOn(q.bough));
-const skillOpen=q=>reachable(q)&&!missingSteps(q)&&topLevel()>=SKILLLV[q.row]-1;
+const reachable=q=>!q.row||below(q).some(o=>learned(o.id)>0);
+const skillOpen=reachable; // since 6.0 only bananas and the way there count, not levels
 const skillAt=q=>TREEMAP[q.id];
 // only one crown at a time: waking one puts the others to sleep
 const awake=()=>SKILLS.filter(q=>learned(q.id)&&!save.off['S'+q.id]);
@@ -3713,8 +3712,6 @@ function buildTree(){
  if(n){o.hidden=false;o.textContent=asleep?'Turn on':'Turn off';o.onclick=()=>{const k='S'+q.id;let no=false;if(save.off[k])no=!wake(q.id);else save.off[k]=1;sfx('tap');confirmKey='';refreshKit();store();buildTree();if(no)$('treeRoom').classList.add('no')}}
  if(n>2){b.disabled=true;rich(b,'Fully learned')}
  else if(!reachable(q)){b.disabled=true;rich(b,'Learn '+below(q)[0].name+' first')}
- else if(missingSteps(q)){const k=missingSteps(q);b.disabled=true;rich(b,k+' more '+BOUGHS[q.bough][0]+(k>1?' steps':' step'))}
- else if(!skillOpen(q)){b.disabled=true;rich(b,farText(SKILLLV[q.row]))}
  else buyButton(b,q.id,skillCost(q));
 }
 const spentOn=()=>save.paid|0;
@@ -4042,7 +4039,7 @@ function buildMissions(){
  $('rankFill').style.width=(have/RANKSTARS*100)+'%';rich($('rankText'),`${have} / ${RANKSTARS} {star} to ${rankName(save.stars-have+RANKSTARS)}`);
  readyDaily();$('quests').replaceChildren(...[save.daily,...save.missions].map(missionCard));$('bestTag').textContent=save.best?'Best: '+metres(save.best):'';$('streak').textContent=streakNow()?'Daily streak: '+streakNow()+(streakNow()>1?' days':' day'):'Do the daily challenge every day and it pays more';
 }
-const unlocked=it=>topLevel()>=(it.lv||1)-1;
+const unlocked=()=>true; // root skills only cost bananas too
 // upgrades and legends share one place, with two tabs along the top
 function gadgetTabs(r){
  const now=standTab;if(r.children.length){[...r.children].forEach((b,i)=>b.className=now===['shop','legend'][i]?'on':'');return}
@@ -5409,7 +5406,7 @@ function die(){
  if(wild){wildEnd(false);return}
  $('again').textContent='GO! again';const earned=settleMissions();
  const was=topLevel();markReached();save.bananas+=got;const rec=score>save.best;if(rec)save.best=score;
- const fresh=GADGETS.filter(g=>g.tap&&g.lv-1>was&&g.lv-1<=topLevel()&&!save.gear.includes(g.id));store();
+ const fresh=[];store();
  $('overTitle').textContent=rec?'New best!':'Oh No!';
  results={d:score,b:got+(m.earned||0),t:0,party:rec||fresh.length>0};
  $('unlock').hidden=!fresh.length;if(fresh.length){$('unlockText').textContent='New root skill: '+fresh.map(g=>g.name).join(', ');$('unlockPic').innerHTML=ico(fresh[0].icon)}
@@ -6083,7 +6080,7 @@ function wildEnd(won){
  const w=wild,n=w.n,harvest=w.kind===3&&got<w.need,done=won&&!harvest,first=done&&!trialDone(n,w.tier),pay=(done?wildPay():0)+(w.bonus|0);w.bonus=0;
  settleMissions();save.bananas+=got+pay;results={d:Math.max(0,Math.min(WLEN,m.x-w.x0)/PX|0),b:got+pay,t:0,party:done};w.won=done;store();
  $('overTitle').textContent=done?'Golden Banana!':won?'Not enough bananas':'Oh No!';$('unlock').hidden=true;$('overQuests').replaceChildren();rich($('overText'),'');
- const p=document.createElement('p');p.textContent=won&&harvest?'You needed '+w.need:done?'Golden idols: '+idolCount(n,w.tier)+' / 3':'';if(p.textContent)$('overQuests').append(p);if(first&&w.news){const g=document.createElement('p');g.textContent='Skills and items up to Level '+w.news+' are open now';$('overQuests').append(g)}if(first&&!w.tier&&templeOpen()){const g=document.createElement('p');g.textContent='All temples found: Temple Gold Fur is yours!';$('overQuests').append(g)}
+ const p=document.createElement('p');p.textContent=won&&harvest?'You needed '+w.need:done?'Golden idols: '+idolCount(n,w.tier)+' / 3':'';if(p.textContent)$('overQuests').append(p);if(first&&w.news){const g=document.createElement('p');g.textContent='Legends and items up to Level '+w.news+' are open now';$('overQuests').append(g)}if(first&&!w.tier&&templeOpen()){const g=document.createElement('p');g.textContent='All temples found: Temple Gold Fur is yours!';$('overQuests').append(g)}
  $('again').textContent=done?'GO! again':'Try again';const next=done&&n+1<TRIALMOST,b=$('fromHere');b.hidden=!next;b.textContent='GO! to the next';b.onclick=()=>startTrial(n+1);
  if(won){state='over';held=false;fingers.clear();show('over');if(done){confetti();sfx('level');monkeyCall('yay',{force:true})}}
 }
@@ -6156,7 +6153,7 @@ function wildHud(){
 // joined to the phone that hosts (number 0), and it passes on what the others (1 to 3) say. All games build the same jungle from one
 // seed, and tell each other where their monkey is. Nothing another phone says is trusted: every message is checked, and the worst it
 // can do is move a friend's monkey about
-const DUOV=5,DUOLAG=.11,RUSHLEN=110000,PALBACK=5;
+const DUOV=6,AHEAD=.4,RUSHLEN=110000,PALBACK=5;
 const RADIO=()=>window.MonkeyLink||WEBPLAY?hub:null;
 let duo=null,duoNext=null,hosts=new Map();
 const pals=()=>[...duo.pals.values()],going=()=>pals().filter(p=>!p.away); // everybody, and those who are in this run
@@ -6168,8 +6165,9 @@ const allPrestige=()=>Math.min(save.prestige|0,...pals().map(p=>p.prestige)),all
 const num=(v,lo,hi,or=0)=>Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):or;
 const tellPal=o=>{const r=RADIO();if(r&&duo&&duo.up)r.send(JSON.stringify(o))};
 const names=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
-function duoStop(){const r=RADIO();if(duo&&duo.up)tellPal({k:'bye'});if(r)r.stop();duo=null;hosts.clear()}
-function duoStart(host){const r=RADIO();if(!r)return;duo={host,me:0,up:false,playing:false,mode:'team',level:0,n:0,tier:0,say:'',pals:new Map(),ready:false};hosts.clear();if(host)r.host(save.name);else r.find();buildDuo()}
+const wifiAwake=on=>{const n=window.MonkeyLink;if(n&&n.awake)n.awake(on)}; // otherwise the phone lets its Wi-Fi doze between messages
+function duoStop(){wifiAwake(false);const r=RADIO();if(duo&&duo.up)tellPal({k:'bye'});if(r)r.stop();duo=null;hosts.clear()}
+function duoStart(host){const r=RADIO();if(!r)return;duo={host,me:0,up:false,playing:false,mode:'team',level:0,n:0,tier:0,say:'',pals:new Map(),ready:false};hosts.clear();if(host)r.host(save.name);else r.find();wifiAwake(true);buildDuo()}
 const hello=()=>{for(const p of duo.pals.values())p.told=true;tellPal({k:'hi',v:DUOV,name:save.name,wear:save.wear,level:save.level,prestige:save.prestige,ready:duo.ready,x:den.of===duo&&den.all.has(duo.me)?Math.round(den.all.get(duo.me).to*1000):undefined})};
 function linkSays(what,text,more){
  if(!duo)return;const id=num(parseInt(more,10),0,3,0);
@@ -6225,13 +6223,16 @@ const hub={hosting:false,open:false,near:new Set(),far:new Map(),up:'',peer:null
  wire(c){
   const p={c,p:null,id:-1,now:this.round};this.calls.add(p);setTimeout(()=>{if(p.id===-1)this.lost(p)},20000);
   c.on('data',d=>{if(p.now===this.round&&typeof d==='string'&&d.length<16384)this.heardFar(p,d)});c.on('close',()=>this.lost(p));c.on('error',()=>this.lost(p));
-  c.on('open',()=>{if(p.now!==this.round||p.id===-2)return;p.p=c.peerConnection.createDataChannel('p',{negotiated:true,id:900,maxRetransmits:0});p.p.onmessage=e=>{if(p.now===this.round&&typeof e.data==='string'&&e.data.length<4096)this.heardFar(p,e.data)};this.linked(p)})},
+  c.on('open',()=>{if(p.now!==this.round||p.id===-2)return;p.p=c.peerConnection.createDataChannel('p',{negotiated:true,id:900,ordered:false,maxRetransmits:0});p.p.bufferedAmountLowThreshold=150;p.p.onbufferedamountlow=()=>this.places(p);p.p.onmessage=e=>{if(p.now===this.round&&typeof e.data==='string'&&e.data.length<4096)this.heardFar(p,e.data)};this.linked(p)})},
  call(code){for(const p of [...this.far.values(),...this.calls])this.hangUp(p);this.meet('',q=>this.wire(q.connect(ROOM+code,{label:'m',serialization:'raw',reliable:true})))},
  slot(){for(let i=3;i>0;i--)if(!this.near.has(i)&&!this.far.has(i))return i;return -1},
  linked(p){
   if(p.id>=0)return;if(!this.hosting){p.id=0;this.far.set(0,p);return}
   const id=this.slot();if(id<0||!this.open){p.c.send('!full');this.hangUp(p);return}p.id=id;this.far.set(id,p);const n=NEAR();if(n&&n.hold)n.hold(id,true);p.c.send('#'+id);linkSays('open','host',''+id)},
- tell(p,text){const place=text[0]==='p'||text[1]==='p',c=p.p;try{if(!place)p.c.send(text);else if(c&&c.readyState==='open'&&c.bufferedAmount<4000)c.send(text)}catch(e){}},
+ tell(p,text){try{if(text[0]!=='p'&&text[1]!=='p')p.c.send(text);else{(p.late||(p.late=new Map())).set(text.slice(0,text.indexOf('[')),text);this.places(p)}}catch(e){}},
+ places(p){
+  const fast=p.p&&p.p.readyState==='open'?p.p:null,slow=p.c.dataChannel;if(!p.late||!fast&&!(slow&&slow.readyState==='open'))return;
+  for(const [k,text] of p.late){if((fast||slow).bufferedAmount>400)return;p.late.delete(k);if(fast)fast.send(text);else p.c.send(text)}},
  heardFar(p,text){
   if(p.id<0)return;
   if(this.hosting){if(text[0]==='#')return;for(const o of this.far.values())if(o!==p)this.tell(o,p.id+text);const n=NEAR();if(n&&n.sendAs)n.sendAs(p.id,text);linkSays('line',text,''+p.id)}
@@ -6261,8 +6262,7 @@ function runCheck(){
 function leaveRun(){if(launch)launchDone();state='menu';startZone=0;wild=null;bare=false;refreshKit();$('ohno').hidden=true;$('count').hidden=true;reset();show('friends')}
 function heardPal(line,from){
  const P=duo.pals.get(from);duo.heard=performance.now();if(P)P.heard=duo.heard;
- if(line[0]==='p'){if(!duo.playing||!P)return;let a;try{a=JSON.parse(line.slice(1))}catch(e){return}if(!Array.isArray(a)||a.length<11)return;
-  P.buf.push({at:performance.now()/1000,x:num(a[0],-1e7,1e9),y:num(a[1],-1e5,1e5),r:num(a[2],-1e4,1e4),arm:a[3]?1:0,on:!!a[4],ax:num(a[5],-1e7,1e9),ay:num(a[6],-1e5,1e5),vx:num(a[7],-3000,3000),vy:num(a[8],-3000,3000),down:!!a[10]});if(P.buf.length>40)P.buf.shift();P.got=num(a[9],0,1e6)|0;return}
+ if(line[0]==='p'){hearPlace(P,line,from);return}
  let q;try{q=JSON.parse(line)}catch(e){return}if(!q||typeof q!=='object')return;
  if(q.k==='hi'){
   if(q.v!==DUOV){if(duo.host){RADIO().drop(from);duo.say='You all need the newest MonkeyGo!';buildDuo()}else if(from===0)lobbyGone('You all need the newest MonkeyGo!');return}
@@ -6293,8 +6293,8 @@ function heardPal(line,from){
 }
 const tellSet=()=>tellPal({k:'set',mode:duo.mode,level:duo.level,n:duo.n,tier:duo.tier,busy:duo.playing});
 function duoIdle(){
- const was=duo.playing;Object.assign(duo,{playing:false,ready:false,busy:false,out:0,falls:0,done:false,ends:0,notes:null,wasOut:false});
- for(const p of pals())Object.assign(p,{ready:false,buf:[],down:false,done:false,got:0,away:false,shown:null});if(was&&duo.host){RADIO().door(true);tellSet()}
+ const was=duo.playing;Object.assign(duo,{playing:false,mine:null,ready:false,busy:false,out:0,falls:0,done:false,ends:0,notes:null,wasOut:false});
+ for(const p of pals())Object.assign(p,{ready:false,buf:[],down:false,done:false,got:0,away:false,shown:null,off:null,sent:undefined});if(was&&duo.host){RADIO().door(true);tellSet()}
 }
 function duoLeave(){tellPal({k:'left'});const others=!duo.host&&going().length>1;bank();duoIdle();duo.busy=others;leaveRun()}
 function duoGo(o){
@@ -6349,21 +6349,48 @@ function rushOver(){
 function duoNote(id,n){if(duo.notes&&['swing','bank','clean','above','close'].includes(id))duo.notes[id]=(duo.notes[id]||0)+n}
 function duoTick(dt){
  if(!duo||!duo.up)return;const now=performance.now();
- if((duo.beat=(duo.beat||0)-dt)<=0){duo.beat=1;tellPal({k:'hb'});if(duo.host){for(const p of pals())if(now-p.heard>60000)palGone(p.id)}else if(now-duo.heard>60000){lobbyGone();return}}
+ if((duo.beat=(duo.beat||0)-dt)<=0){duo.beat=1;tellPal({k:'hb'});for(const p of pals())RADIO().send('pq['+p.id+','+Math.round(now)+']');if(duo.host){for(const p of pals())if(now-p.heard>60000)palGone(p.id)}else if(now-duo.heard>60000){lobbyGone();return}}
  if(!duo.playing)return;
  if(state==='paused'||state==='menu')return;
- if((duo.sent-=dt)<=0){duo.sent=duo.pals.size>1?.066:.05;const r=Math.round,v=attached;RADIO().send('p'+JSON.stringify([r(m.x),r(m.y),+m.rot.toFixed(2),m.arm|0,v?1:0,v?r(v.x):0,v?r(v.y):0,r(m.vx),r(m.vy),got,state==='rest'||state==='fall'?1:0]))}
+ tellPlace(dt);
  if(duo.mode==='team'&&(duo.noteT-=dt)<=0){duo.noteT=1.5;if(Object.keys(duo.notes).length){tellPal({k:'note',...duo.notes});duo.notes={}}}
  if(duo.mode==='rush'&&duo.ends>0&&(duo.ends-=dt)<=0)rushOver();
  if(co()&&duo.ends>0&&(duo.ends=Math.max(.01,duo.ends-dt))<=.01&&duo.host)tripOver(true);
  if(duo.playing&&state==='rest')stepRest(dt);
 }
-// where the friend's monkey is, a moment ago: that way there is always a next place to glide towards
-function palAt(P){
- const b=P.buf,at=performance.now()/1000-DUOLAG;if(!b.length)return null;let i=b.length-1;while(i>0&&b[i].at>at)i--;
- const p=b[i],q=b[i+1];if(!q||p.at>at){const u=q?0:Math.min(.15,Math.max(0,at-p.at));return{...p,x:p.x+p.vx*u,y:p.y+p.vy*u}}
- const u=Math.min(1,(at-p.at)/Math.max(.001,q.at-p.at)),T=Math.PI*2,turn=((q.r-p.r+Math.PI)%T+T)%T-Math.PI;return{...q,x:p.x+(q.x-p.x)*u,y:p.y+(q.y-p.y)*u,r:p.r+turn*u,on:u<.5?p.on:q.on,ax:u<.5?p.ax:q.ax,ay:u<.5?p.ay:q.ay}
+// ---- where everybody is. A phone says where its monkey is, how fast it goes and what it hangs from about 13 times a second, and at once
+// when it grabs or lets go. The others carry on from there with the same physics, so a friend is shown where he is now and not where he
+// was when the message left. What turns out wrong is smoothed away in a few frames. Late or lost messages are never waited for
+const placeKind=()=>m.ride||m.zip||m.aim||state!=='play'||wild&&wild.win?2:attached?1:0; // 0 flying, 1 swinging, 2 anything else
+function tellPlace(dt){
+ const kind=placeKind(),v=kind===1?attached:null,now=performance.now(),q=duo.mine||(duo.mine={});
+ if(dt>0&&q.kind===kind&&q.v===v){const pull=(m.vy-q.vy)/dt,spin=(m.rot-q.rot)/dt;if(Math.abs(pull)<4000)q.pull+=(pull-q.pull)*.35;if(Math.abs(spin)<40)q.spin+=(spin-q.spin)*.35}else if(q.kind!==kind){q.pull=kind?0:grav();q.spin=0}
+ const fresh=q.kind!==kind||q.v!==v;Object.assign(q,{kind,v,vy:m.vy,rot:m.rot});
+ if((duo.sent-=dt)>0&&!fresh)return;duo.sent=.075+.012*(duo.pals.size-1);const r=Math.round;
+ RADIO().send('p'+JSON.stringify([r(now),r(m.x),r(m.y),+m.rot.toFixed(2),m.arm|0,kind,v?r(v.x):0,v?r(v.y):0,r(m.vx),r(m.vy),got,state==='rest'||state==='fall'?1:0,r(q.pull),+q.spin.toFixed(1)]));
 }
+function hearPlace(P,line,from){
+ if(!P)return;let a;try{a=JSON.parse(line.slice(line.indexOf('[')))}catch(e){return}if(!Array.isArray(a)||!a.every(Number.isFinite))return;const now=performance.now();
+ if(line[1]==='q'){if(a[0]===duo.me)RADIO().send('pr['+from+','+num(a[1],0,1e10)+']');return} // how long is the way there and back?
+ if(line[1]==='r'){if(a[0]===duo.me){const way=now-a[1];if(way>=0&&way<5000)P.way=P.way===undefined?way:Math.min(way,P.way*1.1+3)}return}
+ if(!duo.playing||a.length<14||P.sent!==undefined&&a[0]<=P.sent)return;P.sent=a[0]; // overtaken by a newer one
+ // both clocks run alike, so the quickest message so far tells how they differ
+ const lag=now-a[0];P.clock=P.clock===undefined||lag<P.clock?lag:Math.min(lag,P.clock+1.5);
+ const old=P.buf.length&&P.shown?palGuess(P,now):null;
+ P.buf.push({t:a[0],x:num(a[1],-1e7,1e9),y:num(a[2],-1e5,1e5),r:num(a[3],-1e4,1e4),arm:a[4]?1:0,kind:a[5]|0,on:a[5]===1,ax:num(a[6],-1e7,1e9),ay:num(a[7],-1e5,1e5),vx:num(a[8],-3000,3000),vy:num(a[9],-3000,3000),down:!!a[11],pull:num(a[12],-3000,3000),spin:num(a[13],-30,30)});if(P.buf.length>3)P.buf.shift();P.got=num(a[10],0,1e6)|0;
+ const is=palGuess(P,now),e=P.off||(P.off={x:0,y:0,r:0});if(old&&!old.down){e.x+=old.x-is.x;e.y+=old.y-is.y;const T=Math.PI*2;e.r=((e.r+old.r-is.r+Math.PI)%T+T)%T-Math.PI}if(!old||Math.hypot(e.x,e.y)>900)e.x=e.y=e.r=0;
+}
+function palGuess(P,now){
+ const s=last(P),q={...s},age=Math.max(0,Math.min(AHEAD,(now-s.t-P.clock+Math.min(400,P.way||0)/2)/1000));
+ if(s.kind===1){const dx=s.x-s.ax,dy=s.y-s.ay,L=Math.max(40,Math.hypot(dx,dy));let a=Math.atan2(dx,dy),w=(s.vx*Math.cos(a)-s.vy*Math.sin(a))/L;const was=a,n=Math.ceil(age*90),h=n?age/n:0;for(let i=0;i<n;i++){w-=G/L*Math.sin(a)*h;a+=w*h}
+  q.x=s.ax+Math.sin(a)*L;q.y=s.ay+Math.cos(a)*L;q.vx=Math.cos(a)*w*L;q.vy=-Math.sin(a)*w*L;q.r=s.r-(a-was)}
+ else{const g=s.kind?0:s.pull;q.x+=s.vx*age;q.y+=s.vy*age+g*age*age/2;q.vy+=g*age;q.r+=s.kind?0:s.spin*age}
+ return q;
+}
+function palAt(P){
+ if(!P.buf.length)return null;const q=palGuess(P,performance.now()),e=P.off;if(e){const k=Math.exp(-frameDt*11);e.x*=k;e.y*=k;e.r*=k;q.x+=e.x;q.y+=e.y;q.r+=e.r}return q;
+}
+let palFont='';
 function drawPals(){if(duoOn())for(const P of going())drawPal(P)}
 function drawPal(P){
  const p=palAt(P),g=ctx;P.shown=p;if(!p||p.down)return;
@@ -6374,7 +6401,7 @@ function drawPal(P){
  if(p.on)worldVine({x:p.ax,seed:3},u=>[p.ax+(p.x-p.ax)*u,p.ay+(p.y-p.ay)*u],Math.max(20,Math.hypot(p.x-p.ax,p.y-p.ay)),{tip:false});
  const h=P.hang,ox=(-Math.cos(p.r)-Math.sin(p.r)*44)*h,oy=26*(1-h)+(-Math.sin(p.r)+Math.cos(p.r)*44)*h;
  g.save();g.translate(p.x+ox,p.y+oy);g.rotate(p.r);g.scale(1.3,1.3);drawMonkey(g,kit(),P.pose,t,Math.min(1,Math.abs(p.vx)/800),{wear:P.wear,yaw:p.on?(p.arm?-.42:.42):0,pin:h>.05?(p.arm?'a2':'a1'):null});g.restore();
- const k=1/zm;g.save();g.translate(p.x+ox,p.y+oy-70);g.scale(k,k);g.font='700 13px '+getComputedStyle(document.body).fontFamily;g.textAlign='center';g.lineWidth=4;g.strokeStyle='#1a0b02cc';g.strokeText(P.name,0,0);g.fillStyle='#ffe28a';g.fillText(P.name,0,0);g.restore();
+ const k=1/zm;g.save();g.translate(p.x+ox,p.y+oy-70);g.scale(k,k);g.font=palFont||(palFont='700 13px '+getComputedStyle(document.body).fontFamily);g.textAlign='center';g.lineWidth=4;g.strokeStyle='#1a0b02cc';g.strokeText(P.name,0,0);g.fillStyle='#ffe28a';g.fillText(P.name,0,0);g.restore();
 }
 // the scores, and an arrow to every friend who is out of sight
 function duoHud(){
