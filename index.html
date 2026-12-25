@@ -106,10 +106,10 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #items .card.worn{background:rgba(52,190,115,.42);border-color:#a8ffcb}
 #items .card.worn.on{border-color:var(--gold)}
 #items .card.worn span{color:#fff}
-#shelf{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px}
-#tabs{display:flex;gap:3px;flex:none;padding:3px;border-radius:30px;background:var(--glass);border:1px solid var(--line)}
-#tabs button{flex:1;min-width:0;padding:6px 2px;font-size:13px;border:0;background:transparent;box-shadow:none;border-radius:24px}
-#tabs button.on{background:linear-gradient(#ffe066,#ffa90f);color:var(--ink);font-weight:700}
+#shelf,#gearShelf{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px}
+#tabs,#gearTabs{display:flex;gap:3px;flex:none;padding:3px;border-radius:30px;background:var(--glass);border:1px solid var(--line)}
+#tabs button,#gearTabs button{flex:1;min-width:0;padding:6px 2px;font-size:13px;border:0;background:transparent;box-shadow:none;border-radius:24px}
+#tabs button.on,#gearTabs button.on{background:linear-gradient(#ffe066,#ffa90f);color:var(--ink);font-weight:700}
 #items{flex:1}
 .enter .grid .card,.enter .lvl{animation:rise .4s var(--ease) both}
 
@@ -341,6 +341,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #myName:focus{border-color:var(--gold);background:#06140ce0}
 #nameRoll .ico{width:26px;height:26px}
 #gearList h3,#standList h3{grid-column:1/-1;margin:4px 0 -2px 4px;font-size:13px;font-weight:600;color:var(--gold);text-align:left}
+#gearShelf #gearList{flex:1;min-height:0}#gearSlots:empty,#gearNote:empty,#standNote:empty{display:none}
 #standList{grid-template-columns:repeat(5,minmax(0,1fr))}#stand .card.gear{padding:7px 2px}#stand .card.gear span{font-size:11.5px}
 #levelGo{font-size:15px;padding:7px 18px;margin-left:4px}#over .row{align-items:center}#over .row .big{font-size:18px;padding:7px 24px}#over #cont{font-size:18px;padding:7px 26px}
 .steps{display:flex;gap:3px}.steps em{width:13px;height:6px;border-radius:3px;background:#0006}.steps em.on{background:#8dff5a}
@@ -424,7 +425,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div class="screen" id="move" hidden><div class="panel"><h2>Move progress</h2><p id="moveSay"></p><textarea id="moveCode" rows="2" placeholder="Paste a code here" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Progress code"></textarea><div class="row"><button id="moveCopy">Copy my code</button><button id="moveLoad">Load code</button><button class="big" id="moveBack">Done</button></div></div></div>
 <div class="screen" id="tutorial" hidden><div class="panel tut"><h2 id="tutTitle"></h2>
 <div id="tutPhone"><button class="half" data-v="left"><span></span><b></b><small></small></button><button class="half" data-v="right"><span></span><b></b><small></small></button></div>
-<div id="tutTips" hidden><div><span data-ico="monkey"></span><b>3 lives</b><small>Win one back every 5 levels</small></div><div><span data-ico="banana"></span><b>Bananas</b><small>Spend them on gadgets, upgrades and extra tries</small></div><div><span data-ico="gadget"></span><b>Pack 2</b><small>1 gadget you use, 1 perk that just works</small></div><div><span data-ico="gift"></span><b>Rare rides</b><small>Swing into a golden bubble</small></div></div>
+<div id="tutTips" hidden><div><span data-ico="monkey"></span><b>3 lives</b><small>Win one back every 5 levels</small></div><div><span data-ico="banana"></span><b>Bananas</b><small>Spend them on gadgets, upgrades and extra tries</small></div><div><span data-ico="gadget"></span><b>Equip 2</b><small>1 gadget you use, 1 perk that just works</small></div><div><span data-ico="gift"></span><b>Rare rides</b><small>Swing into a golden bubble</small></div></div>
 <p id="tutText"></p><div class="row"><button id="tutBack">Back</button><button class="big" id="tutNext">Next</button></div><div id="tutDots"><i></i><i></i><i></i></div></div></div>
 <div class="screen" id="home" hidden><canvas id="leafFrame"></canvas><button class="icon" id="toSettings" aria-label="Settings"><span data-ico="gear"></span></button><div id="swinger"><i></i><canvas id="mascot" width="440" height="440"></canvas></div><div id="sign"><b id="who"></b><span id="kitTag"></span><i><em id="rankBar"></em></i><small id="rankTag"></small></div>
 <div id="homeMain"><h1 id="title">MonkeyGo!</h1><p id="stats"></p><button class="big" id="play">PLAY</button>
@@ -439,7 +440,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div id="rank"><b id="rankName"></b><i class="bar"><em id="rankFill"></em></i><small id="rankText"></small></div><div id="quests" class="quests"></div></div>
 <div class="screen split" id="gadgets" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Gadgets</h2></div>
 <div class="side"><div id="gearPic"></div><b id="gearName"></b><p id="gearText"></p><small id="gearNote"></small><small id="gearSlots"></small><button class="big" id="gearBuy"></button></div>
-<div id="gearList" class="grid"></div></div>
+<div id="gearShelf"><div id="gearTabs"></div><div id="gearList" class="grid"></div></div></div>
 <div class="screen split" id="stand" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Banana Stand</h2></div>
 <div class="side"><div id="standPic"></div><b id="standName"></b><p id="standText"></p><small id="standNote"></small><button class="big" id="standBuy"></button></div>
 <div id="standList" class="grid"></div></div>
@@ -2204,6 +2205,7 @@ const ICONS={
  token(g){orb(g,0,0,38,'#ffb703');orb(g,0,0,28,'#ffd84a',3);starAt(g,0,1,19,'#fff6c0',5,.46,3.5);stripe(g,'#fff6c0',5,()=>{g.arc(0,0,31,3.5,4.5)},0)},
  heart(g){inked(g,'#ff4d6a',()=>{g.moveTo(0,38);g.bezierCurveTo(-60,-2,-38,-46,0,-18);g.bezierCurveTo(38,-46,60,-2,0,38);g.closePath()});stripe(g,'#ffd0da',7,()=>{g.arc(-17,-10,11,3.3,4.7)},0)},
  bubble(g){inked(g,'#9be8ff',()=>g.arc(0,0,37,0,7));stripe(g,'#ffffff',7,()=>g.arc(0,0,25,3.3,4.6),0);orb(g,16,16,5,'#ffffff',0)},
+ fur(g){inked(g,'#4a9be8',()=>{g.moveTo(0,-42);g.quadraticCurveTo(18,-30,36,-30);g.bezierCurveTo(38,8,24,28,0,42);g.bezierCurveTo(-24,28,-38,8,-36,-30);g.quadraticCurveTo(-18,-30,0,-42);g.closePath()});for(const x of [-17,17])orb(g,x,0,7,'#a8693d',4);orb(g,0,2,16,'#a8693d',4);orb(g,0,7,9,'#ffd9b5',0);for(const x of [-6,6])orb(g,x,-2,2.6,INK,0)},
  star(g){starAt(g,0,3,42,'#ffd23f',5,.48,6)},
  fuel(g){facet(g,'#ffd23f',[[-8,-44],[12,-44],[12,-30],[-8,-30]],4);inked(g,'#ef4b3c',()=>g.roundRect(-30,-32,60,70,12));inked(g,'#fff1d6',()=>{g.moveTo(0,-18);g.bezierCurveTo(26,12,14,26,0,26);g.bezierCurveTo(-14,26,-26,12,0,-18);g.closePath()},3)},
  radar(g){orb(g,0,0,38,'#1f6b4a');for(const r of [26,13])stripe(g,'#7dffb0',4,()=>g.arc(0,0,r,0,7),0);facet(g,'#7dffb0',[[0,0],[36,-14],[24,-30]],0);orb(g,-14,12,6,'#ffe45c',3)},
@@ -2995,7 +2997,7 @@ function hitHazard(h){
  if(trait('blade')&&!m.dull){m.dull=SHARPEN;m.vx=Math.min(1500,m.vx+80);h.gone=true;burst(h.x,h.y,'#ffffff',18,320);pops.push({x:h.x,y:h.y,life:.7,text:'Slice!'});sfx('slice');return}
  if(m.inv>0)return;
  if(m.shield){m.shield=false;smash(h,'Bubble popped!');m.inv=1;sfx('saved');return}
- h.hit=true;m.inv=1.2;m.safeFrom=score;sfx('bonk');monkeyCall('hurt',{force:true,at:.08});
+ h.hit=true;m.inv=gadget('soft')?2.4:1.2;m.safeFrom=score;sfx('bonk');monkeyCall('hurt',{force:true,at:.08});
  if(attached){attached.wob=1;attached=null}
  m.flipT=0;m.slam=m.charged=false;m.pending=m.streak=m.clean=0;m.jump2=false;m.aim=null;m.reelTo=null;
  m.used=null;m.airUsed=false;m.flow=0;m.pogo=false;m.bubbleT=m.glideT=m.moonT=m.hoverT=0;m.pull=null;m.sqV=-5;
@@ -3228,16 +3230,16 @@ function drawRideRails(){
 // ---------- the reasons to go again: missions, stars and ranks, and gadgets ----------
 // gadgets are bought with bananas. These are the plain perks; me.js adds the powers.
 const GADGETS=[
- {id:'start',name:'Running Start',text:'Begin each run already swinging fast',cost:60,icon:'run'},
- {id:'scout',name:'Ride Radar',text:'Doubles your chance of a rare ride, and points to it',cost:80,icon:'target'},
- {id:'soft',name:'Tough Fur',text:'Keep more of your speed when something hits you',cost:45,icon:'save'},
- {id:'grip',name:'Chalk Hands',text:'Perfect releases are a little easier to hit',cost:70,icon:'chalk'},
+ {id:'start',name:'Running Start',text:'Start every run fast, and get a burst of speed at each new level',cost:60,icon:'run',tap:false},
+ {id:'scout',name:'Ride Radar',text:'Doubles your chance of a rare ride, and points to it',cost:80,icon:'radar',tap:false},
+ {id:'soft',name:'Tough Fur',text:'Hits barely slow you down, and you stay safe for longer',cost:45,icon:'fur',tap:false},
+ {id:'grip',name:'Chalk Hands',text:'Perfect releases are much easier to hit',cost:70,icon:'chalk',tap:false},
 ];
 const gadget=id=>save.packed.includes(id);
 // the Banana Stand: upgrades you keep for good, a step at a time, and treats that last for one run
 const STAND=[
  {id:'heart',name:'Extra Life',icon:'heart',costs:[200,500],text:'One more life in every run',now:n=>3+n+' lives'},
- {id:'pocket',name:'Extra Pocket',icon:'crate',costs:[350],text:'Pack two perks instead of one',now:n=>1+n+(n?' perks':' perk')},
+ {id:'pocket',name:'Extra Pocket',icon:'crate',costs:[350],text:'Equip two perks instead of one',now:n=>1+n+(n?' perks':' perk')},
  {id:'charge',name:'Quick Recharge',icon:'slow',costs:[60,120,200,320],text:'Gadgets recharge 10% faster per step',now:n=>n*10+'% faster'},
  {id:'luck',name:'Banana Trees',icon:'bunch',costs:[50,110,200,320],text:'More bananas grow along the way',now:n=>'+'+n*20+'% bananas'},
  {id:'ride',name:'Longer Rides',icon:'gift',costs:[60,130,240],text:'Rare rides last 20% longer per step',now:n=>'+'+n*20+'% ride time'},
@@ -3332,15 +3334,18 @@ function buildMissions(){
  $('rankFill').style.width=(have/RANKSTARS*100)+'%';rich($('rankText'),`${have} / ${RANKSTARS} {star} to ${rankName(save.stars-have+RANKSTARS)}`);
  $('quests').replaceChildren(...save.missions.map(missionCard));
 }
-// gadgets screen: one power for the button, and two perks
-let gearPick=null;
+// gadgets screen: one tab for gadgets (you tap to use them) and one for perks (always on)
+let gearPick=null,gearTab=true,gearOrder=null; // what you wear comes first, sorted only when a tab opens so cards never jump
 const unlocked=it=>save.level>=(it.lv||1)-1;
+const equipped=tap=>tap?[packedTap()].filter(Boolean):packedPerks(),slotsFor=tap=>tap?1:perkSlots();
 function buildGadgets(){
- const r=$('gearList'),at=r.scrollTop;r.innerHTML='';let group=null;
- for(const it of GADGETS){
-  if(group!==it.tap){group=it.tap;const h=document.createElement('h3');h.textContent=it.tap?'Gadgets · pick 1 to use':'Perks · pick '+perkSlots()+', work by themselves';r.append(h)}
+ const r=$('gearList'),at=r.scrollTop,list=gearOrder||(gearOrder=GADGETS.filter(g=>g.tap===gearTab).sort((a,b)=>gadget(b.id)-gadget(a.id))),tabs=$('gearTabs');tabs.innerHTML='';
+ for(const tap of [true,false]){const b=document.createElement('button');b.className=tap===gearTab?'on':'';b.textContent=(tap?'Gadgets':'Perks')+' · '+equipped(tap).length+' / '+slotsFor(tap)+' equipped';b.onclick=()=>{if(tap===gearTab)return;gearTab=tap;gearPick=gearOrder=null;confirmKey='';r.scrollTop=0;buildGadgets()};tabs.append(b)}
+ if(!list.some(g=>g.id===gearPick))gearPick=(list.find(g=>gadget(g.id))||list[0]).id;
+ r.innerHTML='';const h=document.createElement('h3');h.textContent=gearTab?'Tap your gadget button in a run to use it':'Perks are always on'+(perkSlots()<2?'. Buy an Extra Pocket in Upgrades to equip two':'');r.append(h);
+ for(const it of list){
   const b=document.createElement('button'),mine=save.gear.includes(it.id),open=unlocked(it);b.className='card gear'+(gearPick===it.id?' on':'')+(gadget(it.id)?' worn':'')+(mine||open?'':' lock');b.dataset.id=it.id;
-  b.innerHTML=ico(it.icon)+'<span></span><small></small>';b.querySelector('span').textContent=it.name;rich(b.querySelector('small'),gadget(it.id)?'{check} Packed':mine?'Owned':open?it.cost+' {banana}':'{lock} Lv '+it.lv);
+  b.innerHTML=ico(it.icon)+'<span></span><small></small>';b.querySelector('span').textContent=it.name;rich(b.querySelector('small'),gadget(it.id)?'{check} Equipped':mine?'Owned':open?it.cost+' {banana}':'{lock} Level '+it.lv);
   b.onclick=()=>{gearPick=it.id;confirmKey='';buildGadgets()};r.append(b)}
  r.scrollTop=at;gadgetInfo();
 }
@@ -3348,20 +3353,19 @@ function gadgetNote(it){
  if(it.id==='spider')return '1 web · '+WEBWAIT+'s recharge';
  if(it.id==='lucky')return 'Holds 1 clover at a time';if(it.id==='blade')return 'Ready at the start of each run';
  if(it.id==='reel')return 'Drag while you swing · No recharge';
- return it.tap?rest(it.k.cd)+'s recharge':'Works by itself';
+ return it.tap?rest(it.k.cd)+'s recharge':'';
 }
+// what has to come off to make room for this one, if anything
+const swapsOut=it=>{const same=equipped(it.tap);return !gadget(it.id)&&same.length>=slotsFor(it.tap)?same[0]:null};
 function gadgetInfo(){
- const it=GADGET(gearPick)||GADGETS.find(g=>gadget(g.id))||GADGETS[0];gearPick=it.id;
- for(const c of $('gearList').children)c.classList.toggle('on',c.dataset.id===it.id);
+ const it=GADGET(gearPick),b=$('gearBuy'),mine=save.gear.includes(it.id),out=swapsOut(it);
  $('gearPic').innerHTML=ico(it.icon);$('gearName').textContent=it.name;$('gearText').textContent=it.text;$('gearNote').textContent=gadgetNote(it);
- $('gearSlots').textContent='Gadget '+(packedTap()?1:0)+' / 1  ·  Perk '+packedPerks().length+' / '+perkSlots();
- const b=$('gearBuy');
- if(!save.gear.includes(it.id)){if(unlocked(it))buyButton(b,'g:'+it.id,it.cost);else{b.disabled=true;b.textContent='Reach Level '+it.lv}}
- else{b.disabled=false;b.textContent=gadget(it.id)?'Unpack':(it.tap?packedTap():packedPerks().length>=perkSlots())?'Swap in':'Pack it'}
+ $('gearSlots').textContent=(mine||unlocked(it))&&out?'Takes the place of '+GADGET(out).name:'';
+ if(!mine){if(unlocked(it))buyButton(b,'g:'+it.id,it.cost);else{b.disabled=true;b.textContent='Reach Level '+it.lv}}
+ else{b.disabled=false;b.textContent=gadget(it.id)?'Take off':out?'Swap':'Equip'}
 }
 function pack(it){
- const same=save.packed.filter(id=>!!GADGET(id).tap===!!it.tap),room=it.tap?1:perkSlots();
- if(same.length>=room)save.packed=save.packed.filter(id=>id!==same[0]); // the new one takes the oldest one's place
+ const out=swapsOut(it);if(out)save.packed=save.packed.filter(id=>id!==out); // the new one takes the oldest one's place
  save.packed.push(it.id);
 }
 function gadgetAction(){
@@ -4357,7 +4361,7 @@ const CLEAN={lo:36,hi:43,min:540,max:5,boost:.052,kick:72,cap:165,first:.055,sho
 const GREAT={lo:19,hi:61,min:420,boost:.055,kick:45};
 const isGreat=(vx,vy)=>{const a=Math.atan2(-vy,vx)*180/Math.PI;return vx>0&&Math.hypot(vx,vy)>GREAT.min&&a>=GREAT.lo&&a<=GREAT.hi};
 // the perfect angle is a thin slice. At top speed it sits a little later and opens a touch, because a fast catch is already well up the arc
-const isPerfect=(vx,vy)=>{const a=Math.atan2(-vy,vx)*180/Math.PI,sp=Math.hypot(vx,vy),mid=(CLEAN.lo+CLEAN.hi)/2+Math.max(0,Math.min(6,(sp-1300)*.007)),half=Math.min(4.8,Math.max((CLEAN.hi-CLEAN.lo)/2,sp/Math.max(80,rope)*57.3*.0105))+(gadget('grip')?1:0)+(m.slowT>0?2:0);return vx>0&&sp>CLEAN.min&&Math.abs(a-mid)<=half};
+const isPerfect=(vx,vy)=>{const a=Math.atan2(-vy,vx)*180/Math.PI,sp=Math.hypot(vx,vy),mid=(CLEAN.lo+CLEAN.hi)/2+Math.max(0,Math.min(6,(sp-1300)*.007)),half=Math.min(4.8,Math.max((CLEAN.hi-CLEAN.lo)/2,sp/Math.max(80,rope)*57.3*.0105))+(gadget('grip')?2.5:0)+(m.slowT>0?2:0);return vx>0&&sp>CLEAN.min&&Math.abs(a-mid)<=half};
 function judge(){
  if(m.letGo&&m.letGo.web)return; // a web is a rescue, not a springboard
  if(isPerfect(m.vx,m.vy)){m.perfect=true;m.clean=Math.min(CLEAN.max,m.clean+1);if(m.clean>1)mnote('clean',1);
@@ -4568,7 +4572,7 @@ function worldStep(dt){
  while(terr.length>3&&terr[1].x<m.x-4000)terr.shift();
  vines=vines.filter(v=>v.x>m.x-W*1.2||v===attached);
  bananas=bananas.filter(b=>b.x>m.x-W*1.2&&!b.got);
- const zn=(score/ZLEN)|0;if(zn>lastZone){lastZone=zn;sfx('level');monkeyCall('cheer',{force:true,at:.45});banner=2.6;bannerText='';levelDone()}
+ const zn=(score/ZLEN)|0;if(zn>lastZone){lastZone=zn;sfx('level');monkeyCall('cheer',{force:true,at:.45});banner=2.6;bannerText='';levelDone();if(gadget('start')&&!m.ride){m.flow=1;if(!attached)m.vx+=200;burst(m.x,m.y,'#6ee74a',18,260)}}
  if(m.twistT>0&&(m.twistT-=dt)<=0){const w=quirkOf(zoneAt(score).n).twist;if(w)say(TWISTS[w],2.4)}
  if(!attached&&!m.ride&&deep()>DEATH){
   if(trait('lucky')&&m.clover){m.clover=false;sfx('saved');monkeyCall('yay',{force:true,at:.2});pops.push({x:m.x,y:ground(m.x)+DEATH-260,life:1.1,text:'Lucky!'});m.flow=m.clean=0;attached=null;m.y=ground(m.x)+DEATH-30;m.vy=-1120;m.vx=460;m.dashT=m.glideT=m.rocketT=m.hoverT=0;m.sqV=-5;m.pogo=false;m.used=null;startFlip();burst(m.x,m.y,'#ffd60a',40,300)}
@@ -5020,8 +5024,8 @@ function show(id){
  $('wallet').hidden=!['home','shop','gadgets','stand','levels','over'].includes(id);wallet();
  if(id==='missions')buildMissions();
  if(id==='stand'){confirmKey='';buildStand()}
- if(id==='gadgets'){gearPick=null;confirmKey='';buildGadgets()}
- if(id==='home'){$('stats').textContent=(save.best?'Best '+save.best+' m':'');$('who').textContent=kit().name;$('where').textContent='Reached '+(save.level+1);$('ranked').textContent=save.missions.filter(q=>q.done).length+' / 3 done';$('rankTag').textContent=rankName(save.stars);$('rankBar').style.width=(save.stars%RANKSTARS)/RANKSTARS*100+'%';$('kitTag').innerHTML=save.packed.map(id=>ico(GADGET(id).icon)).join('');$('packed').textContent=packedTap()?GADGET(packedTap()).name:save.packed.length+' packed'}
+ if(id==='gadgets'){gearTab=true;gearPick=gearOrder=null;confirmKey='';buildGadgets()}
+ if(id==='home'){$('stats').textContent=(save.best?'Best '+save.best+' m':'');$('who').textContent=kit().name;$('where').textContent='Reached '+(save.level+1);$('ranked').textContent=save.missions.filter(q=>q.done).length+' / 3 done';$('rankTag').textContent=rankName(save.stars);$('rankBar').style.width=(save.stars%RANKSTARS)/RANKSTARS*100+'%';$('kitTag').innerHTML=save.packed.map(id=>ico(GADGET(id).icon)).join('');$('packed').textContent=packedTap()?GADGET(packedTap()).name:save.packed.length+' equipped'}
  if(id==='shop'){$('myName').value=save.name;chosen=null;confirmKey='';buildShop()}
  if(id==='levels'){buildLevels();reveal($('grid'))}}
 // scroll a grid so the current choice is on screen
