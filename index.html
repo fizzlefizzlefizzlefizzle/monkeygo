@@ -179,7 +179,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 /* effects + intro */
 #wipe{position:fixed;inset:0;pointer-events:none;overflow:hidden;visibility:hidden}
 #wipe canvas{display:block;width:100%;height:100%}
-#wipe.go{animation:melt .38s ease-out both}@keyframes melt{from{visibility:visible;opacity:1}to{visibility:hidden;opacity:0}}
+#wipe.go{animation:melt .38s ease-out both}#wipe.slow.go{animation-duration:.7s}@keyframes melt{from{visibility:visible;opacity:1}to{visibility:hidden;opacity:0}}
 #fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
 .flyb{position:absolute;left:0;top:0;font-size:24px;filter:drop-shadow(0 0 6px #ffe45c)}
 .conf{position:absolute;left:0;top:0;width:8px;height:13px;border-radius:2px}
@@ -253,29 +253,10 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #prog{right:calc(98px + var(--sr))}
 #hud.pleft #power{right:auto;left:max(14px,var(--sl))}
 #hud.pleft #prog{left:calc(98px + var(--sl));right:max(14px,var(--sr))}
-#tutorial{background:rgba(3,16,12,.82);z-index:1}
 .panel.tut{gap:calc(var(--h)*2.2);width:min(560px,92%);box-sizing:border-box;padding:calc(var(--h)*3) 20px}
 .panel.tut h2{font-size:min(7.5vmin,28px)}
-#tutPhone{display:grid;grid-template-columns:1fr 1fr;width:min(100%,420px);height:calc(var(--h)*37);max-height:180px;padding:6px;gap:6px;border-radius:24px;background:#04100a;border:2px solid #ffffff40;box-sizing:border-box}
-#tutPhone .half{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:2px;border-radius:17px;border:2px dashed #ffffff40;background:#2f8a4555;box-shadow:none}
-#tutPhone .half.power{background:#d9660ac0;border:2px solid #ffe99a;box-shadow:0 0 14px #ffb70366}
-#tutPhone .half span{line-height:0}
-#tutPhone .half .ico{width:min(40px,calc(var(--h)*10));height:min(40px,calc(var(--h)*10))}
-#tutPhone .half b{font-size:19px}
-#tutPhone .half small{font-size:12px;opacity:.9}
-#tutPhone.picking .half small{white-space:nowrap}
-#tutTips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
-#tutTips div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:calc(var(--h)*2.5) 4px;border-radius:18px;background:#0005;border:1px solid var(--line)}
-#tutTips .ico{width:36px;height:36px}
-#tutTips b{font-size:16px}
-#tutTips small{font-size:12px;opacity:.85}
-#tutText{font-size:15px;line-height:1.25;min-height:2.5em;display:flex;align-items:center}
 .panel.tut .row{align-items:center}
 .panel.tut .big{font-size:19px;padding:8px 38px}
-#tutDots{display:flex;gap:7px}
-#tutDots i{width:8px;height:8px;border-radius:50%;background:#ffffff45}
-#tutDots i.on{background:var(--gold)}
-.short #tutPhone .half b{font-size:16px}
 .short #tutText{font-size:13px}
 .short .panel.tut .big{font-size:16px;padding:6px 30px}
 
@@ -399,13 +380,20 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #rank{border-radius:18px}
 .card,.lvl,.split .side{background:linear-gradient(#8a5326,#653512);border:2.5px solid #3a1b07;box-shadow:0 3px 0 #2b1405,inset 0 1.5px 0 rgba(255,225,170,.3);text-shadow:0 1px 2px #2b1405cc}
 .card.on,.lvl.on{border-color:#ffd62e;box-shadow:0 0 0 2px #ffd62e88,0 3px 0 #2b1405}.card.worn{background:linear-gradient(#4f9a35,#2f6a22)}.card.lock,.lvl.lock{background:linear-gradient(#5d3c22,#432610)}
-#tutTips div{background:#4a240c8c;border:2px solid #3a1b07}#tutPhone{background:#3a1b07;border-color:#2b1405}
 #found{position:absolute;left:24%;right:0;top:calc(var(--h)*9);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}#found[hidden]{display:none}
 #found small{font-size:22px;font-weight:700;color:#fff}#found b{font-size:min(15vmin,58px);line-height:1.05}#found em{font-style:normal;font-size:18px;font-weight:600;margin-top:4px;text-shadow:0 2px 3px #000c}
 #found.go small{animation:foundin .4s .15s cubic-bezier(.2,1.6,.4,1) both}#found.go b{animation:foundin .5s .6s cubic-bezier(.2,1.7,.4,1) both}#found.go em{animation:foundin .35s .95s both}
 @keyframes foundin{from{opacity:0;transform:scale(.2) rotate(-8deg)}}
 #move:focus-within{justify-content:flex-start}#move:focus-within h2{display:none} /* keep clear of the keyboard */
 #move p{margin:0;font-size:16px;max-width:440px}#moveCode{width:min(440px,calc(var(--w)*70));box-sizing:border-box;resize:none;padding:8px 12px;border-radius:12px;border:2px solid #3a1b07;background:#fff6df;color:#4a2208;font:600 14px Fredoka,system-ui;user-select:text;-webkit-user-select:text}
+#coach{position:absolute;left:50%;bottom:calc(var(--h)*13);transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:min(78%,520px);padding:9px 20px 15px 14px;border-radius:18px;color:#fff6df;background:linear-gradient(#b8773a,#8a4f20);border:3px solid #48230b;box-shadow:0 5px 0 #331705,0 10px 18px #0006;text-shadow:0 1px 2px #2b1405;pointer-events:none}
+#coach[hidden]{display:none}#coach b{display:block;font-size:22px;line-height:1.15}#coach small{font-size:14px;opacity:.95}
+#coach>span{position:relative;flex:none;width:38px;height:38px;border-radius:50%;background:#ffe066;border:3px solid #48230b;box-sizing:border-box}
+#coach>span::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:3px solid #ffe066;opacity:0}
+#coach.stop{border-color:#ffd23f}#coach.stop>span{animation:coachup .9s ease-in-out infinite}#coach.stop.press>span{animation-name:coachdown}#coach.stop>span::after{animation:coachring .9s ease-out infinite}
+@keyframes coachup{0%,30%{transform:scale(.72)}70%,100%{transform:scale(1.12)}}@keyframes coachdown{0%,30%{transform:scale(1.12)}70%,100%{transform:scale(.72)}}@keyframes coachring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+#coach em{position:absolute;left:0;right:0;bottom:5px;display:flex;justify-content:center;gap:5px}#coach em i{width:7px;height:7px;border-radius:50%;background:#48230b}#coach em i.on{background:#8bdc3a}#coach em i.now{background:#ffd23f}
+#items h3{grid-column:1/-1;margin:2px 4px 0;font-size:14px;color:#ffe9b8;text-align:left}#items .card.star{grid-column:span 2;border-color:#ffd23f;box-shadow:0 0 16px #ffc93d88}#items .card.star>i{position:absolute;top:6px;left:8px;width:24px;height:24px}#items .card.star>i .ico{width:24px;height:24px}
 </style>
 </head>
 <body>
@@ -419,15 +407,11 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div id="prog"><b id="lvname"></b><div id="track"><i id="lvfill"><span id="lvdot"><span data-ico="monkey"></span></span></i></div><b id="lvnext"></b></div>
 <div id="power" role="button" aria-label="Power"><span id="picon"></span><span id="pips"></span></div>
 <div id="ridebar" hidden><div class="chip"><b id="ridename"></b><i><em id="ridefill"></em></i></div><small id="ridehow"></small></div>
-<div id="banner"></div><div id="hint"></div></div>
+<div id="banner"></div><div id="hint"></div><div id="coach" hidden><span></span><div><b></b><small></small></div><em></em></div></div>
 <div id="count" hidden></div>
 <div class="screen" id="pause" hidden><div class="panel"><h2>Paused</h2><p id="pauseInfo"></p><div id="pauseQuests" class="quests"></div><button class="big" id="resume">Resume</button><div class="row"><button id="restart">Restart</button><button class="back">Menu</button></div><button id="pauseSettings">Settings</button></div></div>
 <div class="screen" id="settings" hidden><div class="panel"><h2>Settings</h2><div class="opt vol"><span>Music</span><div class="slider" id="optMusic" role="slider" aria-label="Music volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i><em></em></div><output></output></div><div class="opt vol"><span>Sounds</span><div class="slider" id="optSfx" role="slider" aria-label="Sounds volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i><em></em></div><output></output></div><div class="opt"><span>Gadget side</span><div class="seg" id="optSide"><button data-v="left">Left</button><button data-v="right">Right</button></div></div><div class="row"><button id="toTutorial">How to play</button><button id="toMove">Move progress</button><button class="big" id="setDone">Done</button></div></div></div>
 <div class="screen" id="move" hidden><div class="panel"><h2>Move progress</h2><p id="moveSay"></p><textarea id="moveCode" rows="2" placeholder="Paste a code here" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Progress code"></textarea><div class="row"><button id="moveCopy">Copy my code</button><button id="moveLoad">Load code</button><button class="big" id="moveBack">Done</button></div></div></div>
-<div class="screen" id="tutorial" hidden><div class="panel tut"><h2 id="tutTitle"></h2>
-<div id="tutPhone"><button class="half" data-v="left"><span></span><b></b><small></small></button><button class="half" data-v="right"><span></span><b></b><small></small></button></div>
-<div id="tutTips" hidden><div><span data-ico="monkey"></span><b>3 lives</b><small>Win one back every 5 levels</small></div><div><span data-ico="banana"></span><b>Bananas</b><small>Spend them on gadgets, upgrades and extra tries</small></div><div><span data-ico="gadget"></span><b>Equip 2</b><small>1 gadget you use, 1 perk that just works</small></div><div><span data-ico="gift"></span><b>Rare rides</b><small>Swing into a golden bubble</small></div></div>
-<p id="tutText"></p><div class="row"><button id="tutBack">Back</button><button class="big" id="tutNext">Next</button></div><div id="tutDots"><i></i><i></i><i></i></div></div></div>
 <div class="screen" id="home" hidden><canvas id="leafFrame"></canvas><button class="icon" id="toSettings" aria-label="Settings"><span data-ico="gear"></span></button><div id="swinger"><i></i><canvas id="mascot" width="440" height="440"></canvas></div><div id="sign"><b id="who"></b><span id="kitTag"></span><i><em id="rankBar"></em></i><small id="rankTag"></small></div>
 <div id="homeMain"><h1 id="title">MonkeyGo!</h1><p id="stats"></p><button class="big" id="play">PLAY</button>
 <div id="tiles"><button class="tile" id="toShop"><span data-ico="monkey"></span><b>My Monkey</b><small>Dress up</small></button><button class="tile" id="toGadgets"><span data-ico="gadget"></span><b>Gadgets</b><small id="packed"></small></button><button class="tile" id="toStand"><span data-ico="bunch"></span><b>Upgrades</b><small id="treeTag"></small></button><button class="tile" id="toLevels"><span data-ico="map"></span><b>Levels</b><small id="where"></small></button><button class="tile" id="toMissions"><span data-ico="target"></span><b>Missions</b><small id="ranked"></small></button></div></div></div>
@@ -2879,8 +2863,8 @@ function stepRush(){
 function earn(n,why){got+=n;mnote('banana',got-(m.paid||0));mnote('bank',n);sfx('mission');burst(m.x,m.y,'#ffe45c',26,320);pops.push({x:m.x,y:m.y-40,life:1.7,icon:'banana',text:'+'+n+' '+why})}
 // every fifth level you finish in a run gives a life back, or bananas if none are missing
 const lifeEvery=()=>treeAt()>=8?4:5;
-// finishing a level pays more the further in it is: 5 bananas times its number (6 once the Banana Tree says so)
-const levelBonus=n=>Math.round(((n-1)%ZONES.length+1)*(1+Math.min(10,prestigeAt(n-1))*.1)*(treeAt()>=4?6:5)*(save.legend.bonus?2:1)*(bare?2:1)*(1+goldAt()*.1));
+// finishing a level pays more the further in it is: 4 bananas times its number (5 once the Banana Tree says so)
+const levelBonus=n=>Math.round(((n-1)%ZONES.length+1)*(1+Math.min(10,prestigeAt(n-1))*.1)*(treeAt()>=4?5:4)*(save.legend.bonus?2:1)*(bare?2:1)*(1+goldAt()*.1));
 // ---------- prestige: beating level 50 sends you back to level 1, with everything you own and harder obstacles ----------
 const PRESTIGESTEP=12;
 let runPrestige=0; // the prestige this run started on. A run that goes past level 50 carries straight on into the next
@@ -3370,7 +3354,7 @@ const TREE=[
  {need:200,icon:'monkey',name:'Leafy Fur',text:'A fur color only the tree gives. Find it under Looks'},
  {need:400,icon:'gold',name:'Golden Bananas',text:'Big golden bananas show up in your runs. Each is worth 10'},
  {need:700,icon:'star',name:'Firefly Trail',text:'A glowing trail only the tree gives. Find it under Trails'},
- {need:1100,icon:'map',name:'Bigger Bonuses',text:'Finishing a level pays 6 bananas times its number, not 5'},
+ {need:1100,icon:'map',name:'Bigger Bonuses',text:'Finishing a level pays 5 bananas times its number, not 4'},
  {need:1600,icon:'monkey',name:'Cosmic Fur',text:'Deep space fur with a glowing face. Find it under Looks'},
  {need:2300,icon:'run',name:'Free Second Try',text:'The first Keep going of every run is free'},
  {need:3200,icon:'star',name:'Blue Flame Trail',text:'A trail of blue fire. Find it under Trails'},
@@ -3384,13 +3368,13 @@ const goldNeed=n=>10000+n*2500,TREEALL=TREE.reduce((a,q)=>a+q.need,0);
 const goldAt=()=>{let left=(save.tree|0)-TREEALL,n=0;while(left>=goldNeed(n))left-=goldNeed(n++);return n};
 // Legends: for players who have been to the far levels. The level has to be reached before the bananas count
 const LEGENDS=[
- {id:'rain',lv:20,cost:8000,icon:'banana',name:'Golden Rain',text:'Far more golden bananas in every run. Each is worth 10'},
- {id:'trail',lv:25,cost:12000,icon:'star',name:'Galaxy Trail',text:'A trail of drifting gems and starlight. Find it under Trails'},
- {id:'heart',lv:30,cost:20000,icon:'heart',name:'Legendary Heart',text:'One more life in every run, on top of Extra Life'},
- {id:'ride',lv:35,cost:30000,icon:'gift',name:'Royal Ride',text:'Every run begins on a surprise ride'},
- {id:'wings',lv:40,cost:45000,icon:'moon',name:'Galaxy Wings',text:'Glowing wings full of stars. Find them under Wings'},
- {id:'bonus',lv:45,cost:60000,icon:'map',name:'Double Bonuses',text:'Every level bonus pays twice as much'},
- {id:'crown',lv:50,cost:100000,icon:'crown',name:'Jungle King',text:'A blazing crown, found under Hats, and a crown by your name on the main menu'},
+ {id:'rain',lv:20,cost:6000,icon:'banana',name:'Golden Rain',text:'Far more golden bananas in every run. Each is worth 10'},
+ {id:'trail',lv:25,cost:9000,icon:'star',name:'Galaxy Trail',text:'A trail of drifting gems and starlight. Find it under Trails'},
+ {id:'heart',lv:30,cost:14000,icon:'heart',name:'Legendary Heart',text:'One more life in every run, on top of Extra Life'},
+ {id:'ride',lv:35,cost:20000,icon:'gift',name:'Royal Ride',text:'Every run begins on a surprise ride'},
+ {id:'wings',lv:40,cost:28000,icon:'moon',name:'Galaxy Wings',text:'Glowing wings full of stars. Find them under Wings'},
+ {id:'bonus',lv:45,cost:38000,icon:'map',name:'Double Bonuses',text:'Every level bonus pays twice as much'},
+ {id:'crown',lv:50,cost:65000,icon:'crown',name:'Jungle King',text:'A blazing crown, found under Hats, and a crown by your name on the main menu'},
 ];
 // how many times it has grown, and how full the meter is towards the next one
 const treeAt=()=>{let left=save.tree|0,n=0;while(n<TREE.length&&left>=TREE[n].need)left-=TREE[n++].need;return n};
@@ -3400,7 +3384,7 @@ const treeMeal=()=>{const q=treeNext();return q?Math.min(Math.ceil(q.need/50)*10
 let standTab='shop',treePick=-1;
 function standTabs(){
  const r=$('standTabs');r.innerHTML='';
- for(const [id,label] of [['shop','Stand'],['tree','Tree '+treeAt()+' / '+TREE.length],['legend','Legends'],['master','Mastery'],['daily','Daily Shop']]){const b=document.createElement('button');b.className=standTab===id?'on':'';b.textContent=label;b.onclick=()=>{standTab=id;treePick=-1;legendPick='';confirmKey='';$('standList').scrollTop=0;buildStand()};r.append(b)}
+ for(const [id,label] of [['shop','Stand'],['tree','Tree '+treeAt()+' / '+TREE.length],['legend','Legends'],['master','Mastery']]){const b=document.createElement('button');b.className=standTab===id?'on':'';b.textContent=label;b.onclick=()=>{standTab=id;treePick=-1;legendPick='';confirmKey='';$('standList').scrollTop=0;buildStand()};r.append(b)}
 }
 function buildTree(){
  const r=$('standList'),at=r.scrollTop,n=treeAt(),list=n<TREE.length?TREE:[...TREE,GOLDEN],pick=treePick<0?n:treePick,it=list[pick],b=$('standBuy');r.innerHTML='';
@@ -3461,27 +3445,16 @@ function masterAction(){
  if(confirmKey!==key){confirmKey=key;buildStand();return}if(!buy(masterCost(n)))return;
  confirmKey='';save.master[id]=n+1;refreshKit();store();confetti(40);sfx('level');monkeyCall('yay',{force:true});buildStand();
 }
-// ---------- the daily shop: three rare things to wear, different every day, sold nowhere else ----------
-let dailyPick=0;
-const RARES=()=>ITEMS.filter(i=>i.rare);
-function todayRares(){ // goes through all of them before any comes back
- const all=RARES(),d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),turns=Math.floor(all.length/3),R=seeded(Math.floor(day/turns)*7919+13);
- for(let i=all.length-1;i>0;i--){const j=(R()*(i+1))|0;[all[i],all[j]]=[all[j],all[i]]}const at=day%turns*3;return all.slice(at,at+3);
+// ---------- the special shelf in My Monkey: 50 things sold nowhere else. Five of them and one star item are out each day ----------
+const dayNow=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+function drawFrom(all,many,seed){ // goes through all of them before any comes back
+ const day=dayNow(),turns=Math.ceil(all.length/many),R=seeded(Math.floor(day/turns)*7919+seed);
+ for(let i=all.length-1;i>0;i--){const j=(R()*(i+1))|0;[all[i],all[j]]=[all[j],all[i]]}const at=day%turns*many;return[...all,...all].slice(at,at+many);
 }
-function buildDaily(){
- const r=$('standList'),b=$('standBuy'),list=todayRares(),it=list[dailyPick]||list[0];r.innerHTML='';$('treeMeter').hidden=true;
- const h=document.createElement('h3'),now=new Date(),left=Math.ceil((new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now)/36e5);h.textContent='Rare finds, sold only here. New ones in '+left+(left===1?' hour':' hours');r.append(h);
- const pic=(q,size)=>{const c=document.createElement('canvas');c.width=c.height=size;thumb(c,q);return c};
- list.forEach((q,i)=>{const c=document.createElement('button');c.className='card gear rare'+(q===it?' on':'')+(has(q)?' worn':'');const n=document.createElement('span'),k=document.createElement('small');n.textContent=q.name;rich(k,has(q)?'{check} Yours':q.cost+' {banana}');c.append(pic(q,130),n,k);
-  c.onclick=()=>{dailyPick=i;confirmKey='';buildStand()};r.append(c)});
- $('standPic').replaceChildren(pic(it,180));$('standName').textContent=it.name;$('standText').textContent='Find it in My Monkey, under '+(SLOTS.find(q=>q[0]===it.slot)||['',''])[1];$('standNote').textContent='';
- if(has(it)){b.disabled=true;b.textContent='Yours'}else buyButton(b,'d:'+it.slot+it.id,it.cost);
-}
-function dailyAction(){
- const list=todayRares(),it=list[dailyPick]||list[0],key='d:'+it.slot+it.id;if(has(it))return;
- if(confirmKey!==key){confirmKey=key;buildStand();return}if(!buy(it.cost))return;
- confirmKey='';save.items.push(it.slot+':'+it.id);save.wear[it.slot]=it.id;refreshKit();store();confetti(60);sfx('level');monkeyCall('yay',{force:true});buildStand();
-}
+let shelfDay=-1,shelf=[];
+function todayShelf(){const d=dayNow();if(d!==shelfDay){shelfDay=d;shelf=[...drawFrom(ITEMS.filter(i=>i.rare&&i.star),1,29),...drawFrom(ITEMS.filter(i=>i.rare&&!i.star),5,13)]}return shelf}
+const onShelf=it=>!!it.rare&&todayShelf().includes(it);
+const priceOf=it=>it.rare&&onShelf(it)?it.cost:it.price; // 9000 and up means bananas alone can't buy it
 let legendPick='';
 function buildLegends(){
  const r=$('standList'),at=r.scrollTop,b=$('standBuy');r.innerHTML='';$('treeMeter').hidden=true;
@@ -3502,7 +3475,7 @@ const boosted=u=>u.id==='ticket'?!!(save.ride||save.legend.ride):!!save.boost[u.
 let standPick='heart';
 const standCost=u=>u.costs?u.costs[save.up[u.id]]:u.cost;
 function buildStand(){
- standTabs();$('standExtra').textContent='';if(standTab==='tree'){buildTree();return}if(standTab==='legend'){buildLegends();return}if(standTab==='master'){buildMaster();return}if(standTab==='daily'){buildDaily();return}
+ standTabs();$('standExtra').textContent='';if(standTab==='tree'){buildTree();return}if(standTab==='legend'){buildLegends();return}if(standTab==='master'){buildMaster();return}
  $('treeMeter').hidden=true;
  const r=$('standList'),at=r.scrollTop;r.innerHTML='';let kind=null;
  for(const u of STAND){
@@ -3517,7 +3490,7 @@ function buildStand(){
  if(full){b.disabled=true;b.textContent=u.costs?'Fully upgraded':'Ready for next run'}else buyButton(b,'u:'+u.id,standCost(u));
 }
 function standAction(){
- if(standTab==='tree'){feedTree();return}if(standTab==='legend'){legendAction();return}if(standTab==='master'){masterAction();return}if(standTab==='daily'){dailyAction();return}
+ if(standTab==='tree'){feedTree();return}if(standTab==='legend'){legendAction();return}if(standTab==='master'){masterAction();return}
  const u=STAND.find(u=>u.id===standPick),key='u:'+u.id;if(confirmKey!==key){confirmKey=key;buildStand();return}if(!buy(standCost(u)))return;
  confirmKey='';if(u.costs)save.up[u.id]++;else if(u.id==='ticket')save.ride=pickRide();else save.boost[u.id]=1;
  livesKey='';refreshKit();store();confetti(24);buildStand();
@@ -3685,18 +3658,20 @@ for(const it of ITEMS)if(!it.free&&!it.lv)it.price=Math.round(it.price*4/5)*5; /
 for(const [stage,id,name,fur,dark,skin] of [[1,'leafy','Leafy Fur','#4a9a3c','#1f5426','#eef7c4'],[5,'cosmic','Cosmic Fur','#33268a','#150f45','#8ff0ff'],[9,'diamond','Diamond Fur','#c9f4ff','#62b4dd','#ffffff']])
  addItem({slot:'look',id,name,price:9000+stage,tree:stage,k:{id:'me',fur,dark,skin,acc:'#c9a27a',gear:'none'}});
 GIANTS.forEach((g,i)=>addItem({slot:'look',id:'giant'+i,name:g.name,price:9200+i,beat:i,k:{id:'me',fur:g.fur,dark:g.dark,skin:g.skin,acc:'#c9a27a',gear:'none'}}));
-for(const [id,name,cost,fur,dark,skin] of [['rgold','Rose Gold Fur',4000,'#e8a09a','#a85a5c','#fff0ea'],['lava','Lava Fur',4500,'#3a1712','#1c0906','#ff8a2a'],['toxic','Toxic Fur',4500,'#25302a','#101813','#9dff3d'],['candyfur','Candy Fur',4000,'#ff8fd0','#c04a96','#c8f7ff'],['storm','Storm Fur',5000,'#38507a','#1a2745','#ffe66d'],['jade','Jade Fur',5000,'#1f8f74','#0d4c3f','#ffe9a8'],['ghostfur','Ghost Fur',5500,'#e9eeff','#9ea9d8','#b9a6ff'],['royalfur','Royal Fur',6000,'#5a1f9a','#2e0c55','#ffd23f'],['sunset','Sunset Fur',4500,'#ff7043','#a5306a','#ffe08a'],['void','Void Fur',7000,'#0d0b16','#000004','#ff3df0']])
+for(const [id,name,cost,fur,dark,skin] of [['rgold','Rose Gold Fur',2400,'#e8a09a','#a85a5c','#fff0ea'],['lava','Lava Fur',2800,'#3a1712','#1c0906','#ff8a2a'],['toxic','Toxic Fur',2800,'#25302a','#101813','#9dff3d'],['candyfur','Candy Fur',2400,'#ff8fd0','#c04a96','#c8f7ff'],['storm','Storm Fur',3000,'#38507a','#1a2745','#ffe66d'],['jade','Jade Fur',3000,'#1f8f74','#0d4c3f','#ffe9a8'],['ghostfur','Ghost Fur',3400,'#e9eeff','#9ea9d8','#b9a6ff'],['royalfur','Royal Fur',3800,'#5a1f9a','#2e0c55','#ffd23f'],['sunset','Sunset Fur',2800,'#ff7043','#a5306a','#ffe08a'],['void','Void Fur',4200,'#0d0b16','#000004','#ff3df0'],['neonfur','Neon Fur',3400,'#1b1440','#0b0722','#3dffcf'],['ruby','Ruby Fur',3200,'#b3122e','#5f0416','#ffc9b8'],['emerald','Emerald Fur',3200,'#0f9d58','#06522d','#e8ffd0'],['amethyst','Amethyst Fur',3200,'#7d3fd1','#3f1878','#ffd9fb'],['midgold','Midnight Gold Fur',3800,'#17203f','#090e20','#ffc93d'],['coralfur','Coral Fur',2600,'#ff7f6b','#b9402f','#fff1d6'],['arctic','Arctic Fur',2600,'#d6f1ff','#83b7d6','#5b7fa8'],['zombie','Zombie Fur',2800,'#7fa06a','#43583a','#d9b8e6'],['ink','Ink Fur',3000,'#1f2d3a','#0c141b','#f7f3e8']])
  addItem({slot:'look',id,name,price:9300+cost/100,cost,rare:true,k:{id:'me',fur,dark,skin,acc:'#c9a27a',gear:'none'}});
-for(const [id,name,cost,cols,shape] of [['rubytrail','Ruby Trail',4000,['#ff2e4d','#ff9db0','#c1002c'],'gem'],['emeraldtrail','Emerald Trail',4000,['#1fd07a','#b8ffd9','#0b8f50'],'gem'],['pinkfire','Pink Fire Trail',5000,['#ff3da5','#ffc2e6','#a81fff'],'fire'],['greenfire','Green Fire Trail',5000,['#6bff3d','#e9ffb0','#12b34a'],'fire'],['snowstar','Frost Star Trail',4500,['#bff2ff','#ffffff','#6ac8ff'],'star'],['rainbowstar','Rainbow Star Trail',6500,['#ff5d5d','#ffd23f','#5dff8a','#5db8ff','#c77dff'],'star']])
+for(const [id,name,cost,cols,shape] of [['rubytrail','Ruby Trail',2400,['#ff2e4d','#ff9db0','#c1002c'],'gem'],['emeraldtrail','Emerald Trail',2400,['#1fd07a','#b8ffd9','#0b8f50'],'gem'],['pinkfire','Pink Fire Trail',3000,['#ff3da5','#ffc2e6','#a81fff'],'fire'],['greenfire','Green Fire Trail',3000,['#6bff3d','#e9ffb0','#12b34a'],'fire'],['snowstar','Frost Star Trail',2800,['#bff2ff','#ffffff','#6ac8ff'],'star'],['rainbowstar','Rainbow Star Trail',4000,['#ff5d5d','#ffd23f','#5dff8a','#5db8ff','#c77dff'],'star'],['goldnotes','Golden Notes Trail',2600,['#ffd23f','#fff3b0','#ffa51f'],'note'],['heartstorm','Heart Storm Trail',2600,['#ff2e63','#ff9ec4','#ffffff'],'heart'],['monarch','Monarch Trail',2800,['#ff8a1c','#ffd23f','#3a1c08'],'butterfly'],['thunderbolt','Thunder Trail',3200,['#ffe94a','#8fd4ff','#ffffff'],'bolt'],['goldpaws','Golden Paws Trail',2600,['#f0b41e','#ffe9a0','#a06c00'],'paw'],['moonbubbles','Moon Bubble Trail',2600,['#cdbdff','#8fe9ff','#ffffff'],'bubble'],['blizzard','Blizzard Trail',2800,['#ffffff','#bfe9ff','#7cc7ff'],'snow'],['stardust','Stardust Trail',3400,['#fff6c0','#ffb8f0','#a8c8ff'],'sparkle'],['lavadrops','Lava Drop Trail',3200,['#ff3d00','#ffb300','#ffef8a'],'bubble']])
  addItem({slot:'trail',id,name,price:9300+cost/100,cost,rare:true,icon:'',cols,shape});
-for(const [id,name,cost,col,shine] of [['infernowings','Inferno Wings',7500,'#7a0f12','#ff7a1a'],['frostwings','Frost Wings',7500,'#7fd4ff','#d8f6ff'],['venomwings','Venom Wings',7000,'#2c6b1a','#b6ff3d'],['goldwings','Golden Wings',9000,'#ffb81f','#fff0a0'],['shadowwings','Shadow Wings',8000,'#15101f','#a24dff']])
- addItem({slot:'back',id,name,price:9300+cost/100,cost,rare:true,draw:(c,t)=>{glow(c,-24,-6,34,shine,.45+.2*Math.sin(t*4));wing(c,t,col,true);for(let i=0;i<4;i++)star(c,-17-i*6,-14+Math.sin(t*3+i*2)*5,2.4,shine,false)}});
+for(const [id,name,cost,col,shine,soft] of [['infernowings','Inferno Wings',6000,'#7a0f12','#ff7a1a'],['frostwings','Frost Wings',6000,'#7fd4ff','#d8f6ff'],['venomwings','Venom Wings',5500,'#2c6b1a','#b6ff3d'],['goldwings','Golden Wings',7500,'#ffb81f','#fff0a0'],['shadowwings','Shadow Wings',6500,'#15101f','#a24dff'],['sakurawings','Sakura Wings',5500,'#ffb3d1','#ff6fa8',1],['oceanwings','Ocean Wings',5500,'#1c74c9','#8ff0ff'],['cottonwings','Cotton Candy Wings',5500,'#ffc4ef','#9fe8ff',1],['moonwings','Moonlight Wings',6500,'#dfe6ff','#b9c6ff',1],['emberwings','Ember Wings',6000,'#2a1613','#ff5a1f']])
+ addItem({slot:'back',id,name,price:9300+cost/100,cost,rare:true,star:true,draw:(c,t)=>{glow(c,-24,-6,34,shine,.45+.2*Math.sin(t*4));wing(c,t,col,!soft);for(let i=0;i<4;i++)star(c,-17-i*6,-14+Math.sin(t*3+i*2)*5,2.4,shine,false)}});
+for(const [id,name,cost,base,shine] of [['blazehalo','Blazing Halo',5000,'halo','#ff7a1a'],['starwizard','Star Wizard Hat',5500,'wizard','#a8c8ff'],['stormhelm','Storm Helm',5500,'viking','#7de8ff'],['frostcrown','Frozen Crown',6500,'icecrown','#8ff0ff'],['ghostpirate','Ghost Pirate Hat',5500,'pirate','#7dffb8'],['luckytop','Lucky Top Hat',5000,'tophat','#ffd23f']])
+ addItem({slot:'hat',id,name,price:9300+cost/100,cost,rare:true,star:true,draw:(c,t)=>{glow(c,0,-26,32,shine,.6+.2*Math.sin(t*4));ITEM['hat:'+base].draw(c,t);for(let i=0;i<5;i++){const a=t*1.6+i*1.257;star(c,Math.cos(a)*24,-27+Math.sin(a)*8,2.6+Math.sin(t*5+i)*.7,shine,false)}}});
 addItem({slot:'trail',id:'galaxy',name:'Galaxy Trail',price:9100,legend:'trail',icon:'',cols:['#8f6bff','#ff7ae0','#7de8ff','#ffffff'],shape:'gem'});
 addItem({slot:'back',id:'galaxywings',name:'Galaxy Wings',price:9100,legend:'wings',draw:(c,t)=>{glow(c,-24,-6,34,'#8f6bff',.5+.2*Math.sin(t*4));wing(c,t,'#34239c',true);for(let i=0;i<5;i++)star(c,-16-i*6,-14+Math.sin(i*2.3+t*2)*9,2.2+Math.sin(t*5+i*2),i%2?'#ffffff':'#ff9df0',false,4,.25)}});
 addItem({slot:'hat',id:'jungleking',name:'Jungle King Crown',price:9100,legend:'crown',draw:(c,t)=>{glow(c,0,-28,30,'#ffb21a',.6+.2*Math.sin(t*5));for(let i=0;i<3;i++){const x=(i-1)*9,h=9+Math.sin(t*9+i*2)*3;poly(c,[[x-4,-31],[x,-34-h],[x+4,-31]],i%2?'#ffe45c':'#ff8a1c')}ITEM['hat:crown'].draw(c,t)}});
 addItem({slot:'trail',id:'firefly',name:'Firefly Trail',price:9003,tree:3,icon:'',cols:['#e4ff5a','#a6ff3d','#fff9b0'],shape:'star'});
 addItem({slot:'trail',id:'blueflame',name:'Blue Flame Trail',price:9007,tree:7,icon:'',cols:['#2f7bff','#7de8ff','#4b3dff'],shape:'fire'});
-SLOTS.unshift(['style','Style'],['look','Looks']);SLOTS.push(['swing','Vines']);
+SLOTS.unshift(['today','Today'],['style','Style'],['look','Looks']);SLOTS.push(['swing','Vines']);
 
 // ---- names ----
 const NAMES1=['Captain','Sir','Professor','Baron','Lady','Doctor','Princess','King','Queen','Major','Sergeant','Chef','DJ','Little','Big','Turbo','Fuzzy','Lucky','Wild','Sneaky','Dizzy','Speedy','Jolly','Funky','Mighty','Zippy','Rowdy','Cosmic','Sleepy','Golden'];
@@ -3912,7 +3887,7 @@ function addVine(){
  addScenery(last,x,b,!arena&&!pole&&!trip.n&&!(trip.now&&x<trip.now.x1+700));
  const quiet=arena||pole||leap||trip.n||tower.n||room<1500||(trip.now&&x<trip.now.x1+900);
  const party=flavorAt(last.x).twist==='feast';
- if((party||arena||vineCount%2===0)&&Math.random()<(party||arena?.8:.55)+save.up.luck*.06){const n=Math.random()<.3+save.up.luck*.05+(party?.3:0)?3:1,u=rnd(.4,.7),h=rnd(210,410);for(let i=0;i<n;i++){const q=u+(i-(n-1)/2)*.13;bananas.push({x:last.x+gap*q,y:was+(b-was)*q+h+(n>1?Math.abs(i-1)*26:0),gold:Math.random()<(treeAt()>=2?.05:0)+(save.legend.rain?.07:0)+(extra('midas')?.08:0)})}} // one, or a little arc of three
+ if((party||arena||vineCount%2===0)&&Math.random()<(party||arena?.7:.42)+save.up.luck*.06){const n=Math.random()<.22+save.up.luck*.05+(party?.3:0)?3:1,u=rnd(.4,.7),h=rnd(210,410);for(let i=0;i<n;i++){const q=u+(i-(n-1)/2)*.13;bananas.push({x:last.x+gap*q,y:was+(b-was)*q+h+(n>1?Math.abs(i-1)*26:0),gold:Math.random()<(treeAt()>=2?.05:0)+(save.legend.rain?.07:0)+(extra('midas')?.08:0)})}} // one, or a little arc of three
  if(!quiet)placeTrap(last,vines[vines.length-1],was,b);
 }
 // Things to climb up and drop down past. Through a climb or a drop they stand in a row, each
@@ -4407,9 +4382,10 @@ function landmarkBody(name,x0,x1,top,seed,haze,far){
  const dim=ctx.createLinearGradient(x1-shadow,0,x1,0);dim.addColorStop(0,'rgba(0,0,10,0)');dim.addColorStop(1,'rgba(0,0,10,.46)');ctx.fillStyle=dim;ctx.fill(o.path);
  const d=ctx.createLinearGradient(0,top,0,top+900);d.addColorStop(0,'rgba(0,0,12,.04)');d.addColorStop(1,'rgba(0,0,12,.36)');ctx.fillStyle=d;ctx.fill(o.path);
  // pushed back a little, so vines and monkey stand out in front
- ctx.fillStyle=alpha(haze,far||.14);ctx.fill(o.path);
+ ctx.fillStyle=alpha(haze,far||.42);ctx.fill(o.path);
  ctx.lineWidth=4;ctx.strokeStyle='rgba(10,6,20,.38)';ctx.stroke(o.path);
- relief(x0,x1,top,low,seed,L,o);
+ // ledges, ribs and leaves on it are only decoration, so they stay faint
+ ctx.save();ctx.globalAlpha=far?.6:.34;relief(x0,x1,top,low,seed,L,o);ctx.restore();
 }
 function paintTile(tile,name,x0,x1,top,seed,haze,far,tx,ty){
  let c=tile&&tile.canvas||lmPool.pop();if(!c){c=document.createElement('canvas');c.width=c.height=Math.ceil((TILE_W+2)*TILE_RES)}
@@ -4763,7 +4739,7 @@ const CD=30,webMost=()=>extra('spider')?2:1,WEBHOLD=2.4,webWait=(n)=>+(20*(1-boo
 const MAGREACH=280;
 function magPull(dt){
  for(const b of bananas){if(b.got)continue;const dx=m.x-b.x,dy=m.y-b.y,d=Math.hypot(dx,dy);
-  if(!b.pulled){if(!(trait('magnet')||m.glideT>0&&extra('monkeyman')||m.flipT>0&&extra('flip')||m.streak>=5&&extra('comet'))||d>MAGREACH*(1+boon('magnet',1.2)))continue;b.pulled=true;if(extra('magnet')&&!b.gold&&Math.random()<.06)b.gold=true}
+  if(!b.pulled){if(!(trait('magnet')||m.glideT>0&&extra('monkeyman')||m.flipT>0&&extra('flip')||m.streak>=5&&extra('comet')||coach&&lesson()==='banana')||d>MAGREACH*(1+boon('magnet',1.2)))continue;b.pulled=true;if(extra('magnet')&&!b.gold&&Math.random()<.06)b.gold=true}
   // once it is on its way it always arrives, however fast you fly
   if(d>1){const v=Math.min(d,Math.max(900,Math.hypot(m.vx,m.vy)+500)*dt);b.x+=dx/d*v;b.y+=dy/d*v}}
 }
@@ -4888,6 +4864,7 @@ function worldStep(dt){
  if(m.twistT>0&&(m.twistT-=dt)<=0){const w=quirkOf(zoneAt(score).n).twist;if(w)say(TWISTS[w],2.4)}
  if(!attached&&!m.ride&&deep()>DEATH){
   const float=extra('moon')&&!m.floated;if(trait('lucky')&&m.clover||float){if(trait('lucky')&&m.clover)m.clover=false;else m.floated=true;sfx('saved');monkeyCall('yay',{force:true,at:.2});pops.push({x:m.x,y:ground(m.x)+DEATH-260,life:1.1,text:m.floated&&float?'Floated up!':'Lucky!'});m.flow=m.clean=0;attached=null;m.y=ground(m.x)+DEATH-30;m.vy=-1120;m.vx=460;m.dashT=m.glideT=m.rocketT=m.hoverT=0;m.sqV=-5;m.pogo=false;m.used=null;startFlip();burst(m.x,m.y,'#ffd60a',40,300)}
+  else if(coach)backUp();
   else die();
  }
 }
@@ -5118,7 +5095,7 @@ function vine(v,z,tg){
  if(v===tg){ // light up the whole vine you are about to catch
   const beat=.5+Math.sin(t*9)*.5;
   for(const [w,a] of [[24,.16+beat*.08+far*.14],[13,.34+far*.26]]){ctx.strokeStyle=`rgba(255,238,90,${a})`;ctx.lineWidth=w*u;ctx.beginPath();ctx.moveTo(v.x,top);ctx.quadraticCurveTo(mx,my,v.x,v.y);ctx.stroke()}}
- for(const [w,col,o] of [[8,shade(z.vine,-45),0],[5,z.vine,0],[1.8,shade(z.vine,55),-1.2]]){
+ for(const [w,col,o] of [[17,'rgba(255,255,255,.2)',0],[8,shade(z.vine,-45),0],[5,z.vine,0],[1.8,shade(z.vine,55),-1.2]]){
   ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(v.x+o,top);ctx.quadraticCurveTo(lx+o,ly,v.x+o,low);ctx.stroke()}
  if(v===attached&&state!=='menu'){strand(v,z);if(v.slack>12)looseEnd(v,z)}
  const lc=shade(z.vine,26);
@@ -5143,7 +5120,7 @@ function draw(dt){
  const zv=view(),A=ZONES[zv.i],B=ZONES[zv.j],z={};
  for(const key of PALKEYS)z[key]=mix(A[key],B[key],zv.k);z.leaf=mix(A.leaf,B.leaf,zv.k);
  ctx.save();ctx.translate(0,OY);
- scenery(zv);
+ scenery(zv);ctx.fillStyle=alpha(z.haze,.2);ctx.fillRect(0,-OY,W,H+OY*2); // a thin veil of mist: everything behind it is scenery, everything in front of it matters
  particlesFx(A.fx,1-zv.k);if(zv.k>0)particlesFx(B.fx,zv.k);
 
  if(attached&&m.reach!==undefined)m.reach=Math.min(1,m.reach+dt/.07);
@@ -5151,19 +5128,19 @@ function draw(dt){
  ctx.save();ctx.translate(0,-OY);ctx.scale(zm,zm);ctx.translate(-cam,-camY);
  // landmarks standing along the way, then the big one being climbed
  lmSpare=1;
- for(const p of posts)drawLandmark(p.theme,p.x-p.w/2,p.x+p.w/2,p.top,p.seed,z,.3);
+ for(const p of posts)drawLandmark(p.theme,p.x-p.w/2,p.x+p.w/2,p.top,p.seed,z,.62);
  for(const w of towers)drawTower(w,z);
  drawBoss(dt);
  for(const v of vines)if(v.x>cam-80&&v.x<cam+viewW()+80){const old=v.spent&&v!==attached,fade=v.decoy?.5+.16*Math.sin(t*5+v.seed):old?.5:1;ctx.globalAlpha*=fade;vine(v,z,tg);ctx.globalAlpha/=fade}
  drawRideRails();
- for(const b of bananas){if(b.gold){glow(ctx,b.x,b.y,86,'#ffb21a',.8);ctx.save();ctx.translate(b.x,b.y);ctx.scale(1.55,1.55);ctx.translate(-b.x,-b.y)}banana(b.x,b.y);if(b.gold)ctx.restore()}
+ for(const b of bananas){glow(ctx,b.x,b.y,46,'#fff0a0',.5);if(b.gold){glow(ctx,b.x,b.y,86,'#ffb21a',.8);ctx.save();ctx.translate(b.x,b.y);ctx.scale(1.55,1.55);ctx.translate(-b.x,-b.y)}banana(b.x,b.y);if(b.gold)ctx.restore()}
  drawPickups();
  if(trait('pixel')&&state==='play')drawForecast();
  for(const h of hazards)if(h.trap)drawTrap(h);
  for(const h of hazards)if(h.warn<=0&&!(h.trap==='leap'&&!h.up)){if(h.splits&&h.x-m.x<1500){const q=.5+.5*Math.sin(t*22);ctx.strokeStyle=`rgba(255,240,150,${.35+q*.6})`;ctx.lineWidth=4;ctx.setLineDash([11,8]);ctx.beginPath();ctx.arc(h.x,h.y,hazRadius(h)+25+q*5,0,7);ctx.stroke();ctx.setLineDash([])}drawHazard(h)}
  drawBossTop();drawShroom();
  // Scout sees where a jump would go, in gold when letting go now would be perfect
- if(trait('pixel')&&state==='play'&&m.started){const gold=attached&&isPerfect(m.vx,m.vy);let x=m.x,y=m.y,vx=m.vx,vy=m.vy;if(attached&&vx>0){vx+=releasePush(gold,!gold&&isGreat(vx,vy));vy=vy*1.04-110}
+ if((trait('pixel')||coach&&coach.stop==='go')&&state==='play'&&m.started){const gold=attached&&isPerfect(m.vx,m.vy);let x=m.x,y=m.y,vx=m.vx,vy=m.vy;if(attached&&vx>0){vx+=releasePush(gold,!gold&&isGreat(vx,vy));vy=vy*1.04-110}
   if(!attached||m.vx>60)for(let i=1;i<=22;i++){for(let j=0;j<4;j++){vy+=G/120;x+=vx/120;y+=vy/120}if(y>ground(x)+DEATH)break;ctx.fillStyle=gold?`rgba(255,200,30,${1-i/30})`:`rgba(255,250,215,${.95-i/26})`;ctx.beginPath();ctx.arc(x,y+22,(gold?9:6.5)-i*.14,0,7);ctx.fill();ctx.strokeStyle=`rgba(60,30,8,${.8-i/30})`;ctx.lineWidth=2;ctx.stroke()}}
  // pick a pose and ease toward it
  let want='hang';const own=SIG[save.wear.swing]?sig()[1]:null;
@@ -5244,6 +5221,7 @@ const low=state==='fall'||state==='play'&&!m.ride&&!attached&&m.started&&!m.aim&
  drawCrewFx();
  rideSpin.a=m.ride&&m.ride.type==='coconut'?rideSpin.a+((m.ride.g<0?Math.PI:0)-rideSpin.a)*(1-Math.exp(-dt*12)):0;
  drawFound(false);drawRide(false);
+ if(state!=='over'&&state!=='menu'&&!launch)glow(ctx,m.x,m.y+22,104,'#fff6d8',.42); // a soft light around him, so he is easy to follow anywhere
  // hands sit exactly on the vine while hanging
  ctx.save();ctx.translate(m.x,m.y);
  // blend between hanging (hand exactly on the rope end) and flying
@@ -5259,7 +5237,7 @@ const low=state==='fall'||state==='play'&&!m.ride&&!attached&&m.started&&!m.aim&
  if(m.inv>0)ctx.globalAlpha=.68+.32*Math.cos(m.inv*20);
  const air=attached?0:Math.max(0,Math.min(.09,(Math.hypot(m.vx,m.vy)-420)/7000))*(m.spin>0?.3:1),q=Math.max(-.22,Math.min(.24,m.sq+air));
  ctx.scale(1-q*.7,1+q);
- if(state==='menu')ctx.globalAlpha=0; // the menus have their own mascot
+ if(state==='menu'||launch)ctx.globalAlpha=0; // the menus have their own mascot
  const stretch=m.dashT>0||m.rocketT>0?1.18:1;ctx.scale(1.3*stretch,1.3/stretch);
  let shown=pose;
  if(m.panic>.02){ // arms windmill and legs pedal
@@ -5295,10 +5273,10 @@ function hud(){
  $('dist').textContent=score+' m';rich($('ban'),'{banana} '+got);
  paintRideBar();
  const lv=(score/ZLEN)|0,pr=prestigeAt(lv);const part=(score%ZLEN)/ZLEN;$('lvname').textContent=(pr?'P'+pr+' · ':'')+(lv%ZONES.length+1);$('lvnext').textContent=(lv+1)%ZONES.length+1;$('lvfill').style.width=(part*100).toFixed(2)+'%';
- $('banner').textContent=bannerText||ZONES[lv%ZONES.length].name;$('banner').classList.toggle('low',!!m.ride);$('banner').style.opacity=state==='count'?0:Math.max(0,Math.min(1,banner));
- $('hint').hidden=state==='fall'||!!m.ride||m.age>3.5||save.runs>3;
+ $('banner').textContent=bannerText||ZONES[lv%ZONES.length].name;$('banner').classList.toggle('low',!!m.ride);$('banner').style.opacity=state==='count'||coach?0:Math.max(0,Math.min(1,banner));
+ $('hint').hidden=state==='fall'||!!m.ride||!!coach||m.age>3.5||save.runs>3&&!(tapPower()&&save.tapped<=3);
  const onL=save.side==='left',how=tapPower()?`Hold ${onL?'right':'left'} side to swing · Tap ${onL?'left':'right'} side for gadget`:trait('reel')?'Hold to swing · Drag up or down to climb':'Hold to swing · Let go to fly';if($('hint').textContent!==how)$('hint').textContent=how;
- paintLives();
+ paintLives();paintCoach();
  const k=kit(),b=$('power');
  const web=k.abil==='web',full=web?webWait():k.cd||CD,left=web?(m.webs?0:Math.max(.1,webWait()-m.webT)):m.cd,again=!!m.jump2&&!attached,cooling=left>0&&!!k.cd&&!again;b.hidden=k.abil==='none';
  if(m.ride)b.hidden=true;
@@ -5340,7 +5318,7 @@ function confetti(n=60){const f=$('fx');for(let i=0;i<n;i++){const e=document.cr
  if(!e.animate){e.remove();continue}e.animate([{transform:`translate(${x}px,-20px) rotate(0deg)`},{transform:`translate(${x+rnd(-90,90)}px,${VH()+30}px) rotate(${rnd(-900,900)}deg)`}],{duration:rnd(1400,2800),delay:rnd(0,500),easing:'cubic-bezier(.3,.2,.6,1)',fill:'backwards'}).onfinish=()=>e.remove()}}
 function show(id){
  if(intro&&intro.t!==null&&id!=='home')dropIntro();
- current=id;for(const s of ['home','shop','levels','over','pause','settings','tutorial','missions','gadgets','stand','move']){const e=$(s),was=!e.hidden&&!e.classList.contains('leave');
+ current=id;for(const s of ['home','shop','levels','over','pause','settings','missions','gadgets','stand','move']){const e=$(s),was=!e.hidden&&!e.classList.contains('leave');
   if(s===id){clearTimeout(e.gone);e.classList.remove('leave');e.hidden=false;if(!was){e.classList.remove('enter');void e.offsetWidth;e.classList.add('enter')}}
   else if(was){e.classList.remove('enter');if(id){e.classList.add('leave');e.gone=setTimeout(()=>{e.hidden=true;e.classList.remove('leave')},180)}else e.hidden=true}}
  if(id&&!['over','pause'].includes(id)&&state!=='pause'&&bare&&id==='home'){bare=false;refreshKit()}
@@ -5349,7 +5327,7 @@ function show(id){
  if(id==='stand'){confirmKey='';standTab='shop';treePick=-1;legendPick='';buildStand()}
  if(id==='gadgets'){gearTab=true;gearPick=gearOrder=null;confirmKey='';buildGadgets()}
  if(id==='home'){$('stats').textContent=(save.best?'Best '+save.best+' m':'');rich($('who'),(save.legend.crown?'{crown} ':'')+kit().name);$('where').textContent=(save.prestige?'P'+save.prestige+' · Level ':'Reached ')+(save.level+1);$('ranked').textContent=[save.daily,...save.missions].filter(q=>q.done).length+' / 4 done';$('rankTag').textContent=rankName(save.stars);$('rankBar').style.width=(save.stars%RANKSTARS)/RANKSTARS*100+'%';$('kitTag').innerHTML=save.bare&&bareOpen()?'':save.packed.map(id=>ico(GADGET(id).icon)).join('');$('treeTag').textContent='Tree '+treeAt()+' / '+TREE.length;$('packed').textContent=save.bare&&bareOpen()?'Bare Hands':packedTap()?GADGET(packedTap()).name:save.packed.length+' equipped'}
- if(id==='shop'){$('myName').value=save.name;chosen=null;confirmKey='';buildShop()}
+ if(id==='shop'){tab='today';$('myName').value=save.name;chosen=null;confirmKey='';buildShop()}
  if(id==='levels'){buildLevels();reveal($('grid'))}}
 // scroll a grid so the current choice is on screen
 const reveal=g=>{const e=g.querySelector('.on');g.scrollTop=e?Math.max(0,e.offsetTop-g.offsetTop-(g.clientHeight-e.offsetHeight)/2):0};
@@ -5386,23 +5364,27 @@ function buildShop(){
  const tabs=$('tabs');tabs.innerHTML='';
  for(const [id,label] of SLOTS){const b=document.createElement('button');b.textContent=label;b.dataset.slot=id;b.className=id===tab?'on':'';b.onclick=()=>{tab=id;chosen=null;confirmKey='';buildShop()};tabs.append(b)}
  const r=$('items');r.innerHTML='';r.scrollTop=0;
- ITEMS.filter(i=>i.slot===tab).sort((a,b)=>a.price-b.price).forEach((it,n)=>{const b=document.createElement('button');b.className='card';b.dataset.id=it.id;b.style.animationDelay=n*22+'ms';
+ const today=tab==='today',now=new Date(),left=Math.ceil((new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now)/36e5);
+ (today?todayShelf():ITEMS.filter(i=>i.slot===tab).sort((a,b)=>a.price-b.price)).forEach((it,n)=>{const b=document.createElement('button');b.className='card'+(today?' rare':'')+(today&&!n?' star':'');b.it=it;
+  if(today&&n<2){const h=document.createElement('h3');h.textContent=n?'Also here today':'Star of the day · all new in '+left+(left===1?' hour':' hours');r.append(h)}
+  if(today&&!n){const i=document.createElement('i');i.innerHTML=ico('star');b.append(i)}
+b.style.animationDelay=n*22+'ms';
   const c=document.createElement('canvas');c.width=c.height=130;thumb(c,it);const s=document.createElement('span');b.append(c,s);b.onclick=()=>{const fresh=chosen!==it;chosen=it;confirmKey='';shopInfo();if(fresh)celebrate('try',1.9)};r.append(b)});
  shopInfo();
 }
 function shopInfo(){
- for(const b of $('items').children){const it=ITEM[tab+':'+b.dataset.id],on=tab==='style'?styleOf()===STYLES[it.id]:save.wear[tab]===it.id;
-  b.classList.toggle('on',chosen===it);b.classList.toggle('worn',on);rich(b.lastChild,it.free?(on?'{check} ':'')+it.name:on?'{check} Wearing':has(it)?'Owned':it.tree?'{lock} Banana Tree':it.rare?'{lock} Daily Shop':it.legend?'{lock} Legends':it.beat!==undefined?'{lock} Level '+(GIANTS[it.beat].n+1):topLevel()<(it.lv||1)-1?'{lock} Level '+it.lv:it.price+' {banana}')}
+ for(const b of $('items').children){const it=b.it;if(!it)continue;const on=it.slot==='style'?styleOf()===STYLES[it.id]:save.wear[it.slot]===it.id;
+  b.classList.toggle('on',chosen===it);b.classList.toggle('worn',on);if(tab==='today')b.lastChild.dataset.name=it.name;rich(b.lastChild,it.free?(on?'{check} ':'')+it.name:on?'{check} Wearing':has(it)?'Owned':it.tree?'{lock} Banana Tree':it.rare&&!onShelf(it)?'{lock} Special shelf':it.legend?'{lock} Legends':it.beat!==undefined?'{lock} Level '+(GIANTS[it.beat].n+1):topLevel()<(it.lv||1)-1?'{lock} Level '+it.lv:priceOf(it)+' {banana}')}
  const b=$('ibuy');$('iname').textContent=chosen?chosen.name:'Pick something to try on';b.style.visibility=chosen?'visible':'hidden';if(!chosen)return;
  if(chosen.free){const on=styleOf()===STYLES[chosen.id];b.disabled=on;b.textContent=on?'In use':'Use this style'}
  else if(has(chosen)){b.disabled=false;b.textContent=save.wear[chosen.slot]===chosen.id?'Take off':'Wear'}
- else if(chosen.price>=9000){b.disabled=true;b.textContent=chosen.tree?'Grow the Banana Tree':chosen.rare?'Look in the Daily Shop':chosen.legend?'Find it in Legends':'Beat the giant monkey'}
+ else if(priceOf(chosen)>=9000){b.disabled=true;b.textContent=chosen.tree?'Grow the Banana Tree':chosen.rare?'Watch for it under Today':chosen.legend?'Find it in Legends':'Beat the giant monkey'}
  else if(topLevel()<(chosen.lv||1)-1){b.disabled=true;b.textContent='Reach Level '+chosen.lv}
- else buyButton(b,'i:'+chosen.slot+':'+chosen.id,chosen.price);
+ else buyButton(b,'i:'+chosen.slot+':'+chosen.id,priceOf(chosen));
 }
 function shopAction(){
  const it=chosen;if(!it)return;const key=it.slot+':'+it.id;
- if(!has(it)){if(it.price>=9000||topLevel()<(it.lv||1)-1)return;if(confirmKey!=='i:'+key){confirmKey='i:'+key;shopInfo();return}if(!buy(it.price))return;save.items.push(key);save.wear[it.slot]=it.id;confirmKey='';confetti(24)}
+ if(!has(it)){if(priceOf(it)>=9000||topLevel()<(it.lv||1)-1)return;if(confirmKey!=='i:'+key){confirmKey='i:'+key;shopInfo();return}if(!buy(priceOf(it)))return;save.items.push(key);save.wear[it.slot]=it.id;confirmKey='';confetti(24)}
  else if(!it.free&&save.wear[it.slot]===it.id)delete save.wear[it.slot];else save.wear[it.slot]=it.id;
  refreshKit();store();if(it.free)buildShop(),chosen=it;shopInfo();celebrate('try');
 }
@@ -5420,10 +5402,10 @@ let levelPick=0;
 function levelInfo(){
  const b=$('levelGo'),cost=headCost(levelPick);b.disabled=false;
  $('levelTip').textContent='';
- if(!cost)b.textContent='Play from Level 1';
+ if(!cost)b.textContent='Play from Level '+(levelPick+1)+(levelPick?' · Free':'');
  else if(save.bananas<cost){b.disabled=true;rich(b,'Need '+(cost-save.bananas)+' more {banana}')}
  else rich(b,(confirmKey==='l:'+levelPick?'Confirm? ':'Start at '+(levelPick+1)+' · ')+cost+' {banana}'+(headOff(levelPick)?' · '+headOff(levelPick)+'% off':''));
- $('levelTip').textContent=!levelPick&&save.level>=40?'Beat level 50 to prestige: back to level 1, tougher obstacles, +'+prestigePay(save.prestige+1)+' bananas':!levelPick||headOff(levelPick)>=50?'':'Reach level '+(levelPick+1)+' by playing for 10% off, every time, up to half price';
+ $('levelTip').textContent=!levelPick&&save.level>=40?'Beat level 50 to prestige: back to level 1, tougher obstacles, +'+prestigePay(save.prestige+1)+' bananas':!levelPick?'Levels 10, 20, 30 and 40 are free to start from once you reach them':!headCost(levelPick)?'A checkpoint: always free':headOff(levelPick)>=50?'':'Reach level '+(levelPick+1)+' by playing for 10% off, every time, up to half price';
 }
 function levelAction(){
  const cost=headCost(levelPick),key='l:'+levelPick;if(cost){if(confirmKey!==key){confirmKey=key;levelInfo();return}if(!buy(cost))return}
@@ -5446,16 +5428,17 @@ function softCut(){
  c.width=Math.max(1,src.width>>5);c.height=Math.max(1,src.height>>5);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
  w.classList.remove('go');void w.offsetWidth;w.classList.add('go');
 }
-// skipping ahead gets dearer with every level: by 40% up to level 10, 30% up to 20, 10% up to 30, then 5%
-const HEADRISE=[1.4,1.3,1.1,1.05,1.05];
-const headFull=i=>{if(!i)return 0;let c=50;for(let n=1;n<=i;n++)c*=HEADRISE[Math.min(4,n/10|0)];return Math.round(c/5)*5};
+// Levels 10, 20, 30 and 40 are checkpoints: once you have reached one, starting there is free. The levels after it cost more
+// the further past it they are, and more again the higher the checkpoint.
+const checkpoint=i=>i<9?0:Math.min(4,(i+1)/10|0)*10-1;
+const headFull=i=>(i-checkpoint(i))*45*(1+((checkpoint(i)+1)/10|0));
 // each time you reach a level by playing, starting there gets 10% cheaper, down to half price
 const headOff=i=>Math.min(5,save.been[i]|0)*10;
 const headCost=i=>Math.round(headFull(i)*(1-headOff(i)/100)/5)*5;
-function start(from=0){bare=!!save.bare&&bareOpen();refreshKit();startZone=from;runPrestige=save.prestige;softCut();setPace();reset();freshRunMissions();if(save.ride||save.legend.ride){m.pendingRide=save.ride||pickRide();save.ride=''}
- m.shield=!!save.boost.shield||extra('start');m.clover=extra('lucky');m.feast=!!save.boost.feast;save.boost={};if(from)m.twistT=2.4;state='play';show(null);save.runs++;store();
+function start(from=0,lesson=false){if(!save.tut||lesson)from=0;bare=!!save.bare&&bareOpen();refreshKit();startZone=from;runPrestige=save.prestige;softCut();setPace();reset();freshRunMissions();if(save.ride||save.legend.ride){m.pendingRide=save.ride||pickRide();save.ride=''}
+ m.shield=!!save.boost.shield||extra('start');m.clover=extra('lucky');m.feast=!!save.boost.feast;save.boost={};if(from)m.twistT=2.4;state='play';coach=null;if(!save.tut||lesson)startCoach();else if(tapPower())save.tapped=(save.tapped|0)+1;show(null);save.runs++;store();
  try{const p=document.documentElement.requestFullscreen?.();p?.then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}
-$('play').onclick=$('again').onclick=()=>{goFull();start();monkeyCall('yay',{force:true})};
+$('play').onclick=$('again').onclick=()=>{goFull();launchRun(0);monkeyCall('yay',{force:true})};
 $('toLevels').onclick=()=>{levelPick=0;confirmKey='';show('levels')};$('levelGo').onclick=levelAction;$('bareBtn').onclick=()=>{save.bare=save.bare?0:1;store();bareInfo()};$('toStand').onclick=()=>show('stand');$('standBuy').onclick=standAction;$('cont').onclick=keepGoing;
 // your monkey's name: type one, or roll for one
 function setName(n){n=cleanName(n);if(n){save.name=n;refreshKit();store()}$('myName').value=save.name}
@@ -5507,34 +5490,13 @@ function appBack(){
  if(current==='pause'){resume();return true}
  if(current==='settings'){$('setDone').click();return true}
  if(current==='move'){show('settings');return true}
- if(current==='tutorial'){$('tutBack').click();return true}
  if(current&&current!=='home'){document.querySelector('#'+current+' .back')?.click();return true}
  return false;
 }
-function openSettings(from){settingsFrom=from;paintSettings();show('settings')}
+function openSettings(from){settingsFrom=from;$('toTutorial').hidden=from==='pause';paintSettings();show('settings')}
 $('toSettings').onclick=()=>openSettings('home');$('pauseSettings').onclick=()=>openSettings('pause');$('setDone').onclick=()=>show(settingsFrom);
 for(const b of $('optSide').children)b.onclick=()=>{save.side=b.dataset.v;store();paintSettings()};
-// how to play: pick the ability side first, then two short pages
-let tutPage=0,tutFrom='home';
-function paintTutorial(){
- const left=save.side==='left',mine=left?'left':'right',other=left?'right':'left',box=$('tutPhone');
- $('tutTitle').textContent=['Pick your gadget side','How to swing','Good to know'][tutPage];
- box.hidden=tutPage===2;$('tutTips').hidden=tutPage!==2;box.classList.toggle('picking',tutPage===0);
- for(const b of box.children){const on=b.dataset.v===mine,[pic,name,how]=b.children;b.classList.toggle('power',on);b.setAttribute('aria-pressed',on);
-  if(pic.dataset.ico2!==(on?'dash':'monkey')){pic.dataset.ico2=on?'dash':'monkey';pic.innerHTML=ico(pic.dataset.ico2)}
-  name.textContent=on?'GADGET':'SWING';how.textContent=tutPage?(on?'Tap to use it':'Hold to swing'):(on?(left?'Left':'Right')+' side':'Other side')}
- $('tutText').textContent=[`Tap a side for your gadget. You'll swing with the ${other} side.`,
-  `Hold the ${other} side to grab a vine. Let go on the way up to fly. Good timing gets a Great boost, and the best timing gets a Perfect.`,
-  'A vine slips after 8 seconds, and you can only use each one once. Keep moving!'][tutPage];
- $('tutBack').hidden=!tutPage;$('tutNext').textContent=tutPage<2?'Next':tutFrom==='home'?"Let's go!":'Done';
- [...$('tutDots').children].forEach((d,i)=>d.classList.toggle('on',i===tutPage));
-}
-function openTutorial(from){tutFrom=from;tutPage=0;paintTutorial();show('tutorial')}
-function closeTutorial(){save.tut=1;store();if(tutFrom==='home')show('home');else{paintSettings();show('settings')}}
-for(const b of $('tutPhone').children)b.onclick=()=>{if(tutPage)return;save.side=b.dataset.v;store();paintSettings();paintTutorial()};
-$('tutNext').onclick=()=>{if(tutPage===2)return closeTutorial();tutPage++;paintTutorial()};
-$('tutBack').onclick=()=>{if(tutPage){tutPage--;paintTutorial()}};
-$('toTutorial').onclick=()=>openTutorial('settings');
+$('toTutorial').onclick=()=>{goFull();show('home');launchRun(0,true)};
 // volume sliders. Held upright, the whole game is drawn turned a quarter turn,
 // so a slider's length then runs down the screen instead of across it.
 const SLIDERS={optMusic:'musicVol',optSfx:'sfxVol'};
@@ -5614,19 +5576,18 @@ function paintFrame(){
 // ---- opening the game: your monkey swings in from the left, vine to vine, and lands on the menu's own vine ----
 // t is null until the first frames have been drawn, so a slow start doesn't eat into the swing
 const LAND=2.12;
-function startIntro(){intro={t:null,wait:0,ready:0,landed:false};$('intro').hidden=false}
+function startIntro(){intro={t:null,wait:0,ready:0,landed:false};$('intro').style.pointerEvents='';$('intro').hidden=false}
 function beginIntro(){
  intro.t=0;const home=$('home');show('home');home.classList.remove('enter');home.classList.add('opening');home.classList.toggle('first',!save.tut);$('wallet').classList.add('opening');
  $('title').classList.remove('still');letters($('title'),'MonkeyGo!',LAND-.1);paintFrame();
 }
-function tapIntro(){if(!intro||intro.t===null)return;dropIntro();if(!save.tut)openTutorial('home')}
 // where something sits on the game's own screen, however the phone is being held
 const spotOf=e=>{let x=e.offsetWidth/2,y=e.offsetHeight/2;for(;e&&e.id!=='app';e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}return[x,y]};
 function endIntro(){
- if(!intro)return;paintMascot($('mascot'),kit(),t,save.wear);dropIntro();if(!save.tut)openTutorial('home');
+ if(!intro)return;paintMascot($('mascot'),kit(),t,save.wear);dropIntro();if(!save.tut)launchRun(0);
 }
 // something was pressed before the opening had quite finished
-function dropIntro(){intro=null;$('intro').hidden=true;$('title').classList.add('still');$('home').classList.remove('opening','first');$('wallet').classList.remove('opening')}
+function dropIntro(){intro=null;if(!launch)$('intro').hidden=true;$('title').classList.add('still');$('home').classList.remove('opening','first');$('wallet').classList.remove('opening')}
 const smooth=u=>{u=Math.max(0,Math.min(1,u));return u*u*u*(u*(u*6-15)+10)}; // starts and stops softly
 // the whole journey, in screen heights and widths: where his body is, how far he is turned and what he is holding
 function introPath(w,h,seat,k){
@@ -5652,8 +5613,10 @@ function drawIntro(dt){
  const seat=introSeat(w,h),k=mascotSize(w,h)/100*.9,path=introPath(w,h,seat,k),b=path.at(q);
  // the camera keeps him in view, averaging out the back and forth, then eases to rest where the menu is
  let mid=0;for(let i=-4;i<=4;i++)mid+=path.at(Math.max(0,q+i*.07)).x/9;
- const spot=-w*.2+(w*.38+w*.2)*smooth((q+.12)/.95),pan=(mid-spot)*(1-smooth((q-1.05)/(LAND+.3-1.05)));
+ // on the screen he comes in from the left edge, stays in view the whole way, and drifts over to where the menu wants him
+ const seatAt=path.at(99).x,late=smooth((q-LAND)/.9),spot=-w*.16+w*.52*smooth((q+.15)/1.15),aim=spot+(seatAt-spot)*smooth((q-1.1)/(LAND+.35-1.1)),pan=(seatAt+(mid-seatAt)*(1-late)-aim)*(1-late*late);
  intro.pan=pan; // the scenery behind moves with it
+ if(q>LAND+.75&&save.tut)$('intro').style.pointerEvents='none'; // he has landed: the buttons that popped up can be pressed
  if(!intro.landed&&q>=LAND){intro.landed=true;sfx('grab');sfx('clean',3);monkeyCall('yay',{force:true,at:.1})}
  g.setTransform(P,0,0,P,-pan*P,0);
  // the vines: the one he holds follows his hand, the others hang or swing themselves still
@@ -5676,7 +5639,77 @@ function introSeat(w,h){
  return{x:cx-box.offsetWidth/2+box.offsetWidth*MASCOT_HAND,y:cy-box.offsetHeight/2,L:box.firstElementChild.offsetHeight-1+$('mascot').offsetWidth*.2,a:q&&q.length>3?Math.atan2(+q[1],+q[0]):0};
 }
 let seatX=0;
+// ---- from the menu into a run: he lets go of the menu's vine, sails across and catches the first vine of the level ----
+let launch=null;
+const LEAP=.82;
+function launchRun(from,lesson){
+ if(!isTouch||current!=='home'||launch){start(from,lesson);return}
+ const w=VW(),h=VH(),seat=introSeat(w,h),k=mascotSize(w,h)/100*.9,p=introPath(w,h,seat,k).at(99);
+ const r=seat.a,hx=seat.x-Math.sin(r)*seat.L,hy=seat.y+Math.cos(r)*seat.L,bx=-19.5*k/.9,by=27*k/.9;
+ launch={t:0,x:hx+bx*Math.cos(r)-by*Math.sin(r),y:hy+bx*Math.sin(r)+by*Math.cos(r),r,k,pose:mascotPose(t)};
+ if(intro)dropIntro();$('intro').hidden=false;$('intro').style.pointerEvents='none';$('wipe').classList.add('slow');
+ start(from,lesson);drawLaunch(0);
+}
+function drawLaunch(dt){
+ const L=launch;L.t+=Math.min(.034,dt);const u=Math.min(1,L.t/LEAP),c=$('introCv'),g=c.getContext('2d'),w=VW(),h=VH(),P=Math.min(DPR,2);
+ if(c.width!==Math.round(w*P)||c.height!==Math.round(h*P)){c.width=Math.round(w*P);c.height=Math.round(h*P)}
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
+ if(u>=1||state!=='play'){launch=null;$('intro').hidden=true;$('wipe').classList.remove('slow');if(state==='play'){sfx('grab');m.sqV=2.4}return}
+ g.setTransform(P,0,0,P,0,0);
+ const z=zm*S/DPR,ox=-Math.cos(m.rot)-Math.sin(m.rot)*44,oy=-Math.sin(m.rot)+Math.cos(m.rot)*44,x1=(m.x+ox-cam)*z,y1=(m.y+oy-camY)*z,k1=1.3*z;
+ const e=smooth(u),e2=u*u*(3-2*u),x=L.x+(x1-L.x)*e2,y=L.y+(y1-L.y)*e2-Math.sin(u*Math.PI)*h*.15,k=L.k+(k1-L.k)*e,r=L.r+(m.rot-L.r+Math.PI*2)*e,air=Math.sin(u*Math.PI);
+ const p=clonePose('hang');for(const n of ['a1','a2','l1','l2'])p[n]=mixPt(L.pose[n],pose[n],e);p.a1=mixPt(p.a1,[24,-14],air);p.a2=mixPt(p.a2,[-20,-16],air*.8);p.l1=mixPt(p.l1,[13,24],air);p.l2=mixPt(p.l2,[-3,26],air);
+ g.save();g.translate(x,y);g.rotate(r);g.scale(k,k);drawMonkey(g,kit(),p,t,.1+air*.5,{wear:save.wear,joy:1});g.restore();
+}
 function measureSeat(){const e=$('home'),was=e.hidden,vis=e.style.visibility;e.style.visibility='hidden';e.hidden=false;const box=$('swinger');seatX=spotOf(box)[0]-box.offsetWidth/2+box.offsetWidth*MASCOT_HAND;e.hidden=was;e.style.visibility=vis}
+// ---------- learning to play: a real run that teaches one move at a time, and waits until you have done it ----------
+let coach=null;
+const LESSONS=['start','letgo','catch','again','perfect','banana','dodge'];
+function startCoach(){coach={i:0,n:0,t:0,stop:'',say:['',''],from:0};hazards=[];m.pendingRide=null;pickups=[];tower.next=climb.next=1e12;monkeyCall('happy',{force:true})}
+const lesson=()=>LESSONS[coach.i];
+function nextLesson(){coach.i++;coach.n=0;coach.t=0;coach.stop='';coach.from=got;coach.bird=null;sfx('ready');if(coach.i>=LESSONS.length)endCoach()}
+function endCoach(){coach=null;climb.next=m.x+4000;tower.next=m.x+12000;save.tut=1;store();m.hits=0;m.safeFrom=score;hazT=3;sfx('level');confetti(50);monkeyCall('cheer',{force:true});say("You've got it! Go as far as you can",3)}
+// missed the vine: straight back up to the nearest one to try again. Nothing is lost while learning
+function backUp(){
+ const v=vines.filter(v=>v.x>m.x-150&&!v.decoy&&!v.pole).sort((a,b)=>a.x-b.x)[0]||vines[vines.length-1],L=250,a=-1.05,was=m;
+ m=freshMonkey(v.x+Math.sin(a)*L,v.y+Math.cos(a)*L);m.counted=was.counted;m.safeFrom=score;m.started=true;m.age=1;attached=v;rope=L;v.spent=false;v.end=undefined;held=false;buffer=0;airPress=false;pre=null;fingers.clear();trail=[];
+ m.rot=-Math.atan2(m.x-v.x,m.y-v.y);pose=clonePose('hang');midPose=clonePose('hang');focus=base(m.x)+H/2;cam=m.x-W*.27/zm;softCut();coach.stop='';coach.retry=true;if(lesson()==='catch')coach.i=1;
+}
+// runs every frame; true means the world holds its breath until the right move is made
+function stepCoach(dt){
+ const c=coach,id=lesson(),up=Math.atan2(-m.vy,m.vx)*57.3;c.t+=dt;if(c.retry){if(held)c.retry=false;else{c.stop='hold';c.say=['Almost! Press and hold to try again','Nothing is lost while you learn'];return true}c.stop=''}if(id!=='dodge')hazards=[];hazT=9;pickups=[];
+ const caught=attached&&attached!==c.last;if(caught){c.last=attached;c.n++}
+ if(id==='start'){c.say=['Press and hold anywhere','Your monkey starts to swing'];if(m.started)nextLesson();return false}
+ if(id==='letgo'||id==='perfect'){
+  const gold=id==='perfect';
+  if(c.stop){c.say=held?['Now let go!',gold?'Right here is a Perfect: it makes you faster':'Let go on the way up to fly']:['Press, then let go!',gold?'Right here is a Perfect: it makes you faster':'Let go on the way up to fly'];
+   if(!attached){c.stop='';nextLesson();if(!gold)c.n=0;return false}return true}
+  c.say=attached?[held?'Keep holding':'Press and hold',gold?'Wait for the golden moment on the way up':'Holding makes the swing bigger']:['Hold to catch the glowing vine',''];
+  if(!attached&&!gold){nextLesson();return false}
+  if(attached&&m.vx>0&&m.hang>.25&&m.blend<=0&&(gold?isPerfect(m.vx,m.vy):up>31&&up<50&&Math.hypot(m.vx,m.vy)>380))c.stop='go';
+  return !!c.stop;
+ }
+ if(id==='catch'){
+  if(attached){nextLesson();c.last=attached;return false}
+  const v=target(true),d=v?Math.hypot(v.x-m.x,v.y-m.y):9e9;c.say=['Flying! Get ready','The next vine will glow'];
+  if(!held&&v&&m.miss<=0&&c.t>.22&&(d<300||m.vy>90))c.stop='hold';if(held)c.stop='';
+  if(c.stop)c.say=['Press and hold again','Grab the glowing vine'];return !!c.stop;
+ }
+ if(id==='again'){c.say=['Swing 3 more vines','Hold to catch, let go on the way up  ·  '+Math.min(3,c.n)+' / 3'];if(c.n>=3&&attached)nextLesson();return false}
+ if(id==='banana'){
+  if(!bananas.some(b=>!b.got&&b.x>m.x)){const v=vines.find(v=>v.x>m.x+350)||vines[vines.length-1],w=vines[vines.indexOf(v)+1]||v;for(let i=0;i<3;i++){const x=v.x+(w.x-v.x)*(.32+i*.16);bananas.push({x,y:base(x)+300+Math.abs(i-1)*24})}}
+  c.say=['Grab some bananas','They buy gadgets, outfits and extra tries  ·  '+Math.min(3,got-c.from)+' / 3'];if(got-c.from>=3)nextLesson();return false;
+ }
+ if(!c.bird&&attached&&c.t>.6){c.bird={type:'toucan',x:cam+viewW()+60,y:base(m.x+700)+330,base:base(m.x+700)+330,vx:-95,age:0,warn:0,ph:0};hazards=[c.bird]}
+ c.say=['Dodge the toucan!','A hit costs a life. You have '+maxLives()+', and win one back every 5 levels'];
+ if(c.bird&&(c.bird.x<m.x-160||!hazards.includes(c.bird)))nextLesson();return false;
+}
+function paintCoach(){
+ const e=$('coach');e.hidden=!coach||state!=='play'||!!launch;if(e.hidden)return;
+ const c=coach,[a,b]=c.say,key=a+b+c.i+c.stop;if(e.dataset.key===key)return;e.dataset.key=key;
+ e.classList.toggle('stop',!!c.stop||lesson()==='start');e.classList.toggle('press',c.stop==='hold'||lesson()==='start'||/^Press/.test(a));
+ e.querySelector('b').textContent=a;e.querySelector('small').textContent=b;e.querySelector('em').innerHTML=LESSONS.map((_,i)=>`<i class="${i<c.i?'on':i===c.i?'now':''}"></i>`).join('');
+}
 let prev=performance.now(),acc=0;
 // If a phone can't keep up, the next run is drawn a touch softer so the swinging stays smooth. It only ever
 // changes between runs, never in the middle of one. If it didn't help (some phones cap their frame rate to
@@ -5694,7 +5727,7 @@ function loop(now){
  if(state!=='paused'&&state!=='count')t+=dt;
  if(state==='count'){countdown-=dt;const n=Math.ceil(countdown/.5),c=$('count');c.hidden=countdown<=0;if(c.textContent!==String(n)&&n>0){sfx('count');c.textContent=n;c.classList.remove('tick');void c.offsetWidth;c.classList.add('tick')}if(countdown<=0)state='play'}
  let real=null;
- if(state==='play'){
+ if(state==='play'&&!launch&&!(coach&&stepCoach(dt))){
   const slow=m.slowT>0;m.slowT=Math.max(0,m.slowT-dt);acc+=dt*(slow?attached?.6:.4:1);while(acc>=STEP&&state==='play'){m.px=m.x;m.py=m.y;step(STEP);acc-=STEP}
   if(state==='play'&&m.px!==undefined){real=[m.x,m.y];const a=acc/STEP;m.x=m.px+(m.x-m.px)*a;m.y=m.py+(m.y-m.py)*a}
   banner-=dt;aimCamera(dt);moveSeam(dt);
@@ -5706,12 +5739,12 @@ function loop(now){
  if(state==='menu'){if(m.homeCam===undefined)m.homeCam=cam;cam=m.homeCam+260*(1-Math.cos(t*.1))+(intro&&intro.t!==null?(intro.pan||0)*DPR/(S*zm):0)} // the world drifts by behind the menus
  if(current==='shop')paintTry(t);
  if(current==='over'&&results){results.t=Math.min(1,results.t+dt*.9);const e=1-Math.pow(1-results.t,3);rich($('overText'),Math.round(results.d*e)+' m  ·  +'+Math.round(results.b*e)+' {banana}')}
- if(intro)drawIntro(Math.max(0,dt));requestAnimationFrame(loop);
+ if(intro)drawIntro(Math.max(0,dt));if(launch)drawLaunch(Math.max(0,dt));requestAnimationFrame(loop);
 }
 resize();reset();letters($('title'),'MonkeyGo!',.1);
 paintStaticIcons();paintSettings();
 // ending on the full tap means the same touch can't also press a button underneath
-if(isTouch){show(null);measureSeat();startIntro();audioStart();$('intro').addEventListener('click',tapIntro);
+if(isTouch){show(null);measureSeat();startIntro();audioStart();
  // a web page may only make sound or fill the screen after a touch, so the first one anywhere does both
  const first=()=>{goFull();audioStart();if(AC&&AC.state==='running')document.removeEventListener('pointerup',first,true)};document.addEventListener('pointerup',first,true)}else{$('desktop').hidden=false;show(null)}
 requestAnimationFrame(loop);
