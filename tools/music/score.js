@@ -13,7 +13,9 @@ function hall(out,secs,wet,low=220){ // a big soft room
 
 // ---------- the prestige theme: MonkeyGo!'s opening tune gone grand, in A minor ----------
 const MCH={Am:[45,[57,60,64,69]],F:[41,[57,60,65,69]],C:[48,[55,60,64,67]],G:[43,[55,59,62,67]],Dm:[50,[57,62,65,69]],E:[40,[56,59,64,68]],Em:[40,[55,59,64,67]]};
-const {HERO,RISE,CALL}=MASTERTUNES; // the game keeps the tunes, so each world's instrument can join in
+const HERO=bars('69 . 72 69 . 64 67 . | 69 . 72 . 77 . 76 . | 76 . 79 76 . 72 74 . | 71 72 74 . 76 . . . | 69 . 72 69 . 64 67 . | 69 . 77 . 76 74 . 72 | 74 . 72 74 . 77 76 74 | 76 . 71 . 76 . 80 .');
+const RISE=bars('81 . . 79 . . 76 . | 77 . . 76 . . 72 . | 79 . . 76 . . 74 72 | 74 . . . 71 . 74 . | 81 . . 84 . . 83 81 | 81 . 77 . 81 . 84 . | 83 . . 81 . . 80 . | 80 . 83 . 88 . . .');
+const CALL=bars('69 . . . 72 . 69 . | 64 . . . . . . . | 72 . . . 76 . 72 . | 67 . . . . . . . | 69 . . . 72 . 69 . | 77 . . . 76 . . . | 74 . . . 72 . 71 . | 71 . 74 . 76 . 80 .');
 const MASTER_SONG=[
  {tune:CALL,ch:'Am Am C G Am F Dm E',on:'choir low toms'},
  {tune:HERO,ch:'Am F C G Am F Dm E',on:'brass drums strings low'},
@@ -50,7 +52,7 @@ function playMaster(k,t0,out){
 }
 
 // ---------- the sound of every world, in the order of ZONES: only the place itself, no tune. They loop very softly under the song ----------
-// The tune belongs to MonkeyGo!'s song. What changes from world to world is the instrument that joins in on it (WORLDVOICE in the game).
+// The tune belongs to MonkeyGo!'s song.
 const W=(name,...layers)=>({name,layers});
 const LANDS=[
  W('Sunny Jungle',['birds',12],['crickets']),
@@ -166,53 +168,5 @@ LANDS.forEach((L,w)=>{WORLDS[w]=(o,T,r)=>{const room=hall(o,2.2,.55,250),far=AC.
 function wind(o,T,r,f,v){const F=filt(o,'bandpass',f,.9),g=AC.createGain();g.connect(F);noise(g,0,T);g.gain.setValueAtTime(v*.5,0);const n=6;for(let i=1;i<=n;i++){const s=i*T/n,k=i===n?.5:.25+r()*.75;g.gain.linearRampToValueAtTime(v*k,s);F.frequency.linearRampToValueAtTime(i===n?f:f*(.7+r()*.8),s)}}
 function drone(o,T,list,v,cut){const F=filt(o,'lowpass',cut),g=gainAt(F,[[0,v*.6],[T*.3,v],[T*.65,v*.5],[T,v*.6]]);for(const n of list)for(const d of [-6,6])osc(g,'sawtooth',hz(n),0,T,d)}
 function bellTone(o,s,f,v,len){const g=gainAt(o,[[s,0],[s+.004,v],[s+len*.3,v*.35],[s+len,0]]);osc(g,'sine',f,s,s+len+.02);const h=gainAt(o,[[s,v*.35],[s+len*.3,0]]);osc(h,'sine',f*2.76,s,s+len*.3)}
-// ---------- the band of MonkeyGo!'s song ----------
-// Every note, swing and bounce is the original's (playStep in the game). Only the sound is newer: a tighter kick with a click, a bass
-// that small speakers can play, wide chords that duck under the kick, layered claps, and a crash and a rise around each part.
-// The tune is not in here: it is recorded by itself (LEADS), so that a world's instrument can share it.
-let bandBus=null;
-function bandFor(out){
- const wet=hall(out,.9,.2,320),to=(p,send,dest=out)=>{const g=AC.createGain(),q=panTo(dest,p),e=AC.createGain();g.connect(q);e.gain.value=send;g.connect(e);e.connect(wet);return g};
- const pump=AC.createGain();pump.connect(out);
- return{pump,bass:to(0,0,out),kick:to(0,.02),clap:to(0,.5),l:to(-.75,.22,pump),r:to(.75,.22,pump),pad:to(0,.3,pump),hat:to(.35,.12),hat2:to(-.4,.12),wood:to(-.4,.4),perc:to(-.25,.25),top:to(.4,.6),fx:to(0,.4)};
-}
-const soft=(n)=>{const w=AC.createWaveShaper(),c=new Float32Array(257);for(let i=0;i<257;i++)c[i]=Math.tanh((i/128-1)*n)/Math.tanh(n);w.curve=c;return w};
-function playBand(step,s,out){
- if(!bandBus||bandBus.out!==out){bandBus={out,...bandFor(out)};bandBus.grit=filt(bandBus.bass,'lowpass',1100);const q=soft(2.2);q.connect(bandBus.grit);bandBus.drive=q}
- const B=bandBus,bar=SCORE[((step/8)|0)%SCORE.length],i=step%8,[root,hop]=bar.chord,quiet=bar.name==='drums',has=c=>bar.extra.includes(c),sway=bar.groove==='sway',tiptoe=bar.groove==='tiptoe',big=bar.groove==='big';
- const spring=(at,f,dur,v)=>{for(const [w,k,d] of [['triangle',1,B.bass],['sawtooth',.34,B.drive]]){const g=gainAt(d,[[at,.0001],[at+.006,v*k],[at+dur*.5,v*k*.45],[at+dur,.0001]]),o=osc(g,w,f,at,at+dur+.02);o.frequency.setValueAtTime(f*.54,at);o.frequency.exponentialRampToValueAtTime(f*1.09,at+.05);o.frequency.exponentialRampToValueAtTime(f,at+.1)}};
- const boom=(at,v=1)=>{const g=gainAt(B.kick,[[at,.0001],[at+.003,.52*v],[at+.07,.3*v],[at+.2,.0001]]),o=osc(g,'sine',230,at,at+.21);o.frequency.exponentialRampToValueAtTime(52,at+.075);noise(gainAt(filt(B.kick,'bandpass',3400,.8),[[at,.16*v],[at+.012,.0001]]),at,at+.014);
-  B.pump.gain.setValueAtTime(1,at);B.pump.gain.linearRampToValueAtTime(.42,at+.02);B.pump.gain.linearRampToValueAtTime(1,at+BEAT*.62)};
- // bass: low root, high fifth, springing into pitch
- if(!(i&1)){if(!sway||i!==2&&i!==6){const n=i===2||i===6?root+7:i===4?root+12:root;spring(s,hz(n),sway?.42:.24,.3);const g=gainAt(B.bass,[[s,.0001],[s+.01,i%4?.14:.24],[s+(sway?.36:.22),.0001]]),o=osc(g,'sine',hz(n-12)*1.9,s,s+.4);o.frequency.exponentialRampToValueAtTime(hz(n-12),s+.07)}}
- else if(i===7&&(bar.last||step%16===15))spring(s,hz(root+10),.14,.2);
- else if(i===3&&!tiptoe)spring(s,hz(root+7),.1,.13);
- // chords hop on every off-beat: the old short square, with a bright saw stab spread wide around it
- if(i&1&&!quiet&&!(tiptoe&&i%4!==3)){const d=big?.13:.09;hop.forEach((n,k)=>{
-   const o=osc(gainAt(k&1?B.r:B.l,[[s,.0001],[s+.004,.05],[s+d,.0001]]),'square',hz(n)*.94,s,s+d+.01);o.frequency.exponentialRampToValueAtTime(hz(n),s+.022);
-   for(const [b,c] of [[B.l,-11],[B.r,11]]){const F=filt(b,'lowpass',900,1.2);F.frequency.setValueAtTime(big?5200:3800,s);F.frequency.exponentialRampToValueAtTime(700,s+d+.05);osc(gainAt(F,[[s,.0001],[s+.004,.026],[s+d+.06,.0001]]),'sawtooth',hz(n),s,s+d+.08,c)}})}
- const n=bar.notes[i];
- if(n&&bar.lead){if(has('h'))osc(gainAt(B.wood,[[s,.0001],[s+.03,.055],[s+.22,.0001]]),'triangle',hz(under(n,hop)),s+.004,s+.23);
-  if(big||has('hs'))osc(gainAt(B.top,[[s,.0001],[s+.004,.03],[s+.16,.0001]]),'sine',hz(n+12),s,s+.17)}
- if(has('s')&&(i&1))osc(gainAt(B.top,[[s,.0001],[s+.003,.028],[s+.2,.0001]]),'sine',hz(hop[(i>>1)%3]+24),s,s+.21);
- if(i===0||i===4&&!sway)boom(s);
- if(i===7&&!sway)boom(s+.01,.7);
- if(big&&(i===2||i===6))boom(s,.45);
- if(sway?i===4:i===2||i===6){for(const [d,v,f] of [[0,.2,1700],[.011,.16,1500],[.024,.2,1900]])noise(gainAt(filt(B.clap,'bandpass',f,.8),[[s+d,v],[s+d+(d>.02?.13:.02),.0001]]),s+d,s+d+.14);
-  osc(gainAt(B.clap,[[s,.1],[s+.07,.0001]]),'triangle',210,s,s+.08).frequency.exponentialRampToValueAtTime(150,s+.05);noise(gainAt(filt(B.clap,'highpass',6500),[[s,.05],[s+.08,.0001]]),s,s+.09)}
- noise(gainAt(filt(i&1?B.hat:B.hat2,'highpass',7600),[[s,i&1?.085:.036],[s+(i&1?.06:.028),.0001]]),s,s+.07);
- if(i===3||i===7)noise(gainAt(filt(B.hat2,'highpass',8800),[[s,.03],[s+.15,.0001]]),s,s+.16);
- if(big&&i&1)noise(gainAt(filt(B.hat2,'highpass',9000),[[s+BEAT*.17,.04],[s+BEAT*.17+.03,.0001]]),s+BEAT*.17,s+BEAT*.17+.04);
- if(i===0&&!quiet){const F=filt(B.pad,'lowpass',1500);for(const [b,c] of [[-.8,-9],[.8,9]])for(const n of hop){const q=osc(gainAt(panTo(F,b),[[s,.0001],[s+.06,.014],[s+BEAT*3.7,.014],[s+BEAT*4+.05,.0001]]),'sawtooth',hz(n-12),s,s+BEAT*4+.07,c)}}
- const pip=(at,f,v,b,up=1.35,len=.07,w='sine')=>{const o=osc(gainAt(b,[[at,.0001],[at+.002,v],[at+len,.0001]]),w,f*up,at,at+len+.01);o.frequency.exponentialRampToValueAtTime(f,at+len*.35)};
- if(i===1||i===5)pip(s,hz(root+(i===1?31:36)),.09,B.wood,.45,.11);
- if(i===3)pip(s,hz(root+36),.1,B.wood);
- if(i===5&&(step/8|0)%2)pip(s,hz(root+31),.08,B.wood);
- if(has('c')){const v=[0,.07,.11,0,0,.07,.12,.12][i];if(v)pip(s,hz(i===2||i===6?root+19:root+24),v,B.perc,1.3,.11)}
- if(quiet){const f=[330,0,247,330,0,392,247,294][i];if(f)pip(s,f,.22,B.perc,1.7,.14,'triangle')}
- if(bar.last&&i>=4){pip(s,[392,330,294,247][i-4],.22,B.perc,1.7,.14,'triangle');if(i===7)pip(s+BEAT*.17,220,.22,B.perc,1.7,.14,'triangle');
-  if(i===4)noise(gainAt(filt(B.fx,'highpass',2600),[[s,.0001],[s+BEAT*1.9,.05],[s+BEAT*2,.0001]]),s,s+BEAT*2)}
- if(bar.first&&i===0){pip(s,hz(root+24),.12,B.fx,.5,.34);noise(gainAt(filt(B.fx,'highpass',5000),[[s,.07],[s+.3,.03],[s+1.3,.0001]]),s,s+1.32)}
-}
-Object.assign(window,{playBand,MASTER_SONG,playMaster,WORLDS,LANDS});
+Object.assign(window,{MASTER_SONG,playMaster,WORLDS,LANDS});
 })();
