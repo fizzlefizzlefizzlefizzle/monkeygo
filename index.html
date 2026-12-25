@@ -6477,8 +6477,8 @@ function paintTry(time){
   g.globalAlpha=1;g.globalCompositeOperation='source-over'}
 }
 // you start at level 1. There is one checkpoint, halfway: once you have reached level 25 you can start there, for free.
-// For now, while the game is being tested, every level is one (set TESTING to false to go back)
-const TESTING=true,CHECKPOINT=24,startable=i=>!i||(TESTING||i===CHECKPOINT)&&save.level>=i;
+// While the game is being tested every level is one, there is a banana code and everything can be reset. The public website has none of that
+const TESTING=!/(^|\.)github\.io$/.test(location.hostname),CHECKPOINT=24,startable=i=>!i||(TESTING||i===CHECKPOINT)&&save.level>=i;
 let levelPick=0;
 function levelInfo(){
  const b=$('levelGo'),ok=startable(levelPick);b.disabled=!ok;
@@ -6578,10 +6578,10 @@ function readCode(text){
   return v&&typeof v==='object'&&!Array.isArray(v)&&Number.isFinite(v.bananas)&&Number.isFinite(v.best)?v:null}catch(e){return null}
 }
 let moveReady=null;const moveSay=s=>$('moveSay').textContent=s;
-const CODES={BANANAS100K:100000};
+const CODES=TESTING?{BANANAS100K:100000}:{};
 function openMove(code){moveReady=null;$('moveCopy').hidden=code===true;$('move').querySelector('h2').textContent=code===true?'Enter a code':'Move progress';$('moveCode').value='';$('moveLoad').textContent='Load code';moveSay(code===true?'Type your code and press Load code.':'Copy your code here, then paste it in the other version.');show('move')}
 $('toMove').onclick=()=>openMove();$('toCode').onclick=()=>openMove(true);
-let wipeAt=0;const calmWipe=()=>{wipeAt=0;$('wipeAll').textContent='Reset everything'};
+$('wipeAll').hidden=!TESTING;let wipeAt=0;const calmWipe=()=>{wipeAt=0;$('wipeAll').textContent='Reset everything'};
 $('wipeAll').onclick=()=>{const now=performance.now();if(!wipeAt){wipeAt=now;$('wipeAll').textContent='Erase it all?';setTimeout(calmWipe,4000);return}if(now-wipeAt<500)return; // a double tap is not a yes
  try{localStorage.removeItem('vinerush');moved=true;location.reload()}catch(e){calmWipe()}};$('moveBack').onclick=()=>show('settings');
 $('moveCopy').onclick=async()=>{
