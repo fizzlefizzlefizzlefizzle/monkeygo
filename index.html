@@ -5016,7 +5016,7 @@ const gripLength=dx=>Math.max(HIGH.min,Math.min(HIGH.max,Math.abs(dx)*1.6)); // 
 function settle(v){if(v&&v.end!==undefined&&v!==attached){v.y=v.end;delete v.end;delete v.slack}}
 function slideGrip(v){
  const was={v,y:v.y,end:v.end,slack:v.slack},end=v.end===undefined?v.y:v.end;
- v.end=end;v.slack=Math.max(0,Math.min(250,end-m.y));v.y=m.y-gripLength(v.x-m.x);if(wild)v.y=Math.max(v.y,WCEIL+90);return was;
+ v.end=end;v.slack=Math.max(0,Math.min(250,end-m.y));v.y=m.y-gripLength(v.x-m.x);if(wild)v.y=Math.max(v.y,wildTop(v));return was;
 }
 // Picks the vine that gives the best swing, not just the closest one:
 // forward progress, a path that flows into the swing, and a comfortable rope length.
@@ -5025,8 +5025,8 @@ function target(real){
  let best=null,bs=-1e9;
  for(const v of vines){settle(v);const dx=v.x-m.x,above=fromAbove(v),d=Math.hypot(dx,above?0:v.y-m.y);
   if(m.vx<-60&&dx>90)continue; // flying backwards, the vines ahead are out of reach
-  if(real&&v.decoy||v===m.used||v.cut!==undefined||dx<-30&&!(above&&dx>=HIGH.back)||d>(above?HIGH.front+reach-RANGE:reach)||!above&&v.y>m.y-10)continue;
-  const top=above?Math.max(m.y-gripLength(dx),wild?WCEIL+90:-1e9):v.y; // where it would swing from
+  if(real&&v.decoy||v===m.used||v.cut!==undefined||dx<-30&&!(above&&dx>=HIGH.back)||d>(above?HIGH.front+reach-RANGE:reach)||!above&&v.y>m.y-10||wild&&above&&m.y<wildTop(v)+WILDROPE)continue;
+  const top=above?Math.max(m.y-gripLength(dx),wild?wildTop(v):-1e9):v.y; // where it would swing from
   const ax=v.x-px,len=Math.hypot(ax,py-top)||1,nx=-ax/len,ny=(py-top)/len;
   const flow=(m.vx*ny-m.vy*nx)/sp;            // 1 = already moving along the new swing, forwards
   const ahead=Math.max(-1,Math.min(1,ax/220)); // vines in front win over vines behind
@@ -5265,7 +5265,7 @@ function step(dt){
  if(m.aim){if((m.aim.t+=dt)>=AIMTIME){fireCannon();held=false;fingers.clear()}return} // frozen while aiming
  if(held)downFor+=dt;
  if(pre){pre.vy+=grav()*dt} // where the flight would be heading if this turns out to be a tap
- if(airPress&&held&&!attached&&!m.zip&&buffer>0&&m.miss<=0){if(!tryCatch()&&(buffer-=dt)<=0)m.miss=.15}
+ if(airPress&&held&&!attached&&!m.zip&&buffer>0&&m.miss<=0){if(!tryCatch()&&!(wild&&wildUp()>0)&&(buffer-=dt)<=0)m.miss=.15}
  if(!m.started){if(!held){rock(dt);return}m.started=true}
  if(!m.kicked){m.kicked=true;if(gadget('start')&&attached)m.vx+=by('start',150,280,420)}
  if(m.pendingRide){const type=m.pendingRide;m.pendingRide=null;startRide(type)}
@@ -5291,11 +5291,11 @@ function step(dt){
   const q=m.push,ease=p=>p*p*(3-2*p),a=ease(q.t);q.t=Math.min(1,q.t+dt/PUSH);const k=ease(q.t)-a;m.vx+=q.x*k;m.vy+=q.y*k;if(q.t>=1||attached)m.push=null}
  {const v=Math.hypot(m.vx,m.vy),over=v-CRUISE-topPace()-(rush()&&groupX(m.x)>m.x+300?90:0)-(m.perfect?250:m.great?130:m.good?0:-100)-(m.clean||0)*80;if(over>0&&!attached&&!(m.dashT>0||m.rocketT>0)){const k=1-over/v*Math.min(1,dt*2);m.vx*=k;m.vy*=k}} // the air pushes back gently the faster you go. How fast you can keep going depends on how good your last release was
  const sp=Math.hypot(m.vx,m.vy),lim=LIMIT+topPace()+(m.streak||0)*55+(m.clean||0)*CLEAN.cap;if(sp>lim){m.vx*=lim/sp;m.vy*=lim/sp}
- if(!attached&&!(m.dashT>0||m.rocketT>0||m.hoverT>0)){const up=(coach?-150:HIGHUP0)-rel();if(up>0)m.vy+=grav()*Math.min(HEAVY,up/170)*dt;else floatOn(dt)}
+ if(!attached&&!(m.dashT>0||m.rocketT>0||m.hoverT>0)){const up=wild?wildUp():(coach?-150:HIGHUP0)-rel();if(up>0)m.vy+=grav()*Math.min(wild?WILDFALL:HEAVY,up/170)*dt;else floatOn(dt)}
  if(!coach&&!(m.dashT>0||m.rocketT>0||m.hoverT>0)){const up=HIGHUP0-rel(),v=Math.hypot(m.vx,m.vy);if(up>0&&v>HIGHPACE){const k=1-(1-HIGHPACE/v)*Math.min(1,up/220)*Math.min(1,dt*2.6);m.vx*=k;m.vy*=k;if(Math.random()<dt*22)parts.push({x:m.x+rnd(60,260),y:m.y+rnd(-70,70),vx:-rnd(260,480),vy:rnd(-12,12),life:.4,max:.4,col:'#ffffff',r:rnd(1.5,3),a:0,dot:true})}} // a headwind: nobody gets anywhere fast up here
  m.x+=m.vx*dt;m.y+=m.vy*dt;
  if(attached){
-  if(attached.end!==undefined){const up=(coach?-280:wild?-150:HIGHPIVOT)-(attached.y-base(attached.x)-(attached.band||0));if(up>0){const down=Math.min(wild?SINK*2:SINK,up*5)*dt; // a long vine lets him slide down towards its end, so the long ones lead low and the short ones keep him high
+  if(attached.end!==undefined&&!wild){const up=(coach?-280:HIGHPIVOT)-(attached.y-base(attached.x));if(up>0){const down=Math.min(SINK,up*5)*dt; // up high a vine lets him slide back down. Never in the open jungle, where friends swing side by side
    attached.y+=down;m.y+=down}}
   let dx=m.x-attached.x,dy=m.y-attached.y,d=Math.hypot(dx,dy),nx=dx/d,ny=dy/d;
   let r=m.vx*nx+m.vy*ny,tx=ny,ty=-nx,q=m.vx*tx+m.vy*ty; // q>0 swings forward
@@ -5923,6 +5923,12 @@ const trialKind=n=>n%4,trialZone=n=>(n*7+1)%46,trialNeed=n=>30+n;
 const trialDone=n=>!!(save.trials[n]&&save.trials[n].done),trialOpen=n=>!n||trialDone(n-1),idolsOf=n=>(save.trials[n]&&save.trials[n].idols)|0,idolCount=n=>[1,2,4].filter(b=>idolsOf(n)&b).length;
 const trialPay=n=>200+75*n,idolPay=n=>100+20*n;
 // how far the middle of things has moved up or down with him: anywhere between the short vines and the long ones is a good place to be
+// The open jungle has long and short vines, and a vine never pulls anybody down there. Whoever flies far above the vines around him
+// simply comes down sooner and catches it lower, so the long ones lead low and the short ones keep him high
+const WILDFALL=1.6,WILDHIGH=60,WILDROPE=170;
+const wildTop=v=>Math.max(WCEIL+90,base(v.x)+(v.band||0)-150); // no swing in the open jungle hangs from higher than this
+
+function wildUp(){let S=WBAND;for(const v of vines)if(v.x>m.x-250&&v.x<m.x+520&&v.band!==undefined)S=Math.min(S,v.band);return m.rise?0:WILDHIGH-(m.y-base(m.x)-S)}
 const floorAt=()=>wild?Math.max(-WBAND,Math.min(WBAND,m.y-base(m.x)-250)):0;
 // while fn runs, chance itself follows a seed, so the same number always builds the same place
 function fixedLuck(seed,fn){const was=Math.random,R=seeded(1+Math.abs(seed*48271+11)%2147483000);R();R();Math.random=R;try{return fn()}finally{Math.random=was}}
