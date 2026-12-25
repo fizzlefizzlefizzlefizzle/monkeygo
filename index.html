@@ -390,7 +390,9 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #found small{font-size:22px;font-weight:700;color:#fff}#found b{font-size:min(15vmin,58px);line-height:1.05}#found em{font-style:normal;font-size:18px;font-weight:600;margin-top:4px;text-shadow:0 2px 3px #000c}
 #found.go small{animation:foundin .4s .15s cubic-bezier(.2,1.6,.4,1) both}#found.go b{animation:foundin .4s .1s cubic-bezier(.2,1.7,.4,1) both}#found.go em{animation:foundin .3s .35s both}
 @keyframes foundin{from{opacity:0;transform:scale(.2) rotate(-8deg)}}
-#move:focus-within{justify-content:flex-start}#move:focus-within h2{display:none} /* keep clear of the keyboard */
+#app.typing #move{justify-content:flex-start;padding-top:8px}#app.typing #move h2,#app.typing #move .row{display:none}#app.typing #move .panel{gap:6px;padding-top:8px;padding-bottom:10px}#app.typing #move p{font-size:13px} /* keep clear of the keyboard */
+#keyPad{position:absolute;left:0;right:0;bottom:0;z-index:30;box-sizing:border-box;height:max(calc(var(--h)*56),178px);padding:7px calc(8px + var(--sr)) calc(7px + var(--sb)) calc(8px + var(--sl));display:flex;flex-direction:column;gap:5px;background:repeating-linear-gradient(178deg,transparent 0 17px,rgba(60,26,6,.18) 17px 18.5px),linear-gradient(#a96b32,#7c451b);border-top:3px solid #48230b;box-shadow:0 -8px 24px #0007;touch-action:none;animation:keysin .18s ease-out}#keyPad[hidden]{display:none}@keyframes keysin{from{transform:translateY(60%);opacity:0}}
+#keyPad div{flex:1;min-height:0;display:flex;justify-content:center;gap:5px}#keyPad button{flex:1 1 0;min-width:0;max-width:calc(var(--w)*9.2);height:100%;margin:0;padding:0;border-radius:9px;border:2px solid #3a1b07;background:#5a2e10;color:#fff6df;font-size:17px;font-weight:600;line-height:1;touch-action:none}#keyPad button.down{background:#ffd62e;color:#4a2208;transform:none}#keyPad button.wide{flex-grow:1.6;max-width:none;font-size:14px}#keyPad button.space{flex-grow:6;max-width:none}#keyPad button.lit{background:#c98a3f}#keyPad button.go{background:linear-gradient(#ffe066,#ffa90f);color:#4a2208;flex-grow:2.4}
 #move p{margin:0;font-size:16px;max-width:440px}#moveCode{width:min(440px,calc(var(--w)*70));box-sizing:border-box;resize:none;padding:8px 12px;border-radius:12px;border:2px solid #3a1b07;background:#fff6df;color:#4a2208;font:600 14px Fredoka,system-ui;user-select:text;-webkit-user-select:text}
 #coach{position:absolute;left:50%;bottom:calc(var(--h)*13);transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:min(78%,520px);padding:9px 20px 15px 14px;border-radius:18px;color:#fff6df;background:linear-gradient(#b8773a,#8a4f20);border:3px solid #48230b;box-shadow:0 5px 0 #331705,0 10px 18px #0006;text-shadow:0 1px 2px #2b1405;pointer-events:none}
 #coach[hidden]{display:none}#coach b{display:block;font-size:22px;line-height:1.15}#coach small{font-size:14px;opacity:.95}
@@ -439,6 +441,12 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 .skill.on u{box-shadow:0 0 0 3px #ffd62e}.skill.off u{background:#4a4038}.skill.off i em.on{background:#a89a80}
 .style{position:absolute;bottom:0;transform:translateX(-50%);padding:1px 9px 2px;border-radius:8px;background:#4a2208;border:2px solid #1f0f04;font-size:11.5px;line-height:1.1;white-space:nowrap;pointer-events:none}.short .style{font-size:10px;padding:0 7px 1px}
 .short #settings .panel{gap:4px;padding-top:7px;padding-bottom:9px}.short #settings .row button{padding:6px 12px;font-size:13px}.short #settings .panel>.big{padding:5px 40px;font-size:16px}
+#grove{overflow:hidden;border-radius:18px;border:3px solid #3a1b07;box-sizing:border-box;background:#0d2a1b99;touch-action:none}#treeMap{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+#treeZoom{position:absolute;right:8px;bottom:8px;width:36px;height:36px;padding:0 0 3px;border-radius:12px;font-size:23px;font-weight:700;line-height:1;background:#5a2e10;border:2px solid #3a1b07;color:#fff0cf}
+#treeMap .skill,.short #treeMap .skill{width:104px;margin:-20px 0 0 -52px}#treeMap .skill u{width:40px;height:40px}#treeMap .skill .ico{width:25px;height:25px}#treeMap .skill span{font-size:11.5px}#treeMap .skill>i em{width:8px;height:8px}
+#treeMap .skill.high{margin-top:-24px}#treeMap .skill.high u{width:44px;height:44px;border-radius:12px;transform:rotate(45deg)}#treeMap .skill.high .ico{width:28px;height:28px;transform:rotate(-45deg)}#treeMap .skill.high>i{margin-top:0}
+#treeMap .skill.top{margin-top:-31px}#treeMap .skill.top u{width:62px;height:62px;border-width:4px;outline:3px solid #a8782a;outline-offset:2px}#treeMap .skill.top .ico{width:40px;height:40px}#treeMap .skill.top span{font-size:13px;margin-top:3px}
+#treeMap .style{bottom:auto;font-size:13px;padding:2px 11px 3px}#treeMap.far .skill span{display:none}#treeMap.far .style{font-size:25px}#treeMap.far .skill>i{display:none}#treeMap.far .skill u{zoom:1.25}
 #treeReset{padding:5px 12px;font-size:12.5px;border-radius:12px;background:#5a2e10;border:2px solid #3a1b07;color:#fff0cf}#treeReset[hidden]{display:none}
 #setups{display:flex;align-items:center;gap:5px;margin-left:4px}#setups small{font-size:12px;color:#ffe9b8}#setups button{width:30px;height:30px;padding:0;border-radius:10px;font-size:14px;font-weight:700;background:#5a2e10;border:2px solid #3a1b07;color:#fff0cf}#setups button.on{background:linear-gradient(#ffe066,#ffa90f);color:#4a2208}.short #setups button{width:27px;height:27px}
 /* the main menu, a size smaller all round */
@@ -467,11 +475,12 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div id="count" hidden></div>
 <div class="screen" id="pause" hidden><div class="panel"><h2>Paused</h2><p id="pauseInfo"></p><div id="pauseQuests" class="quests"></div><button class="big" id="resume">Resume</button><div class="row"><button id="restart">Restart</button><button class="back">Menu</button></div><button id="pauseSettings">Settings</button></div></div>
 <div class="screen" id="settings" hidden><div class="panel"><h2>Settings</h2><div class="opt vol all"><span>All sounds</span><div class="slider" id="optMaster" role="slider" aria-label="All sounds volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i><em></em></div><output></output></div><div class="opt vol"><span>Monkey sounds</span><div class="slider" id="optVoice" role="slider" aria-label="Monkey sounds volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i><em></em></div><output></output></div><div class="opt vol"><span>Music</span><div class="slider" id="optMusic" role="slider" aria-label="Music volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i><em></em></div><output></output></div><div class="opt vol"><span>Ambient noise</span><div class="slider" id="optAmb" role="slider" aria-label="Ambient noise volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i><em></em></div><output></output></div><div class="opt"><span>Gadget side</span><div class="seg" id="optSide"><button data-v="left">Left</button><button data-v="right">Right</button></div></div><div class="row"><button id="toTutorial">How to play</button><button id="toMove">Move progress</button><button id="toCode">Enter code</button><button id="wipeAll">Reset everything</button><button class="big" id="setDone">Done</button></div></div></div>
-<div class="screen" id="move" hidden><div class="panel"><h2>Move progress</h2><p id="moveSay"></p><textarea id="moveCode" rows="2" placeholder="Paste a code here" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Progress code"></textarea><div class="row"><button id="moveCopy">Copy my code</button><button id="moveLoad">Load code</button><button class="big" id="moveBack">Done</button></div></div></div>
+<div id="keyPad" hidden></div>
+<div class="screen" id="move" hidden><div class="panel"><h2>Move progress</h2><p id="moveSay"></p><textarea id="moveCode" inputmode="none" rows="2" placeholder="Paste a code here" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Progress code"></textarea><div class="row"><button id="moveCopy">Copy my code</button><button id="moveLoad">Load code</button><button class="big" id="moveBack">Done</button></div></div></div>
 <div class="screen" id="home" hidden><canvas id="leafFrame"></canvas><button class="icon" id="toSettings" aria-label="Settings"><span data-ico="gear"></span></button><div id="swinger"><i></i><canvas id="mascot" width="440" height="440"></canvas></div><button id="sign" aria-label="Missions"><b id="who"></b><span id="kitTag"></span><i><em id="rankBar"></em></i><small id="rankTag"></small><span id="missTag"><span data-ico="target"></span><b id="ranked"></b></span></button>
 <div id="homeMain"><h1 id="title">MonkeyGo!</h1><p id="stats"></p><button class="big" id="play">SWING</button>
 <div id="tiles"><button class="tile" id="toShop"><span data-ico="monkey"></span><b>My Monkey</b><small>Dress up</small></button><button class="tile" id="toGadgets"><span data-ico="gadget"></span><b>Gadgets</b><small id="packed"></small></button><button class="tile" id="toTree"><span data-ico="tree3"></span><b>Banana Tree</b><small id="treeTag"></small></button><button class="tile" id="toLevels"><span data-ico="map"></span><b>Levels</b><small id="where"></small></button></div></div></div>
-<div class="screen split" id="shop" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><input id="myName" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Your monkey's name"><button class="icon" id="nameRoll" aria-label="Random name"><span data-ico="roll"></span></button></div>
+<div class="screen split" id="shop" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><input id="myName" inputmode="none" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Your monkey's name"><button class="icon" id="nameRoll" aria-label="Random name"><span data-ico="roll"></span></button></div>
 <div class="side"><canvas id="try" width="360" height="360"></canvas><b id="iname"></b><button class="big" id="ibuy"></button></div>
 <div id="shelf"><div id="tabs"></div><div id="items" class="grid"></div></div></div>
 <div id="wallet" hidden></div>
@@ -487,7 +496,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div id="standShelf"><div id="standTabs"></div><div id="standList" class="grid"></div></div></div>
 <div class="screen split" id="tree" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Banana Tree</h2><button id="giftBtn"></button><div id="setups"></div><button id="treeReset"></button></div>
 <div class="side"><div id="treePic"></div><b id="treeName"></b><p id="treeText"></p><div id="treeSteps"></div><div id="treeMeter"><i id="treeFill"></i></div><small id="treeNote"></small><button class="big" id="treeBuy"></button><button class="second" id="treeOff" hidden></button></div>
-<div id="treeShelf"><div id="grove"><canvas id="treeCv"></canvas></div><div id="gifted" hidden></div></div></div>
+<div id="treeShelf"><div id="grove"><canvas id="treeCv"></canvas><div id="treeMap"></div><button id="treeZoom" aria-label="Zoom"></button></div><div id="gifted" hidden></div></div></div>
 <div id="fx"></div>
 <div id="intro" hidden><canvas id="introCv"></canvas></div>
 <div id="desktop" hidden><h1>MonkeyGo!</h1><p>This game is made for phones and tablets.<br>Open it on a touchscreen to play.</p></div>
@@ -3563,13 +3572,20 @@ const SKILLS=[
  ['golden',3,3,1,'gold','Golden Fruit','Golden bananas grow along the way, worth 10 each'],
  ['midas',3,4,0,'crown','Golden Touch','Every banana counts for a lot more'],
 ].map(([id,bough,row,side,icon,name,text])=>({id,bough,row,side,icon,name,text}));
-const SKILL=Object.fromEntries(SKILLS.map(q=>[q.id,q])),SKILLLV=[1,3,8,15,24],SKILLCOST=[150,600,2000,6000,15000],STEPUP=[1,2,4],ROWNEED=[0,1,3,7,12]; // ROWNEED: steps learned on the bough before a row opens
+const SKILL=Object.fromEntries(SKILLS.map(q=>[q.id,q])),SKILLLV=[1,3,8,15,24],SKILLCOST=[150,600,2000,6000,15000],STEPUP=[1,2,4],ROWNEED=[0,0,3,7,12]; // ROWNEED: steps learned on the bough before a row opens
 const learned=id=>save.skill[id]|0,skillCost=q=>SKILLCOST[q.row]*STEPUP[learned(q.id)];
 const stepsOn=b=>SKILLS.reduce((a,q)=>a+(q.bough===b?learned(q.id):0),0);
-const below=q=>SKILLS.filter(o=>o.bough===q.bough&&o.row===q.row-1&&(!o.side||!q.side||o.side===q.side)); // what it grows out of
+// where every skill sits on the map, and the skills it can be reached from. Paths fork, loop back together, and a few bridges
+// lead from one way of playing into the next
+const TREEW=1200,TREEH=830,TREEMAP={
+ start:[452,655],pixel:[322,712,'start'],arms:[338,580,'start','hang'],grip:[186,668,'pixel'],slip:[208,528,'arms'],comet:[72,586,'grip','slip'],blade:[238,408,'slip','moon'],storm:[82,432,'comet','blade'],
+ pogo:[512,482],hang:[402,402,'pogo','arms'],stretch:[548,350,'pogo','vine'],moon:[288,300,'hang'],feet:[440,272,'hang','stretch'],glide:[158,276,'moon'],draft:[334,166,'moon','feet'],cloud:[186,122,'glide','draft'],
+ soft:[690,482],vine:[656,338,'soft','stretch'],seed:[804,408,'soft','dare'],bloom:[762,254,'vine','seed'],leaf:[912,322,'seed'],lucky:[628,186,'vine','bloom'],second:[902,176,'bloom','leaf'],shield:[766,98,'lucky','second'],
+ fruit:[748,655],dare:[866,574,'fruit','seed'],sap:[884,712,'fruit'],magnet:[998,500,'dare'],bunches:[1016,652,'sap','dare'],scout:[1040,366,'magnet','leaf'],golden:[1132,556,'bunches','magnet'],midas:[1134,414,'scout','golden']};
+const below=q=>TREEMAP[q.id].slice(2).map(id=>SKILL[id]).filter(o=>o.row<=q.row); // what it grows out of
 const reachable=q=>!q.row||below(q).some(o=>learned(o.id)>0),missingSteps=q=>learned(q.id)?0:Math.max(0,ROWNEED[q.row]-stepsOn(q.bough));
 const skillOpen=q=>reachable(q)&&!missingSteps(q)&&topLevel()>=SKILLLV[q.row]-1;
-const skillAt=q=>[.126+q.bough*.2493+q.side*.0625,[.8,.6,.43,.26,.088][q.row]+q.side*.034]; // its place on the tree, from 0 to 1. The two sides sit at different heights so that names have room
+const skillAt=q=>TREEMAP[q.id];
 // only one crown at a time: waking one puts the others to sleep
 function wake(id){delete save.off['S'+id];if(SKILL[id].row===4)for(const q of SKILLS)if(q.row===4&&q.id!==id&&learned(q.id))save.off['S'+q.id]=1}
 // three setups, each remembering which skills are asleep
@@ -3600,10 +3616,10 @@ let treePick='';
 const giftMeal=()=>Math.min(Math.ceil(treeNext().need/50)*10,treeNext().need-treeIn(),save.bananas);
 function buildTree(){
  const next=treeNext();if(!treePick)treePick=(SKILLS.find(q=>skillOpen(q)&&learned(q.id)<3)||SKILLS[0]).id;
- const grove=$('grove');for(const e of grove.querySelectorAll('button,.style'))e.remove();
- BOUGHS.forEach(([name,a,b],i)=>{const e=document.createElement('b');e.className='style';e.textContent=name;e.style.left=skillAt(SKILLS[i*8])[0]*100+'%';e.style.color=a;grove.append(e)});
- for(const q of SKILLS){const b=document.createElement('button'),n=learned(q.id),[x,y]=skillAt(q);b.className='skill'+(treePick===q.id?' on':'')+(n>2?' full':n?' mine':skillOpen(q)?' open':'')+(save.off['S'+q.id]?' off':'')+(q.row===4?' top':'');b.style.setProperty('--a',BOUGHS[q.bough][1]);b.style.setProperty('--b',BOUGHS[q.bough][2]);b.style.left=x*100+'%';b.style.top=y*100+'%';b.dataset.id=q.id;
-  b.innerHTML='<u>'+ico(q.icon)+'</u><i>'+[0,1,2].map(i=>`<em class="${i<n?'on':''}"></em>`).join('')+'</i><span></span>';b.lastChild.textContent=q.name;b.onclick=()=>{treePick=q.id;confirmKey='';buildTree()};grove.append(b)}
+ const map=$('treeMap');map.textContent='';
+ BOUGHS.forEach(([name,a,b],i)=>{const e=document.createElement('b');e.className='style';e.textContent=name;const at=[[452,722],[512,548],[690,548],[748,722]][i];e.style.left=at[0]+'px';e.style.top=at[1]+'px';e.style.color=a;map.append(e)});
+ for(const q of SKILLS){const b=document.createElement('button'),n=learned(q.id),[x,y]=skillAt(q);b.className='skill'+(treePick===q.id?' on':'')+(n>2?' full':n?' mine':skillOpen(q)?' open':'')+(save.off['S'+q.id]?' off':'')+(q.row===4?' top':q.row===3?' high':'');b.style.setProperty('--a',BOUGHS[q.bough][1]);b.style.setProperty('--b',BOUGHS[q.bough][2]);b.style.left=x+'px';b.style.top=y+'px';b.dataset.id=q.id;
+  b.innerHTML='<u>'+ico(q.icon)+'</u><i>'+[0,1,2].map(i=>`<em class="${i<n?'on':''}"></em>`).join('')+'</i><span></span>';b.lastChild.textContent=q.name;b.onclick=()=>{if(treeView.moved)return;treePick=q.id;confirmKey='';buildTree();if(treeView.far)lookAt(q.id,true)};map.append(b)}
  const gb=$('giftBtn');gb.className=treePick==='gift'?'on':'';gb.innerHTML=ico(next.icon)+'<span><b></b><i class="bar"><em style="width:'+treeIn()/next.need*100+'%"></em></i></span>';gb.querySelector('b').textContent='Next gift: '+next.name;gb.onclick=()=>{treePick='gift';confirmKey='';buildTree()};
  $('setups').innerHTML='<small>Setup</small>';for(let i=0;i<3;i++){const e=document.createElement('button');e.textContent=i+1;e.className=save.setup===i?'on':'';e.onclick=()=>pickSetup(i);$('setups').append(e)}
  $('treeReset').hidden=!spentOn();$('treeReset').textContent=confirmKey==='reset'?'Sure?':'Reset';
@@ -3637,24 +3653,48 @@ function treeAction(){
  const most=save.skillMost|0,now=spentOn();save.skillMost=Math.max(most,now);if(!feedTree(Math.max(0,now-most))){confetti(26);sfx('ready');monkeyCall('happy',{force:true})}refreshKit();store();buildTree();
 }
 let treeFed=0;
-// the tree itself: bare twigs where there is still something to learn, leaves and fruit where you have learned it
+// ---- the map of the tree: drag to look around, pinch or use the button to see all of it
+const treeView={x:0,y:0,z:1,to:null,set:false,moved:false,vx:0,vy:0,far:false};
+const treeFit=()=>Math.min($('grove').clientWidth/TREEW,$('grove').clientHeight/TREEH)||.4,treeNear=()=>VH()<350?.86:1;
+function boundView(v){const w=$('grove').clientWidth/v.z,h=$('grove').clientHeight/v.z;v.x=w>=TREEW?(TREEW-w)/2:Math.max(0,Math.min(TREEW-w,v.x));v.y=h>=TREEH?TREEH-h:Math.max(0,Math.min(TREEH-h,v.y));return v}
+function lookAt(id,glide){const g=$('grove'),z=treeNear(),[x,y]=TREEMAP[id];if(!g.clientWidth)return;const v=boundView({z,x:x-g.clientWidth/z/2,y:y-g.clientHeight/z/2});treeView.set=true;treeView.far=false;if(glide)treeView.to=v;else Object.assign(treeView,v,{to:null})}
+function zoomTree(){
+ const v=treeView;v.vx=v.vy=0;if(!v.far){v.far=true;v.to=boundView({z:treeFit(),x:0,y:0})}else lookAt(treePick==='gift'?'pogo':treePick,true);sfx('tap');
+}
+function wireTree(){const g=$('grove'),on=new Map();let pinch=null,sum=0,last=0;
+ const mid=()=>{const a=[...on.values()],r=[a.reduce((q,p)=>q+p[0],0)/a.length,a.reduce((q,p)=>q+p[1],0)/a.length];r.d=a.length>1?Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]):0;return r};
+ g.addEventListener('pointerdown',e=>{if(!on.size){sum=0;treeView.moved=false}on.set(e.pointerId,local(e));pinch=mid();treeView.vx=treeView.vy=0;treeView.to=null;last=performance.now()});
+ addEventListener('pointermove',e=>{if(!on.has(e.pointerId))return;on.set(e.pointerId,local(e));const a=pinch,b=mid(),v=treeView,now=performance.now(),dt=Math.max(.004,(now-last)/1000);last=now;pinch=b;
+  const dx=b[0]-a[0],dy=b[1]-a[1];sum+=Math.hypot(dx,dy)+Math.abs(b.d-a.d);if(sum>9)v.moved=true;if(!v.moved)return;
+  if(a.d&&b.d){const old=v.z,box=$('grove'),rel=portrait()?[box.getBoundingClientRect().top,-box.getBoundingClientRect().right]:[box.getBoundingClientRect().left,box.getBoundingClientRect().top],cx=b[0]-rel[0],cy=b[1]-rel[1];v.z=Math.max(treeFit(),Math.min(1.5,old*b.d/a.d));v.x+=cx/old-cx/v.z;v.y+=cy/old-cy/v.z;v.far=v.z<treeFit()*1.25}
+  v.x-=dx/v.z;v.y-=dy/v.z;v.vx=v.vx*.6-dx/v.z/dt*.4;v.vy=v.vy*.6-dy/v.z/dt*.4;boundView(v)});
+ for(const k of ['pointerup','pointercancel'])addEventListener(k,e=>{if(!on.delete(e.pointerId))return;if(on.size)pinch=mid();else if(performance.now()-last>80)treeView.vx=treeView.vy=0});
+ $('treeZoom').onclick=zoomTree}
+// the tree itself: bare twigs where there is still something to learn, leaves and light where you have learned it
 function paintTree(dt){
- const c=$('treeCv'),w=c.clientWidth,h=c.clientHeight,P=Math.min(DPR,2);if(!w)return;if(c.width!==Math.round(w*P)||c.height!==Math.round(h*P)){c.width=Math.round(w*P);c.height=Math.round(h*P)}
- const g=c.getContext('2d'),T=t,at=q=>{const [x,y]=skillAt(q);return[x*w,y*h]},steps=SKILLS.reduce((a,q)=>a+learned(q.id),0)/96,sway=(k,r)=>Math.sin(T*1.1+k*1.7)*r;
- g.setTransform(P,0,0,P,0,0);g.clearRect(0,0,w,h);treeFed=Math.max(0,treeFed-dt*2.4);const bump=1+Math.sin(treeFed*Math.PI)*.04;
- // the crown behind everything, kept inside the picture, thicker the more you know
- const crown=[];for(let i=0;i<15;i++){const u=i/14,x=w*(.09+.82*u),y=h*(.3-.12*Math.sin(u*Math.PI)+(i%2)*.15);crown.push([x,y,h*(.13+.05*(i%3===1))*(.82+.18*Math.sqrt(steps))*bump,i])}for(let i=0;i<9;i++){const u=i/8;crown.push([w*(.12+.76*u),h*.47,h*.12*(.82+.18*Math.sqrt(steps))*bump,i+20])}
- for(const [x,y,r,i] of crown)disc(g,x+sway(i,2),y,r+3,'#12361f');for(const [x,y,r,i] of crown)disc(g,x+sway(i,2),y,r,'#1f5a2f');for(const [x,y,r,i] of crown)disc(g,x+sway(i,2)-r*.12,y-r*.16,r*.7,steps>.02?'#2a7039':'#25643a');
- inked(g,'#3f8a34',()=>g.ellipse(w*.5,h*1.02,w*.49,h*.09,0,0,7),3);
- // wood: from the ground up into four boughs, then twigs from skill to skill
- const root=[w*.5,h*1.0],fork=[w*.5,h*.9],wood=(pts,lw,col)=>stripe(g,col,lw,()=>{g.moveTo(...pts[0]);pts.length>2?g.quadraticCurveTo(...pts[1],...pts[2]):g.lineTo(...pts[1])},3);
- for(const q of SKILLS)if(q.row)for(const o of below(q)){const [a,b]=at(o),[x,y]=at(q),on=learned(o.id)>0;wood([[a,b],[q.side?x:a,(b+y)/2+(q.side?h*.03:0)],[x,y]],on?5.5:3.5,on?'#8a5222':'#5b4632')}
- for(const i of [0,3,1,2]){const [x,y]=at(SKILLS[i*8]);wood([fork,[x+(w*.5-x)*.2,h*.885],[x,y]],i%3?12:9,'#8a5222')}
- facet(g,'#8a5222',[[w*.5-h*.085,h*1.0],[w*.5-h*.04,h*.885],[w*.5+h*.04,h*.885],[w*.5+h*.085,h*1.0]],3);stripe(g,'#8a5222',h*.07,()=>{g.moveTo(...fork);g.lineTo(w*.5,h*.94)},0);stripe(g,'#6e3f18',2,()=>{g.moveTo(w*.5-h*.02,h*.9);g.lineTo(w*.5-h*.03,h*.98);g.moveTo(w*.5+h*.02,h*.92);g.lineTo(w*.5+h*.035,h*.99)},0);
- for(const q of SKILLS){const n=learned(q.id);if(!n)continue;const [x,y]=at(q),r=h*(.047+.006*n);
-  for(const [a,b] of [[-1.05,.2],[1.05,.2],[-.6,-.75],[.65,-.72],[0,-1.05]]){const e=r*.6;orb(g,Math.max(e+3,Math.min(w-e-3,x+a*r+sway(x,1))),Math.max(e+3,y+b*r),e,'#58c455',2.2)}
-  for(let i=0;i<n;i++){g.save();g.translate(x+(i-1)*r*1.15,y+r*1.05);g.rotate(1+Math.sin(T*1.7+i+x)*.13);const z=h*.0005+.04;g.scale(z,z);ICONS.banana(g);g.restore()}}
- g.save();g.translate(w*.5,h*.905);const z=h*.0021;g.scale(z,z);drawMonkey(g,kit(),idlePose(T),T,.1,{wear:save.wear,joy:treeFed>0?1:0,yaw:-.3});g.restore();
+ const c=$('treeCv'),w=c.clientWidth,h=c.clientHeight,P=Math.min(DPR,2),v=treeView;if(!w)return;if(c.width!==Math.round(w*P)||c.height!==Math.round(h*P)){c.width=Math.round(w*P);c.height=Math.round(h*P)}
+ if(!v.set){v.set=v.far=true;Object.assign(v,boundView({z:treeFit(),x:0,y:0}))} // the first look is at the whole tree
+ if(v.to){const k=1-Math.exp(-dt*9);for(const n of ['x','y','z'])v[n]+=(v.to[n]-v[n])*k;if(Math.abs(v.to.z-v.z)<.002&&Math.hypot(v.to.x-v.x,v.to.y-v.y)<.5){Object.assign(v,v.to);v.to=null}}
+ else if(v.vx||v.vy){v.x+=v.vx*dt;v.y+=v.vy*dt;const f=Math.exp(-dt*5);v.vx*=f;v.vy*=f;if(Math.hypot(v.vx,v.vy)<6)v.vx=v.vy=0;boundView(v)}
+ $('treeMap').style.transform=`scale(${v.z}) translate(${-v.x}px,${-v.y}px)`;$('treeMap').classList.toggle('far',v.z<.62);const icon=v.far?'+':'−';if($('treeZoom').textContent!==icon)$('treeZoom').textContent=icon;
+ const g=c.getContext('2d'),T=t,at=q=>TREEMAP[q.id],steps=SKILLS.reduce((a,q)=>a+learned(q.id),0)/96,sway=(k,r)=>Math.sin(T*1.1+k*1.7)*r,seen=(x,y,r)=>x+r>v.x&&x-r<v.x+w/v.z&&y+r>v.y&&y-r<v.y+h/v.z;
+ g.setTransform(P,0,0,P,0,0);g.clearRect(0,0,w,h);g.setTransform(P*v.z,0,0,P*v.z,-v.x*v.z*P,-v.y*v.z*P);treeFed=Math.max(0,treeFed-dt*2.4);const bump=1+Math.sin(treeFed*Math.PI)*.03;
+ // the crown behind everything, thicker the more you know
+ const crown=[];for(let i=0;i<34;i++){const a=Math.PI*(1.06-1.12*(i+.5)/34),far=i%2?.93:.62;crown.push([600+Math.cos(a)*510*far,560-Math.sin(a)*440*far,(74+(i*7%5)*8)*(.84+.16*Math.sqrt(steps))*bump,i])}for(let i=0;i<9;i++)crown.push([280+i*80,400+(i%2)*60,86,i+40]);
+ for(const [col,dx,dy,k] of [['#12361f',0,0,1.05],['#1b5029',0,0,1],['#23633a',-9,-12,.7]])for(const [x,y,r,i] of crown)if(seen(x,y,r+12))disc(g,x+sway(i,3)+dx,y+dy,r*k,col);
+ inked(g,'#3f8a34',()=>g.ellipse(600,838,590,58,0,0,7),4);
+ // wood: thick boughs out of the trunk, thinner and thinner twigs from skill to skill. A path you have taken glows
+ const bark='#8a5222',wood=(a,b,c1,lw,col,edge=3)=>stripe(g,col,lw,()=>{g.moveTo(a[0],a[1]);g.quadraticCurveTo(c1[0],c1[1],b[0],b[1])},edge);
+ const bend=(a,b,k)=>[(a[0]+b[0])/2-(b[1]-a[1])*k,(a[1]+b[1])/2+(b[0]-a[0])*k],on=(p,q,m,u)=>[(1-u)*(1-u)*p[0]+2*u*(1-u)*m[0]+u*u*q[0],(1-u)*(1-u)*p[1]+2*u*(1-u)*m[1]+u*u*q[1]];
+ for(const q of SKILLS){const Q=at(q);below(q).forEach((o,i)=>{if(o.row===q.row&&o.bough>q.bough)return;const A=at(o),bridge=o.bough!==q.bough,m=bend(A,Q,(i%2?-.13:.13)*(q.side||1)),lit=learned(o.id)>0&&learned(q.id)>0,half=learned(o.id)>0||bridge&&learned(q.id)>0,lw=bridge?3.5:9-q.row*1.3;
+  if(!seen((A[0]+Q[0])/2,(A[1]+Q[1])/2,140))return;wood(A,Q,m,lw,lit?bark:half?'#76522f':'#4c3b2a');if(lit)wood(A,Q,m,2.6,BOUGHS[q.bough][1],0);
+  for(const u of [.38,.62]){const [x,y]=on(A,Q,m,u);if(lit)orb(g,x,y,6,'#ffe066',2);else disc(g,x,y,4.6,'#2b1a0c'),disc(g,x,y,2.8,half?'#a8804c':'#5e4a34')}})}
+ for(const [id,c1,lw] of [['start',[560,742],24],['fruit',[640,742],24],['pogo',[588,620],22],['soft',[612,620],22]])wood([600,760],TREEMAP[id],c1,lw,bark,4);
+ facet(g,bark,[[545,835],[572,742],[628,742],[655,835]],4);stripe(g,bark,48,()=>{g.moveTo(600,742);g.lineTo(600,790)},0);stripe(g,'#6e3f18',3,()=>{g.moveTo(588,752);g.lineTo(580,822);g.moveTo(612,764);g.lineTo(622,826)},0);
+ for(const q of SKILLS){const n=learned(q.id);if(!n)continue;const [x,y]=at(q),r=(q.row===4?31:q.row===3?25:20)+n*2.4;if(!seen(x,y,90))continue;
+  for(const [a,b] of [[-1.05,.2],[1.05,.2],[-.6,-.75],[.65,-.72],[0,-1.05]])orb(g,x+a*r+sway(x,1.4),y+b*r,r*.6,'#58c455',2.4);
+  for(let i=0;i<n;i++){g.save();g.translate(x+(i-1)*r*1.1,y+r*1.02);g.rotate(1+Math.sin(T*1.7+i+x)*.13);g.scale(.19,.19);ICONS.banana(g);g.restore()}}
+ g.save();g.translate(600,776);g.scale(.74,.74);drawMonkey(g,kit(),idlePose(T),T,.1,{wear:save.wear,joy:treeFed>0?1:0,yaw:-.3});g.restore();
 }
 // ---------- mastery: every gadget and perk can be leveled up, one level further for each prestige ----------
 // e climbs towards 1 and never reaches it, so every level adds a little less than the one before
@@ -5891,8 +5931,42 @@ function start(from=0,lesson=false){if(!save.tut||lesson)from=0;bare=!!save.bare
  m.shield=!!save.boost.shield||extra('start');m.clover=extra('lucky');m.feast=!!save.boost.feast;save.boost={};state='play';coach=null;if(!save.tut||lesson)startCoach();else if(tapPower())save.tapped=(save.tapped|0)+1;show(null);save.runs++;store();
  try{const p=document.documentElement.requestFullscreen?.();p?.then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}
 $('play').onclick=$('again').onclick=()=>{goFull();launchRun(0);monkeyCall('yay',{force:true})};
-$('toLevels').onclick=()=>{levelPick=0;confirmKey='';show('levels')};$('levelGo').onclick=levelAction;$('bareBtn').onclick=()=>{save.bare=save.bare?0:1;store();bareInfo()};$('toTree').onclick=()=>show('tree');$('treeBuy').onclick=treeAction;$('treeReset').onclick=resetTree;$('standBuy').onclick=standAction;$('cont').onclick=keepGoing;
+$('toLevels').onclick=()=>{levelPick=0;confirmKey='';show('levels')};$('levelGo').onclick=levelAction;$('bareBtn').onclick=()=>{save.bare=save.bare?0:1;store();bareInfo()};$('toTree').onclick=()=>show('tree');$('treeBuy').onclick=treeAction;$('treeReset').onclick=resetTree;wireTree();$('standBuy').onclick=standAction;$('cont').onclick=keepGoing;
 // your monkey's name: type one, or roll for one
+// ---- typing: the phone's own keyboard always stands the way the phone is held, so an upright phone would show it across the
+// sideways game. The game brings its own keys instead, and asks the phone to keep its keyboard away (inputmode="none")
+const TYPEROWS=['1234567890','qwertyuiop',"asdfghjkl'",'zxcvbnm-.'];
+let typeInto=null,typeCaps=false,typeHold=0;
+function paintKeys(){
+ const p=$('keyPad'),code=typeInto===$('moveCode');p.textContent='';
+ const key=(row,label,act,cls='')=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.textContent=label;b.className=cls;b.dataset.act=act;row.append(b)};
+ TYPEROWS.forEach((r,i)=>{const row=document.createElement('div');if(i===3)key(row,'⇧','caps','wide'+(typeCaps?' lit':''));for(const c of r)key(row,typeCaps?c.toUpperCase():c,'='+(typeCaps?c.toUpperCase():c));if(i===3)key(row,'⌫','back','wide');p.append(row)});
+ const row=document.createElement('div');if(code)key(row,'Paste','paste','wide');key(row,'space','= ','space');key(row,code?'Load code':'Done','done','wide go');p.append(row);
+}
+function typeText(c){
+ const e=typeInto;if(!e)return;const a=e.selectionStart??e.value.length,b=e.selectionEnd??a,room=e.maxLength>0?e.maxLength-(e.value.length-(b-a)):1e6;
+ if(c===null){if(b>a||a>0)e.setRangeText('',b>a?a:a-1,b,'end')}else if(room>0)e.setRangeText(c.slice(0,room),a,b,'end');
+ e.scrollLeft=e.scrollWidth;e.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function setCaps(on){ // only the lettering changes: the keys stay, so a finger resting on one never loses it
+ typeCaps=on;for(const b of $('keyPad').querySelectorAll('button')){const a=b.dataset.act;if(a==='caps')b.classList.toggle('lit',on);else if(a.length===2&&a!=='= ')b.dataset.act='='+(b.textContent=on?a[1].toUpperCase():a[1].toLowerCase())}
+}
+async function typeAct(act){
+ if(act[0]==='='){typeText(act.slice(1));if(typeCaps&&typeInto!==$('moveCode'))setCaps(false)}
+ else if(act==='back'){typeText(null);if(typeInto===$('myName')&&!typeInto.value&&!typeCaps)setCaps(true)}
+ else if(act==='caps')setCaps(!typeCaps)
+ else if(act==='paste'){const e=typeInto;try{const v=await navigator.clipboard.readText();if(v&&typeInto===e){e.value='';typeText(v)}}catch(x){moveSay('Press and hold the box, then tap Paste.')}}
+ else if(act==='done'){const e=typeInto;e.blur();if(e===$('moveCode'))$('moveLoad').click()}
+}
+{const p=$('keyPad'),stop=()=>{clearTimeout(typeHold);for(const b of p.querySelectorAll('.down'))b.classList.remove('down')};
+ p.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();audioStart();stop();const b=ev.target.closest('button');if(!b)return;const act=b.dataset.act;b.classList.add('down');if(act!=='done'){sfx('tap');typeAct(act)}
+  if(act==='back'){const again=()=>{typeAct('back');typeHold=setTimeout(again,60)};typeHold=setTimeout(again,420)}});
+ p.addEventListener('mousedown',ev=>ev.preventDefault());p.addEventListener('pointerup',ev=>{ev.stopPropagation();const b=ev.target.closest('button'),go=b&&b.dataset.act==='done'&&b.classList.contains('down');stop();if(go)typeAct('done')});p.addEventListener('pointercancel',stop);p.addEventListener('pointerleave',stop);
+ p.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault()},true);
+ for(const id of ['myName','moveCode']){const e=$(id);
+  e.addEventListener('focus',()=>{typeInto=e;typeCaps=id==='myName'&&!e.value;$('app').classList.add('typing');paintKeys();p.hidden=false});
+  e.addEventListener('blur',()=>{if(typeInto===e){typeInto=null;stop();p.hidden=true;$('app').classList.remove('typing')}})}
+ addEventListener('orientationchange',()=>{if(typeInto)typeInto.blur()})}
 function setName(n){n=cleanName(n);if(n){save.name=n;refreshKit();store()}$('myName').value=save.name}
 $('myName').addEventListener('change',e=>setName(e.target.value));$('myName').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 $('myName').addEventListener('blur',()=>{setName($('myName').value);refit()});
