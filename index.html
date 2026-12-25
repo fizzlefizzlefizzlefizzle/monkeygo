@@ -435,7 +435,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div class="side"><canvas id="try" width="360" height="360"></canvas><b id="iname"></b><button class="big" id="ibuy"></button></div>
 <div id="shelf"><div id="tabs"></div><div id="items" class="grid"></div></div></div>
 <div id="wallet" hidden></div>
-<div class="screen" id="levels" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Levels</h2><button class="big" id="levelGo"></button><small id="levelTip"></small></div><div id="grid" class="grid"></div></div>
+<div class="screen" id="levels" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2 id="levelsName">Levels</h2><button class="big" id="levelGo"></button><small id="levelTip"></small></div><div id="grid" class="grid"></div></div>
 <div class="screen" id="over" hidden><div class="panel"><h2 id="overTitle"></h2><p id="overText"></p><div id="overQuests"></div><div id="unlock" hidden><span id="unlockPic"></span><b id="unlockText"></b></div><button class="big" id="cont"></button><div class="row"><button class="big" id="again">New run</button><button class="back">Menu</button></div></div></div>
 <div class="screen" id="missions" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Missions</h2><small id="streak"></small></div>
 <div id="rank"><b id="rankName"></b><i class="bar"><em id="rankFill"></em></i><small id="rankText"></small></div><div id="quests" class="quests"></div></div>
@@ -2842,26 +2842,39 @@ const FLYERS=['toucan','bee','dragonfly','bat','hawk','wisp','ghost','marlin','u
 // breather. Heat starts at 0 and grows with the level, with how far through it you are, and with how long the run is.
 const partOf=d=>d%ZLEN/ZLEN;
 // It is 1 around level 16 and keeps climbing to about 1.6 at level 50.
-const late=(d=score)=>Math.max(0,Math.min(1,(zoneAt(d).n-12)/32)); // 0 up to level 13, 1 from level 45
-const heat=(d=score)=>Math.min(1.6+late(d)*.6,late(d)*.6+Math.pow(Math.min(50,zoneAt(d).n)/50,.62)*1.2+partOf(d)*.22+Math.max(0,Math.min(1,(d-startZone*ZLEN)/9000))*.18);
-const RUSH=[.6,.8],rushing=(d=score)=>!boss&&zoneAt(d).n>0&&partOf(d)>=RUSH[0]&&partOf(d)<RUSH[1];
+const late=(d=score)=>Math.max(0,Math.min(1,(zoneAt(d).h-12)/32)); // 0 up to level 13, 1 from level 45
+const heat=(d=score)=>Math.min(1.6+late(d)*.6,late(d)*.6+Math.pow(Math.min(50,zoneAt(d).h)/50,.62)*1.2+partOf(d)*.22+Math.max(0,Math.min(1,(d-startZone*ZLEN)/9000))*.18);
+const RUSH=[.6,.8],rushing=(d=score)=>!boss&&zoneAt(d).h>0&&partOf(d)>=RUSH[0]&&partOf(d)<RUSH[1];
 function stepRush(){
  const n=zoneAt(score).n;
  if(rushing()&&m.rush!==n&&!m.ride&&score-startZone*ZLEN>400){m.rush=n;m.rushHits=m.hits;m.rushOn=true;hazT=Math.min(hazT,.4);say('Rush! Hold on!');sfx('level')}
  if(m.rushOn&&!rushing()){m.rushOn=false;hazT=Math.max(hazT,3);
-  if(m.hits<=m.rushHits){const n=3+Math.min(7,zoneAt(score).n/5|0);earn(n,'rush cleared!')}}
+  if(m.hits<=m.rushHits){const n=3+Math.min(10,zoneAt(score).h/5|0);earn(n,'rush cleared!')}}
 }
 function earn(n,why){got+=n;mnote('banana',got-(m.paid||0));mnote('bank',n);sfx('mission');burst(m.x,m.y,'#ffe45c',26,320);pops.push({x:m.x,y:m.y-40,life:1.7,icon:'banana',text:'+'+n+' '+why})}
 // every fifth level you finish in a run gives a life back, or bananas if none are missing
 const lifeEvery=()=>treeAt()>=8?4:5;
 // finishing a level pays more the further in it is: 5 bananas times its number (6 once the Banana Tree says so)
-const levelBonus=n=>Math.round(Math.min(50,n)*(treeAt()>=4?6:5)*(save.legend.bonus?2:1)*(bare?2:1)*(1+goldAt()*.1));
+const levelBonus=n=>Math.round(((n-1)%ZONES.length+1)*(1+Math.min(10,prestigeAt(n-1))*.1)*(treeAt()>=4?6:5)*(save.legend.bonus?2:1)*(bare?2:1)*(1+goldAt()*.1));
+// ---------- prestige: beating level 50 sends you back to level 1, with everything you own and harder obstacles ----------
+const PRESTIGESTEP=12;
+let runPrestige=0; // the prestige this run started on. A run that goes past level 50 carries straight on into the next
+const prestigeAt=n=>runPrestige+((n/ZONES.length)|0),tough=(d=score)=>Math.min(8,prestigeAt(zoneAt(d).n));
+const topLevel=()=>save.prestige?ZONES.length-1:save.level; // what you unlocked by getting far stays unlocked
+const prestigePay=p=>Math.min(10,p)*500;
+function markReached(){const n=zoneAt(score).n;if(prestigeAt(n)===save.prestige)reached(n%ZONES.length)}
+function prestigeUp(){
+ const p=prestigeAt(lastZone);if(p<=save.prestige)return false;
+ save.prestige=p;save.level=0;const pay=prestigePay(p);got+=pay;m.paid=(m.paid||0)+pay;m.hits=0;
+ pops.push({x:m.x,y:m.y-134,life:3,icon:'banana',text:'+'+pay+' prestige!'});say('Prestige '+p+'! Back to level 1',4);
+ sfx('mission');confetti();flash=.35;for(let k=0;k<4;k++)burst(m.x+rnd(-90,90),m.y+rnd(-90,90),['#ffd23f','#ffffff','#ff8ab0','#8fe0ff'][k],26,460);store();return true;
+}
 function levelDone(){
- if(lastZone<ZONES.length)save.been[lastZone]=(save.been[lastZone]|0)+1;
+ const spot=lastZone%ZONES.length,up=prestigeUp();if(spot)save.been[spot]=(save.been[spot]|0)+1;
  mnote('levels',lastZone-startZone);
  const pay=levelBonus(lastZone);got+=pay;m.paid=(m.paid||0)+pay; // missions only count the bananas you grabbed
- pops.push({x:m.x,y:m.y-104,life:2.2,icon:'banana',text:'+'+pay+' level '+lastZone+' done!'});burst(m.x,m.y,'#ffe45c',22,300);
- m.twistT=2.4;const done=lastZone-startZone;if(done%lifeEvery())return;
+ pops.push({x:m.x,y:m.y-104,life:2.2,icon:'banana',text:'+'+pay+' level '+((lastZone-1)%ZONES.length+1)+' done!'});burst(m.x,m.y,'#ffe45c',22,300);
+ m.twistT=up?0:2.4;const done=lastZone-startZone;if(done%lifeEvery())return;
  if(m.hits>0)heal(done+' levels done! +1 life');else earn(10,done+' levels done!');
 }
 function say(text,time=2.2){bannerText=text;banner=time}
@@ -2879,7 +2892,7 @@ POSES.gthrow={a1:[38,-3],a2:[-25,-8],l1:[13,34],l2:[-13,34],lean:.42};POSES.gdru
 LOOK.giant={brow(c){for(const d of [-1,1]){c.strokeStyle='#1d120c';c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(2.5+d*1.8,-8.6);c.lineTo(2.5+d*10,-12.6);c.stroke()}},
  mouth(c,k,t,o){if(!boss||!boss.mad)return;c.fillStyle='#4a1410';c.strokeStyle=OUT;c.lineWidth=1.2;c.beginPath();c.ellipse(3.8,8.6,5.4,3.6,0,0,7);c.fill();c.stroke();c.fillStyle='#fff6dc';for(const x of [.6,6.2]){c.beginPath();c.moveTo(x-1.2,5.6);c.lineTo(x+1.6,5.6);c.lineTo(x+.2,8.4);c.fill()}}};
 let boss=null;
-const giantAt=n=>n>49&&(n+1)%10===0?2:GIANTS.findIndex(g=>g.n===n);
+const giantAt=n=>GIANTS.findIndex(g=>g.n===n%ZONES.length);
 // the stretch he can appear on is laid out with room to swing, from just before he climbs up until he is gone
 function openAt(d){if(giantAt(zoneAt(d).n)<0)return false;const at=partOf(d);return at>.09&&at<(boss?.92:.64)&&(boss?!boss.out:!m||m.boss!==zoneAt(d).n)}
 const giantKit=g=>({id:'giant',fur:g.fur,dark:g.dark,skin:g.skin,acc:'#ffd23f',gear:'none'});
@@ -2887,7 +2900,7 @@ function drawGiant(c,g,p,time,o={}){drawMonkey(c,giantKit(g),p,time,0,{body:GIAN
 function stepBoss(dt){
  const n=zoneAt(score).n,i=giantAt(n);
  if(!boss){if(i<0||m.boss===n||m.ride||m.found||partOf(score)<.14||partOf(score)>.6||score<hazFrom()||towerAt(m.x,900)||journeyAt(m.x,900,500))return;
-  const hp=GIANTS[i].hp;m.boss=n;boss={i,hp,max:hp,inn:0,out:0,age:0,next:2.6,wind:0,cast:0,shake:0,shots:[],pose:clonePose('gstand'),mad:true};
+  const hp=Math.round(GIANTS[i].hp*(1+tough()*.2));m.boss=n;boss={i,hp,max:hp,inn:0,out:0,age:0,next:2.6,wind:0,cast:0,shake:0,shots:[],pose:clonePose('gstand'),mad:true};
   hazards=hazards.filter(h=>h.trap);sfx('warn');sfx('level');say(GIANTS[i].title,3);return}
  const b=boss;b.shake=Math.max(0,b.shake-dt*3);b.inn=Math.min(1,b.inn+dt/1.1);b.cast=Math.max(0,b.cast-dt);
  if(b.out)b.out+=dt;
@@ -2905,7 +2918,7 @@ function stepBoss(dt){
 function giantSpot(b){const e=1-ease(b.inn),down=b.out?b.out*b.out*(b.hp>0?700:900):0;return{x:cam+viewW()-265/zm,y:camY+viewH()+(-165+e*620+down)/zm}}
 const giantHand=b=>{const at=giantSpot(b),z=GIANTSIZE/zm;return{x:at.x-7*z,y:at.y-52*z}};
 function bossThrow(){
- const b=boss,g=GIANTS[b.i],from=giantHand(b),v=230+b.i*35,time=Math.max(.45,(from.x-m.x)/(v+Math.max(300,m.vx)));
+ const b=boss,g=GIANTS[b.i],from=giantHand(b),v=(230+b.i*35)*(1+tough()*.06),time=Math.max(.45,(from.x-m.x)/(v+Math.max(300,m.vx)));
  const to=m.y+m.vy*.12+rnd(-50,50);b.cast=.4;
  hazards.push({type:b.throwing,k:g.k,warn:0,x:from.x,y:from.y,base:from.y,flat:true,vx:-v,drift:Math.max(-640,Math.min(640,(to-from.y)/time)),age:0,hit:false});
  sfx('slice');
@@ -2944,7 +2957,7 @@ function placeTrap(last,v,was,b){if(boss)return;
  const x=(last.x+v.x)/2,d=x/PX,mid=(was+b)/2,far=d/ZLEN,h=heat(d);
  if(!hazOn||m&&m.ride||x<trapNext||d<hazFrom()+60||v.x-last.x<430||Math.abs(b-was)>95)return;
  const open=Object.keys(TRAPS).filter(k=>far>=TRAPS[k].from&&!(k==='decoy'&&(v.pole||last.pole||Math.random()<.35))),fresh=open.filter(k=>k!==lastTrap),kind=pickFrom(fresh.length?fresh:open);
- trapNext=x+Math.max(1500-late(d)*300,rnd(.7,1.35)*(4100-h*1700)*(rushing(d)?.75:1))*(quirkOf(zoneAt(d).n).twist==='traps'?.6:1);if(!kind)return;lastTrap=kind;
+ trapNext=x+Math.max(1500-late(d)*300,rnd(.7,1.35)*(4100-h*1700)*(rushing(d)?.75:1))*(1-Math.min(6,tough(d))*.05)*(quirkOf(zoneAt(d).n).twist==='traps'?.6:1);if(!kind)return;lastTrap=kind;
  const name=ZONES[zoneAt(d).i].name,add=(type,o)=>{const q=Object.assign({type,trap:kind,warn:0,x,y:-9999,ax:x,base:0,vx:0,vy:0,age:0,hit:false},o);hazards.push(q);return q};
  if(kind==='decoy')vines.splice(vines.length-1,0,{x,y:(last.y+v.y)/2+rnd(-15,35),seed:Math.random()*9,decoy:true}); // an extra vine halfway to the real one
  else if(kind==='swing'){const L=rnd(500,600);add(swingHead(name),{py:mid-270,L,arc:.3+h*.2,speed:1.7+h*.75,phase:rnd(0,6),k:1.15})}
@@ -2984,7 +2997,7 @@ function closeCall(h){
  pops.push({x:m.x,y:m.y-34,life:.8,text,icon:trait('dare')?'banana':undefined});
 }
 function pickHazard(level,dark,name){
- const p=partOf(score),kinds=(p<.22?1:p<.45?2:9)+(level>30?2:level>15?1:0),guest=quirkOf(level-1).guest,roster=rosterOf(name).slice(0,kinds),pool=[];
+ const p=partOf(score),kinds=(p<.22?1:p<.45?2:9)+(level>30?2:level>15?1:0),guest=quirkOf(zoneAt(score).n).guest,roster=rosterOf(name).slice(0,kinds),pool=[];
  if(guest&&p>.3)roster.push(guest); // later levels borrow one kind of trouble from somewhere else, a different one each run
  roster.forEach((id,i)=>{const k=HAZKINDS[id];if(!k||(i>1&&k.lv>level+4))return;
   const weight=(i<2?4:2)+(k.lv>1&&level-k.lv<5&&level>=k.lv?2:0);for(let j=0;j<weight;j++)pool.push(id)});
@@ -2993,7 +3006,7 @@ function pickHazard(level,dark,name){
 const flyerOf=name=>rosterOf(name).find(id=>FLYERS.includes(id))||rosterOf(name)[0];
 function makeHazard(type,y,delay=0){
  const k=HAZKINDS[type],floor=base(m.x+700);
- return {type,warn:(k.warn||.9)+delay,x:0,y:0,base:Math.max(floor+130,Math.min(floor+540,y))-(k.lead||0),vx:-rnd(...k.v)*(1+heat()*.35),age:0,hit:false,splits:!m.ride&&SPLITS.includes(type)&&zoneAt(score).n>=5&&Math.random()<.2+heat()*.4};
+ return {type,warn:(k.warn||.9)+delay,x:0,y:0,base:Math.max(floor+130,Math.min(floor+540,y))-(k.lead||0),vx:-rnd(...k.v)*(1+heat()*.35)*(1+tough()*.07),k:1+Math.min(5,tough())*.06,age:0,hit:false,splits:!m.ride&&SPLITS.includes(type)&&zoneAt(score).h>=5&&Math.random()<.2+heat()*.4};
 }
 // rides get their own, busier kinds of trouble, laid out across the whole height you can fly at
 function spawnRideWave(level,dark,zn){
@@ -3018,8 +3031,8 @@ function spawnRideWave(level,dark,zn){
  sfx('warn');
 }
 function spawnHazard(){
- if(m.ride){const at=zoneAt(score);spawnRideWave(at.n+1,DARKZONES.includes(ZONES[at.i].type),ZONES[at.i].name);return}
- const at=zoneAt(score),level=at.n+1,dark=DARKZONES.includes(ZONES[at.i].type);
+ if(m.ride){const at=zoneAt(score);spawnRideWave(at.h+1,DARKZONES.includes(ZONES[at.i].type),ZONES[at.i].name);return}
+ const at=zoneAt(score),level=at.h+1,dark=DARKZONES.includes(ZONES[at.i].type);
  const y=m.y+rnd(-110,110),h=makeHazard(pickHazard(level,dark,ZONES[at.i].name),y);hazards.push(h);
  // later on they can come in pairs, always with a wide gap to get through
  const lead=HAZKINDS[h.type].lead||0,room=hazards.filter(h=>!h.trap).length<2,hot=heat(),bug=flyerOf(ZONES[at.i].name);
@@ -3033,7 +3046,7 @@ function spawnHazard(){
  sfx('warn');
 }
 const twist=()=>quirkOf(zoneAt(score).n).twist;
-const hazGap=()=>m.ride?rnd(4,6):Math.max((rushing()?1.25:1.9)-late()*.45,rnd(.78,1.22)*(5.8-heat()*2.4)*(rushing()?.46:1))*(twist()==='calm'?1.7:twist()==='busy'?.75:1);
+const hazGap=()=>m.ride?rnd(4,6):Math.max((rushing()?1.25:1.9)-late()*.45,rnd(.78,1.22)*(5.8-heat()*2.4)*(rushing()?.46:1))*(1-Math.min(6,tough())*.05)*(twist()==='calm'?1.7:twist()==='busy'?.75:1);
 function stepHazards(dt){
  m.inv=Math.max(0,m.inv-dt);
  if(!hazOn)return;
@@ -3313,7 +3326,7 @@ const GADGETS=[
 const gadget=id=>!bare&&save.packed.includes(id);
 // Bare Hands: a run without a gadget or perks, where level bonuses pay double. Nothing is taken off, it is only left at home
 let bare=false;
-const BARELEVEL=20,bareOpen=()=>save.level>=BARELEVEL-1;
+const BARELEVEL=20,bareOpen=()=>topLevel()>=BARELEVEL-1;
 // the Banana Stand: upgrades you keep for good, a step at a time, and treats that last for one run
 const STAND=[
  {id:'heart',name:'Extra Life',icon:'heart',costs:[1000,2500],text:'One more life in every run',now:n=>3+n+' lives'},
@@ -3381,7 +3394,7 @@ function feedTree(){
 let legendPick='';
 function buildLegends(){
  const r=$('standList'),at=r.scrollTop,b=$('standBuy');r.innerHTML='';$('treeMeter').hidden=true;
- const it=LEGENDS.find(q=>q.id===legendPick)||LEGENDS.find(q=>!save.legend[q.id])||LEGENDS[0],open=q=>save.level>=q.lv-1;legendPick=it.id;
+ const it=LEGENDS.find(q=>q.id===legendPick)||LEGENDS.find(q=>!save.legend[q.id])||LEGENDS[0],open=q=>topLevel()>=q.lv-1;legendPick=it.id;
  const h=document.createElement('h3');h.textContent='Only for monkeys who have reached these levels';r.append(h);
  for(const q of LEGENDS){const c=document.createElement('button'),mine=save.legend[q.id];c.className='card gear'+(q===it?' on':'')+(mine?' worn':open(q)?'':' lock');
   c.innerHTML=ico(q.icon)+'<span></span><small></small>';c.querySelector('span').textContent=q.name;rich(c.querySelector('small'),mine?'{check} Yours':open(q)?q.cost+' {banana}':'{lock} Level '+q.lv);
@@ -3390,7 +3403,7 @@ function buildLegends(){
  if(save.legend[it.id]){b.disabled=true;b.textContent='Yours'}else if(!open(it)){b.disabled=true;b.textContent='Reach Level '+it.lv}else buyButton(b,'g:'+it.id,it.cost);
 }
 function legendAction(){
- const q=LEGENDS.find(q=>q.id===legendPick),key='g:'+q.id;if(save.legend[q.id]||save.level<q.lv-1)return;
+ const q=LEGENDS.find(q=>q.id===legendPick),key='g:'+q.id;if(save.legend[q.id]||topLevel()<q.lv-1)return;
  if(confirmKey!==key){confirmKey=key;buildStand();return}if(!buy(q.cost))return;
  confirmKey='';save.legend[q.id]=1;livesKey='';store();confetti(80);sfx('level');monkeyCall('yay',{force:true});buildStand();
 }
@@ -3433,7 +3446,7 @@ const MISSIONS={
 };
 // eight steps, each asking for more and paying more. How far you have been moves you up as well as how many you have done
 const MISSIONPAY=[10,20,30,45,75,120,180,260];
-const missionStep=()=>Math.min(7,Math.max((save.finished/4)|0,Math.min(5,(save.level/4)|0)));
+const missionStep=()=>Math.min(7,Math.max((save.finished/4)|0,Math.min(5,(topLevel()/4)|0)));
 // one extra challenge a day. Doing it several days in a row makes it pay more
 const DAILY=['run','banana','clean','levels','close','safe'];
 const dayName=(back=0)=>{const d=new Date();d.setDate(d.getDate()-back);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -3460,14 +3473,14 @@ function readySave(){
  // Extra Fuel is gone: its bananas come back
  if(save.gear.includes('fuel')){save.gear=save.gear.filter(id=>id!=='fuel');save.bananas+=70}
  if(!save.up||typeof save.up!=='object')save.up={};for(const u of STAND)if(u.costs)save.up[u.id]=Math.max(0,Math.min(u.costs.length,save.up[u.id]|0));
- if(!save.boost||typeof save.boost!=='object')save.boost={};save.tree=Math.max(0,save.tree|0);if(!save.been||typeof save.been!=='object')save.been={};if(!save.legend||typeof save.legend!=='object')save.legend={};if(!save.giant||typeof save.giant!=='object')save.giant={};delete save.beat;
+ if(!save.boost||typeof save.boost!=='object')save.boost={};save.tree=Math.max(0,save.tree|0);if(!save.been||typeof save.been!=='object')save.been={};if(!save.legend||typeof save.legend!=='object')save.legend={};if(!save.giant||typeof save.giant!=='object')save.giant={};delete save.beat;save.prestige=Math.max(0,save.prestige|0);
  moveIn();splitLooks();tidyPack();if(!cleanName(save.name))save.name=rollName();refreshKit();
  if(!Array.isArray(save.missions))save.missions=[];
- save.missions=save.missions.filter(q=>q&&MISSIONS[q.id]&&(q.pay||q.done)&&!(save.level<MISSIONS[q.id].from)); // older missions were made for a much smaller game
+ save.missions=save.missions.filter(q=>q&&MISSIONS[q.id]&&(q.pay||q.done)&&!(topLevel()<MISSIONS[q.id].from)); // older missions were made for a much smaller game
  while(save.missions.length<3)save.missions.push(newMission());readyDaily();
 }
 function newMission(){
- const used=save.missions.map(q=>q.id),free=Object.keys(MISSIONS).filter(id=>!(save.level<MISSIONS[id].from)&&!used.includes(id)&&id!==save.lastMission);
+ const used=save.missions.map(q=>q.id),free=Object.keys(MISSIONS).filter(id=>!(topLevel()<MISSIONS[id].from)&&!used.includes(id)&&id!==save.lastMission);
  // the very first three are friendly ones
  const first=['swing','banana','clean'].find(id=>free.includes(id));
  const id=save.finished<1&&first?first:free[(Math.random()*free.length)|0],level=missionStep();
@@ -3503,7 +3516,7 @@ function buildMissions(){
 }
 // gadgets screen: one tab for gadgets (you tap to use them) and one for perks (always on)
 let gearPick=null,gearTab=true,gearOrder=null; // what you wear comes first, sorted only when a tab opens so cards never jump
-const unlocked=it=>save.level>=(it.lv||1)-1;
+const unlocked=it=>topLevel()>=(it.lv||1)-1;
 const equipped=tap=>tap?[packedTap()].filter(Boolean):packedPerks(),slotsFor=tap=>tap?1:perkSlots();
 function buildGadgets(){
  const r=$('gearList'),at=r.scrollTop,list=gearOrder||(gearOrder=GADGETS.filter(g=>g.tap===gearTab).sort((a,b)=>gadget(b.id)-gadget(a.id))),tabs=$('gearTabs');tabs.innerHTML='';
@@ -3739,7 +3752,7 @@ function resetCourse(sx){
  climbs=[];climb={queue:[],step:0,next:sx+rnd(1300,7000)};towers=[];tower={n:0,queue:[],after:[],next:sx+(Math.random()<.35?rnd(2600,8000):rnd(8000,30000)),now:null};
 }
 function addVine(){
- const last=vines[vines.length-1],d=last.x/PX,hard=d<9000?d/9000:1+Math.min(.3,(d-9000)/ZLEN/46*.3),steep=flavorAt(last.x).steep,was=terr[terr.length-1].b,height=last.y-was;
+ const last=vines[vines.length-1],d=last.x/PX,hz=zoneAt(d).h,far0=(hz+partOf(d))*ZLEN,hard=far0<9000?far0/9000:1+Math.min(.3,(far0-9000)/ZLEN/46*.3),steep=flavorAt(last.x).steep,was=terr[terr.length-1].b,height=last.y-was;
  vineCount++;wideCool--;
  // start the trip into the next level so that its halfway point lands on the border
  const lv=Math.floor(last.x/(ZLEN*PX))+1,edge=lv*ZLEN*PX,plan=lv>startZone&&trip.done<lv?journeyFor(lv):null;
@@ -3765,7 +3778,7 @@ function addVine(){
  // the giant monkey's stretch: level ground, evenly spaced, hung high so every swing is a long one
  else if(arena){gap=rnd(530,585);drop=rnd(58,85)-height;wideCool=3}
  // a chasm: one very wide gap from a high vine down to a lower one, wide enough to need a good fast release
- else if(free&&--leapIn<=0&&height<190){leap=true;leapIn=Math.max(3,whole(6,12)-Math.round(hard*3)-(lv/16|0));gap=rnd(920,1060)+Math.min(1,hard)*110;drop=rnd(30,75);lift=rnd(20,55);wideCool=3}
+ else if(free&&--leapIn<=0&&height<190){leap=true;leapIn=Math.max(3,whole(6,12)-Math.round(hard*3)-((hz+1)/16|0));gap=rnd(920,1060)+Math.min(1,hard)*110;drop=rnd(30,75);lift=rnd(20,55);wideCool=3}
  else{
   if(--mood.n<0)nextMood(last.x);const i=++mood.i,type=mood.type;
   if(type==='tight'){gap=rnd(388,460);drop=rnd(-70,70)}
@@ -3786,7 +3799,7 @@ function addVine(){
   else if(Math.random()<.2)gap=rnd(385,440); // tight pair
   else gap=rnd(465,565)+hard*45;
   const far=late(d);gap=Math.max(430,Math.min(790+hard*50+far*160,gap*flavorAt(last.x).stretch*flavorAt(last.x).spread*(1+hard*.06)*(1+far*.38))); // the late levels hang their vines well apartdrop+=flavorAt(last.x).sag;
-  if(Math.random()<Math.min(50,lv)/75)lift+=(gap<520&&Math.random()<.5?-1:1)*rnd(55,130); // sudden steps up and down, more of them the further in you are
+  if(Math.random()<Math.min(50,hz+1)/75)lift+=(gap<520&&Math.random()<.5?-1:1)*rnd(55,130); // sudden steps up and down, more of them the further in you are
   lift=lift>0?Math.min(180,lift*steep):Math.max(gap>560?-64:gap>500?-95:-130,lift*steep);
   // gentle hills, but never uphill across a long gap
   if(mood.slope&&!['waves','bumps','drift','steps','rhythm','cluster','ladder','chaos'].includes(type)&&!(mood.slope<0&&gap>535))lift=Math.max(-95,Math.min(130,mood.slope*rnd(.6,1.2)*steep));
@@ -4786,8 +4799,8 @@ function die(){
  m.vx=Math.max(40,Math.min(m.vx*.35,230));m.vy=Math.max(-330,Math.min(m.vy,160));banner=0;stopFlip();dropTrick();m.trickWait=0;
  const oh=$('ohno');oh.hidden=false;oh.classList.remove('go');void oh.offsetWidth;oh.classList.add('go');
  const earned=settleMissions();
- const was=save.level;reached(Math.min(ZONES.length-1,(score/ZLEN)|0));save.bananas+=got;const rec=score>save.best;if(rec)save.best=score;
- const fresh=GADGETS.filter(g=>g.lv-1>was&&g.lv-1<=save.level&&!save.gear.includes(g.id));store();
+ const was=topLevel();markReached();save.bananas+=got;const rec=score>save.best;if(rec)save.best=score;
+ const fresh=GADGETS.filter(g=>g.lv-1>was&&g.lv-1<=topLevel()&&!save.gear.includes(g.id));store();
  $('overTitle').textContent=rec?'New best!':'Oh No!';
  results={d:score,b:got+(m.earned||0),t:0,party:rec||fresh.length>0};
  $('unlock').hidden=!fresh.length;if(fresh.length){$('unlockText').textContent='New gadget: '+fresh.map(g=>g.name).join(', ');$('unlockPic').innerHTML=ico(fresh[0].icon)}
@@ -4820,7 +4833,9 @@ function endFall(){
 }
 
 // ---------- rendering ----------
-function zoneAt(dist){const n=Math.max(0,(dist/ZLEN)|0);return{i:n%ZONES.length,n}}
+// n counts levels from the start of the first world, i is the level within this time round, and h is how hard it should be:
+// the same as i the first time, and as if you were PRESTIGESTEP levels further on for every prestige
+function zoneAt(dist){const n=Math.max(0,(dist/ZLEN)|0),i=n%ZONES.length;return{i,n,h:i+PRESTIGESTEP*prestigeAt(n)}}
 // what is on screen: one level, or two split by the gateway between them
 // Between two worlds the line only ever travels one way. The climb or dive pulls it along, and swinging back or dipping
 // afterwards leaves it where it is. Once the trip is over it finishes sliding off, and the old world stays gone.
@@ -5169,7 +5184,7 @@ function hud(){
  const on=state==='play'||state==='count'||state==='fall';$('hud').hidden=!on;if(!on)return;
  $('dist').textContent=score+' m';rich($('ban'),'{banana} '+got);
  paintRideBar();
- const lv=(score/ZLEN)|0;const part=(score%ZLEN)/ZLEN;$('lvname').textContent=lv+1;$('lvnext').textContent=lv+2;$('lvfill').style.width=(part*100).toFixed(2)+'%';
+ const lv=(score/ZLEN)|0,pr=prestigeAt(lv);const part=(score%ZLEN)/ZLEN;$('lvname').textContent=(pr?'P'+pr+' · ':'')+(lv%ZONES.length+1);$('lvnext').textContent=(lv+1)%ZONES.length+1;$('lvfill').style.width=(part*100).toFixed(2)+'%';
  $('banner').textContent=bannerText||ZONES[lv%ZONES.length].name;$('banner').classList.toggle('low',!!m.ride);$('banner').style.opacity=state==='count'?0:Math.max(0,Math.min(1,banner));
  $('hint').hidden=state==='fall'||!!m.ride||m.age>3.5||save.runs>3;
  const onL=save.side==='left',how=tapPower()?`Hold ${onL?'right':'left'} side to swing · Tap ${onL?'left':'right'} side for gadget`:trait('reel')?'Hold to swing · Drag up or down to climb':'Hold to swing · Let go to fly';if($('hint').textContent!==how)$('hint').textContent=how;
@@ -5205,7 +5220,7 @@ function paintLives(){
 // ---------- menus ----------
 let current=null,results=null,countdown=0,tab='look',chosen=null,confirmKey='';
 // bananas from a run you quit still count
-function bank(){logDistance();settleMissions();save.bananas+=got;got=0;save.best=Math.max(save.best,score);reached(Math.min(ZONES.length-1,(score/ZLEN)|0));store()}
+function bank(){logDistance();settleMissions();save.bananas+=got;got=0;save.best=Math.max(save.best,score);markReached();store()}
 function pause(){
  if(state!=='play'&&state!=='count')return;state='paused';held=false;airPress=false;pre=null;buffer=0;fingers.clear();$('count').hidden=true;
  rich($('pauseInfo'),kit().name+'  ·  '+score+' m  ·  '+got+' {banana}'+(bare?'  ·  Bare Hands':save.packed.length?'  ·  '+save.packed.map(id=>'{'+GADGET(id).icon+'}').join(' '):''));$('pauseQuests').replaceChildren(...save.missions.map(missionCard));show('pause');
@@ -5223,7 +5238,7 @@ function show(id){
  if(id==='missions')buildMissions();
  if(id==='stand'){confirmKey='';standTab='shop';treePick=-1;legendPick='';buildStand()}
  if(id==='gadgets'){gearTab=true;gearPick=gearOrder=null;confirmKey='';buildGadgets()}
- if(id==='home'){$('stats').textContent=(save.best?'Best '+save.best+' m':'');rich($('who'),(save.legend.crown?'{crown} ':'')+kit().name);$('where').textContent='Reached '+(save.level+1);$('ranked').textContent=[save.daily,...save.missions].filter(q=>q.done).length+' / 4 done';$('rankTag').textContent=rankName(save.stars);$('rankBar').style.width=(save.stars%RANKSTARS)/RANKSTARS*100+'%';$('kitTag').innerHTML=save.bare&&bareOpen()?'':save.packed.map(id=>ico(GADGET(id).icon)).join('');$('treeTag').textContent='Tree '+treeAt()+' / '+TREE.length;$('packed').textContent=save.bare&&bareOpen()?'Bare Hands':packedTap()?GADGET(packedTap()).name:save.packed.length+' equipped'}
+ if(id==='home'){$('stats').textContent=(save.best?'Best '+save.best+' m':'');rich($('who'),(save.legend.crown?'{crown} ':'')+kit().name);$('where').textContent=(save.prestige?'P'+save.prestige+' · Level ':'Reached ')+(save.level+1);$('ranked').textContent=[save.daily,...save.missions].filter(q=>q.done).length+' / 4 done';$('rankTag').textContent=rankName(save.stars);$('rankBar').style.width=(save.stars%RANKSTARS)/RANKSTARS*100+'%';$('kitTag').innerHTML=save.bare&&bareOpen()?'':save.packed.map(id=>ico(GADGET(id).icon)).join('');$('treeTag').textContent='Tree '+treeAt()+' / '+TREE.length;$('packed').textContent=save.bare&&bareOpen()?'Bare Hands':packedTap()?GADGET(packedTap()).name:save.packed.length+' equipped'}
  if(id==='shop'){$('myName').value=save.name;chosen=null;confirmKey='';buildShop()}
  if(id==='levels'){buildLevels();reveal($('grid'))}}
 // scroll a grid so the current choice is on screen
@@ -5297,14 +5312,14 @@ function levelInfo(){
  if(!cost)b.textContent='Play from Level 1';
  else if(save.bananas<cost){b.disabled=true;rich(b,'Need '+(cost-save.bananas)+' more {banana}')}
  else rich(b,(confirmKey==='l:'+levelPick?'Confirm? ':'Start at '+(levelPick+1)+' · ')+cost+' {banana}'+(headOff(levelPick)?' · '+headOff(levelPick)+'% off':''));
- $('levelTip').textContent=!levelPick||headOff(levelPick)>=50?'':'Reach level '+(levelPick+1)+' by playing for 10% off, every time, up to half price';
+ $('levelTip').textContent=!levelPick&&save.level>=40?'Beat level 50 to prestige: back to level 1, tougher obstacles, +'+prestigePay(save.prestige+1)+' bananas':!levelPick||headOff(levelPick)>=50?'':'Reach level '+(levelPick+1)+' by playing for 10% off, every time, up to half price';
 }
 function levelAction(){
  const cost=headCost(levelPick),key='l:'+levelPick;if(cost){if(confirmKey!==key){confirmKey=key;levelInfo();return}if(!buy(cost))return}
  confirmKey='';const from=levelPick;levelPick=0;goFull();start(from);monkeyCall('yay',{force:true});
 }
 function buildLevels(){
- const r=$('grid');r.innerHTML='';
+ const r=$('grid');r.innerHTML='';$('levelsName').textContent=save.prestige?'Prestige '+save.prestige:'Levels';
  ZONES.forEach((z,i)=>{const open=i<=save.level,b=document.createElement('button');b.className='lvl'+(i===levelPick?' on':'')+(open?'':' lock');
   b.style.animationDelay=Math.min(i,24)*20+'ms';b.style.background=`linear-gradient(${z.top},${z.low} 55%,${z.mid})`;
   const n=document.createElement('b'),s=document.createElement('span');n.textContent=i+1;s.textContent=z.name;b.append(n,s);
@@ -5326,7 +5341,7 @@ const headFull=i=>{if(!i)return 0;let c=50;for(let n=1;n<=i;n++)c*=HEADRISE[Math
 // each time you reach a level by playing, starting there gets 10% cheaper, down to half price
 const headOff=i=>Math.min(5,save.been[i]|0)*10;
 const headCost=i=>Math.round(headFull(i)*(1-headOff(i)/100)/5)*5;
-function start(from=0){bare=!!save.bare&&bareOpen();refreshKit();startZone=from;softCut();setPace();reset();freshRunMissions();if(save.ride||save.legend.ride){m.pendingRide=save.ride||pickRide();save.ride=''}
+function start(from=0){bare=!!save.bare&&bareOpen();refreshKit();startZone=from;runPrestige=save.prestige;softCut();setPace();reset();freshRunMissions();if(save.ride||save.legend.ride){m.pendingRide=save.ride||pickRide();save.ride=''}
  m.shield=!!save.boost.shield;m.feast=!!save.boost.feast;save.boost={};if(from)m.twistT=2.4;state='play';show(null);save.runs++;store();
  try{const p=document.documentElement.requestFullscreen?.();p?.then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}
 $('play').onclick=$('again').onclick=()=>{goFull();start();monkeyCall('yay',{force:true})};
