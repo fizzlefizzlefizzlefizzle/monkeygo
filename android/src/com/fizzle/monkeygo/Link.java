@@ -5,6 +5,8 @@ import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothManager;
 import android.bluetooth.BluetoothSocket;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -32,6 +34,7 @@ final class Link {
     }
 
     private final Activity app;
+    private final ClipboardManager clip;
     private final Page page;
     private final Handler main = new Handler(Looper.getMainLooper());
     private WifiManager.MulticastLock open;
@@ -44,6 +47,7 @@ final class Link {
 
     Link(Activity app, Page page) {
         this.app = app;
+        clip = (ClipboardManager) app.getSystemService(Context.CLIPBOARD_SERVICE);
         this.page = page;
     }
 
@@ -94,6 +98,23 @@ final class Link {
             wires[id].close();
             wires[id] = null;
         });
+    }
+
+    /** What was copied last, for moving progress. A page inside an app is not allowed to look for itself. */
+    @JavascriptInterface
+    public String paste() {
+        try {
+            ClipData d = clip.getPrimaryClip();
+            CharSequence t = d == null || d.getItemCount() == 0 ? null : d.getItemAt(0).coerceToText(app);
+            return t == null ? "" : t.toString();
+        } catch (RuntimeException e) {
+            return "";
+        }
+    }
+
+    @JavascriptInterface
+    public void copy(String text) {
+        clip.setPrimaryClip(ClipData.newPlainText("MonkeyGo!", text));
     }
 
     @JavascriptInterface
