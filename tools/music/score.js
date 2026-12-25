@@ -13,9 +13,7 @@ function hall(out,secs,wet,low=220){ // a big soft room
 
 // ---------- the prestige theme: MonkeyGo!'s opening tune gone grand, in A minor ----------
 const MCH={Am:[45,[57,60,64,69]],F:[41,[57,60,65,69]],C:[48,[55,60,64,67]],G:[43,[55,59,62,67]],Dm:[50,[57,62,65,69]],E:[40,[56,59,64,68]],Em:[40,[55,59,64,67]]};
-const HERO=bars('69 . 72 69 . 64 67 . | 69 . 72 . 77 . 76 . | 76 . 79 76 . 72 74 . | 71 72 74 . 76 . . . | 69 . 72 69 . 64 67 . | 69 . 77 . 76 74 . 72 | 74 . 72 74 . 77 76 74 | 76 . 71 . 76 . 80 .');
-const RISE=bars('81 . . 79 . . 76 . | 77 . . 76 . . 72 . | 79 . . 76 . . 74 72 | 74 . . . 71 . 74 . | 81 . . 84 . . 83 81 | 81 . 77 . 81 . 84 . | 83 . . 81 . . 80 . | 80 . 83 . 88 . . .');
-const CALL=bars('69 . . . 72 . 69 . | 64 . . . . . . . | 72 . . . 76 . 72 . | 67 . . . . . . . | 69 . . . 72 . 69 . | 77 . . . 76 . . . | 74 . . . 72 . 71 . | 71 . 74 . 76 . 80 .');
+const {HERO,RISE,CALL}=MASTERTUNES; // the game keeps the tunes, so each world's instrument can join in
 const MASTER_SONG=[
  {tune:CALL,ch:'Am Am C G Am F Dm E',on:'choir low toms'},
  {tune:HERO,ch:'Am F C G Am F Dm E',on:'brass drums strings low'},
@@ -51,96 +49,64 @@ function playMaster(k,t0,out){
  });
 }
 
-// ---------- one theme for every world, in the order of ZONES. They loop under the song in time with it ----------
-// Each has its own little tune on its own instrument, answering in every second bar, over sounds from that place.
-// Tunes only use D, E, G, A and B, which sit well in the song's home key and in its lifted one: digits 0 to 9 climb that scale from the world's base note.
-const SCALE=[0,2,5,7,9,12,14,17,19,21];
-const W=(name,inst,base,tune,...layers)=>({name,inst,base,tune:tune.split(' '),layers});
+// ---------- the sound of every world, in the order of ZONES: only the place itself, no tune. They loop very softly under the song ----------
+// The tune belongs to MonkeyGo!'s song. What changes from world to world is the instrument that joins in on it (WORLDVOICE in the game).
+const W=(name,...layers)=>({name,layers});
 const LANDS=[
- W('Sunny Jungle','kalimba',62,'0.24.2.. 4.2.0... 0.24.5.4 2.0.....',['birds',12],['crickets']),
- W('Bamboo Grove','flute',74,'4..3..2. 0....... 2..3..4. 3.......',['knock',14,620],['wind',700,.03]),
- W('Sunset Cliffs','guitar',62,'0.2.4.5. 7...5... 4.2.4... 2.......',['waves',3,700],['drone',[50,57],.03,500]),
- W('Rooftop City','sax',62,'..45.42. 0....... ..45.75. 4.......',['hum'],['horns',3]),
- W('Haunted Woods','theremin',74,'4...3... 2...0... 1...2... 0.......',['owl',4],['wind',350,.05],['drone',[38,50],.04,300]),
- W('Spider Cave','pizz',50,'0.1.0.1. 2...1... 0.1.2.4. 1...0...',['skitter',9],['drips',7],['drone',[38],.05,220]),
- W('Crystal Caverns','glass',74,'0.2.4.7. ........ 7.4.2.4. ........',['shimmer',12],['drips',8]),
- W('Dino Valley','tuba',38,'0..0.2.. 3...2... 0..0.4.. 2...0...',['roar',2],['stomp',8],['birds',4]),
- W('Misty Falls','harp',62,'02468... ........ 86420... ........',['falls',.08],['birds',3]),
- W('Coral Reef','steelpan',62,'0.2.4.24 5...4... 2.4.5.42 0.......',['bubbles',26],['waves',2,480]),
- W('Cherry Blossom','koto',74,'4.3.1.0. 1....... 4.5.4.3. 1.......',['shimmer',5],['wind',900,.03]),
- W('Dojo Gardens','koto',50,'0...0.2. 3...1... 0...0.4. 3.......',['gong',1],['knock',8,420],['crickets']),
- W('Cactus Canyon','guitar',50,'0.24..2. 0....... 0.24..5. 4.......',['rattle',5],['wind',420,.06]),
- W('Wild West','whistle',74,'0204.... 2....... 0204.... 5...4...',['clop',1],['wind',420,.04]),
- W('Frozen Peaks','glass',86,'4...2... 0....... 3...1... 0.......',['wind',1500,.08],['shimmer',5]),
- W('Storm Ridge','horn',50,'0...4... 3....... 0...5... 4.......',['thunder',3],['falls',.05],['wind',500,.06]),
- W('Volcano Wilds','tuba',26,'0...1... 0....... 0...2... 1...0...',['rumble',.12],['lava',9],['crackle',60]),
- W('Robot Factory','square',50,'0.0.4.0. 2.2.0... 0.0.4.0. 5.4.2...',['machine',64],['steam',4]),
- W('Moonlit Canopy','flute',62,'2...4... 3...2... 0...2... 1.......',['crickets'],['owl',2],['frogs',4]),
- W('Neon Arcade','square',74,'02470247 5.4.2... 02470247 8.7.4...',['blips',12],['ticks',64,6000]),
- W('Lost Temple','pan',62,'0..2..3. 4...3... 0..2..1. 0.......',['drums',1],['drips',6],['drone',[43,50],.04,300]),
- W('Pyramid Sands','reed',62,'4.5434.3 1....... 3.4313.1 0.......',['wind',380,.07],['drums',2],['drone',[38,45],.04,350]),
- W('Pirate Cove','accordion',62,'0.0.2.4. 4.2.0... 2.2.3.5. 4.......',['waves',4,600],['gulls',4],['creak',4]),
- W('Murky Swamp','pizz',38,'0..1..0. ........ 0..2..1. 0.......',['frogs',12],['bubbles',10],['crickets']),
- W('Mushroom Hollow','marimba',50,'0..4..0. 5...4... 0..4..7. 5.......',['boing',7],['drips',5]),
- W('Candy Land','musicbox',74,'4.2.4.2. 5.4.2... 4.2.4.7. 5.......',['pops',14],['shimmer',5]),
- W('Autumn Woods','clarinet',50,'4...2.1. 0....... 2...4.3. 2.......',['leaves',12],['wind',800,.05]),
- W('Cloud Kingdom','harp',74,'0.2.4... 7....... 5.4.2... 0.......',['wind',900,.06],['pad',[67,74,79],.03]),
- W('Aurora Pines','choir',62,'0....... 4....... 3....... 2.......',['shimmer',9],['wind',1200,.05]),
- W('Starlight Galaxy','sine',74,'0247.... 7420.... 0258.... 8520....',['bubbles2',14],['drone',[50,57],.04,700]),
- W('Moon Base','sine',62,'4....... 2....... 4...5... 2.......',['radio',6],['drone',[38,50],.05,350],['breath',3]),
- W('Alien Garden','theremin',62,'0.7.0.5. ........ 0.8.0.4. ........',['ufo',5],['bubbles2',8]),
- W('Toy Town','toypiano',74,'0.2.4.4. 3.1.0... 0.2.4.4. 5.3.4...',['march',1],['pops',4]),
- W('Carnival Night','organ',62,'4.0.0.5. 0.0.4... 4.0.0.7. 5.4.....',['oompah',1],['pops',6]),
- W('Clockwork Tower','bell',62,'4...2... 3...0... 0...3... 4...2...',['ticks',32,2400],['ticks',16,1300],['creak',2]),
- W('Grand Library','harpsi',62,'0123.... 2....... 4321.... 0.......',['pages',7],['ticks',16,1800]),
- W('Paper Skies','kalimba',74,'4..2..4. 5....... 7..5..4. 2.......',['pages',12],['wind',1000,.05]),
- W('Windmill Fields','accordion',62,'4...5.4. 2....... 3...4.3. 1.......',['creak',8],['wind',650,.06],['birds',4]),
- W('Honey Hive','clarinet',62,'0.1.0.1. 2...1... 0.1.2.3. 4.......',['bees',5],['drone',[50],.03,500]),
- W('Rice Terraces','flute',74,'0...1.3. 4....... 3...1.0. 1.......',['falls',.03],['frogs',5],['knock',5,520]),
- W('Geyser Springs','marimba',50,'0.2.0.4. ........ 0.2.0.5. ........',['steam',6],['bubbles',22],['rumble',.05]),
- W('Sunken City','choir',50,'0...2... 1....... 0...3... 2.......',['whale',3],['bubbles',12],['drone',[38,45],.05,300]),
- W('Iceberg Bay','bell',74,'0...4... ........ 2...5... ........',['waves',3,900],['crack',5],['gulls',2]),
- W('Viking Fjord','horn',50,'0..0.2.. 4....... 0..0.3.. 2...0...',['drums',3],['waves',2,500]),
- W('Dragon Castle','brass',38,'0.0.2... 3...2... 0.0.4... 3...1...',['roar',3],['crackle',50],['drums',4],['rumble',.05]),
- W('Old Goldmine','banjo',62,'0.2.4.2. 5.4.2... 0.2.4.2. 1.0.....',['pick',8],['drips',5]),
- W('Glass Desert','glass',62,'0..3..4. ........ 8..5..4. ........',['wind',1100,.05],['shimmer',8],['drone',[45,52],.03,400]),
- W('Skyship Harbor','brass',62,'0.2.4... 5...4... 0.2.7... 5.......',['wind',800,.05],['hum'],['shipbell',2]),
- W('Rainbow Road','square',62,'01234567 8....... 87654321 0.......',['shimmer',14],['drone',[50,57],.02,900]),
- W('Banana Planet','marimba',62,'0.0.4.2. 5...4... 0.0.7.5. 4.2.0...',['monkeys',6],['birds',5],['drums',1])];
+ W('Sunny Jungle',['birds',12],['crickets']),
+ W('Bamboo Grove',['knock',14,620],['wind',700,.03]),
+ W('Sunset Cliffs',['waves',3,700],['drone',[50,57],.03,500]),
+ W('Rooftop City',['hum'],['horns',3]),
+ W('Haunted Woods',['owl',4],['wind',350,.05],['drone',[38,50],.04,300]),
+ W('Spider Cave',['skitter',9],['drips',7],['drone',[38],.05,220]),
+ W('Crystal Caverns',['shimmer',12],['drips',8]),
+ W('Dino Valley',['roar',2],['stomp',8],['birds',4]),
+ W('Misty Falls',['falls',.08],['birds',3]),
+ W('Coral Reef',['bubbles',26],['waves',2,480]),
+ W('Cherry Blossom',['shimmer',5],['wind',900,.03]),
+ W('Dojo Gardens',['gong',1],['knock',8,420],['crickets']),
+ W('Cactus Canyon',['rattle',5],['wind',420,.06]),
+ W('Wild West',['clop',1],['wind',420,.04]),
+ W('Frozen Peaks',['wind',1500,.08],['shimmer',5]),
+ W('Storm Ridge',['thunder',3],['falls',.05],['wind',500,.06]),
+ W('Volcano Wilds',['rumble',.12],['lava',9],['crackle',60]),
+ W('Robot Factory',['machine',64],['steam',4]),
+ W('Moonlit Canopy',['crickets'],['owl',2],['frogs',4]),
+ W('Neon Arcade',['blips',12],['ticks',64,6000]),
+ W('Lost Temple',['drums',1],['drips',6],['drone',[43,50],.04,300]),
+ W('Pyramid Sands',['wind',380,.07],['drums',2],['drone',[38,45],.04,350]),
+ W('Pirate Cove',['waves',4,600],['gulls',4],['creak',4]),
+ W('Murky Swamp',['frogs',12],['bubbles',10],['crickets']),
+ W('Mushroom Hollow',['boing',7],['drips',5]),
+ W('Candy Land',['pops',14],['shimmer',5]),
+ W('Autumn Woods',['leaves',12],['wind',800,.05]),
+ W('Cloud Kingdom',['wind',900,.06],['pad',[67,74,79],.03]),
+ W('Aurora Pines',['shimmer',9],['wind',1200,.05]),
+ W('Starlight Galaxy',['bubbles2',14],['drone',[50,57],.04,700]),
+ W('Moon Base',['radio',6],['drone',[38,50],.05,350],['breath',3]),
+ W('Alien Garden',['ufo',5],['bubbles2',8]),
+ W('Toy Town',['march',1],['pops',4]),
+ W('Carnival Night',['oompah',1],['pops',6]),
+ W('Clockwork Tower',['ticks',32,2400],['ticks',16,1300],['creak',2]),
+ W('Grand Library',['pages',7],['ticks',16,1800]),
+ W('Paper Skies',['pages',12],['wind',1000,.05]),
+ W('Windmill Fields',['creak',8],['wind',650,.06],['birds',4]),
+ W('Honey Hive',['bees',5],['drone',[50],.03,500]),
+ W('Rice Terraces',['falls',.03],['frogs',5],['knock',5,520]),
+ W('Geyser Springs',['steam',6],['bubbles',22],['rumble',.05]),
+ W('Sunken City',['whale',3],['bubbles',12],['drone',[38,45],.05,300]),
+ W('Iceberg Bay',['waves',3,900],['crack',5],['gulls',2]),
+ W('Viking Fjord',['drums',3],['waves',2,500]),
+ W('Dragon Castle',['roar',3],['crackle',50],['drums',4],['rumble',.05]),
+ W('Old Goldmine',['pick',8],['drips',5]),
+ W('Glass Desert',['wind',1100,.05],['shimmer',8],['drone',[45,52],.03,400]),
+ W('Skyship Harbor',['wind',800,.05],['hum'],['shipbell',2]),
+ W('Rainbow Road',['shimmer',14],['drone',[50,57],.02,900]),
+ W('Banana Planet',['monkeys',6],['birds',5],['drums',1])];
 
 const note=(o,wave,f,s,len,v,{a=.01,cut=0,det=[0],vib=0,hold=0,slide=0}={})=>{
  const to=cut?filt(o,'lowpass',cut):o,g=gainAt(to,hold?[[s,0],[s+a,v],[s+len*.8,v*.8],[s+len+.12,0]]:[[s,0],[s+a,v],[s+a+len*.3,v*.35],[s+len,0]]),e=s+len+.14;
  for(const d of det){const q=osc(g,wave,f,s,e,d);if(slide){q.frequency.setValueAtTime(f*slide,s);q.frequency.exponentialRampToValueAtTime(f,s+.09)}if(vib){const u=AC.createGain();u.gain.value=f*vib;osc(u,'sine',5.3,s,e).connect(u);u.connect(q.frequency)}}};
-// o: where to play, f: pitch, s: when, len: how long the note lasts in the tune
-const INST={
- kalimba:(o,f,s)=>{note(o,'sine',f,s,.7,.2,{a:.003});note(o,'sine',f*5.4,s,.09,.04,{a:.002})},
- marimba:(o,f,s)=>{note(o,'sine',f*2,s,.45,.2,{a:.003});note(o,'sine',f*8,s,.06,.05,{a:.002})},
- flute:(o,f,s,l)=>{note(o,'sine',f,s,l,.13,{a:.06,hold:1,vib:.007});note(o,'triangle',f*2,s,l,.02,{a:.06,hold:1});noise(gainAt(filt(o,'bandpass',f*2,3),[[s,.05],[s+.12,.012],[s+l,0]]),s,s+l)},
- pan:(o,f,s,l)=>{note(o,'triangle',f,s,l,.13,{a:.04,hold:1});noise(gainAt(filt(o,'bandpass',f,5),[[s,.3],[s+.1,.1],[s+l,0]]),s,s+l)},
- guitar:(o,f,s)=>{note(o,'sawtooth',f,s,1.1,.12,{a:.003,cut:1500});note(o,'triangle',f,s,1.3,.1,{a:.003})},
- banjo:(o,f,s)=>{note(o,'sawtooth',f,s,.35,.13,{a:.002,cut:4200});note(o,'square',f*2,s,.12,.03,{a:.002})},
- koto:(o,f,s)=>{note(o,'sawtooth',f,s,.9,.1,{a:.002,cut:3000,slide:1.03});note(o,'triangle',f*2,s,.7,.05,{a:.002})},
- harpsi:(o,f,s)=>{note(o,'sawtooth',f,s,.6,.09,{a:.002,cut:6000});note(o,'sawtooth',f*2,s,.4,.04,{a:.002,cut:7000})},
- harp:(o,f,s)=>{note(o,'triangle',f,s,1.5,.15,{a:.004});note(o,'sine',f*2,s,.8,.05,{a:.004})},
- pizz:(o,f,s)=>note(o,'sawtooth',f*2,s,.22,.2,{a:.004,cut:900,det:[-6,6]}),
- sax:(o,f,s,l)=>note(o,'sawtooth',f,s,l,.12,{a:.04,cut:1500,hold:1,vib:.008,slide:.94}),
- clarinet:(o,f,s,l)=>note(o,'square',f,s,l,.09,{a:.04,cut:1300,hold:1,vib:.004}),
- reed:(o,f,s,l)=>note(o,'sawtooth',f,s,l,.08,{a:.03,cut:2300,hold:1,vib:.012,slide:.95}),
- whistle:(o,f,s,l)=>note(o,'sine',f*2,s,l,.12,{a:.05,hold:1,vib:.01,slide:.9}),
- theremin:(o,f,s,l)=>note(o,'sine',f,s,l+.15,.13,{a:.15,hold:1,vib:.022,slide:.8}),
- sine:(o,f,s,l)=>{note(o,'sine',f,s,l+.5,.13,{a:.02});note(o,'sine',f*2,s+.18,.5,.04)},
- glass:(o,f,s)=>{bellTone(o,s,f,.12,2);bellTone(o,s+.25,f*2,.03,1.2)},
- bell:(o,f,s)=>{bellTone(o,s,f,.13,2.4);note(o,'sine',f/2,s,2,.07)},
- musicbox:(o,f,s)=>{bellTone(o,s,f*2,.12,.9)},
- toypiano:(o,f,s)=>{note(o,'triangle',f,s,.35,.15,{a:.002});note(o,'sine',f*3.9,s,.12,.05,{a:.002})},
- steelpan:(o,f,s)=>{note(o,'sine',f,s,.8,.15,{a:.005});note(o,'sine',f*2.01,s,.6,.09,{a:.012});note(o,'sine',f*3.02,s,.25,.03)},
- square:(o,f,s)=>note(o,'square',f,s,.2,.075,{a:.003,cut:3600}),
- organ:(o,f,s,l)=>{for(const [k,v] of [[1,.07],[2,.05],[4,.03]])note(o,'square',f*k,s,Math.min(l,.35),v,{a:.01,cut:3800,hold:1,vib:.004})},
- accordion:(o,f,s,l)=>note(o,'sawtooth',f,s,l,.05,{a:.04,cut:2400,hold:1,det:[-14,0,14]}),
- horn:(o,f,s,l)=>note(o,'sawtooth',f,s,l,.12,{a:.09,cut:750,hold:1,det:[-5,5]}),
- brass:(o,f,s,l)=>note(o,'sawtooth',f,s,l,.08,{a:.04,cut:1500,hold:1,det:[-8,8]}),
- tuba:(o,f,s,l)=>{note(o,'sawtooth',f*2,s,l,.13,{a:.04,cut:520,hold:1,det:[-5,5]});note(o,'sine',f,s,l,.14,{a:.04,hold:1})},
- choir:(o,f,s,l)=>{for(const [k,v] of [[720,.35],[1150,.22]])note(filt(o,'bandpass',k,4),'sawtooth',f,s,l+.4,v,{a:.3,hold:1,det:[-9,0,8]})}};
 const chirp=(o,s,f,to,len,v,wave='sine')=>{const g=gainAt(o,[[s,0],[s+Math.min(.02,len*.2),v],[s+len,0]]),q=osc(g,wave,f,s,s+len+.01);q.frequency.exponentialRampToValueAtTime(to,s+len)};
 const puff=(o,s,kind,f,q,len,v,a=.004)=>noise(gainAt(filt(o,kind,f,q),[[s,0],[s+a,v],[s+len,0]]),s,s+len+.01);
 const spread=(T,r,n,fn,jit=.7)=>{for(let i=0;i<n;i++)fn((i+r()*jit)/n*T,i)};
@@ -195,15 +161,58 @@ const LAYER={
  pick:(o,T,r)=>beats([0,0,1,0,0,0,1,0],s=>{bellTone(panTo(o,.45),s,1830,.05,.3);puff(o,s,'bandpass',3200,3,.03,.2,.001)}),
  shipbell:(o,T,r,n)=>{for(let i=0;i<n;i++)for(const d of [0,.3])bellTone(panTo(o,-.5),beatAt(i*4,0)+d,1174,.07,1.4)},
  monkeys:(o,T,r,n)=>spread(T,r,n,s=>{const p=filt(panTo(o,r()*1.4-.7),'bandpass',1100,1.5);for(let k=0;k<4;k++)chirp(p,s+k*.15,420+k*60,760+k*80,.1,.09,'triangle')})};
-// how loud each place is next to its tune, set by measuring: the tune ends up 4 to 9 dB above it
-const PLACE=[3.2,2.0,1.0,1.0,1.0,1.12,1.41,0.89,1.0,1.41,1.12,0.71,2.51,1.41,1.12,1.0,0.79,1.0,2.0,1.12,1.0,0.63,1.0,1.0,1.0,1.58,2.0,0.79,2.82,1.0,0.71,1.58,1.0,1.41,3.2,1.0,1.41,1.0,1.26,1.58,1.0,1.0,1.12,1.58,0.32,1.0,1.0,1.0,0.71,1.0];
 const WORLDS={};
-LANDS.forEach((L,w)=>{WORLDS[w]=(o,T,r)=>{
- const room=hall(o,2.2,.55,250),far=AC.createGain(),tune=AC.createGain();far.gain.value=.8*PLACE[w];far.connect(o);far.connect(room);tune.gain.value=1.15;const side=panTo(o,w&1?-.25:.25);tune.connect(side);tune.connect(room);
- for(const [k,...how] of L.layers)LAYER[k](far,T,r,...how);
- L.tune.forEach((bar,b)=>{for(let i=0;i<8;i++){const c=bar[i];if(c==='.')continue;let n=1;while(i+n<8&&bar[i+n]==='.')n++;INST[L.inst](tune,hz(L.base+SCALE[+c]),beatAt(b*2+1,i),Math.min(n*.5*BEAT*.95,1.3))}})}});
+LANDS.forEach((L,w)=>{WORLDS[w]=(o,T,r)=>{const room=hall(o,2.2,.55,250),far=AC.createGain();far.connect(o);far.connect(room);for(const [k,...how] of L.layers)LAYER[k](far,T,r,...how)}});
 function wind(o,T,r,f,v){const F=filt(o,'bandpass',f,.9),g=AC.createGain();g.connect(F);noise(g,0,T);g.gain.setValueAtTime(v*.5,0);const n=6;for(let i=1;i<=n;i++){const s=i*T/n,k=i===n?.5:.25+r()*.75;g.gain.linearRampToValueAtTime(v*k,s);F.frequency.linearRampToValueAtTime(i===n?f:f*(.7+r()*.8),s)}}
 function drone(o,T,list,v,cut){const F=filt(o,'lowpass',cut),g=gainAt(F,[[0,v*.6],[T*.3,v],[T*.65,v*.5],[T,v*.6]]);for(const n of list)for(const d of [-6,6])osc(g,'sawtooth',hz(n),0,T,d)}
 function bellTone(o,s,f,v,len){const g=gainAt(o,[[s,0],[s+.004,v],[s+len*.3,v*.35],[s+len,0]]);osc(g,'sine',f,s,s+len+.02);const h=gainAt(o,[[s,v*.35],[s+len*.3,0]]);osc(h,'sine',f*2.76,s,s+len*.3)}
-Object.assign(window,{MASTER_SONG,playMaster,WORLDS,LANDS});
+// ---------- the band of MonkeyGo!'s song ----------
+// Every note, swing and bounce is the original's (playStep in the game). Only the sound is newer: a tighter kick with a click, a bass
+// that small speakers can play, wide chords that duck under the kick, layered claps, and a crash and a rise around each part.
+// The tune is not in here: it is recorded by itself (LEADS), so that a world's instrument can share it.
+let bandBus=null;
+function bandFor(out){
+ const wet=hall(out,.9,.2,320),to=(p,send,dest=out)=>{const g=AC.createGain(),q=panTo(dest,p),e=AC.createGain();g.connect(q);e.gain.value=send;g.connect(e);e.connect(wet);return g};
+ const pump=AC.createGain();pump.connect(out);
+ return{pump,bass:to(0,0,out),kick:to(0,.02),clap:to(0,.5),l:to(-.75,.22,pump),r:to(.75,.22,pump),pad:to(0,.3,pump),hat:to(.35,.12),hat2:to(-.4,.12),wood:to(-.4,.4),perc:to(-.25,.25),top:to(.4,.6),fx:to(0,.4)};
+}
+const soft=(n)=>{const w=AC.createWaveShaper(),c=new Float32Array(257);for(let i=0;i<257;i++)c[i]=Math.tanh((i/128-1)*n)/Math.tanh(n);w.curve=c;return w};
+function playBand(step,s,out){
+ if(!bandBus||bandBus.out!==out){bandBus={out,...bandFor(out)};bandBus.grit=filt(bandBus.bass,'lowpass',1100);const q=soft(2.2);q.connect(bandBus.grit);bandBus.drive=q}
+ const B=bandBus,bar=SCORE[((step/8)|0)%SCORE.length],i=step%8,[root,hop]=bar.chord,quiet=bar.name==='drums',has=c=>bar.extra.includes(c),sway=bar.groove==='sway',tiptoe=bar.groove==='tiptoe',big=bar.groove==='big';
+ const spring=(at,f,dur,v)=>{for(const [w,k,d] of [['triangle',1,B.bass],['sawtooth',.34,B.drive]]){const g=gainAt(d,[[at,.0001],[at+.006,v*k],[at+dur*.5,v*k*.45],[at+dur,.0001]]),o=osc(g,w,f,at,at+dur+.02);o.frequency.setValueAtTime(f*.54,at);o.frequency.exponentialRampToValueAtTime(f*1.09,at+.05);o.frequency.exponentialRampToValueAtTime(f,at+.1)}};
+ const boom=(at,v=1)=>{const g=gainAt(B.kick,[[at,.0001],[at+.003,.52*v],[at+.07,.3*v],[at+.2,.0001]]),o=osc(g,'sine',230,at,at+.21);o.frequency.exponentialRampToValueAtTime(52,at+.075);noise(gainAt(filt(B.kick,'bandpass',3400,.8),[[at,.16*v],[at+.012,.0001]]),at,at+.014);
+  B.pump.gain.setValueAtTime(1,at);B.pump.gain.linearRampToValueAtTime(.42,at+.02);B.pump.gain.linearRampToValueAtTime(1,at+BEAT*.62)};
+ // bass: low root, high fifth, springing into pitch
+ if(!(i&1)){if(!sway||i!==2&&i!==6){const n=i===2||i===6?root+7:i===4?root+12:root;spring(s,hz(n),sway?.42:.24,.3);const g=gainAt(B.bass,[[s,.0001],[s+.01,i%4?.14:.24],[s+(sway?.36:.22),.0001]]),o=osc(g,'sine',hz(n-12)*1.9,s,s+.4);o.frequency.exponentialRampToValueAtTime(hz(n-12),s+.07)}}
+ else if(i===7&&(bar.last||step%16===15))spring(s,hz(root+10),.14,.2);
+ else if(i===3&&!tiptoe)spring(s,hz(root+7),.1,.13);
+ // chords hop on every off-beat: the old short square, with a bright saw stab spread wide around it
+ if(i&1&&!quiet&&!(tiptoe&&i%4!==3)){const d=big?.13:.09;hop.forEach((n,k)=>{
+   const o=osc(gainAt(k&1?B.r:B.l,[[s,.0001],[s+.004,.05],[s+d,.0001]]),'square',hz(n)*.94,s,s+d+.01);o.frequency.exponentialRampToValueAtTime(hz(n),s+.022);
+   for(const [b,c] of [[B.l,-11],[B.r,11]]){const F=filt(b,'lowpass',900,1.2);F.frequency.setValueAtTime(big?5200:3800,s);F.frequency.exponentialRampToValueAtTime(700,s+d+.05);osc(gainAt(F,[[s,.0001],[s+.004,.026],[s+d+.06,.0001]]),'sawtooth',hz(n),s,s+d+.08,c)}})}
+ const n=bar.notes[i];
+ if(n&&bar.lead){if(has('h'))osc(gainAt(B.wood,[[s,.0001],[s+.03,.055],[s+.22,.0001]]),'triangle',hz(under(n,hop)),s+.004,s+.23);
+  if(big||has('hs'))osc(gainAt(B.top,[[s,.0001],[s+.004,.03],[s+.16,.0001]]),'sine',hz(n+12),s,s+.17)}
+ if(has('s')&&(i&1))osc(gainAt(B.top,[[s,.0001],[s+.003,.028],[s+.2,.0001]]),'sine',hz(hop[(i>>1)%3]+24),s,s+.21);
+ if(i===0||i===4&&!sway)boom(s);
+ if(i===7&&!sway)boom(s+.01,.7);
+ if(big&&(i===2||i===6))boom(s,.45);
+ if(sway?i===4:i===2||i===6){for(const [d,v,f] of [[0,.2,1700],[.011,.16,1500],[.024,.2,1900]])noise(gainAt(filt(B.clap,'bandpass',f,.8),[[s+d,v],[s+d+(d>.02?.13:.02),.0001]]),s+d,s+d+.14);
+  osc(gainAt(B.clap,[[s,.1],[s+.07,.0001]]),'triangle',210,s,s+.08).frequency.exponentialRampToValueAtTime(150,s+.05);noise(gainAt(filt(B.clap,'highpass',6500),[[s,.05],[s+.08,.0001]]),s,s+.09)}
+ noise(gainAt(filt(i&1?B.hat:B.hat2,'highpass',7600),[[s,i&1?.085:.036],[s+(i&1?.06:.028),.0001]]),s,s+.07);
+ if(i===3||i===7)noise(gainAt(filt(B.hat2,'highpass',8800),[[s,.03],[s+.15,.0001]]),s,s+.16);
+ if(big&&i&1)noise(gainAt(filt(B.hat2,'highpass',9000),[[s+BEAT*.17,.04],[s+BEAT*.17+.03,.0001]]),s+BEAT*.17,s+BEAT*.17+.04);
+ if(i===0&&!quiet){const F=filt(B.pad,'lowpass',1500);for(const [b,c] of [[-.8,-9],[.8,9]])for(const n of hop){const q=osc(gainAt(panTo(F,b),[[s,.0001],[s+.06,.014],[s+BEAT*3.7,.014],[s+BEAT*4+.05,.0001]]),'sawtooth',hz(n-12),s,s+BEAT*4+.07,c)}}
+ const pip=(at,f,v,b,up=1.35,len=.07,w='sine')=>{const o=osc(gainAt(b,[[at,.0001],[at+.002,v],[at+len,.0001]]),w,f*up,at,at+len+.01);o.frequency.exponentialRampToValueAtTime(f,at+len*.35)};
+ if(i===1||i===5)pip(s,hz(root+(i===1?31:36)),.09,B.wood,.45,.11);
+ if(i===3)pip(s,hz(root+36),.1,B.wood);
+ if(i===5&&(step/8|0)%2)pip(s,hz(root+31),.08,B.wood);
+ if(has('c')){const v=[0,.07,.11,0,0,.07,.12,.12][i];if(v)pip(s,hz(i===2||i===6?root+19:root+24),v,B.perc,1.3,.11)}
+ if(quiet){const f=[330,0,247,330,0,392,247,294][i];if(f)pip(s,f,.22,B.perc,1.7,.14,'triangle')}
+ if(bar.last&&i>=4){pip(s,[392,330,294,247][i-4],.22,B.perc,1.7,.14,'triangle');if(i===7)pip(s+BEAT*.17,220,.22,B.perc,1.7,.14,'triangle');
+  if(i===4)noise(gainAt(filt(B.fx,'highpass',2600),[[s,.0001],[s+BEAT*1.9,.05],[s+BEAT*2,.0001]]),s,s+BEAT*2)}
+ if(bar.first&&i===0){pip(s,hz(root+24),.12,B.fx,.5,.34);noise(gainAt(filt(B.fx,'highpass',5000),[[s,.07],[s+.3,.03],[s+1.3,.0001]]),s,s+1.32)}
+}
+Object.assign(window,{playBand,MASTER_SONG,playMaster,WORLDS,LANDS});
 })();
