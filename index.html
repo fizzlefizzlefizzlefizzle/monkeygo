@@ -6274,12 +6274,17 @@ const cleanPow=v=>TEAMPOW.map((_,i)=>num(Array.isArray(v)?v[i]:0,0,3)|0);
 const tellPal=o=>{const r=RADIO();if(r&&duo&&duo.up)r.send(JSON.stringify(o))};
 const names=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
 const wifiAwake=on=>{const n=window.MonkeyLink;if(n&&n.awake)n.awake(on)}; // otherwise the phone lets its Wi-Fi doze between messages
+// Bluetooth reports the same lobby ten times a second. The buttons may only be made again when the list is another one, or a tap on them gets lost
+const hostsNear=()=>{const now=performance.now(),list=[...hosts].filter(([,q])=>now-q.at<6000);return list.filter(([id,q])=>id[0]==='w'||!list.some(([o,p])=>o[0]==='w'&&p.name.startsWith(q.name)))};
+let hostsShown='';
+const hostsSig=()=>hostsNear().map(([id,q])=>id+' '+q.name).join('|');
+function freshHosts(){if(duo&&!duo.host&&!duo.up&&!duo.playing&&hostsSig()!==hostsShown)buildDuo()}
 function duoStop(){wifiAwake(false);const r=RADIO();if(duo&&duo.up)tellPal({k:'bye'});if(r)r.stop();duo=null;hosts.clear()}
 function duoStart(host){const r=RADIO();if(!r)return;duo={host,me:0,up:false,playing:false,mode:'team',level:0,n:0,tier:0,say:'',pals:new Map(),ready:false};hosts.clear();if(host)r.host(save.name);else r.find();wifiAwake(true);buildDuo()}
 const hello=()=>{for(const p of duo.pals.values())p.told=true;tellPal({k:'hi',v:DUOV,name:save.name,cls:save.cls,pow:powers(),wear:save.wear,level:save.level,prestige:save.prestige,ready:duo.ready,x:den.of===duo&&den.all.has(duo.me)?Math.round(den.all.get(duo.me).to*1000):undefined})};
 function linkSays(what,text,more){
  if(!duo)return;const id=num(parseInt(more,10),0,3,0);
- if(what==='found'){const name=cleanName(more)||'Monkey';hosts.set(String(text),{name,at:performance.now()});if(!duo.up)buildDuo()}
+ if(what==='found'){hosts.set(String(text),{name:cleanName(more)||'Monkey',at:performance.now()});freshHosts()}
  else if(what==='wifi'){duo.say=text==='no'?'Without the nearby devices permission, all phones need the same Wi-Fi':text==='off'?'Turn on Bluetooth, or use the same Wi-Fi':text==='old'?'This phone needs the same Wi-Fi as your friends':'';if(!duo.up)buildDuo()}
  else if(what==='open'){if(!duo.up)duo.level=save.level;duo.up=true;if(!duo.host)duo.me=id;duo.joining='';duo.heard=performance.now();if(!duo.host)hello();buildDuo()}
  else if(what==='failed'){duo.joining='';duo.say='That did not work. Try again';buildDuo()}
@@ -6332,7 +6337,8 @@ const hub={hosting:false,open:false,near:new Set(),far:new Map(),up:'',peer:null
   const p={c,p:null,id:-1,now:this.round};this.calls.add(p);setTimeout(()=>{if(p.id===-1)this.lost(p)},20000);
   c.on('data',d=>{if(p.now===this.round&&typeof d==='string'&&d.length<16384)this.heardFar(p,d)});c.on('close',()=>this.lost(p));c.on('error',()=>this.lost(p));
   c.on('open',()=>{if(p.now!==this.round||p.id===-2)return;p.p=c.peerConnection.createDataChannel('p',{negotiated:true,id:900,ordered:false,maxRetransmits:0});p.p.bufferedAmountLowThreshold=150;p.p.onbufferedamountlow=()=>this.places(p);p.p.onmessage=e=>{if(p.now===this.round&&typeof e.data==='string'&&e.data.length<4096)this.heardFar(p,e.data)};this.linked(p)})},
- call(code){for(const p of [...this.far.values(),...this.calls])this.hangUp(p);this.meet('',q=>this.wire(q.connect(ROOM+code,{label:'m',serialization:'raw',reliable:true})))},
+ // the one who joins makes up a name for itself: asking the service for one is a web request, and the Android app refuses those
+ call(code){for(const p of [...this.far.values(),...this.calls])this.hangUp(p);this.meet(ROOM+'to-'+Array.from({length:4},()=>this.newCode()).join(''),q=>this.wire(q.connect(ROOM+code,{label:'m',serialization:'raw',reliable:true})))},
  slot(){for(let i=3;i>0;i--)if(!this.near.has(i)&&!this.far.has(i))return i;return -1},
  linked(p){
   if(p.id>=0)return;if(!this.hosting){p.id=0;this.far.set(0,p);return}
@@ -6562,7 +6568,7 @@ function buildDuo(){
   sayIt.textContent=!radio?'Playing with friends works on the MonkeyGo! website and in the Android app, not here':WEBPLAY?'':NEAR()?'Keep the phones close together':'Use the same Wi-Fi if you can';return}
  if(duo.host?!duo.pals.size:!duo.up||!duo.pals.has(0)){
   if(duo.host||duo.up){add('p','duoWait',duo.host?'Waiting for your friends…':'Connecting…');if(duo.host){if(duo.code)add('b','duoCode',duo.code);add('small','',duo.code?'On the other phones: Modes, With friends, Join, then this code':duo.offline?(NEAR()?'No internet, so only Android phones nearby can join':'No internet: a lobby needs it to begin'):'On the other phones: Modes, With friends, Join')}return}
-  const now=performance.now(),list=[...hosts].filter(([,q])=>now-q.at<6000),seen=list.filter(([id,q])=>id[0]==='w'||!list.some(([o,p])=>o[0]==='w'&&p.name.startsWith(q.name)));
+  const seen=hostsNear();hostsShown=hostsSig();
   if(!seen.length){add('p','duoWait',duo.joining?'Joining your friend…':NEAR()?'Looking for a lobby…':'Type the code from the other phone');if(NEAR())add('small','',WEBPLAY?'Or type the code from the other phone':'On the other phone: Modes, With friends, Host');return}
   const row=add('div','duoFound');for(const [id,q] of seen){const b=add('button','big',duo.joining===id?'Joining…':'Join '+q.name,row);b.disabled=!!duo.joining;b.onclick=()=>{duo.joining=id;duo.say='';RADIO().join(id);buildDuo()}}return}
  const all=pals().sort((a,b)=>a.id-b.id);paintDuo();
@@ -7220,7 +7226,7 @@ function loop(now){
  if(state!=='menu'||intro||launch||tickled||current==='home'||!current)draw(state==='over'||state==='paused'||state==='count'?0:dt);
  else if(current!=='tree'&&!(current==='friends'&&duo&&duo.pals.size)&&(restDraw=!restDraw))draw(dt*2);
  if(real){m.x=real[0];m.y=real[1]}hud();
- monkeyTalk(Math.max(0,dt));if(duo)duoTick(Math.max(0,dt));if(current==='friends'&&duo){if(duo.pals.size)paintDuo();else if(!duo.host&&!duo.up&&(duo.look=(duo.look||0)+dt)>2){duo.look=0;buildDuo()}}
+ monkeyTalk(Math.max(0,dt));if(duo)duoTick(Math.max(0,dt));if(current==='friends'&&duo){if(duo.pals.size)paintDuo();else if(!duo.host&&!duo.up&&(duo.look=(duo.look||0)+dt)>1){duo.look=0;freshHosts()}}
  if(tale)paintTale();
  if(current==='home'&&!intro){paintMascot($('mascot'),kit(),t,save.wear);paintFrame()}
  if(state==='menu'){if(m.homeCam===undefined)m.homeCam=cam;cam=m.homeCam+260*(1-Math.cos(t*.1))+(intro&&intro.t!==null?(intro.pan||0)*DPR/(S*zm):0)} // the world drifts by behind the menus
