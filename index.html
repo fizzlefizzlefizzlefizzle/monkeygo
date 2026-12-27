@@ -5459,7 +5459,7 @@ function floatOn(dt){
  if(rank('draft')&&!coach&&m.vy>120&&rel()>450&&t>=(m.draftAt||0)){m.draftAt=t+by('draft',18,12,7);m.vy=-by('draft',520,620,720);m.vx=Math.max(m.vx,420);m.sqV=-4;sfx('boing');startFlip();for(let i=0;i<14;i++)parts.push({x:m.x+rnd(-60,60),y:m.y+rnd(20,90),vx:rnd(-30,30),vy:-rnd(260,620),life:.6,max:.6,col:i%2?'#dff6ff':'#8fe06a',r:rnd(2.5,5),a:0,dot:true})}
 }
 // so fast it is let out: softly at first, and only until the swing reaches down to where the vines end
-const letOut=(high,L,since)=>high>0&&L<HIGHROPE?Math.min(720,high*4)*Math.min(1,(HIGHROPE-L)/90)*Math.min(1,since*7):0;
+const letOut=(high,L,since,most=HIGHROPE)=>high>0&&L<most?Math.min(720,high*4)*Math.min(1,(most-L)/90)*Math.min(1,since*7):0;
 const highBy=v=>(coach?-280:HIGHPIVOT)-(v.y-base(v.x)); // how far above the usual height a vine is held
 // how a catch bends his flight into the swing. His speed is never lost: only its direction turns, softly at first. A vine well ahead
 // of him would drop him almost straight down before it swings him on, so there he pulls himself in along it and keeps going forward
@@ -5524,7 +5524,7 @@ function step(dt){
   if((m.hang+=dt)>2.4)m.clean=0;
   if(m.hang>1.0)m.flow=Math.max(0,m.flow-.7*dt); // dangling too long loses momentum // stops very fast catches looping over the vine
   m.vx=nx*r+tx*q;m.vy=ny*r+ty*q;
-  if(attached.end!==undefined&&m.reelTo===null){const out=letOut(highBy(attached),rope,m.hang)*dt;rope+=out;m.x+=nx*out;m.y+=ny*out}
+  if(attached.end!==undefined&&m.reelTo===null){const out=letOut(highBy(attached),rope,m.hang,attached.kind==='thin'?380:HIGHROPE)*dt;rope+=out;m.x+=nx*out;m.y+=ny*out}
   if(wild&&attached.end!==undefined&&m.blend<=0&&m.reelTo===null&&rope<WILDROPE)rope=Math.min(WILDROPE,rope+WILDSLIDE*dt);
   const max=attached.pole?175:Math.max(170,525-(attached.y-base(attached.x)))+(attached.kind==='slick'?Math.min(SLIDE,m.hang*150):0);if(attached.kind==='slick'&&m.blend<=0&&m.reelTo===null&&rope<max)rope=Math.min(max,rope+120*dt);m.reel=rope>max&&m.blend<=0?Math.min(attached.pole?430:230,(m.reel||0)+(attached.pole?1100:520)*dt):0;
   if(m.blend<=0&&!attached.pole&&m.reelTo===null&&rope<SHORT&&rope<max){m.let=Math.min(1,(m.let||0)+dt*6);rope=Math.min(SHORT,rope+260*m.let*Math.min(1,.05+(SHORT-rope)/30)*dt)}else m.let=0; // a very short hold slides down a little, so that there is a real swing in it
