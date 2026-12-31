@@ -335,6 +335,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #title .ltr{-webkit-text-stroke:.2em #4a2208;paint-order:stroke fill;color:#ffd62e;text-shadow:0 .085em 0 #4a2208,0 .16em .12em #0007}
 #title .drop:nth-child(n+7) .ltr{color:#a4ee3f}
 #title .drop{margin:0 .012em}
+#title{touch-action:none}
 #title{font-size:min(19vmin,calc(var(--w)*9.6),84px)}
 #title.still .drop{animation:none}
 @keyframes hop{35%{transform:translateY(-26px) scale(1.16) rotate(-5deg)}70%{transform:translateY(5px) scale(.97)}}
@@ -528,7 +529,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div class="screen" id="settings" hidden><div class="panel"><h2>Settings</h2><div class="opt vol all"><span>All sounds</span><div class="slider" id="optMaster" role="slider" aria-label="All sounds volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i><em></em></div><output></output></div><div class="opt vol"><span>Monkey sounds</span><div class="slider" id="optVoice" role="slider" aria-label="Monkey sounds volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i><em></em></div><output></output></div><div class="opt vol"><span>Music</span><div class="slider" id="optMusic" role="slider" aria-label="Music volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i><em></em></div><output></output></div><div class="opt vol"><span>Ambient noise</span><div class="slider" id="optAmb" role="slider" aria-label="Ambient noise volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i><em></em></div><output></output></div><div class="opt"><span>Root skill button</span><div class="seg" id="optSide"><button data-v="left">Left</button><button data-v="right">Right</button></div></div><div class="row"><button id="toTutorial">How to play</button><button id="toMove">Move progress</button><button id="wipeAll">Reset everything</button><button class="big" id="setDone">Done</button></div></div></div>
 <div id="keyPad" hidden></div>
 <div class="screen" id="move" hidden><div class="panel"><h2>Move progress</h2><p id="moveSay"></p><textarea id="moveCode" inputmode="none" rows="2" placeholder="Paste a code here" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Progress code"></textarea><div class="row"><button id="moveCopy">Copy my code</button><button id="moveLoad">Load code</button><button class="big" id="moveBack">Done</button></div></div></div>
-<div class="screen" id="home" hidden><canvas id="leafFrame"></canvas><button class="icon" id="toSettings" aria-label="Settings"><span data-ico="gear"></span></button><div id="swinger"><i></i><canvas id="mascot" width="440" height="440"></canvas></div><button id="sign" aria-label="Missions"><b id="who"></b><span id="kitTag"></span><i><em id="rankBar"></em></i><small id="rankTag"></small><span id="missTag"><span data-ico="target"></span><b id="ranked"></b></span></button>
+<div class="screen" id="home" hidden><canvas id="leafFrame"></canvas><button class="icon" id="toSettings" aria-label="Settings"><span data-ico="gear"></span></button><div id="swinger"><i></i><canvas id="mascot" width="440" height="440"></canvas></div><button id="sign" aria-label="Your rank"><b id="who"></b><span id="kitTag"></span><i><em id="rankBar"></em></i><small id="rankTag"></small><span id="missTag"><b id="ranked"></b></span></button>
 <div id="homeMain"><h1 id="title">MonkeyGo!</h1><p id="stats"></p><div id="playRow"><button class="big" id="play">GO!</button><button class="mode" id="toModes"><span data-ico="star"></span><b>Modes</b></button></div>
 <div id="tiles"><button class="tile" id="toShop"><span data-ico="monkey"></span><b>My Monkey</b><small>Dress up</small></button><button class="tile" id="toTree"><span data-ico="tree3"></span><b>Banana Tree</b><small id="treeTag"></small></button><button class="tile" id="toStand"><span data-ico="bunch"></span><b>Upgrades</b><small>And legends</small></button><button class="tile" id="toLevels"><span data-ico="map"></span><b>Levels</b><small id="where"></small></button></div></div></div>
 <div class="screen split" id="shop" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><input id="myName" inputmode="none" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Your monkey's name"><button class="icon" id="nameRoll" aria-label="Random name"><span data-ico="roll"></span></button><div id="outfits"></div></div>
@@ -536,7 +537,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div id="shelf"><div id="tabs"></div><div id="items" class="grid"></div></div></div>
 <div id="wallet" hidden></div>
 <div class="screen" id="levels" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2 id="levelsName">Levels</h2><button id="goUp2" hidden></button><button class="big" id="levelGo"></button><small id="levelTip"></small></div><div id="grid" class="grid"></div></div>
-<div class="screen" id="modes" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Modes</h2></div><div class="duoPick"><button id="goWild"><span data-ico="map"></span><b>Expeditions</b><small>Pick a class and find the golden temple, alone or with friends</small></button><button id="goDuo"><span data-ico="monkey"></span><b>With friends</b><small>Levels, expeditions and Banana Rush for up to 4</small></button></div></div>
+<div class="screen" id="modes" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Modes</h2></div><div class="duoPick"><button id="goDuo"><span data-ico="monkey"></span><b>MonkeyGo! together</b><small>Go through the levels with friends, and carry on where you left off</small></button><button id="goRace"><span data-ico="star"></span><b>MonkeysGo!</b><small>Race your friends to the end of a level, up to 4 players</small></button></div></div>
 <div class="screen" id="friends" hidden><canvas id="room"></canvas><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>With friends</h2></div><div id="duoBody"></div><div id="denStick" aria-label="Joystick"><i></i></div><div id="joinRow" hidden><input id="joinCode" inputmode="none" maxlength="4" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="Code of the lobby"><button class="big" id="joinGo">Join</button></div><small id="duoSay"></small></div>
 <div class="screen" id="wild" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Expeditions</h2><span id="pieces"></span><div class="duoRow" id="tiers"><button id="tierLess" aria-label="Easier">‹</button><b id="tierName"></b><button id="tierMore" aria-label="Harder">›</button></div><button class="big" id="trialGo"></button><button id="toClass" class="clsChip" aria-label="Classes"></button></div><div id="trials"></div><button id="trialTip" aria-label="Hear the story"><canvas width="120" height="120"></canvas><span></span></button></div>
 <div id="tale" hidden><button id="taleSkip">Skip</button><div class="talk"><canvas width="640" height="640"></canvas><div class="bub"><b></b><p></p><i>›</i></div></div></div>
@@ -557,8 +558,8 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 const MONKEYS=[
  {id:'coco',name:'Coco',lv:1,cost:0,fur:'#9a6a43',dark:'#664024',skin:'#f4cfa4',acc:'#c9a27a',gear:'none',abil:'none',label:'FLOURISH',desc:'Does flips and poses in mid-air.'},
  {id:'lucky',passive:true,name:'Lucky',lv:2,cost:15,fur:'#8b5530',dark:'#5a3219',skin:'#f1c99d',acc:'#2fae60',gear:'bandana',abil:'save',cd:0,label:'LUCKY SAVE',desc:'10% chance to survive a fall.'},
- {id:'bounce',name:'Bounce',lv:3,cost:25,fur:'#e8761c',dark:'#a8480c',skin:'#ffd7a3',acc:'#8ee000',gear:'band',abil:'jump',cd:18,label:'JUMP',desc:'Double jump.'},
- {id:'dash',name:'Dash',lv:16,cost:95,fur:'#3d3f55',dark:'#23243a',skin:'#d9bfae',acc:'#e0314b',gear:'ninja',abil:'dash',cd:15,label:'DASH',desc:'A long, fast dash.'},
+ {id:'bounce',name:'Bounce',lv:3,cost:25,fur:'#e8761c',dark:'#a8480c',skin:'#ffd7a3',acc:'#8ee000',gear:'band',abil:'jump',cd:8,label:'JUMP',desc:'Double jump.'},
+ {id:'dash',name:'Dash',lv:16,cost:95,fur:'#3d3f55',dark:'#23243a',skin:'#d9bfae',acc:'#e0314b',gear:'ninja',abil:'dash',cd:10,label:'DASH',desc:'A long, fast dash.'},
  {id:'pogo',passive:true,name:'Pogo',lv:9,cost:65,fur:'#4f9d69',dark:'#2c6943',skin:'#ffe1b5',acc:'#ff5d8f',gear:'spring',abil:'pogo',label:'POGO',desc:'Jumps higher and bounces off obstacles it lands on.'},
  {id:'magnet',passive:true,name:'Magnet',lv:7,cost:50,fur:'#8f9bab',dark:'#566274',skin:'#f3d2b3',acc:'#ff2e2e',gear:'magnet',abil:'magnet',label:'MAGNET',desc:'Pulls in 20 bananas, then recharges.'},
  {id:'moon',passive:true,name:'Moon',lv:19,cost:110,fur:'#59648f',dark:'#353d64',skin:'#dcd6f0',acc:'#ffe66d',gear:'helmet',abil:'moon',label:'LOW GRAVITY',desc:'Low gravity.'},
@@ -570,14 +571,14 @@ const MONKEYS=[
  {id:'blade',passive:true,name:'Blade',lv:12,cost:80,fur:'#7a3b34',dark:'#4c1f1a',skin:'#f6cfa8',acc:'#d62839',gear:'samurai',abil:'slice',label:'BLADE',desc:'Slices an obstacle for a speed boost, then recharges.'},
  {id:'pixel',passive:true,name:'Scout',lv:20,cost:120,fur:'#8a6b3a',dark:'#57411f',skin:'#f5dbae',acc:'#6f9a35',gear:'sheriff',abil:'sight',label:'SCOUT',desc:'Shows your path, in gold when it is perfect to let go.'},
  {id:'midas',passive:true,name:'Midas',lv:22,cost:145,fur:'#d99a0b',dark:'#9a6a00',skin:'#fff0b8',acc:'#1f4fbf',gear:'pharaoh',abil:'gold',label:'MIDAS',desc:'Bananas count double, for rides too.'},
- {id:'reel',cd:14,name:'Reel',lv:10,cost:70,fur:'#b5651d',dark:'#7a3f0c',skin:'#ffd9a8',acc:'#ff8c1a',gear:'climber',abil:'reel',label:'REEL',desc:'Throws a rope to a vine ahead.'},
+ {id:'reel',cd:8,name:'Reel',lv:10,cost:70,fur:'#b5651d',dark:'#7a3f0c',skin:'#ffd9a8',acc:'#ff8c1a',gear:'climber',abil:'reel',label:'GRAPPLE',desc:'Throws a rope to a vine ahead.'},
  {id:'dare',passive:true,name:'Daredevil',lv:13,cost:85,fur:'#c92a3d',dark:'#861624',skin:'#ffe0c4',acc:'#ff2e4d',gear:'stunt',abil:'dare',label:'DAREDEVIL',desc:'Land long flips to win up to 3 bananas.'},
  {id:'shroom',cd:25,name:'Shroom',lv:25,cost:160,fur:'#c98bb9',dark:'#8f557f',skin:'#ffe8d6',acc:'#e5386d',gear:'mushcap',abil:'shroom',label:'SHROOM',desc:'Grows 3 mushrooms to bounce along.'},
  {id:'comet',passive:true,name:'Comet',lv:30,cost:200,fur:'#27346e',dark:'#141c45',skin:'#cfe9ff',acc:'#7de8ff',gear:'cometstar',abil:'comet',label:'COMET',desc:'Quick swings build speed.'},
  {id:'slam',cd:12,name:'Slam',lv:8,cost:60,fur:'#6b6f7a',dark:'#3f424b',skin:'#e9c7a6',acc:'#ffd60a',gear:'crash',abil:'slam',label:'SLAM',desc:'Dive, then catch for a huge launch.'},
  {id:'cannon',cd:25,name:'Cannon',lv:23,cost:150,fur:'#5a4636',dark:'#33261c',skin:'#f0c49c',acc:'#c1121f',gear:'pirate',abil:'cannon',label:'CANNON',desc:'Fires you far ahead.'},
  {id:'flip',cd:28,name:'Whirly',lv:28,cost:185,fur:'#7c5cd6',dark:'#4a319c',skin:'#ead9ff',acc:'#22b8cf',gear:'propeller',abil:'gravflip',label:'WHIRLY',desc:'Flies up on a propeller hat.'},
- {id:'dice',cd:26,name:'Nana',lv:26,cost:170,fur:'#6d8f3c',dark:'#45601f',skin:'#ffeab8',acc:'#ffd92e',gear:'bananahat',abil:'bunch',label:'NANA',desc:'Shakes 10 bananas out of the trees.'}].sort((a,b)=>a.lv-b.lv||a.cost-b.cost);
+ {id:'dice',cd:12,name:'Nana',lv:26,cost:170,fur:'#6d8f3c',dark:'#45601f',skin:'#ffeab8',acc:'#ffd92e',gear:'bananahat',abil:'bunch',label:'BURST',desc:'Shakes 10 bananas out of the trees.'}].sort((a,b)=>a.lv-b.lv||a.cost-b.cost);
 
 const OUT='#22130b';
 let LIMBLINE=1; // set by whichever style is being drawn
@@ -2152,7 +2153,7 @@ function crewGear(c,k,t,done){
 function crewPower(a){
  if(a==='gravflip'){m.flipT=floatTime();m.vy=Math.min(m.vy,0)*.5-140;m.vx=Math.max(m.vx,620);burst(m.x,m.y-60,'#ffffff',12,160)}
  if(a==='howl'){m.howlT=.7;if(extra('rewind'))m.inv=Math.max(m.inv,4);for(const h of hazards)if(h.warn<=0&&h.x<cam+viewW()+80&&(!h.trap||h.y<camY+viewH())){h.gone=true;burst(h.x,h.y,'#ffe0a8',14,240);bananas.push({x:h.x,y:h.y,pulled:true})}hazards=hazards.filter(h=>h.warn<=0&&!h.gone);hazT=4;m.vy=Math.min(m.vy,-260);m.vx=Math.min(1300,Math.max(m.vx,500)+200);m.sqV=5}
- if(a==='bunch'){const w=rnd(0,6);const shake={left:3};for(let i=0,many=roughly(10*(1+boon('dice',.8)));i<many;i++){const x=m.x+330+i*62;bananas.push({x,y:base(x)+270+Math.sin(w+i*.6)*90,shake,gold:i===0&&extra('dice')})}for(const b of bananas)if(b.shake)b.call=1;burst(m.x+330,camY+40,'#8fd14f',26,300);m.vy=Math.min(m.vy,-120)}
+ if(a==='bunch'){m.burstT=6;for(const b of bananas)if(!b.got&&Math.abs(b.x-m.x)<1400)b.pulled=true;const w=rnd(0,6);const shake={left:3};for(let i=0,many=roughly(10*(1+boon('dice',.8)));i<many;i++){const x=m.x+330+i*62;bananas.push({x,y:base(x)+270+Math.sin(w+i*.6)*90,shake,gold:i===0&&extra('dice')})}for(const b of bananas)if(b.shake)b.call=1;burst(m.x+330,camY+40,'#8fd14f',26,300);m.vy=Math.min(m.vy,-120)}
  if(a==='cannon'){m.aim={ang:rel()<-250?-.12:-.42};fireCannon()}
  if(a==='shroom'){m.shroom={x:m.x+Math.max(40,m.vx*.38),y:Math.min(m.y+205,ground(m.x)+DEATH-80),life:4,sq:0,used:false,n:1};burst(m.shroom.x,m.shroom.y+20,'#ffd1e8',20,220)}
  if(a==='slam'){m.slam=true;m.vy=Math.max(m.vy,0)+640;m.vx=Math.max(520,m.vx);burst(m.x,m.y-10,'#ffd60a',18,220)}
@@ -3190,9 +3191,10 @@ const TRIALMOST=24,TIERMOST=5,trialBook=(k=trialTier)=>k?save.deep[k]||(save.dee
 const wentFar=()=>save.prestige?ZONES.length-1:save.level,tripsDone=(k=0)=>Object.values(trialBook(k)).filter(q=>q&&q.done).length;
 const standing=()=>{let k=0;while(k<=TIERMOST&&tripsDone(k)>=TRIALMOST)k++;return Math.max(save.prestige|0,k)};
 const topLevel=()=>standing()?ZONES.length-1:Math.min(ZONES.length-1,Math.max(save.level,tripsDone()*2)); // what you unlocked by getting far stays unlocked
-const farText=lv=>'Level '+lv+' or Expedition '+Math.max(1,lv>>1);
+const farText=lv=>'Level '+lv;
 const prestigePay=p=>Math.min(10,p)*500;
-function markReached(){const n=zoneAt(score).n;if(prestigeAt(n)===save.prestige)reached(n%ZONES.length)}
+function markReached(){const n=zoneAt(score).n;if(prestigeAt(n)!==save.prestige)return;const was=rankStep();reached(n%ZONES.length);
+ const now=rankStep();if(now>was&&!save.prestige){const gift=40+now*30;save.bananas+=gift;say("You're a "+RANKS[now]+' now!  +'+gift+' bananas',3.5);sfx('mission');confetti(30);store()}}
 function prestigeUp(){
  // beating level 50 only opens the way: going up a prestige is always the player's own choice
  if(prestigeAt(lastZone)<=save.prestige)return false;save.canP=1;save.level=ZONES.length-1;
@@ -3274,7 +3276,7 @@ function hitBoss(n){if(!boss||boss.out||boss.inn<1||!(n>0))return;boss.shots.pus
 function beatBoss(){
  const b=boss,g=GIANTS[b.i],first=!save.giant[b.i],pay=g.pay*(first?2:1),at=giantSpot(b);save.giant[b.i]=(save.giant[b.i]|0)+1;b.hp=0;b.out=.01;b.shots=[];hazards=hazards.filter(h=>h.trap);hazT=4;
  got+=pay;m.paid=(m.paid||0)+pay;mnote('guard',1);sfx('mission');monkeyCall('cheer',{force:true,at:.2});flash=.3;for(let k=0;k<5;k++)burst(at.x+rnd(-140,140),at.y-rnd(0,260),['#ffd23f','#ffffff',g.fur][k%3],26,460);
- pops.push({x:m.x,y:m.y-104,life:2.4,icon:'banana',text:'+'+pay});if(m.hits>1&&legend('heart')){m.hits--;heal('+2 lives')}else if(m.hits>0)heal('+1 life');say(first?'You won his fur color!':'Bongo is beaten!',3);store();
+ pops.push({x:m.x,y:m.y-104,life:2.4,icon:'banana',text:'+'+pay});if(m.hits>0)heal('+1 life');say(first?'You won his fur color!':'Bongo is beaten!',3);store();
 }
 // he stands behind the vines, so nothing you need to grab is ever hidden
 function drawBoss(dt){
@@ -3357,6 +3359,7 @@ function splitHazard(h){
 function closeCall(h){
  mnote('close',1);
  m.flow=Math.min(1,m.flow+.15);if(!attached&&m.vx>0)m.vx+=45;if(m.cd>0){m.cd=Math.max(0,m.cd-1);if(!m.cd)powerReady()}
+ if(gadget('close')){if(m.vx>0){m.vx+=190;if(!attached)m.push={x:120,y:0,t:0}}got+=2;pops.push({x:m.x,y:m.y-58,life:.9,text:'Close call! +2',icon:'banana',size:.95});burst(m.x,m.y,'#ff9f6b',16,300)}
  sfx('great');const won=roughly(by('dare',.35,.65,1));if(won){got+=won;mnote('banana',got-(m.paid||0));mnote('bank',won);pops.push({x:m.x,y:m.y-34,life:.8,text:'+'+won,icon:'banana',size:.8})}
 }
 function pickHazard(level,dark,name){
@@ -3430,7 +3433,7 @@ function stepHazards(dt){
   if(h.hit||h.gone||m.zip)continue;
   const room=Math.hypot(h.x-cx,h.y-cy)-hazRadius(h)-(m.ride?34:19);
   if(room<0)hitHazard(h);
-  else if(!m.ride){h.near=Math.min(h.near??999,room);if(h.x<cx-50&&!h.past){h.past=true;if(h.near<34&&m.inv<=0)closeCall(h)}}
+  else if(!m.ride){h.near=Math.min(h.near??999,room);if(h.x<cx-50&&!h.past){h.past=true;if(h.near<(gadget('close')?70+boon('close',70):34)&&m.inv<=0)closeCall(h)}}
  }
  const keep=keepX();hazards=hazards.filter(h=>h.warn>0&&!h.gone||(h.x>(h.trap?keep:m.x)-W*1.1&&!h.gone&&!(h.scared&&h.x>cam+viewW()+150)));
 }
@@ -3449,7 +3452,7 @@ function hitHazard(h){
  if(m.inv>0)return;
  if(m.shield){m.shield=false;smash(h);m.inv=1;sfx('saved');return}
  if(extra('soft')&&!m.armor){m.armor=true;smash(h);m.inv=1.5;return}
- if(rank('shield')&&!coach&&score>=(m.leafAt||0)){m.leafAt=score+by('shield',2.6,2,1.5)*ZLEN;smash(h);m.inv=1;sfx('saved');burst(m.x,m.y,'#7ee05a',18,260);return}
+ if(rank('shield')&&!coach&&score>=(m.leafAt||0)){m.leafAt=score+by('shield',7,6,5)*ZLEN;smash(h);m.inv=1;sfx('saved');burst(m.x,m.y,'#7ee05a',18,260);return}
  if(Math.random()<by('bloom',.15,.22,.3)){smash(h);m.inv=1;sfx('saved');pops.push({x:m.x,y:m.y-60,life:1,text:'Lucky Bloom!',size:.8});return}
  if(rank('second')&&!coach&&maxLives()>1&&m.hits===maxLives()-1&&Math.random()<by('second',.25,.38,.55)){smash(h);m.inv=1.5;sfx('saved');pops.push({x:m.x,y:m.y-60,life:1,text:'Second Wind!',size:.8});return}
  if(classOn()){
@@ -3462,7 +3465,7 @@ function hitHazard(h){
  held=false;airPress=false;pre=null;buffer=0;fingers.clear();m.miss=.28;
  stopFlip();m.carry=false;startFlip();
  burst(h.x,h.y,'#fff3a0',20,260);flash=.22;
- if(rush()){m.hits=0;const lost=Math.min(3,got);got-=lost;if(lost)pops.push({x:m.x,y:m.y-60,life:1.2,text:'-'+lost})}else if(++m.hits>=maxLives())die(); // out of lives: nothing saves this one
+ if(race()){m.hits=0;const lost=Math.min(3,got);got-=lost;if(lost)pops.push({x:m.x,y:m.y-60,life:1.2,text:'-'+lost})}else if(++m.hits>=maxLives())die(); // out of lives: nothing saves this one
 }
 // "!" at the screen edge just before something flies in
 function drawWarnings(){
@@ -3713,7 +3716,7 @@ const GADGETS=[
  {id:'grip',name:'Chalk Hands',text:'Perfect releases are much easier to hit',icon:'chalk',tap:false},
 ];
 // skills from the Banana Tree and the gadget you carry answer to the same question: is it working right now?
-const gadget=id=>SKILL[id]||CNODE[id]?rank(id)>0:!bare&&save.packed.includes(id);
+const gadget=id=>SKILL[id]||CNODE[id]?rank(id)>0:!bare&&(save.packed.includes(id)||save.knack===id);
 const rank=id=>CNODE[id]?classRank(id):bare||save.off['S'+id]?0:save.skill[id]|0; // how many steps of a skill you have learned, from 0 to 3
 // what a skill does at each step. On an expedition it is all of it; in the normal game the first step is only a touch, and even the
 // last stays well short, so swinging well always matters more. (Where b is smaller than a, less is better: a wait, or a fall)
@@ -3741,7 +3744,7 @@ const HUT=[
 const leafCost=n=>Math.round(100*1.2**n)*500;
 const hutNext=()=>HUT[save.house]||['Golden Branch',leafCost(save.leaves),0];
 // How many skills can be on at once. Everything can be learned, but never used together, so there is always a choice to make
-const roomFor=()=>7+HUT.slice(0,save.house).filter(q=>q[2]===1).length;
+const roomFor=()=>6+HUT.slice(0,save.house).filter(q=>q[2]===1).length;
 // before 4.2 the tree was fed, and gave a gift whenever a meter was full. The gifts stay as parts of the house, and bananas fed beyond them come back
 const FEDNEED=[400,2300,7800,25000,78000];
 function moveHouse(){
@@ -3753,15 +3756,15 @@ const goldNeed=n=>Math.round(100*1.25**n)*1000; // what growTree counts old gold
 
 // Legends: for players who have been to the far levels. The level has to be reached before the bananas count
 const LEGENDS=[
- {id:'star',lv:10,cost:6000,on:1,icon:'star',name:'Shooting Star',text:'A shooting star drops golden bananas at every new level and camp'},
+ {id:'star',lv:10,cost:6000,on:1,icon:'star',name:'Shooting Star',text:'A shooting star drops golden bananas at every new level'},
  {id:'thunder',lv:15,cost:8000,on:1,icon:'slam',name:'Thunderclap',text:'4 perfect releases in a row blast away every obstacle in sight'},
- {id:'rain',lv:20,cost:9000,on:1,icon:'banana',name:'Golden Rain',text:'Far more golden bananas along the way'},
+ {id:'rain',lv:20,cost:9000,on:1,icon:'banana',name:'Golden Rain',text:'More golden bananas along the way'},
  {id:'trail',lv:25,cost:12000,icon:'star',name:'Galaxy Trail',text:'A trail of gems and starlight. Find it under Effects'},
  {id:'hand',lv:28,cost:18000,on:1,icon:'monkey',name:'Giant Hand',text:'Once every GO!, a giant hand catches you and throws you back up'},
- {id:'heart',lv:30,cost:20000,on:1,icon:'heart',name:'Giant Heart',text:'Win back 2 lives at every 10th level and when you beat a giant monkey, and 1 halfway through an expedition'},
+ {id:'heart',lv:30,cost:20000,on:1,icon:'heart',name:'Giant Heart',text:'Win back a life at every 10th level and when you beat a giant monkey'},
  {id:'ride',lv:35,cost:28000,on:1,icon:'gift',name:'Royal Rides',text:'Every ride takes 2 more hits'},
  {id:'wings',lv:40,cost:38000,icon:'moon',name:'Galaxy Wings',text:'Glowing wings full of stars. Find them under Clothes'},
- {id:'bonus',lv:45,cost:50000,on:1,icon:'map',name:'Flawless',text:'Get through a level, or from camp to camp, without a hit for a triple bonus'},
+ {id:'bonus',lv:45,cost:50000,on:1,icon:'map',name:'Flawless',text:'Get through a level without a hit for a triple bonus'},
  {id:'crown',lv:50,cost:90000,icon:'crown',name:'Jungle King',text:'A blazing crown, and another by your name on the main menu'},
 ];
 const legend=id=>!!save.legend[id]&&!save.off['L'+id]; // bought and switched on
@@ -3784,24 +3787,20 @@ const SKILLS=[
  ['start',0,0,0,'run','Push Off','A faster start, and a burst of speed at every new level'],
  ['arms',0,1,1,'flex','Strong Arms','Holding on builds up more swing'],
  ['slip',0,2,-1,'gust','Slipstream','Keep more of your speed through the air'],
- ['storm',0,4,0,'zap','Lightning','Every release launches you far harder, and your top speed goes way up'],
  ['pogo',1,0,0,'pogo','Springy Legs','Jump higher as you let go'],
- ['hang',1,1,1,'plume','Hang Time','Hang in the air at the top of every jump'],
- ['glide',1,2,-1,'chute','Leaf Glider','A big leaf slows your fall'],
- ['cloud',1,4,0,'cloudy','Cloud Walker','You weigh almost nothing in the air'],
+ ['glide',1,1,-1,'chute','Leaf Glider','A big leaf slows your fall'],
+ ['reach',1,2,1,'flex','Long Arms','Catch vines from further away'],
  ['soft',2,0,0,'fur','Thick Fur','Hits slow you down less, and you stay safe for longer'],
  ['vine',2,1,-1,'reel','Firm Grip','Vines hold longer, and slippery ones stop sliding'],
- ['bloom',2,2,1,'bubble','Lucky Bloom','Sometimes a hit does not count'],
- ['shield',2,4,0,'leafshield','Leaf Armor','Blocks a hit, then grows back about a level later'],
+ ['shield',2,2,0,'leafshield','Leaf Armor','Blocks one hit, then takes a few levels to grow back'],
  ['fruit',3,0,0,'tree1','Ripe Fruit','Bananas drop to you halfway through every level'],
  ['magnet',3,1,1,'magnet','Banana Call','Nearby bananas fly to you'],
- ['golden',3,2,1,'gold','Golden Fruit','Golden bananas grow along the way, worth 10 each'],
- ['midas',3,4,0,'crown','Golden Touch','Every banana counts for a lot more'],
+ ['golden',3,2,-1,'gold','Golden Fruit','Now and then a golden banana grows, worth 10'],
 ].map(([id,bough,row,side,icon,name,text])=>({id,bough,row,side,icon,name,text}));
 // what each of the three steps really gives, shown under the skill
-const STEPSAY={start:['+15%','+28%','+42%','speed at the start'],arms:['+20%','+35%','+55%','swing power'],slip:['+8%','+14%','+20%','top speed'],storm:['+8%','+12%','+17%','speed at every release'],
+const STEPSAY={start:['+15%','+28%','+42%','speed at the start'],reach:['+40','+60','+80','longer reach'],arms:['+20%','+35%','+55%','swing power'],slip:['+8%','+14%','+20%','top speed'],storm:['+8%','+12%','+17%','speed at every release'],
  pogo:['+22%','+38%','+56%','higher jumps'],hang:['20%','32%','45%','lighter at the top'],glide:['a little','much','far','slower falls'],cloud:['18%','30%','42%','lighter in the air'],
- soft:['+0.3s','+0.7s','+1.2s','safe after a hit'],vine:['+0.5s','+0.9s','+1.4s','on every vine'],bloom:['15%','22%','30%','of hits do not count'],shield:['every 2.6','every 2','every 1.5','levels'],
+ soft:['+0.3s','+0.7s','+1.2s','safe after a hit'],vine:['+0.5s','+0.9s','+1.4s','on every vine'],bloom:['15%','22%','30%','of hits do not count'],shield:['every 7','every 6','every 5','levels'],
  fruit:['3','6','10','bananas in every level'],magnet:['7 m','11 m','15 m','reach'],golden:['some','more','many','golden bananas'],midas:['+50%','+100%','+160%','bananas']};
 const stepSay=q=>{const a=STEPSAY[q.id],n=learned(q.id);return a?(n?'Now '+a[n-1]+(n<3?', next ':' '):'')+(n<3?a[n]+' ':'')+a[3]:''};
 const SKILL=Object.fromEntries(SKILLS.map(q=>[q.id,q])),SKILLCOST=[150,500,1800,6000,9000],STEPUP=[1,2,4];
@@ -3812,19 +3811,18 @@ const crowd=q=>learned(q.id)?1:Math.pow(1.35,Math.max(0,SKILLS.filter(o=>learned
 // where every skill sits on the map, and the skills it can be reached from. Paths fork, loop back together, and a few bridges
 // lead from one way of playing into the next
 const TREEW=1200,CROWNH=850,TREEH=1330,TREEMAP={
- start:[452,655],arms:[322,592,'start','hang'],slip:[180,500,'arms','glide'],storm:[112,342,'slip','glide'],
- pogo:[512,482],hang:[404,372,'pogo','arms','vine'],glide:[276,268,'hang','slip'],cloud:[424,168,'glide'],
- soft:[690,482],vine:[640,338,'soft','pogo'],bloom:[798,300,'soft','vine','magnet'],shield:[706,160,'bloom'],
- fruit:[748,655],magnet:[894,560,'fruit','soft'],golden:[1034,456,'magnet','bloom'],midas:[1010,298,'golden','bloom']};
-// the roots: every root skill, and the one it grows out of
-const ROOTMAP={bounce:[322,985],monkeyman:[200,1084,'bounce'],flip:[82,1184,'monkeyman'],dice:[498,1010],shroom:[424,1130,'dice'],rewind:[322,1248,'shroom'],
- slam:[702,1010],dash:[776,1130,'slam'],cannon:[878,1248,'dash'],reel:[878,985],tick:[1000,1084,'reel'],spider:[1118,1184,'tick']};
-// the four paths differ in how a root skill comes back sooner
-const PATHS=[['Wind Roots','#8fdcff','#2f7ea8','Recharges twice as fast in the air',['bounce','monkeyman','flip']],['Jungle Roots','#9be86a','#3f8a34','Every 5 bananas recharge it by 1 second',['dice','shroom','rewind']],
- ['Stone Roots','#ff9f6b','#a8431c','Every obstacle you smash recharges it by 2 seconds',['slam','dash','cannon']],['Vine Roots','#ffd95e','#a87408','A perfect release recharges it by 3 seconds',['reel','tick','spider']]];
+ start:[430,655],arms:[318,500,'start'],slip:[200,340,'arms','glide'],
+ pogo:[528,500],glide:[440,350,'pogo','arms'],reach:[500,185,'glide'],
+ soft:[682,500],vine:[752,350,'soft','pogo'],shield:[690,185,'vine'],
+ fruit:[800,655],magnet:[905,500,'fruit','soft'],golden:[1010,340,'magnet','vine']};
+// one path each: a strong root you tap, and below it a small one that is all about timing and works by itself
+const ROOTMAP={bounce:[240,1012],tip:[240,1190,'bounce'],dice:[480,1012],beat:[480,1190,'dice'],dash:[720,1012],close:[720,1190,'dash'],reel:[960,1012],magni:[960,1190,'reel']};
+// the four paths differ in how the strong root comes back sooner
+const PATHS=[['Wind Roots','#8fdcff','#2f7ea8','Recharges twice as fast in the air',['bounce','tip']],['Jungle Roots','#9be86a','#3f8a34','Every 5 bananas recharge it by 1 second',['dice','beat']],
+ ['Stone Roots','#ff9f6b','#a8431c','Every obstacle you smash recharges it by 2 seconds',['dash','close']],['Vine Roots','#ffd95e','#a87408','A perfect release recharges it by 3 seconds',['reel','magni']]];
 const pathOf=id=>PATHS.find(p=>p[4].includes(id)),onPath=n=>PATHS[n][4].includes(kit().gid);
 function sooner(s){if(kit().abil==='web'){if(m.webs<webMost())m.webT+=s;return}if(m.cd>0){m.cd=Math.max(0,m.cd-s);if(!m.cd)powerReady()}}
-const rootOf=it=>GADGET(ROOTMAP[it.id][2]),rootOpen=it=>unlocked(it)&&(!rootOf(it)||save.gear.includes(rootOf(it).id));
+const rootOf=it=>GADGET(ROOTMAP[it.id][2]),rootOpen=it=>unlocked(it); // none has to be bought before another
 const placeOf=id=>id==='house'?[600,660]:id.startsWith('r:')?ROOTMAP[id.slice(2)]:TREEMAP[id];
 const below=q=>TREEMAP[q.id].slice(2).map(id=>SKILL[id]).filter(o=>o.row<=q.row); // what it grows out of. A jewel can only be the end of a path
 const reachable=q=>!q.row||below(q).some(o=>learned(o.id)>0);
@@ -3899,7 +3897,7 @@ const myClass=()=>CLS[save.cls]||CLASSES[0];
 function classLevel(id=save.cls){let xp=save.clsXp[id]|0,n=1;while(n<CLSTOP&&xp>=xpFor(n))xp-=xpFor(n++);return{n,xp,need:n<CLSTOP?xpFor(n):0}}
 const classLearned=id=>(save.clsTree[CNODE[id].cls]||{})[id]|0,classPoints=(id=save.cls)=>classLevel(id).n+1-CLS[id].nodes.reduce((n,q)=>n+classLearned(q.id),0);
 const classOpen=q=>!q.from.length||q.from.some(id=>classLearned(id)>0);
-const classOn=()=>!!wild&&!bare&&!rush(),classRank=id=>classOn()&&CNODE[id].cls===save.cls?classLearned(id):0;
+const classOn=()=>!!wild&&!bare&&!race(),classRank=id=>classOn()&&CNODE[id].cls===save.cls?classLearned(id):0;
 let clsPick='';
 function classChip(b,c=myClass()){const n=classPoints(c.id);b.style.setProperty('--a',c.col);b.style.setProperty('--b',c.dark);b.innerHTML='<u>'+ico(c.icon)+'</u><span></span>'+(n>0?'<em>'+n+'</em>':'');b.children[1].textContent=c.name;return b}
 function buildClasses(){
@@ -3956,7 +3954,7 @@ function buildTree(){
   buyButton(b,'house',cost);return}
  if(treePick.startsWith('r:')){
   const it=GADGET(treePick.slice(2)),mine=save.gear.includes(it.id),up=rootOf(it),out=swapsOut(it),lv=mastery(it.id);
-  card(it.icon,it.name,it.text+'. '+pathOf(it.id)[3],(lv?'Level '+lv+' · ':'')+gadgetNote(it));masterInfo(it,o);o.onclick=()=>masterAction(it.id);
+  card(it.icon,it.name,it.text+(it.knack?'. Always working':'. '+pathOf(it.id)[3]),(lv?'Level '+lv+' · ':'')+gadgetNote(it));masterInfo(it,o);o.onclick=()=>masterAction(it.id);
   if(mine){b.disabled=false;rich(b,gadget(it.id)?'Take off':out?'Swap for '+GADGET(out).name:'Use this one')}
   else if(!unlocked(it)){b.disabled=true;rich(b,farText(it.lv))}
   else if(!rootOpen(it)){b.disabled=true;rich(b,'Get '+up.name+' first')}
@@ -4124,8 +4122,10 @@ const MASTER={
  grip:n=>pct(boon('grip',.75,n))+' more room for a perfect',lucky:n=>'Clovers grow '+pct(boon('lucky',1.2,n))+' faster',blade:n=>'Sharpens '+pct(boon('blade',1.2,n))+' faster',
  magnet:n=>pct(boon('magnet',1.2,n))+' more reach',stretch:n=>pct(boon('stretch',1,n))+' longer arms',moon:n=>pct(.18+boon('moon',.16,n))+' less gravity',pogo:n=>pct(boon('pogo',.6,n))+' higher jumps',
  pixel:n=>'See '+pct(boon('pixel',1.5,n))+' further',midas:n=>'Bananas count '+(2+boon('midas',1.5,n)).toFixed(1)+'×',dare:n=>pct(boon('dare',1,n))+' more bananas',comet:n=>pct(boon('comet',.8,n))+' more speed per swing',
- reel:n=>'Vines hold '+(1+boon('reel',2,n)).toFixed(1)+'s longer',monkeyman:n=>pct(boon('monkeyman',.8,n))+' longer glide',tick:n=>pct(boon('tick',.8,n))+' longer slow-mo',flip:n=>pct(boon('flip',.8,n))+' longer float',
- dice:n=>pct(boon('dice',1.2,n))+' more bananas'};
+ reel:n=>'Reaches '+pct(boon('reel',.6,n))+' further',monkeyman:n=>pct(boon('monkeyman',.8,n))+' longer glide',tick:n=>pct(boon('tick',.8,n))+' longer slow-mo',flip:n=>pct(boon('flip',.8,n))+' longer float',
+ dice:n=>pct(boon('dice',1.2,n))+' more bananas',
+ bounce:n=>'Jump twice',dash:n=>pct(boon('dash',.6,n))+' longer dash',
+ tip:n=>'A wider end to catch',beat:n=>'1 more banana each time',close:n=>'Counts from further away',magni:n=>'Easier to hit'};
 const masterText=(it,n)=>[MASTER[it.id]&&(n||!it.tap)&&MASTER[it.id](n),it.tap&&(MASTER[it.id]&&n?'recharges':'Recharges')+' in '+(it.id==='spider'?webWait(n):rest(it.k.cd,it.id,n))+'s'].filter(Boolean).join(', ');
 // at level EXTRAAT, which takes a prestige to reach, each of them also learns something new
 const EXTRAAT=2,EXTRA={
@@ -4235,7 +4235,9 @@ function readyDaily(){
  let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))%9973;const list=DAILY.filter(missionFits),id=list[h%list.length];
  save.daily={day,id,goal:MISSIONS[id].goals[Math.min(7,missionStep()+1)],have:0,done:false,paid:false};
 }
-const RANKS=['Sprout','Climber','Swinger','Daredevil','Acrobat','Vine Ace','Canopy Captain','Jungle Legend'];
+const RANKS=['Sprout','Climber','Swinger','Daredevil','Acrobat','Vine Ace','Canopy Captain','Jungle Legend'],RANKAT=[1,5,10,15,20,25,35,45]; // the level that earns each one
+const rankStep=()=>{let k=0;while(k<RANKAT.length-1&&save.level+1>=RANKAT[k+1])k++;return k};
+const myRank=()=>save.prestige?RANKS[RANKS.length-1]+' '+(save.prestige+1):RANKS[rankStep()];
 const RANKSTARS=6;
 const rankName=stars=>{const n=(stars/RANKSTARS)|0,top=RANKS.length-1;return n<=top?RANKS[n]:RANKS[top]+' '+(n-top+1)};
 // fill in anything an older save is missing
@@ -4253,10 +4255,8 @@ function readySave(){
  if(!save.up||typeof save.up!=='object')save.up={};for(const u of STAND)if(u.costs)save.up[u.id]=Math.max(0,Math.min(u.costs.length,save.up[u.id]|0));if(!save.off||typeof save.off!=='object')save.off={};if(!save.used||typeof save.used!=='object')save.used={};if(save.house===undefined)growTree();if(!save.boost||typeof save.boost!=='object')save.boost={};save.tree=Math.max(0,save.tree|0);if(!save.been||typeof save.been!=='object')save.been={};if(!save.legend||typeof save.legend!=='object')save.legend={};if(!save.giant||typeof save.giant!=='object')save.giant={};delete save.beat;if(!save.master||typeof save.master!=='object')save.master={};save.prestige=Math.max(0,save.prestige|0);
  if(!save.trials||typeof save.trials!=='object')save.trials={};if(!save.deep||typeof save.deep!=='object')save.deep={};growSkills();splitSkills();tidyClasses();moveHouse();splitSetups();fitSkills();if(save.idol&&typeof save.idol==='object')for(const id in save.idol)save.clsXp[save.cls]=(save.clsXp[save.cls]|0)+([0,4,14,34][save.idol[id]]||0);delete save.idol;save.tale=Math.max(0,Math.min(5,save.tale|0)); // idols once bought powers. What went into those is practice for the class now
  
- moveIn();clearWardrobe();tidyPack();if(!cleanName(save.name))save.name=rollName();refreshKit();
- if(!Array.isArray(save.missions))save.missions=[];
- save.missions=save.missions.filter(q=>q&&MISSIONS[q.id]&&(q.pay||q.done)&&!(wentFar()<MISSIONS[q.id].from)); // older missions were made for a much smaller game
- while(save.missions.length<3)save.missions.push(newMission());readyDaily();
+ moveIn();clearWardrobe();newRoots();newTree();tidyPack();if(!cleanName(save.name))save.name=rollName();refreshKit();
+ save.missions=[];
 }
 function newMission(){
  const used=save.missions.map(q=>q.id),free=Object.keys(MISSIONS).filter(id=>missionFits(id)&&!used.includes(id)&&id!==save.lastMission);
@@ -4266,14 +4266,14 @@ function newMission(){
  return {id,goal:MISSIONS[id].goals[level],stars:1+Math.min(2,level),pay:MISSIONPAY[level],have:0,done:false};
 }
 // something happened that a mission might be counting
-function mnote(id,n,theirs){if(duoOn()&&!theirs)duoNote(id,n);
+function mnote(id,n,theirs){return; // missions are gone
  for(const q of [...save.missions,save.daily]){if(q.id!==id||q.done)continue;
   q.have=MISSIONS[id].one?Math.max(q.have,n):q.have+n;
   if(q.have>=q.goal){q.have=q.goal;q.done=true;store()}}
 }
-function freshRunMissions(){readyDaily();for(const q of [...save.missions,save.daily])if(MISSIONS[q.id].one&&!q.done)q.have=0}
+function freshRunMissions(){return;for(const q of [...save.missions,save.daily])if(MISSIONS[q.id].one&&!q.done)q.have=0}
 // at the end of a run, finished missions pay out and new ones take their places
-function settleMissions(){
+function settleMissions(){return[]; // nothing to pay out any more
  const lines=[],daily=save.daily;
  if(daily.done&&!daily.paid){const pay=dailyPay();daily.paid=true;save.streak={day:dayName(),n:streakNow()+1};save.bananas+=pay;lines.push(`{star} Daily challenge, day ${save.streak.n} in a row  +${pay} {banana}`)}
  for(let i=0;i<save.missions.length;i++){const q=save.missions[i];if(!q.done)continue;
@@ -4307,15 +4307,16 @@ function gadgetNote(it){
  return it.tap?rest(it.k.cd,it.id)+'s recharge':'';
 }
 // what has to come off to make room for this one, if anything
-const swapsOut=it=>gadget(it.id)?null:packedTap()||null;
+const swapsOut=it=>gadget(it.id)?null:(it.knack?save.knack:packedTap())||null;
 function pack(it){
+ if(it.knack){save.knack=it.id;return}
  const out=swapsOut(it);if(out)save.packed=save.packed.filter(id=>id!==out); // the new one takes the oldest one's place
  save.packed.push(it.id);
 }
 // buying a root skill, or taking the one you own with you
 function rootAction(it){
  if(!save.gear.includes(it.id)){if(!rootOpen(it))return;const key='r:'+it.id;if(confirmKey!==key){confirmKey=key;buildTree();return}if(!buy(it.cost))return;save.gear.push(it.id);pack(it);confirmKey='';confetti(24);treeFed=1;monkeyCall('happy',{force:true})}
- else if(gadget(it.id))save.packed=save.packed.filter(id=>id!==it.id);else{pack(it);sfx('ready')}
+ else if(gadget(it.id)){if(it.knack)save.knack='';else save.packed=save.packed.filter(id=>id!==it.id)}else{pack(it);sfx('ready')}
  refreshKit();store();buildTree();
 }
 // ---------- one monkey, and it is yours: a name, a look, and whatever gadgets you pack ----------
@@ -4326,18 +4327,21 @@ const VINES={lucky:'Clover Vine',bounce:'Bungee',monkeyman:'Hero Cable',spider:'
 const POWERS={
  lucky:['Lucky Charm','Every 5 bananas grows a clover that saves you from a fall'],bounce:['Jump','Jump once more in mid-air'],monkeyman:['Glider Cape','Glide forward, knocking obstacles out of the way'],
  spider:['Web Shooter','Swing on a web anywhere, but it soon snaps'],magnet:['Banana Magnet','Pulls in bananas from far away'],slam:['Power Slam','Dive through obstacles, then catch a vine for a huge launch'],
- pogo:['Spring Shoes','Jump higher, and bounce off obstacles you land on'],reel:['Grappling Rope','Pulls you to a vine far ahead at full speed. Vines hold 1 second longer'],blade:['Vine Blade','Slices an obstacle. Good releases sharpen it again'],
- dare:['Stunt Flips','Win bananas for long flips and close calls'],stretch:['Long Arms','Reach vines and bananas from further away'],dash:['Dash Boots','A fast dash. Each obstacle you smash speeds up the recharge'],
+ pogo:['Spring Shoes','Jump higher, and bounce off obstacles you land on'],reel:['Grapple','Pulls you to a vine far ahead, even while you fall'],blade:['Vine Blade','Slices an obstacle. Good releases sharpen it again'],
+ dare:['Stunt Flips','Win bananas for long flips and close calls'],stretch:['Long Arms','Reach vines and bananas from further away'],dash:['Dash','A long burst of speed that smashes through everything'],
  tick:['Slow-Mo Watch','Slows time for 4 seconds and makes Perfect releases easier'],moon:['Moon Boots','Fall slower and fly further'],pixel:['Spyglass','Shows your path, and where obstacles are headed'],
  rewind:['Howl Horn','A huge howl turns obstacles into bananas'],midas:['Golden Touch','Every banana counts double'],cannon:['Pocket Cannon','Fires you far ahead, straight through obstacles'],
- dice:['Banana Shaker','Shakes out 10 bananas that fly to you, and wins back a life once every 3 levels'],shroom:['Mushroom Seeds','Grows 3 mushrooms to bounce along'],flip:['Party Balloons','Float up on 3 balloons. They take a hit for you'],comet:['Comet Streak','Quick swings build speed. 5 in a row smash an obstacle']};
+ dice:['Banana Burst','Every banana around flies to you, and bananas count double for a while'],shroom:['Mushroom Seeds','Grows 3 mushrooms to bounce along'],flip:['Party Balloons','Float up on 3 balloons. They take a hit for you'],comet:['Comet Streak','Quick swings build speed. 5 in a row smash an obstacle']};
 for(const k of MONKEYS)if(POWERS[k.id])GADGETS.push({id:k.id,name:POWERS[k.id][0],text:POWERS[k.id][1],icon:k.abil,tap:!!k.cd&&!k.passive&&k.abil!=='save',k});
+// the timing roots are not monkeys: nothing to press, they pay back good timing
+for(const [id,name,icon,text] of [['tip','Tip Catch','run','Catch a vine right at its end for a burst of speed'],['beat','Banana Beat','bunch','Every perfect release drops bananas, more in a row'],
+ ['close','Close Call','radar','Skim past an obstacle for speed and bananas'],['magni','Magnificent','star','Let go at the very heart of perfect for a far bigger launch']])GADGETS.push({id,name,text,icon,tap:false,knack:true});
 {const j=GADGETS.find(g=>g.id==='bounce');Object.defineProperties(j,{name:{get:()=>mastery('bounce')?'Double Jump':'Jump'},text:{get:()=>mastery('bounce')?'Jump twice more in mid-air':'Jump once more in mid-air. Level 1 makes it a Double Jump'}})}
 // tap: true means a gadget, something you do with your fingers, so only one fits. Everything else is a perk and needs no input.
 const GADGET=id=>GADGETS.find(g=>g.id===id);
 // [level that opens it, price]. Small helpers come first, and the strongest ones wait near level 50
-const GEARAT={start:[1,150],bounce:[2,125],dare:[3,200],scout:[5,250],dice:[6,300],magnet:[8,350],reel:[10,450],stretch:[12,500],slam:[14,600],pogo:[16,700],monkeyman:[18,850],soft:[20,1000],shroom:[22,1200],
- grip:[24,1400],dash:[26,1600],pixel:[28,1800],tick:[30,2100],blade:[33,2400],spider:[35,2700],moon:[37,3000],cannon:[39,3400],comet:[41,3800],flip:[44,4200],midas:[45,4500],rewind:[47,5500],lucky:[48,6000]};
+const GEARAT={start:[1,150],bounce:[2,125],dare:[3,200],scout:[5,250],dice:[6,300],magnet:[8,350],reel:[10,900],stretch:[12,500],slam:[14,600],pogo:[16,700],monkeyman:[18,850],soft:[20,1000],shroom:[22,1200],
+ grip:[24,1400],dash:[26,600],pixel:[28,1800],tick:[30,2100],blade:[33,2400],spider:[35,2700],tip:[1,150],beat:[1,250],close:[1,400],magni:[1,1500],moon:[37,3000],cannon:[39,3400],comet:[41,3800],flip:[44,4200],midas:[45,4500],rewind:[47,5500],lucky:[48,6000]};
 for(const g of GADGETS)[g.lv,g.cost]=GEARAT[g.id];
 GADGETS.sort((a,b)=>(b.tap?1:0)-(a.tap?1:0)||(a.lv||0)-(b.lv||0)||a.cost-b.cost);
 
@@ -4389,9 +4393,23 @@ function refreshKit(){
  KIT.name=save.name;
  KIT.gid=k?k.id:'';KIT.abil=k?k.abil:'none';KIT.cd=k&&tap?rest(k.cd,tap):0;KIT.passive=!tap&&!!k;KIT.label=k?GADGET(k.id).name:'';
 }
+// since 7.2 there are eight roots. The ones that went give back what was paid for them, level ups too
+function newTree(){
+ if(save.treeR===2)return;save.treeR=2;const gone={storm:4,hang:1,cloud:4,bloom:2,midas:4};
+ const strip=o=>{if(!o||!o.skill)return;let all=0,lost=0;for(const id in o.skill){const row=id in gone?gone[id]:SKILL[id]?SKILL[id].row:0,c=(SKILLCOST[row]||0)*[0,1,3,7][Math.max(0,Math.min(3,o.skill[id]|0))];all+=c;if(!SKILL[id]){lost+=c;delete o.skill[id];delete save.off['S'+id]}}
+  if(!all||!lost)return;const back=Math.round((o.paid|0?o.paid:all)*lost/all);o.paid=Math.max(0,(o.paid|0)-back);save.bananas+=back;save.cameBack=(save.cameBack|0)+back};
+ strip(save);for(const o of save.setups)strip(o);
+}
+function newRoots(){
+ if(save.rootV===2)return;save.rootV=2;const price={monkeyman:850,flip:4200,shroom:1200,rewind:5500,slam:600,cannon:3400,tick:2100,spider:2700};let back=0;
+ for(const id in price){if(save.gear.includes(id))back+=price[id];for(let n=save.master[id]|0;n>0;)back+=masterCost(--n);delete save.master[id]}
+ save.gear=save.gear.filter(id=>!(id in price));save.packed=save.packed.filter(id=>!(id in price));
+ if(back){save.bananas+=back;save.cameBack=(save.cameBack|0)+back}
+}
 // drop anything that no longer fits: unknown gadgets, or a second one
 function tidyPack(){
  let taps=0;save.packed=[...new Set(save.packed)].filter(id=>{const g=GADGET(id);return g&&g.tap&&save.gear.includes(id)&&taps++<1});
+ if(save.knack&&!(save.gear.includes(save.knack)&&GADGET(save.knack)&&GADGET(save.knack).knack))save.knack='';
 }
 // Costumes, neck items and everything for the back except wings are gone from the game: whoever bought one gets the bananas back
 const SOLD={'neck:bowtie':40,'neck:tie':50,'neck:kerchief':50,'neck:scarf':70,'neck:medal':120,'neck:lei':120,'neck:pearls':140,'neck:chain':240,'back:backpack':65,'back:redcape':120,'back:board':145,'back:royal':280,'back:jetpack':320,'neck:bell':45,'neck:beads':50,'neck:whistle':75,'neck:tooth':85,'neck:ruffle':105,'neck:sunflower':110,'neck:neckphones':145,'neck:bananacharm':180,'neck:starpendant':280,'neck:diamond':520,'back:balloons':95,'back:shield':110,'back:guitar':135,'back:turtle':150,'back:basket':170,'back:banner':175,'back:leafcape':190,'back:starcape':305,'back:rocket':340};
@@ -5273,7 +5291,7 @@ function aimCamera(dt){
  spdS+=(sp-spdS)*k(sp>spdS?1.7:.45); // quick to pull back, slow to come in, so a swing doesn't pump the zoom
  const scaling=moving&&!!towerAt(m.x,550),travel=moving&&!!journeyAt(m.x,700,300);
  const fast=speedZoom(spdS),zt=state==='menu'?1:scaling||moving&&boss&&!boss.out?Math.min(.64,fast):travel?Math.max(.64,Math.min(.74,fast)):fast; // a steady view on the way up or down
- zm+=((moving&&duoOn()?wideView(zt):zt)-zm)*k(scaling||boss?1.4:1.9);
+ zm+=((moving&&duoOn()?wideView(zt):zt)*(race()?.78:1)-zm)*k(scaling||boss?1.4:1.9);
  const ahead=scaling?base(m.x+260)*.5+base(m.x)*.5:base(m.x+450)*.65+base(m.x)*.35,goal=ahead+H/2+(moving?Math.max(-290,Math.min(190,(rel()-380)*.48))-Math.max(0,Math.min(110,-m.vy*.11)):0);
  focus+=(goal-focus)*k(3.4);bgY+=(focus-bgY)*k(.8);
  const h=viewH(),was=camY;camY=focus-h/2;losing+=((state==='play'&&!attached&&!m.ride&&m.vy>0?ease((deep()-680)/(DEATH-680)):0)-losing)*k(16);
@@ -5317,7 +5335,7 @@ function slideGrip(v){
 // Picks the vine that gives the best swing, not just the closest one:
 // forward progress, a path that flows into the swing, and a comfortable rope length.
 function target(real){
- const reach=trait('stretch')?RANGE+by('stretch',40,80,130):RANGE,px=m.x+m.vx*.08,py=m.y+m.vy*.08,sp=Math.hypot(m.vx,m.vy)||1;
+ const reach=RANGE+(trait('stretch')?by('stretch',40,80,130):0)+by('reach',40,60,80),px=m.x+m.vx*.08,py=m.y+m.vy*.08,sp=Math.hypot(m.vx,m.vy)||1;
  let best=null,bs=-1e9;
  for(const v of vines){settle(v);const dx=v.x-m.x,above=fromAbove(v),d=Math.hypot(dx,above?0:v.y-m.y);
   if(m.vx<-60&&dx>90)continue; // flying backwards, the vines ahead are out of reach
@@ -5388,6 +5406,7 @@ function grab(to){
  if(v.mark&&classOn())takeMark(v);m.arm=m.arm?0:1; // the other hand takes this one
  sfx('grab');monkeyCall('grab',{chance:.12});stopFlip();dropTrick();m.trickWait=0;v.wob=1;m.blend=.3;m.reel=0;m.reach=0;m.push=null;m.stretchT=0;m.moonT=0;m.bubbleT=0;m.pogo=false;m.dashT=0;m.glideT=0;buffer=0; // the vine bends your path into the swing
  smoothCatch(v);
+ if(gadget('tip')&&!v.web&&!v.pole&&Math.abs(m.y-(v.end===undefined?v.y:v.end))<(62+boon('tip',70))){m.vx=Math.max(m.vx*1.14,m.vx+90);pops.push({x:m.x,y:m.y-40,life:.8,text:'Tip catch!',size:.95});burst(m.x,m.y,'#8fdcff',20,320);sfx('great')}
  const hy=above?m.y:v.y;burst(v.x,hy,ZONES[zoneAt(score).i].leaf,6);sigBurst(v.x,hy,6,150);crewCaught();
  m.sqV=Math.min(4.2,1.6+Math.hypot(m.vx,m.vy)/340);m.hoverT=0;m.tug=v.pole||v.web?0:Math.min(7,2+Math.hypot(m.vx,m.vy)*.006);m.tugT=0;if(extra('stretch'))m.vx+=90;arcs.push({v,life:1}); // stretch into the catch
  return true;
@@ -5420,10 +5439,14 @@ const isGood=(vx,vy)=>{const a=Math.atan2(-vy,vx)*180/Math.PI;return vx>0&&Math.
 const isGreat=(vx,vy)=>{const a=Math.atan2(-vy,vx)*180/Math.PI;return vx>0&&Math.hypot(vx,vy)>GREAT.min&&a>=GREAT.lo&&a<=GREAT.hi};
 // the perfect angle is a thin slice. At top speed it sits a little later and opens a touch, because a fast catch is already well up the arc
 const isPerfect=(vx,vy)=>{const a=Math.atan2(-vy,vx)*180/Math.PI,sp=Math.hypot(vx,vy),mid=(CLEAN.lo+CLEAN.hi)/2+Math.max(0,Math.min(6,(sp-1300)*.007)),half=Math.min(3.6,Math.max((CLEAN.hi-CLEAN.lo)/2,sp/Math.max(80,rope)*57.3*.0095))+by('grip',.6,1.1,1.6)+(m.slowT>0?1.4:0);return vx>0&&sp>CLEAN.min&&Math.abs(a-mid)<=half};
+// Magnificent: the very middle of the perfect window, for those who carry that root
+const isMagni=(vx,vy)=>{if(!gadget('magni')||!isPerfect(vx,vy))return false;const a=Math.atan2(-vy,vx)*180/Math.PI,sp=Math.hypot(vx,vy),mid=(CLEAN.lo+CLEAN.hi)/2+Math.max(0,Math.min(6,(sp-1300)*.007)),half=Math.min(3.6,Math.max((CLEAN.hi-CLEAN.lo)/2,sp/Math.max(80,rope)*57.3*.0095));return Math.abs(a-mid)<=half*(.42+boon('magni',.3))};
 function judge(){
- if(m.letGo&&m.letGo.web)return; // a web is a rescue, not a springboard
+ m.magni=false;if(m.letGo&&m.letGo.web)return; // a web is a rescue, not a springboard
  if(isPerfect(m.vx,m.vy)){m.perfect=true;m.clean=Math.min(CLEAN.max,m.clean+1);perfectStars();if(legend('thunder')&&m.clean>=4){m.clean=1;thunderclap()}if(m.clean>1)mnote('clean',1);if(extra('grip'))dropBananas(m.x-30,m.y-50,1);
-  pops.push({x:m.x,y:m.y-6,life:.65,text:m.clean>1?'Perfect ×'+m.clean:'Perfect!',size:1});sfx('clean',m.clean);if(m.clean>=3)monkeyCall('bigswing',{chance:.35});
+  m.magni=isMagni(m.vx,m.vy);if(m.magni){flash=Math.max(flash,.25);burst(m.x,m.y,'#ff9df0',30,480);burst(m.x,m.y,'#8fe0ff',22,340);sfx('mission')}
+  if(gadget('beat'))dropBananas(m.x+90,m.y-20,(m.clean>2?3:1)+mastery('beat'));
+  pops.push({x:m.x,y:m.y-6,life:m.magni?1:.65,text:m.magni?'MAGNIFICENT!':m.clean>1?'Perfect ×'+m.clean:'Perfect!',size:m.magni?1.35:1});sfx('clean',m.clean);if(m.clean>=3)monkeyCall('bigswing',{chance:.35});
   sooner(onPath(3)?3:kit().abil==='web'?0:REFUND)}
  else if(isGreat(m.vx,m.vy)){m.great=true;pops.push({x:m.x,y:m.y-6,life:.5,text:'Great!',size:.8});sfx('great')}
  else if(isGood(m.vx,m.vy)){m.good=true;if(!m.smooth)m.clean=Math.max(0,m.clean-1);if(m.clean<3)m.crowned=false;pops.push({x:m.x,y:m.y-6,life:.4,text:'Good',size:.62})}
@@ -5440,7 +5463,7 @@ function release(){
  if(m.vx>0){
   if(m.vx>430)m.flow=Math.min(1,m.flow+(m.perfect?.3:m.great?.14:m.good?.05:0)); // momentum mostly comes from perfect releases
   const kx=releasePush(m.perfect,m.great,m.good),ky=m.vy*.04-(110+by('pogo',24,42,62))*Math.max(0,Math.min(1,1+(rel()-SKYSOFT)/200))-(hoist?190:0);
-  m.push={x:kx,y:ky,t:0};if(m.vy<-420&&!m.perfect&&Math.random()<.3)startFlip()}
+  m.push={x:kx+(m.magni?m.vx*.16+130:0),y:ky,t:0};if(m.vy<-420&&!m.perfect&&Math.random()<.3)startFlip()}
  crewReleased(hung);if(m.boon)useMark();
  if(m.perfect&&m.vx>0&&hung>.15&&Math.hypot(m.vx,m.vy)>420){stopFlip();startTrick()}
  if(hung>.15){const speed=Math.hypot(m.vx,m.vy);sfx('release',speed);if(speed>1150)monkeyCall('bigswing',{chance:.4});else if(speed>600)monkeyCall('swing',{chance:.22})}
@@ -5448,7 +5471,7 @@ function release(){
 // a vine holds for two and a half seconds. There is no clock to look at: through the last half second it crackles and
 // trembles, then it snaps. The first lesson has no limit
 const HOLDMAX=2.5,THINHOLD=1.3,HOLDWARN=.5,CRACKLE=[0,.13,.23,.31,.37,.42,.46];
-const holdMax=()=>coach?1e6:attached&&attached.web?WEBHOLD:((attached&&attached.kind==='thin'?THINHOLD:HOLDMAX)+by('vine',.5,.9,1.4)+(trait('reel')?1+boon('reel',2):0))*(extra('reel')?2:1);
+const holdMax=()=>coach?1e6:attached&&attached.web?WEBHOLD:((attached&&attached.kind==='thin'?THINHOLD:HOLDMAX)+by('vine',.5,.9,1.4)+0)*(extra('reel')?2:1);
 const strain=()=>attached&&state==='play'?Math.max(0,Math.min(1,(m.hang-holdMax()+HOLDWARN)/HOLDWARN)):0;
 function holdClock(){
  if(m.hang>=holdMax()){slipOff();return}
@@ -5517,8 +5540,8 @@ function lift(cancelled){
  if(m.age<.3)return; // a quick first tap should not drop you
  release();
 }
-const hookTarget=()=>vines.filter(v=>!v.decoy&&v!==m.used&&!v.spent&&v.x>m.x+60&&v.x<m.x+900).sort((a,b)=>b.x-a.x).find(v=>v.x<m.x+760)||null;
-const DASH={time:.56,speed:1450,out:850};
+const hookTarget=()=>vines.filter(v=>!v.decoy&&v!==m.used&&!v.spent&&v.x>m.x+60&&v.x<m.x+1250*(1+boon('reel',.6))).sort((a,b)=>b.x-a.x).find(v=>v.x<m.x+1080*(1+boon('reel',.6)))||null;
+const DASH={time:.9,speed:1500,out:900};
 const JUMPUP=800,CD=30,webMost=()=>extra('spider')?2:1,WEBHOLD=2.4,webWait=(n)=>+(20*(1-boon('spider',CHARGECUT,n))).toFixed(1); // one web that soon snaps: enough to save one mistake, not to live on
 // the magnet: bananas a good way off still come to you. That is all it does.
 const MAGREACH=280;
@@ -5559,7 +5582,7 @@ function ability(){
  if(a==='zap'){for(const h of hazards)burst(h.x||cam+viewW()-40,h.y||h.base,'#9beaff',18,300);hazards=[];hazT=4;m.vy=-430;m.vx=Math.min(1150,Math.max(m.vx,300)+330);startFlip();burst(m.x,m.y,'#ffe45c',40,420);flash=.4}
  if(a==='web'){const wb=base(m.x+200),v={x:m.x+200,y:Math.min(m.y-80,Math.max(wb+45,Math.min(wb+235,m.y-240))),seed:1,web:true,fresh:true};vines.splice(vines.length-1,0,v);m.used=null;grab(v);held=false;burst(v.x,v.y,'#ffffff',18,180)}
  if(a==='lasso'){const v=m.lassoV;m.pull={v,t:0,x:v.x,y:v.y,tx:m.x+Math.max(250,Math.min(380,m.vx*.5)),ty:Math.min(m.y-80,Math.max(base(m.x+300)+60,Math.min(base(m.x+300)+225,m.y-230)))};burst(m.x,m.y,'#ffd9a0',16)}
- if(a==='dash'){m.dashT=DASH.time;if(extra('dash'))m.inv=Math.max(m.inv,DASH.time+2);m.dashOut=Math.max(DASH.out,Math.min(1250,m.vx));burst(m.x,m.y,'#ffffff',30,320);flash=.2}
+ if(a==='dash'){m.dashT=DASH.time*(1+boon('dash',.6));if(extra('dash'))m.inv=Math.max(m.inv,DASH.time+2);m.dashOut=Math.max(DASH.out,Math.min(1250,m.vx));burst(m.x,m.y,'#ffffff',30,320);flash=.2}
  if(a==='bubble'){m.bubbleT=1.5;burst(m.x,m.y,'#c9f6ff',20)}
  if(a==='launch'){m.vy=-820;m.vx=Math.max(m.vx,430);startFlip();burst(m.x,m.y+25,'#ff7b00',34,320)}
  if(a==='slow'){m.slowT=4*(1+boon('tick',.8));burst(m.x,m.y,'#ffe08a',20)}
@@ -5570,7 +5593,7 @@ function ability(){
 // the floating bough, while he is flying free
 function floatOn(dt){
  if(m.ride||m.zip||m.slam)return;
- const less=by('cloud',.18,.3,.42)+(Math.abs(m.vy)<230?by('hang',.2,.32,.45):0);m.vy-=grav()*Math.min(.7,less)*dt;
+ const less=(race()&&duo.feather>0?.42:0)+by('cloud',.18,.3,.42)+(Math.abs(m.vy)<230?by('hang',.2,.32,.45):0);m.vy-=grav()*Math.min(.7,less)*dt;
  const cap=by('glide',600,480,390);if(cap&&m.vy>cap)m.vy+=(cap-m.vy)*Math.min(1,dt*8);
  if(rank('bounce')&&m.vy>120&&rel()>450&&t>=(m.hopAt||0)){m.hopAt=t+by('bounce',22,15,9);m.vy=-by('bounce',560,640,720);m.vx=Math.max(m.vx,420);m.sqV=-5;sfx('boing');startFlip();burst(m.x,m.y+40,'#ff8a70',22,260)}
  if(rank('draft')&&!coach&&m.vy>120&&rel()>450&&t>=(m.draftAt||0)){m.draftAt=t+by('draft',18,12,7);m.vy=-by('draft',520,620,720);m.vx=Math.max(m.vx,420);m.sqV=-4;sfx('boing');startFlip();for(let i=0;i<14;i++)parts.push({x:m.x+rnd(-60,60),y:m.y+rnd(20,90),vx:rnd(-30,30),vy:-rnd(260,620),life:.6,max:.6,col:i%2?'#dff6ff':'#8fe06a',r:rnd(2.5,5),a:0,dot:true})}
@@ -5607,6 +5630,7 @@ function step(dt){
  if(m.zip){const q=m.zip;q.t+=dt/q.time;const k=Math.min(1,q.t),e=k*(.75+.25*k);
   m.x=q.x+(q.tx-q.x)*e;m.y=q.y+(q.ty-q.y)*e;m.vx=q.v0;m.vy=0;score=Math.max(score,(m.x/PX)|0);
   if(k>=1){m.zip=null;m.vx=q.v0;m.vy=q.v0*.25;grab(q.v);held=false;fingers.clear()}return}
+ if(m.burstT>0)m.burstT-=dt;
  if(!attached&&m.flipT>0){m.vy=Math.max(-330,m.vy-grav()*.5*dt);m.vx+=(Math.max(720,m.vx)-m.vx)*Math.min(1,dt*3)}
  else if(!attached&&m.dashT>0){m.dashT-=dt;m.vx=DASH.speed;m.vy=-60;if(m.dashT<=0){m.vx=m.dashOut||DASH.out;m.vy=-230}
   if(Math.random()<dt*70)parts.push({x:m.x-30,y:m.y+rnd(0,52),vx:-rnd(80,260),vy:rnd(-30,30),life:.35,max:.35,col:'#ffe0e6',r:rnd(2,4.5),a:0,dot:true})}
@@ -5618,7 +5642,7 @@ function step(dt){
  else{m.vy+=grav()*dt*(trait('finn')&&!attached&&rel()>430&&m.vy>0?.5:1);if(trait('finn')&&!attached&&rel()>430&&m.vy>330)m.vy+=(330-m.vy)*Math.min(1,dt*9);if(trait('breeze')&&!attached&&m.vy>340)m.vy+=(340-m.vy)*Math.min(1,dt*9)}
  if(m.push){ // the shove of letting go, spread over a few frames
   const q=m.push,ease=p=>p*p*(3-2*p),a=ease(q.t);q.t=Math.min(1,q.t+dt/PUSH);const k=ease(q.t)-a;m.vx+=q.x*k;m.vy+=q.y*k;if(q.t>=1||attached)m.push=null}
- {const v=Math.hypot(m.vx,m.vy),over=v-CRUISE-topPace()-(wild&&duoOn()&&groupX(m.x)>m.x+300?90:0)-(m.perfect?250:m.great?130:m.good?0:-100)-(m.clean||0)*80;if(over>0&&!attached&&!(m.dashT>0||m.rocketT>0||m.shotT>0)){const k=1-over/v*Math.min(1,dt*2);m.vx*=k;m.vy*=k}} // the air pushes back gently the faster you go. How fast you can keep going depends on how good your last release was
+ {const v=Math.hypot(m.vx,m.vy),over=v-CRUISE-topPace()-(wild&&duoOn()&&groupX(m.x)>m.x+300?90:0)-(m.magni?480:m.perfect?250:m.great?130:m.good?0:-100)-(m.clean||0)*80;if(over>0&&!attached&&!(m.dashT>0||m.rocketT>0||m.shotT>0)){const k=1-over/v*Math.min(1,dt*2);m.vx*=k;m.vy*=k}} // the air pushes back gently the faster you go. How fast you can keep going depends on how good your last release was
  const sp=Math.hypot(m.vx,m.vy),lim=LIMIT+topPace()+(m.streak||0)*55+(m.clean||0)*CLEAN.cap+(m.shotT>0?500:0);if(sp>lim){m.vx*=lim/sp;m.vy*=lim/sp}
  if(!attached&&!(m.dashT>0||m.rocketT>0||m.hoverT>0))floatOn(dt);
  if(!m.zip&&!m.found)skyCap(dt);
@@ -5671,14 +5695,14 @@ function worldStep(dt){
  m.airy=(m.airy||0)+((twist()==='light'?1:0)-(m.airy||0))*Math.min(1,dt*1.5);
  stepHazards(dt);if(state!=='play')return;if(!m.ride)crewStep(dt);if(wild){wildStep(dt);if(state!=='play')return}else stepPickups(dt);
  magPull(dt);
- const reach=m.rocketT>0?160:rush()?85:40+by('stretch',22,44,70);
- for(const b of bananas)if(!b.got&&Math.hypot(b.x-m.x,b.y-m.y)<reach){b.got=true;b.worth=roughly((b.gold?10:b.hid?4:1)*(1+by('midas',.5,1,1.6))*(m.feast?3:1)*(m.slowT>0&&extra('tick')?2:1));got+=b.worth;collect(b);if(b.id!==undefined&&rush())tellPal({k:'ban',id:b.id})}
+ const reach=m.rocketT>0?160:race()?85:40+by('stretch',22,44,70)+by('reach',20,32,44);
+ for(const b of bananas)if(!b.got&&Math.hypot(b.x-m.x,b.y-m.y)<reach){b.got=true;b.worth=roughly((b.gold?10:b.hid?4:1)*(1+by('midas',.5,1,1.6))*(m.feast?3:1)*(m.slowT>0&&extra('tick')?2:1)*(m.burstT>0?2:1));got+=b.worth;collect(b);if(b.id!==undefined&&race())tellPal({k:'ban',id:b.id})}
  const went=((m.x/PX)|0)-score;if(went>0){if(!coach&&rank('fruit')&&score%ZLEN<ZLEN/2&&(score+went)%ZLEN>=ZLEN/2)dropBananas(m.x+160,m.y-190,by('fruit',3,6,10));score+=went;mnote(m.ride?'ride':'swing',went);mnote('run',score-startZone*ZLEN);mnote('safe',score-m.safeFrom)}
  while(!wild&&vines[vines.length-1].x<m.x+Math.max(W/.66,viewW()*1.25)+900)addVine();
  while(terr.length>3&&terr[1].x<kx-4000)terr.shift();
  vines=vines.filter(v=>v.x>kx-W*1.2||v===attached);
  bananas=bananas.filter(b=>b.x>kx-W*1.2&&!b.got);
- const zn=(score/ZLEN)|0;if(zn>lastZone&&!wild){lastZone=zn;sfx('level');monkeyCall('cheer',{force:true,at:.45});banner=2.6;bannerText='';bannerSub='';levelDone();if(legend('star')&&!m.ride)shootingStar();if(gadget('start')&&!m.ride){m.flow=Math.max(m.flow,by('start',.4,.7,1));if(!attached)m.vx+=by('start',60,120,200);burst(m.x,m.y,'#6ee74a',18,260)}if(zn%ZONES.length===0&&!duoOn()){finishGame();return}}
+ const zn=(score/ZLEN)|0;if(zn>lastZone&&!wild&&!race()){lastZone=zn;if(duoOn()&&!coach){const spot=zn%ZONES.length;if(spot>(save.coop|0))save.coop=spot}sfx('level');monkeyCall('cheer',{force:true,at:.45});banner=2.6;bannerText='';bannerSub='';levelDone();if(legend('star')&&!m.ride)shootingStar();if(gadget('start')&&!m.ride){m.flow=Math.max(m.flow,by('start',.4,.7,1));if(!attached)m.vx+=by('start',60,120,200);burst(m.x,m.y,'#6ee74a',18,260)}if(zn%ZONES.length===0&&!duoOn()){finishGame();return}}
  if(!attached&&!m.ride&&deep()>DEATH){
   const float=extra('moon')&&!m.floated;if(trait('lucky')&&m.clover||float){if(trait('lucky')&&m.clover)m.clover=false;else m.floated=true;sfx('saved');monkeyCall('yay',{force:true,at:.2});pops.push({x:m.x,y:ground(m.x)+DEATH-260,life:1.1,text:m.floated&&float?'Floated up!':'Lucky!'});m.flow=m.clean=0;attached=null;m.y=ground(m.x)+DEATH-30;m.vy=-1120;m.vx=460;m.dashT=m.glideT=m.rocketT=m.hoverT=0;m.sqV=-5;m.pogo=false;m.used=null;startFlip();burst(m.x,m.y,'#ffd60a',40,300)}
   else if(legend('hand')&&!m.handed&&!coach){m.handed=true;m.handT=1.1;m.handX=m.x+30;m.handY=ground(m.x)+DEATH-40;sfx('boing');monkeyCall('yay',{force:true,at:.2});m.flow=m.clean=0;attached=null;m.y=ground(m.x)+DEATH-60;m.vy=-1150;m.vx=460;m.dashT=m.glideT=m.rocketT=m.hoverT=0;m.sqV=-5;m.pogo=false;m.used=null;startFlip()}
@@ -5689,7 +5713,7 @@ function worldStep(dt){
 }
 function powerReady(){sfx('ready');const b=$('power');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 // add this run's metres to the monkey that travelled them
-function logDistance(){const ran=Math.max(0,score-startZone*ZLEN);if(ran>m.counted){save.dist[kit().id]=(save.dist[kit().id]||0)+ran-m.counted;if(!bare)for(const id of save.packed)save.used[id]=(save.used[id]||0)+ran-m.counted;m.counted=ran}}
+function logDistance(){const ran=Math.max(0,score-startZone*ZLEN);if(ran>m.counted){save.dist[kit().id]=(save.dist[kit().id]||0)+ran-m.counted;if(!bare)for(const id of [...save.packed,save.knack].filter(Boolean))save.used[id]=(save.used[id]||0)+ran-m.counted;m.counted=ran}}
 function die(){
  sfx('splat');monkeyCall('fall',{force:true});
  state='fall';fallT=0;held=false;airPress=false;pre=null;buffer=0;fingers.clear();logDistance();
@@ -6087,7 +6111,7 @@ function draw(dt){
  for(const v of vines)if(v.x>cam-80&&v.x<cam+viewW()+80&&!(taken&&taken.has(v))){const fade=v.decoy?.5+.16*Math.sin(t*5+v.seed):1;ctx.globalAlpha*=fade;vine(v,z,tg);ctx.globalAlpha/=fade;if(v.mark&&wild)drawMark(v)}
  drawRideRails();
  ctx.globalAlpha=homely;if(homely>.02)for(const b of bananas){glow(ctx,b.x,b.y,46,'#fff0a0',.5);if(b.gold){glow(ctx,b.x,b.y,86,'#ffb21a',.8);ctx.save();ctx.translate(b.x,b.y);ctx.scale(1.55,1.55);ctx.translate(-b.x,-b.y)}banana(b.x,b.y);if(b.gold)ctx.restore()}
- if(homely>.02)drawPickups();ctx.globalAlpha=1;if(wild)drawWildFront();drawPals();
+ if(homely>.02)drawPickups();ctx.globalAlpha=1;if(wild)drawWildFront();if(race())drawRace();drawPals();
  if(trait('pixel')&&state==='play')drawForecast();
  for(const h of hazards)if(h.trap)drawTrap(h);
  for(const h of hazards)if(h.warn<=0&&!(h.trap==='leap'&&!h.up)){if(h.splits&&h.x-m.x<1500){const q=.5+.5*Math.sin(t*22);ctx.strokeStyle=`rgba(255,240,150,${.35+q*.6})`;ctx.lineWidth=4;ctx.setLineDash([11,8]);ctx.beginPath();ctx.arc(h.x,h.y,hazRadius(h)+25+q*5,0,7);ctx.stroke();ctx.setLineDash([])}drawHazard(h)}
@@ -6224,7 +6248,7 @@ const low=state==='fall'||state==='play'&&!m.ride&&!attached&&m.started&&!m.aim&
 }
 function hud(){
  duoHud();const on=state==='play'||state==='count'||state==='fall'||state==='rest';$('hud').hidden=!on;if(!on)return;
- $('dist').textContent=score+' m';rich($('ban'),'{banana} '+got);
+ $('dist').textContent=race()?'':score+' m';rich($('ban'),'{banana} '+got);
  paintRideBar();
  const lv=(score/ZLEN)|0,pr=prestigeAt(lv);const part=(score%ZLEN)/ZLEN;$('lvname').textContent=(pr?'P'+pr+' · ':'')+(lv%ZONES.length+1);if(!wild){const e=$('lvnext');e.textContent=(lv+1)%ZONES.length+1;delete e.dataset.rich}$('lvfill').style.width=(part*100).toFixed(2)+'%';
  {const b=$('banner'),key=(bannerText||ZONES[lv%ZONES.length].name)+'|'+bannerSub;if(b.dataset.key!==key){b.dataset.key=key;b.firstChild.textContent=key.slice(0,key.lastIndexOf('|'));rich(b.lastChild,bannerSub)}}$('banner').classList.toggle('low',!!m.ride);$('banner').style.opacity=state==='count'||coach?0:Math.max(0,Math.min(1,banner));
@@ -6357,14 +6381,14 @@ function growWild(){
  // your own skills add to what grows here, for you alone. In Banana Rush everybody shares one set
  // and a Gatherer sees little heaps of bananas that nobody else notices
  if(classOn()&&save.cls==='gather')for(let i=0,n=8;i<n;i++){const v=vines[Math.floor((i+.3+Math.random()*.4)/n*(vines.length-8))+4],x=v.x+rnd(180,240);bananas.push({x,y:base(x)+rnd(-60,360),hid:true})}
- if(kind>=0)for(const b of [...bananas]){if(Math.random()<by('bunches',.1,.2,.35))bananas.push({x:b.x+rnd(34,46),y:b.y+rnd(-14,14),gold:false});if(!b.gold&&Math.random()<by('golden',.02,.035,.06)+(legend('rain')?.05:0))b.gold=true}
+ if(kind>=0)for(const b of [...bananas]){if(Math.random()<by('bunches',.1,.2,.35))bananas.push({x:b.x+rnd(34,46),y:b.y+rnd(-14,14),gold:false});if(!b.gold&&Math.random()<by('golden',.006,.011,.017)+(legend('rain')?.012:0))b.gold=true}
  bananas.forEach((b,i)=>{b.id=i;b.y0=b.y});if(classOn()&&kind>=0)hangMarks();
 }
 let wildNext=null,trialPick=0;
 function startTrial(n){goFull();if(!trialOpen(n))return;const plan=wildNext=trialPlan(n,trialTier);start(trialZone(n));say('Find the next piece!',3);monkeyCall('yay',{force:true})}
 // out of reach of every vine: that costs a life, and you hang on a vine again
 function wildFall(){
- if(rush()){const lost=Math.min(5,got);got-=lost;if(lost)pops.push({x:m.x,y:m.y-60,life:1.2,text:'-'+lost});sfx('splat');softCut();backOnVine();return}
+ if(race()){const lost=Math.min(5,got);got-=lost;if(lost)pops.push({x:m.x,y:m.y-60,life:1.2,text:'-'+lost});sfx('splat');softCut();backOnVine();return}
  if((wild.saved|0)<by('net',1,1,2)){wild.saved=(wild.saved|0)+1;pops.push({x:m.x,y:m.y-60,life:1.4,text:'Rescue Vine!'})}else if(++m.hits>=maxLives()){die();return}
  sfx('splat');monkeyCall('fall',{force:true});softCut();backOnVine();
 }
@@ -6388,23 +6412,23 @@ function reachCamp(half){
  if(legend('star'))shootingStar();if(gadget('start')){m.flow=Math.max(m.flow,by('start',.4,.7,1));if(!attached)m.vx+=by('start',60,120,200)}
 }
 function wildStep(dt){
- if(!rush()&&!wild.win){const c=Math.min(3,Math.floor((m.x-wild.x0)/WLEN*4));if(c>(wild.camp|0)){wild.camp=c;reachCamp(c===2)}}
+ if(!race()&&!wild.win){const c=Math.min(3,Math.floor((m.x-wild.x0)/WLEN*4));if(c>(wild.camp|0)){wild.camp=c;reachCamp(c===2)}}
  const w=wild;if(w.win){grabGoal(dt);return}
- for(const q of w.idols)if(!q.got&&Math.hypot(q.x-m.x,q.y-m.y)<78){q.got=true;w.found|=q.bit;if(duoOn())tellPal({k:'idol',bit:q.bit});if(rush())got+=15;confetti(24);sfx('level');monkeyCall('yay',{force:true});burst(q.x,q.y,'#ffe066',30,320);pops.push({x:q.x,y:q.y-40,life:1.6,text:rush()?'+15':'Golden idol!'});if(!rush())mend('')}
+ for(const q of w.idols)if(!q.got&&Math.hypot(q.x-m.x,q.y-m.y)<78){q.got=true;w.found|=q.bit;if(duoOn())tellPal({k:'idol',bit:q.bit});if(race())got+=15;confetti(24);sfx('level');monkeyCall('yay',{force:true});burst(q.x,q.y,'#ffe066',30,320);pops.push({x:q.x,y:q.y-40,life:1.6,text:race()?'+15':'Golden idol!'});if(!race())mend('')}
  const dx=Math.abs(m.x-w.end),under=m.y-w.goal-130;if(m.x>w.end||dx<290&&under<0&&under>-420||under>=0&&dx<290+under*.9)reachGoal();
 }
 // he leaps for the giant banana, hugs it, and it lifts him up into the light. With friends, only the first one there gets it
 function reachGoal(){
  const w=wild;w.win={t:0,x:m.x,y:m.y,mine:!w.taken};attached=null;m.ride=m.zip=m.pull=m.aim=null;m.vx=m.vy=0;m.inv=9;held=false;buffer=0;pre=null;airPress=false;fingers.clear();
  hazards=hazards.filter(h=>h.trap&&h.x<w.end-900);sfx('level');monkeyCall('yay',{force:true});
- if(w.win.mine&&rush()){got+=40;w.taken='You';tellPal({k:'gold'})}
+ if(w.win.mine&&race()){got+=40;w.taken='You';tellPal({k:'gold'})}
 }
 function grabGoal(dt){
  const w=wild,q=w.win,was=q.t,to=w.goal+(q.mine?74:64);q.t+=dt;const u=ease(Math.min(1,q.t/.65)),up=q.mine?ease(Math.max(0,Math.min(1,(q.t-.8)/1.8)))*230:0;
  m.x=q.x+(w.end-q.x)*u;m.y=q.y+(to-q.y)*u-Math.sin(u*Math.PI)*110-up;m.vx=m.vy=0;m.inv=.01;m.joy=1;m.panic=0;
- if(was<.65&&q.t>=.65){sfx('grab');if(q.mine){confetti(70);flash=.35;say(rush()?'Golden Banana! +40':'You found a piece!',2.4)}}
+ if(was<.65&&q.t>=.65){sfx('grab');if(q.mine){confetti(70);flash=.35;say(race()?'Golden Banana! +40':'You found a piece!',2.4)}}
  if(q.mine)for(const at of [.9,1.3,1.7,2.1])if(was<at&&q.t>=at){const a=at*9;burst(w.end+Math.cos(a)*230,w.goal-150+Math.sin(a)*90,['#ffd23f','#ff5d8f','#4cc9f0','#8ee000'][Math.round(at*10)%4],34,420);sfx('ready');if(at===1.3)monkeyCall('cheer',{force:true})}
- if(q.t>(q.mine?2.9:1.1)){if(rush())rushEnd();else if(co())tripDone();else wildEnd(true)}
+ if(q.t>(q.mine?2.9:1.1)){if(co())tripDone();else wildEnd(true)}
 }
 // what reaching the temple is worth: most of it the first time, and every new idol is yours to keep
 function wildPay(){
@@ -6479,7 +6503,7 @@ function drawWildFront(){
  for(const q of w.idols)if(!q.got&&q.x>cam-80&&q.x<cam+viewW()+80){glow(g,q.x,q.y,95,'#ffd84a',.75+.2*Math.sin(t*4));g.save();g.translate(q.x,q.y+28+Math.sin(t*2.4)*5);g.scale(1.5,1.5);drawIdol(g);g.restore()}
 }
 function wildHud(){
- if(rush()){$('lives').hidden=true;$('dist').textContent=Math.max(0,(wild.end-m.x)/PX|0)+' m to go';$('lvname').textContent='';rich($('lvnext'),'{banana}');$('lvfill').style.width=(100*Math.max(0,Math.min(1,(m.x-wild.x0)/(wild.end-wild.x0)))).toFixed(2)+'%';return}
+ if(race()){$('lives').hidden=true;$('dist').textContent=Math.max(0,(wild.end-m.x)/PX|0)+' m to go';$('lvname').textContent='';rich($('lvnext'),'{banana}');$('lvfill').style.width=(100*Math.max(0,Math.min(1,(m.x-wild.x0)/(wild.end-wild.x0)))).toFixed(2)+'%';return}
  const w=wild,left=Math.max(0,(w.end-m.x)/PX|0);$('dist').textContent=left+' m to go';
  $('lvname').textContent=w.n+1;rich($('lvnext'),'{banana}');$('lvfill').style.width=(100*Math.max(0,Math.min(1,(m.x-w.x0)/WLEN))).toFixed(2)+'%';
 }
@@ -6489,15 +6513,17 @@ function wildHud(){
 // joined to the phone that hosts (number 0), and it passes on what the others (1 to 3) say. All games build the same jungle from one
 // seed, and tell each other where their monkey is. Nothing another phone says is trusted: every message is checked, and the worst it
 // can do is move a friend's monkey about
-const DUOV=8,AHEAD=.4,RUSHLEN=110000,PALBACK=5;
+const DUOV=9,AHEAD=.4,RUSHLEN=110000,PALBACK=5;
 const RADIO=()=>window.MonkeyLink||WEBPLAY?hub:null;
-let duo=null,duoNext=null,hosts=new Map();
+let duo=null,duoNext=null,duoPrefer='team',hosts=new Map();
 const pals=()=>[...duo.pals.values()],going=()=>pals().filter(p=>!p.away); // everybody, and those who are in this run
-const duoOn=()=>!!(duo&&duo.playing),rush=()=>duoOn()&&duo.mode==='rush',co=()=>duoOn()&&duo.mode==='trip'; // co: an expedition with friends
-const DUOMODES=['team','trip','rush'],modeOf=v=>DUOMODES.includes(v)?v:'team';
+const duoOn=()=>!!(duo&&duo.playing),race=()=>duoOn()&&duo.mode==='race',co=()=>duoOn()&&duo.mode==='trip'; // co: an expedition with friends
+const DUOMODES=['team','race'],modeOf=v=>DUOMODES.includes(v)?v:'team';
 const teamGot=()=>got+going().reduce((n,p)=>n+p.got,0);
 // levels with friends are the normal game, and everybody's own progress counts. So they begin where all of them have been
 const allPrestige=()=>Math.min(save.prestige|0,...pals().map(p=>p.prestige)),allLevel=()=>{const k=allPrestige();return Math.min(ZONES.length-1,...[save,...pals()].filter(p=>(p.prestige|0)===k).map(p=>p.level))};
+// together you can carry on from as far as this phone has been with friends, or as far as everybody has been alone
+const teamMost=()=>Math.min(ZONES.length-1,Math.max(allLevel(),save.coop|0));
 const num=(v,lo,hi,or=0)=>Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):or;
 const cleanPow=v=>TEAMPOW.map((_,i)=>num(Array.isArray(v)?v[i]:0,0,3)|0);
 const tellPal=o=>{const r=RADIO();if(r&&duo&&duo.up)r.send(JSON.stringify(o))};
@@ -6509,13 +6535,13 @@ let hostsShown='';
 const hostsSig=()=>hostsNear().map(([id,q])=>id+' '+q.name).join('|');
 function freshHosts(){if(duo&&!duo.host&&!duo.up&&!duo.playing&&hostsSig()!==hostsShown)buildDuo()}
 function duoStop(){wifiAwake(false);const r=RADIO();if(duo&&duo.up)tellPal({k:'bye'});if(r)r.stop();duo=null;hosts.clear()}
-function duoStart(host){const r=RADIO();if(!r)return;duo={host,me:0,up:false,playing:false,mode:'team',level:0,n:0,tier:0,say:'',pals:new Map(),ready:false};hosts.clear();if(host)r.host(save.name);else r.find();wifiAwake(true);buildDuo()}
+function duoStart(host){const r=RADIO();if(!r)return;duo={host,me:0,up:false,playing:false,mode:duoPrefer,level:0,n:0,tier:0,say:'',pals:new Map(),ready:false};hosts.clear();if(host)r.host(save.name);else r.find();wifiAwake(true);buildDuo()}
 const hello=()=>{for(const p of duo.pals.values())p.told=true;tellPal({k:'hi',v:DUOV,name:save.name,cls:save.cls,pow:powers(),wear:save.wear,level:save.level,prestige:save.prestige,ready:duo.ready,x:den.of===duo&&den.all.has(duo.me)?Math.round(den.all.get(duo.me).to*1000):undefined})};
 function linkSays(what,text,more){
  if(!duo)return;const id=num(parseInt(more,10),0,3,0);
  if(what==='found'){hosts.set(String(text),{name:cleanName(more)||'Monkey',at:performance.now()});freshHosts()}
  else if(what==='wifi'){duo.say=text==='no'?'Without the nearby devices permission, all phones need the same Wi-Fi':text==='off'?'Turn on Bluetooth, or use the same Wi-Fi':text==='old'?'This phone needs the same Wi-Fi as your friends':'';if(!duo.up)buildDuo()}
- else if(what==='open'){if(!duo.up)duo.level=save.level;duo.up=true;if(!duo.host)duo.me=id;duo.joining='';duo.heard=performance.now();if(!duo.host)hello();buildDuo()}
+ else if(what==='open'){if(!duo.up)duo.level=save.coop|0;duo.up=true;if(!duo.host)duo.me=id;duo.joining='';duo.heard=performance.now();if(!duo.host)hello();buildDuo()}
  else if(what==='failed'){duo.joining='';duo.say='That did not work. Try again';buildDuo()}
  else if(what==='closed'){if(duo.host)palGone(id);else lobbyGone()}
  else if(what==='line'&&(duo.host?id>0:true))heardPal(String(text),id);
@@ -6600,7 +6626,7 @@ function lobbyGone(say){
 function runCheck(){
  if(!duoOn())return;const on=going();if(!on.length){bank();duoIdle();leaveRun();$('duoSay').textContent='Everybody else left';return}
  if(co()){if(duo.host&&(duo.done||state==='rest')&&on.every(p=>p.done||p.down)&&(duo.done&&on.every(p=>p.done)||!duo.done&&!on.some(p=>p.done)))tripOver(duo.done)}
- else if(duo.mode==='team'){if(state==='rest'&&on.every(p=>p.down)){tellPal({k:'over'});teamOver()}}else if(duo.done&&on.every(p=>p.done))rushOver();
+ else if(duo.mode==='team'){if(state==='rest'&&on.every(p=>p.down)){tellPal({k:'over'});teamOver()}}else if(duo.done&&on.every(p=>p.done))raceOver();
 }
 function leaveRun(){if(launch)launchDone();state='menu';startZone=0;wild=null;bare=false;refreshKit();$('ohno').hidden=true;$('count').hidden=true;reset();show('friends')}
 function heardPal(line,from){
@@ -6611,7 +6637,7 @@ function heardPal(line,from){
   if(q.v!==DUOV){if(duo.host){RADIO().drop(from);duo.say='You all need the newest MonkeyGo!';buildDuo()}else if(from===0)lobbyGone('You all need the newest MonkeyGo!');return}
   const wear={style:'classic'};if(q.wear&&typeof q.wear==='object')for(const slot of ['look','style','hat','face','shirt','back','trail','swing']){const id=q.wear[slot];if(typeof id==='string'&&Object.hasOwn(ITEM,slot+':'+id))wear[slot]=id}
   const fresh=!P;duo.pals.set(from,Object.assign(P||{id:from,buf:[],got:0,away:duo.playing},{name:cleanName(q.name)||'Monkey',cls:CLS[q.cls]?q.cls:'racer',pow:cleanPow(q.pow),wear,level:num(q.level,0,ZONES.length-1)|0,prestige:num(q.prestige,0,99)|0,ready:!!q.ready,heard:duo.heard}));
-  if(Number.isFinite(q.x))P?denWalk(from,num(q.x,0,1000)/1000):duo.pals.get(from).x=num(q.x,0,1000)/1000;if(fresh){duo.say='';hello()}if(duo.host){duo.level=Math.min(duo.level,allLevel());tellSet()}buildDuo()}
+  if(Number.isFinite(q.x))P?denWalk(from,num(q.x,0,1000)/1000):duo.pals.get(from).x=num(q.x,0,1000)/1000;if(fresh){duo.say='';hello()}if(duo.host){if(duo.mode==='team')duo.level=Math.min(duo.level,teamMost());tellSet()}buildDuo()}
  else if(!P)return;
  else if(q.k==='set'&&from===0){duo.mode=modeOf(q.mode);duo.level=num(q.level,0,ZONES.length-1)|0;duo.n=num(q.n,0,TRIALMOST-1)|0;duo.tier=num(q.tier,0,TIERMOST)|0;duo.busy=!!q.busy;buildDuo()}
  else if(q.k==='cls'){P.cls=CLS[q.cls]?q.cls:'racer';P.pow=cleanPow(q.pow);buildDuo()}
@@ -6632,7 +6658,7 @@ function heardPal(line,from){
  else if(q.k==='back')P.down=false;
  else if(q.k==='pause')duoPause(P.name);
  else if(q.k==='resume'){if(state==='paused')resume(true)}
- else if(q.k==='done'){P.done=true;P.got=num(q.got,0,1e6)|0;if(!duo.done&&!(duo.ends>0)){duo.ends=co()?TRIPWAIT:20;pops.push({x:m.x,y:m.y-110,life:2,text:P.name+' is there!'})}runCheck()}
+ else if(q.k==='done'){P.done=true;P.got=num(q.got,0,1e6)|0;P.time=num(q.time,0,36000);if(!duo.done&&!(duo.ends>0)){duo.ends=co()?TRIPWAIT:20;pops.push({x:m.x,y:m.y-110,life:2,text:P.name+' is there!'})}runCheck()}
  else if(q.k==='over'&&duo.mode==='team')teamOver();
  else if(q.k==='end'&&from===0&&co())tripOver(!!q.won,num(q.got,0,1e6)|0);
  else if(q.k==='left'){if(from===0){bank();duoIdle();leaveRun();$('duoSay').textContent=P.name+' went back to the lobby'}else{P.away=true;pops.push({x:m.x,y:m.y-110,life:2,text:P.name+' went back to the lobby'});runCheck()}}
@@ -6640,21 +6666,19 @@ function heardPal(line,from){
 const tellSet=()=>tellPal({k:'set',mode:duo.mode,level:duo.level,n:duo.n,tier:duo.tier,busy:duo.playing});
 function duoIdle(){
  const was=duo.playing;Object.assign(duo,{playing:false,watch:null,eye:0,mine:null,ready:false,busy:false,out:0,falls:0,done:false,ends:0,notes:null,wasOut:false});
- for(const p of pals())Object.assign(p,{ready:false,buf:[],down:false,done:false,got:0,away:false,shown:null,off:null,vineOf:null,trail:[],flip:0,sent:undefined});if(was&&duo.host){RADIO().door(true);tellSet()}
+ for(const p of pals())Object.assign(p,{ready:false,time:0,buf:[],down:false,done:false,got:0,away:false,shown:null,off:null,vineOf:null,trail:[],flip:0,sent:undefined});if(was&&duo.host){RADIO().door(true);tellSet()}
 }
 function duoLeave(){tellPal({k:'left'});const others=!duo.host&&going().length>1;bank();duoIdle();duo.busy=others;leaveRun()}
 function duoGo(o){
  goFull();duoIdle();Object.assign(duo,{playing:true,mode:o.mode,seed:o.seed,sent:0,notes:{},noteT:1,heard:performance.now()});for(const p of pals())p.heard=duo.heard;if(duo.host)RADIO().door(false);duoNext=o;
- if(o.mode==='rush')wildNext={n:-1,seed:o.seed,kind:-1,hard:.25,had:0,found:0};
- if(o.mode==='trip')wildNext=trialPlan(o.n,o.tier);
- start(o.mode==='rush'?o.seed%46:o.mode==='trip'?trialZone(o.n,o.tier):o.level);t=1000;state='count';countdown=1.5;say(o.mode==='rush'?'Grab the most bananas!':co()?'Find the next piece together!':'Stay together!',4);
+  if(o.mode==='race')Object.assign(duo,{raceLv:o.level,goal:(o.level+1)*ZLEN*PX,clock:0,feather:0,taken:new Set(),time:0});start(o.level);t=1000;state='count';countdown=1.5;say(o.mode==='race'?'First to the end wins!':'Stay together!',4);
 }
 function duoPause(who){
  if(!['play','count','rest'].includes(state))return;const was=state;if(was==='rest'){state='play'}duo.pausing=true;pause();duo.pausing=false;if(was==='rest')duo.wasOut=true;
  $('pauseInfo').textContent=who?who+' paused':'Paused for everybody';if(!who)tellPal({k:'pause'});
 }
 // ---- going through the levels together: whoever falls is back beside the other after a few seconds, a little later every time
-function teamDown(){tellPal({k:'down'});duo.falls=(duo.falls||0)+1;duo.out=Math.min(15,PALBACK+2*(duo.falls-1))*(1-teamBy('net',.15,.3,.45));state='rest';attached=null;runCheck()}
+function teamDown(){if(race()){duo.out=1;state='rest';attached=null;return}tellPal({k:'down'});duo.falls=(duo.falls||0)+1;duo.out=Math.min(15,PALBACK+2*(duo.falls-1))*(1-teamBy('net',.15,.3,.45));state='rest';attached=null;runCheck()}
 function teamOver(){
  if(!duo.playing)return;const far=Math.max(0,score-startZone*ZLEN),had=got;bank();duoIdle();state='over';held=false;fingers.clear();$('ohno').hidden=true;overDuo('What a team!',far+' m  ·  +'+had+' bananas');confetti();
 }
@@ -6681,10 +6705,11 @@ function watching(next){
  if(P.id!==duo.watch){duo.watch=P.id;duo.eye=0}return P;
 }
 function stepRest(dt){
+ if(race()&&!duo.done){if((duo.out-=dt)<=0)backBeside(m.x-120);return}
  const p=palNow(),P=watching(),s=P&&(P.shown||last(P));
  if(s){ // the view goes to him softly and then stays right with him
   if(!duo.eye&&Math.abs(s.x-cam)>viewW()*2.5){softCut();cam=s.x-W*.38/zm;focus=s.y+40;duo.eye=1} // a long way off: go there at once
-  duo.eye=Math.min(1,(duo.eye||0)+dt/.9);const k=1.6+5*ease(duo.eye),q=1-Math.exp(-dt*k);zm+=(speedZoom(650)-zm)*(1-Math.exp(-dt*1.9));
+  duo.eye=Math.min(1,(duo.eye||0)+dt/.9);const k=1.6+5*ease(duo.eye),q=1-Math.exp(-dt*k);zm+=(speedZoom(650)*(race()?.78:1)-zm)*(1-Math.exp(-dt*1.9));
   cam+=(s.x+num(s.vx,-1500,1500)/k*duo.eye-W*.38/zm-cam)*q;focus+=((s.y+40)*.78+(base(s.x+300)+H/2)*.22-focus)*q;bgY+=(focus-bgY)*(1-Math.exp(-dt*.8));camY=focus-viewH()/2;
   while(!wild&&vines[vines.length-1].x<s.x+viewW()+900)addVine()}
  hazards=hazards.filter(h=>h.trap);for(const h of hazards){h.age+=dt;stepTrap(h)} // what came flying at you stays yours
@@ -6693,20 +6718,59 @@ function stepRest(dt){
  if(!wild){while(vines[vines.length-1].x<cam+viewW()+900)addVine();roamVines()}
  if((duo.out-=dt)>0)return;const x=p&&p.x>m.x?p.x:m.x;
  if(wild){m.x=Math.min(x,wild.end-1500);m.hits=0;backOnVine();$('ohno').hidden=true;state='play';tellPal({k:'back'});return}
+ backBeside(x);
+}
+function backBeside(x){
  while(vines[vines.length-1].x<x+3400)addVine();
  const v=vines.filter(v=>v.x>x-120&&!v.decoy&&!v.pole).sort((a,b)=>a.x-b.x)[0]||vines[vines.length-1],was=m,L=rnd(235,260),a=-1.05;
  m=freshMonkey(v.x+Math.sin(a)*L,v.y+Math.cos(a)*L);m.counted=was.counted;m.paid=was.paid;m.inv=2.5;score=Math.max(score,(m.x/PX)|0);lastZone=Math.max(lastZone,(score/ZLEN)|0);m.safeFrom=score;
  attached=v;rope=L;v.spent=false;v.end=undefined;held=false;airPress=false;pre=null;buffer=0;fingers.clear();hazards=hazards.filter(h=>h.trap&&h.x>m.x+900);hazT=4;past=[];trail=[];pose=clonePose('hang');midPose=clonePose('hang');m.rot=-Math.atan2(m.x-v.x,m.y-v.y);
  $('ohno').hidden=true;state='play';tellPal({k:'back'});monkeyCall('yay',{force:true});
 }
-// ---- Banana Rush: the three storeys, one set of bananas for both, and no skills, so it is a fair fight
-function rushEnd(){
- if(duo.done)return;duo.done=true;tellPal({k:'done',got});held=false;fingers.clear();
- if(!(duo.ends>0))duo.ends=20;state='rest';duo.out=1e9;sfx('level');confetti(30);runCheck();
+// ---------- MonkeysGo!: everybody starts a level together, and whoever reaches the end first takes the tally. No skills and no
+// roots, so it is a fair race. Golden hoops on ropes give a push, and a ring around you shows when to let go
+const HOOPS=[['#ffd23f','Speed!'],['#8fdcff','Feather!'],['#8ee04a','Bubble!']];
+const raceTime=s=>s<60?s.toFixed(1)+' s':(s/60|0)+':'+(s%60).toFixed(1).padStart(4,'0');
+function hoopAt(i){ // the same places on every phone
+ const q=(duo.seed%9973)+i*31.7,x=duo.raceLv*ZLEN*PX+2200+i*2100+hash(q)*800;return{i,x,y:base(x)+150+hash(q+1.3)*170,type:(hash(q+2.9)*3)|0}}
+const hoops=(from,to)=>{const out=[];for(let i=0;i<60;i++){const h=hoopAt(i);if(h.x>to||h.x>duo.goal-600)break;if(h.x>from)out.push(h)}return out};
+function raceTick(dt){
+ if(state==='count'||duo.done&&duo.time)duo.clock+=0;else duo.clock+=dt;
+ if(duo.feather>0)duo.feather-=dt;
+ if(state==='play'&&!duo.done){
+  for(const h of hoops(m.x-90,m.x+90))if(!duo.taken.has(h.i)&&Math.hypot(h.x-m.x,h.y-m.y-22)<76){duo.taken.add(h.i);
+   if(h.type===0){m.vx=Math.max(m.vx,650)+420;m.flow=1;m.sqV=4}else if(h.type===1){duo.feather=3.5;m.vy=Math.min(m.vy,0)-160}else m.shield=true;
+   pops.push({x:m.x,y:m.y-46,life:1,text:HOOPS[h.type][1],size:1.1});burst(h.x,h.y,HOOPS[h.type][0],26,360);sfx('ready')}
+  if(m.x>=duo.goal)raceFinish()}
+ if(duo.ends>0&&(duo.ends-=dt)<=0)raceOver();
 }
-function rushOver(){
- if(!duo.playing)return;if(!duo.done)tellPal({k:'done',got});const all=[{name:'You',got,me:1},...going().map(p=>({name:p.name,got:p.got}))].sort((a,b)=>b.got-a.got),top=all[0].got,won=all.filter(p=>p.got===top),mine=got===top;
- if(mine&&won.length===1)got+=50;bank();duoIdle();state='over';held=false;fingers.clear();$('ohno').hidden=true;overDuo(won.length>1?'A tie!':mine?'You win!':won[0].name+' wins!',all.map(p=>p.name+' '+p.got).join('  ·  '));if(mine){confetti();sfx('level')}
+function raceFinish(){
+ duo.done=true;duo.time=Math.round(duo.clock*10)/10;tellPal({k:'done',time:duo.time});held=false;fingers.clear();if(attached)release();
+ if(!(duo.ends>0))duo.ends=20;state='rest';duo.out=1e9;sfx('level');confetti(40);monkeyCall('yay',{force:true});runCheck();
+}
+const raceBook=lv=>{const all=save.races||(save.races={});return all[lv]||(all[lv]={wins:{},best:0,by:''})};
+const raceBoard=lv=>{const b=(save.races||{})[lv];if(!b)return'';return Object.entries(b.wins).sort((a,c)=>c[1]-a[1]).slice(0,4).map(([n,w])=>n+' '+w).join('  ·  ')+(b.best?'  ·  Fastest '+raceTime(b.best)+' '+b.by:'')};
+function raceOver(){
+ if(!duo.playing)return;const lv=duo.raceLv,all=[{name:save.name,time:duo.time,me:1},...going().map(p=>({name:p.name,time:p.time||0}))].sort((a,b)=>(a.time||1e9)-(b.time||1e9)),first=all[0],book=raceBook(lv);
+ if(first.time){book.wins[first.name]=(book.wins[first.name]|0)+1;if(!book.best||first.time<book.best){book.best=first.time;book.by=first.name}}
+ const had=got+(first.me&&first.time?25:0);got=had;bank();duoIdle();state='over';held=false;fingers.clear();$('ohno').hidden=true;
+ overDuo(!first.time?'No winner':first.me?'You win!':first.name+' wins!',all.map((p,i)=>(i+1)+'. '+p.name+'  '+(p.time?raceTime(p.time):'did not finish')).join('   '));
+ const g=document.createElement('p');g.textContent='Level '+(lv+1)+' board:  '+(raceBoard(lv)||'nobody yet');$('overQuests').append(g);store();if(first.me&&first.time){confetti();sfx('level')}
+}
+function drawRace(){
+ const g=ctx;
+ for(const h of hoops(cam-100,cam+viewW()+100)){const [col]=HOOPS[h.type],gone=duo.taken.has(h.i),sw=Math.sin(t*1.7+h.i)*3;
+  path(g,'#6b4a2a',4,()=>{g.moveTo(h.x,camY-40);g.quadraticCurveTo(h.x+sw*2,(camY+h.y)/2,h.x+sw,h.y-42)});
+  g.save();g.translate(h.x+sw,h.y);g.globalAlpha=gone?.25:1;if(!gone)glow(g,0,0,66,col,.45+.2*Math.sin(t*5+h.i));
+  g.lineWidth=9;g.strokeStyle='#6b4a2a';g.beginPath();g.arc(0,0,40,0,7);g.stroke();g.lineWidth=5;g.strokeStyle=col;g.stroke();
+  g.fillStyle=col;g.beginPath();if(h.type===0){g.moveTo(6,-20);g.lineTo(-12,4);g.lineTo(0,4);g.lineTo(-6,20);g.lineTo(12,-4);g.lineTo(0,-4)}else if(h.type===1)g.ellipse(0,0,7,19,.6,0,7);else g.arc(0,0,13,0,7);g.fill();g.restore()}
+ // the finish
+ if(duo.goal<cam+viewW()+100&&duo.goal>cam-100){const x=duo.goal;path(g,'#6b4a2a',7,()=>{g.moveTo(x,camY-20);g.lineTo(x,camY+viewH()+20)});for(let i=0;i<24;i++)for(let k=0;k<2;k++){g.fillStyle=(i+k)%2?'#fff':'#222';g.fillRect(x+4+k*16,camY+i*viewH()/24,16,viewH()/24+1)}}
+ // when to let go: the ring goes from white to blue to gold
+ if(attached&&state==='play'&&m.vx>0){const gold=isPerfect(m.vx,m.vy),great=!gold&&isGreat(m.vx,m.vy),good=!gold&&!great&&isGood(m.vx,m.vy),col=gold?'#ffd23f':great?'#6fd2ff':good?'#ffffff':'rgba(255,255,255,.3)';
+  const a=Math.atan2(-m.vy,m.vx)*57.3,full=Math.max(0,Math.min(1,a/((CLEAN.lo+CLEAN.hi)/2)));
+  g.lineCap='round';g.lineWidth=gold?9:6;g.strokeStyle=col;g.beginPath();g.arc(m.x,m.y+24,62,-1.571,-1.571+6.283*(gold?1:full));g.stroke();
+  if(gold){glow(g,m.x,m.y+24,90,'#ffd23f',.4);g.font='700 30px Fredoka,system-ui';g.textAlign='center';g.lineWidth=6;g.strokeStyle='#6b3b00';g.strokeText('NOW!',m.x,m.y-50);g.fillStyle='#ffd23f';g.fillText('NOW!',m.x,m.y-50)}}
 }
 function duoNote(id,n){if(duo.notes&&['swing','bank','clean','above','close'].includes(id))duo.notes[id]=(duo.notes[id]||0)+n}
 function duoTick(dt){
@@ -6716,7 +6780,7 @@ function duoTick(dt){
  if(state==='paused'||state==='menu')return;
  tellPlace(dt);
  if(duo.mode==='team'&&(duo.noteT-=dt)<=0){duo.noteT=1.5;if(Object.keys(duo.notes).length){tellPal({k:'note',...duo.notes});duo.notes={}}}
- if(duo.mode==='rush'&&duo.ends>0&&(duo.ends-=dt)<=0)rushOver();
+ if(duo.mode==='race')raceTick(dt);
  if(co()&&duo.ends>0&&(duo.ends=Math.max(.01,duo.ends-dt))<=.01&&duo.host)tripOver(true);
  if(duo.playing&&state==='rest')stepRest(dt);
 }
@@ -6792,10 +6856,10 @@ function drawPal(P){
 }
 // the scores, and an arrow to every friend who is out of sight
 function duoHud(){
- if(!rush())$('lives').hidden=false;
+ $('lives').hidden=race();
  const box=$('duoBar'),on=duoOn()&&['play','rest','count','fall'].includes(state);box.hidden=!on;$('duoArrows').hidden=!on;if(!on)return;
  const all=going(),now=performance.now(),quiet=all.find(p=>now-p.heard>4000),down=all.find(p=>p.down);let text=quiet?'Waiting for '+quiet.name+'…':'';
- if(!text&&duo.mode==='rush')text=[{name:'You',got},...all].map(p=>p.name+' '+p.got).join('  ·  ')+(duo.ends>0?'  ·  '+Math.ceil(duo.ends)+' s':'');
+ if(!text&&duo.mode==='race'){const ahead=all.filter(p=>duo.done?p.done&&p.time<duo.time:p.done||p.shown&&p.shown.x>m.x).length;text=raceTime(duo.done?duo.time:duo.clock)+'  ·  '+['1st','2nd','3rd','4th'][ahead]+(duo.done?'':'  ·  '+Math.max(0,(duo.goal-m.x)/PX|0)+' m to go')+(duo.ends>0?'  ·  ends in '+Math.ceil(duo.ends):'')}
  else if(!text&&duo.mode==='trip'&&duo.ends>0)text=duo.done?'Waiting for your friends  ·  '+Math.ceil(duo.ends)+' s':'To the temple!  ·  '+Math.ceil(duo.ends)+' s';
  else if(!text&&state==='rest'){const P=watching();text=[duo.out<1e6?'Back in '+Math.max(1,Math.ceil(duo.out)):'',P?'Watching '+P.name:''].filter(Boolean).join('  ·  ')}
  else if(!text)text=down?down.name+' will be back soon':'With '+names(all.map(p=>p.name));
@@ -6813,14 +6877,12 @@ function joinByCode(){
 $('joinGo').onclick=joinByCode;$('joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinByCode()});$('joinCode').addEventListener('blur',()=>refit());
 function duoBoard(add){
  const box=add('div','board'),top=add('div','top',undefined,box),modes=add('div','duoModes',undefined,top),set=()=>{tellSet();buildDuo()};
- for(const [id,name] of [['team','Levels'],['trip','Expeditions'],['rush','Banana Rush']]){const b=add('button',duo.mode===id?'on':'',undefined,modes);add('b','',name,b);b.onclick=()=>{duo.mode=id;if(id==='trip'&&!duo.picked){duo.picked=true;let n=0;while(n<TRIALMOST-1&&trialDone(n,0))n++;duo.n=n;duo.tier=0}sfx('tap');set()}}
+ for(const [id,name] of [['team','MonkeyGo!'],['race','MonkeysGo!']]){const b=add('button',duo.mode===id?'on':'',undefined,modes);add('b','',name,b);b.onclick=()=>{duo.mode=id;duoPrefer=id;if(id==='team')duo.level=Math.min(duo.level,teamMost());sfx('tap');set()}}
  add('button','big','Done',top).onclick=()=>{duo.board=false;sfx('tap');buildDuo()};
- if(duo.mode==='rush'){add('p','','Everybody grabs from the same bananas, and the one with the most wins. No skills and no classes, so it is a fair fight.',box);return}
- if(duo.mode==='trip'&&tiersOpen()){const r=add('div','duoRow',undefined,box),step=d=>{duo.tier=Math.max(0,Math.min(tiersOpen(),duo.tier+d));while(duo.n&&!trialOpen(duo.n,duo.tier))duo.n--;set()};add('button','','‹',r).onclick=()=>step(-1);add('b','','Level '+(duo.tier+1),r);add('button','','›',r).onclick=()=>step(1)}
- const g=add('div','grid2',undefined,box),trip=duo.mode==='trip',most=trip?TRIALMOST-1:allLevel();let on=null;
- for(let i=0;i<=most;i++){const b=add('button',i===(trip?duo.n:duo.level)?'on':'',undefined,g),z=trip?trialZone(i,duo.tier):i;b.style.backgroundImage='linear-gradient(#0003,#0005),url('+levelPic(z)+')';b.innerHTML='<span>'+(i+1)+'</span>'+(trip&&trialDone(i,duo.tier)?ico('check').replace('class="','class="done '):'');if(trip)b.disabled=!trialOpen(i,duo.tier);if(b.className)on=b;b.setAttribute('aria-label',(trip?'Expedition ':'Level ')+(i+1));
-  b.onclick=()=>{if(trip)duo.n=i;else duo.level=i;duo.board=false;sfx('tap');set()}}
- if(!trip&&most<ZONES.length-1)add('small','','Up to where all of you have been',box);if(on)g.scrollTop=Math.max(0,on.offsetTop-g.offsetTop-70);
+ const g=add('div','grid2',undefined,box),running=duo.mode==='race',most=running?ZONES.length-1:teamMost();let on=null;
+ for(let i=0;i<=most;i++){const b=add('button',i===duo.level?'on':'',undefined,g);b.style.backgroundImage='linear-gradient(#0003,#0005),url('+levelPic(i)+')';b.innerHTML='<span>'+(i+1)+'</span>';if(b.className)on=b;b.setAttribute('aria-label','Level '+(i+1));
+  b.onclick=()=>{duo.level=i;duo.board=false;sfx('tap');set()}}
+ if(!running&&most<ZONES.length-1)add('small','','Up to where you have been',box);if(on)g.scrollTop=Math.max(0,on.offsetTop-g.offsetTop-70);
 }
 function buildDuo(){
  const box=$('duoBody'),radio=RADIO();if(current!=='friends'&&current!==null)return;const together=!!(duo&&duo.pals.size&&(duo.host||duo.pals.has(0)));$('friends').classList.toggle('inRoom',together);$('joinRow').hidden=!(duo&&!duo.host&&!duo.up&&WEBPLAY);$('joinGo').disabled=!!(duo&&duo.joining);$('joinGo').textContent=duo&&(duo.joining||'')[0]==='c'?'Joining…':'Join';if($('joinRow').parentNode!==$('friends'))$('friends').insertBefore($('joinRow'),$('duoSay'));box.innerHTML='';const sayIt=$('duoSay');sayIt.textContent=duo?duo.say:'';
@@ -6837,13 +6899,14 @@ function buildDuo(){
   const row=add('div','duoFound');for(const [id,q] of seen){const b=add('button','big',duo.joining===id?'Joining…':'Join '+q.name,row);b.disabled=!!duo.joining;b.onclick=()=>{duo.joining=id;duo.say='';RADIO().join(id);buildDuo()}}return}
  const all=pals().sort((a,b)=>a.id-b.id);paintDuo();
  // one bar: who you are (expeditions only), what you are about to play, and GO!. Only the host chooses, on a board that opens
- const row=add('div','playBar'),trip=duo.mode==='trip',what=(tag,cls)=>{const b=add(tag,cls,undefined,row);b.innerHTML=ico(trip?'banana':duo.mode==='rush'?'bunch':'map')+'<span><b></b><small></small></span>'+(duo.host?'<i>Change</i>':'');
-  b.querySelector('b').textContent=trip?'Expedition '+(duo.n+1):duo.mode==='rush'?'Banana Rush':'Level '+(duo.level+1);b.querySelector('small').textContent=trip?CHAPTERS[chapterOf(duo.n)]+(duo.tier?'  ·  Level '+(duo.tier+1):''):duo.mode==='rush'?'Most bananas wins':ZONES[duo.level].name;return b};
+ $('friends').querySelector('h2').textContent=duo.mode==='race'?'MonkeysGo!':'With friends';
+ const row=add('div','playBar'),trip=duo.mode==='trip',what=(tag,cls)=>{const b=add(tag,cls,undefined,row);b.innerHTML=ico(trip?'banana':duo.mode==='race'?'bunch':'map')+'<span><b></b><small></small></span>'+(duo.host?'<i>Change</i>':'');
+  b.querySelector('b').textContent=(duo.mode==='race'?'Race level ':'Level ')+(duo.level+1);b.querySelector('small').textContent=duo.mode==='race'&&raceBoard(duo.level)||ZONES[duo.level].name;return b};
  if(trip){const c=add('button','clsChip',undefined,row);classChip(c);c.onclick=()=>show('trade')}
  const w=what('button','playWhat');w.disabled=!duo.host;w.onclick=()=>{duo.board=true;sfx('tap');buildDuo()};
  if(duo.host&&duo.board)duoBoard(add);
  const b=add('button','big',duo.host?'GO!':duo.busy?'They are still going':duo.ready?'Waiting for GO!':'Ready',row);
- if(duo.host){b.disabled=!all.every(p=>p.ready);b.onclick=()=>{const o={mode:duo.mode,seed:1+Math.floor(Math.random()*1e8),level:duo.level,prestige:allPrestige(),n:duo.n,tier:duo.tier};tellPal({k:'go',...o});duoGo(o)}}
+ if(duo.host){b.disabled=!all.every(p=>p.ready);b.onclick=()=>{const o={mode:duo.mode,seed:1+Math.floor(Math.random()*1e8),level:duo.level,prestige:duo.mode==='race'?0:allPrestige(),n:duo.n,tier:duo.tier};tellPal({k:'go',...o});duoGo(o)}}
  else{b.disabled=!!duo.busy;b.onclick=()=>{duo.ready=!duo.ready;tellPal({k:'ready',on:duo.ready});buildDuo()}}
 }
 // ---- the room: a little treehouse where everybody in the lobby hangs out. It is only there while a friend is in
@@ -6936,7 +6999,7 @@ function pause(){
  if(duoOn()&&!duo.pausing){duo.pausing=true;duoPause('');duo.pausing=false;return}
  if(launch){if(launch.part===0)return;launchDone()}
  if(state!=='play'&&state!=='count')return;state='paused';held=false;airPress=false;pre=null;buffer=0;fingers.clear();$('count').hidden=true;
- rich($('pauseInfo'),kit().name+'  ·  '+score+' m  ·  '+got+' {banana}'+(save.packed.length&&!bare?'  ·  '+save.packed.map(id=>'{'+GADGET(id).icon+'}').join(' '):''));$('pauseQuests').replaceChildren(...save.missions.map(missionCard));show('pause');$('restart').hidden=duoOn();
+ rich($('pauseInfo'),kit().name+'  ·  '+score+' m  ·  '+got+' {banana}'+(save.packed.length&&!bare?'  ·  '+save.packed.map(id=>'{'+GADGET(id).icon+'}').join(' '):''));show('pause');$('restart').hidden=duoOn();
 }
 function resume(theirs){if(state!=='paused')return;if(duoOn()&&theirs!==true)tellPal({k:'resume'});if(duoOn()&&duo.wasOut){duo.wasOut=false;state='rest';show(null);return}state='count';countdown=1.5;show(null)}
 function confetti(n=60){const f=$('fx');for(let i=0;i<n;i++){const e=document.createElement('i');e.className='conf';const x=rnd(0,VW());e.style.background=['#ffd23f','#ff5d8f','#4cc9f0','#8ee000','#c77dff'][i%5];f.append(e);
@@ -6953,9 +7016,9 @@ function show(id){
  if(id==='friends')buildDuo();
  if(id==='over'){$('over').querySelector('.back').hidden=!!duo;const b=$('goUp');b.hidden=!save.canP||!!duo||$('overTitle').textContent!=='You finished MonkeyGo!';b.textContent='Prestige '+((save.prestige|0)+1);b.onclick=prestigeNow}if(id==='levels')confirmKey=''; // with friends there is only the lobby to go back to
  if(id==='wild'){trialTier=Math.min(trialTier,tiersOpen());pickTrial();tellTale()}
- if(id==='tree'){treePick='';buildTree();if(save.cameBack){gifted('banana',save.cameBack.toLocaleString('en-US')+' bananas back for the skills that moved to the classes');save.cameBack=0;store()}}
+ if(id==='tree'){treePick='';buildTree();if(save.cameBack){gifted('banana',save.cameBack.toLocaleString('en-US')+' bananas back for skills and roots that changed');save.cameBack=0;store()}}
  if(id==='trade'){clsPick='';buildClasses()}
- if(id==='home'){rich($('who'),(save.legend.crown?'{crown} ':'')+kit().name+(save.leaves?' {leafy}'+save.leaves:''));$('where').textContent=(save.prestige?'P'+save.prestige+' · Level ':'Reached ')+(save.level+1);$('ranked').textContent='Missions '+[save.daily,...save.missions].filter(q=>q.done).length+' / 4';$('rankTag').textContent=rankName(save.stars);$('rankBar').style.width=(save.stars%RANKSTARS)/RANKSTARS*100+'%';$('kitTag').innerHTML=save.packed.map(id=>ico(GADGET(id).icon)).join('');{const n=SKILLS.filter(q=>learned(q.id)).length;$('treeTag').textContent=n?n+(n>1?' skills':' skill'):'Learn skills'}}
+ if(id==='home'){rich($('who'),(save.legend.crown?'{crown} ':'')+kit().name+(save.leaves?' {leafy}'+save.leaves:''));$('where').textContent=(save.prestige?'P'+save.prestige+' · Level ':'Reached ')+(save.level+1);{const k=rankStep(),next=!save.prestige&&k<RANKS.length-1;$('rankTag').textContent=myRank();$('rankBar').style.width=(next?(save.level+1-RANKAT[k])/(RANKAT[k+1]-RANKAT[k]):1)*100+'%';$('ranked').textContent=next?'Level '+RANKAT[k+1]+': '+RANKS[k+1]:'Top rank!'}$('kitTag').innerHTML=save.packed.map(id=>ico(GADGET(id).icon)).join('');{const n=SKILLS.filter(q=>learned(q.id)).length;$('treeTag').textContent=n?n+(n>1?' skills':' skill'):'Learn skills'}}
  if(id==='shop'){tab='look';tries={};onlyMine=false;tryTurn=0;$('myName').value=save.name;chosen=null;confirmKey='';buildShop()}
  if(id==='levels'){buildLevels();reveal($('grid'))}}
 // scroll a grid so the current choice is on screen
@@ -6993,7 +7056,7 @@ function thumb(c,it){
 let tries={},onlyMine=false,thumbRun=0,tryTurn=0,tryDrag=null;
 const wears=it=>it.slot==='style'?styleOf()===STYLES[it.id]:it.slot==='look'&&!save.wear.look?it.id==='brown':save.wear[it.slot]===it.id;
 const tooFar=it=>topLevel()<(it.lv||1)-1,canBuy=it=>!has(it)&&!locked(it)&&!tooFar(it),toBuy=()=>Object.values(tries).filter(canBuy),priced=()=>chosen&&tries[chosen.slot]===chosen&&canBuy(chosen)?[chosen]:[],comma=n=>n.toLocaleString('en-US');
-const whyNot=it=>it.temple?'Finish every expedition':it.tree?'Build the treehouse':it.legend?'Find it in Legends':it.beat!==undefined?'Beat the giant monkey in Level '+(GIANTS[it.beat].n+1):farText(it.lv);
+const whyNot=it=>it.temple?'Coming back later':it.tree?'Build the treehouse':it.legend?'Find it in Legends':it.beat!==undefined?'Beat the giant monkey in Level '+(GIANTS[it.beat].n+1):farText(it.lv);
 // a small picture of each kind for its tab
 function kindPic(c,slot){
  const g=c.getContext('2d'),s=c.width;g.clearRect(0,0,s,s);
@@ -7096,7 +7159,7 @@ function softCut(){
  c.width=Math.max(1,src.width>>5);c.height=Math.max(1,src.height>>5);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
  w.classList.remove('go');void w.offsetWidth;w.classList.add('go');
 }
-function start(from=0,lesson=false){if(!save.tut||lesson)from=0;bare=false;wild=wildNext;wildNext=null;refreshKit();startZone=from;runPrestige=wild?0:duoNext?duoNext.prestige:save.prestige;if(rush())bare=true;refreshKit();softCut();setPace();if(duoOn())fixedLuck(duo.seed,reset);else reset();duoNext=null;if(!lesson)save.habit=(save.habit||0)+((wild?1:0)-(save.habit||0))*.25;freshRunMissions();if(save.ride&&!wild&&!duoOn()){m.pendingRide=save.ride;save.ride=''}
+function start(from=0,lesson=false){if(!save.tut||lesson)from=0;bare=false;wild=wildNext;wildNext=null;refreshKit();startZone=from;runPrestige=wild?0:duoNext?duoNext.prestige:save.prestige;if(race())bare=true;refreshKit();softCut();setPace();if(duoOn())fixedLuck(duo.seed,reset);else reset();duoNext=null;if(!lesson)save.habit=(save.habit||0)+((wild?1:0)-(save.habit||0))*.25;freshRunMissions();if(save.ride&&!wild&&!duoOn()){m.pendingRide=save.ride;save.ride=''}
  m.shield=!wild&&!!save.boost.shield||extra('start');m.clover=extra('lucky');m.feast=!wild&&!!save.boost.feast;if(!wild)save.boost={};state='play';coach=null;if(!save.tut||lesson)startCoach();else if(tapPower())save.tapped=(save.tapped|0)+1;show(null);save.runs++;store();
  try{const p=document.documentElement.requestFullscreen?.();p?.then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}
 $('again').onclick=()=>{if(duo){leaveRun();return}if(wild)startTrial(wild.n);else $('play').onclick()};$('play').onclick=()=>{goFull();launchRun(0);monkeyCall('yay',{force:true})};
@@ -7162,9 +7225,9 @@ function setName(n){n=cleanName(n);if(n){save.name=n;refreshKit();store()}$('myN
 $('myName').addEventListener('change',e=>setName(e.target.value));$('myName').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 $('myName').addEventListener('blur',()=>{setName($('myName').value);refit()});
 $('nameRoll').onclick=()=>{setName(rollName());celebrate('try',1.6)};
-$('sign').onclick=()=>show('missions');$('toStand').onclick=()=>show('stand');
+$('sign').onclick=()=>show('levels');$('toStand').onclick=()=>show('stand');
 $('ibuy').onclick=shopAction;$('toShop').onclick=()=>show('shop');
-$('resume').onclick=()=>resume();$('restart').onclick=()=>{const w=wild;bank();if(w)startTrial(w.n);else start()};$('toModes').onclick=()=>show('modes');$('goWild').onclick=()=>show('wild');$('tale').onclick=()=>nextTale();$('taleSkip').onclick=e=>{e.stopPropagation();tale=null;$('tale').hidden=true};$('goDuo').onclick=()=>show('friends');$('trialGo').onclick=()=>startTrial(trialPick);
+$('resume').onclick=()=>resume();$('restart').onclick=()=>{const w=wild;bank();if(w)startTrial(w.n);else start()};$('toModes').onclick=()=>show('modes');$('goRace').onclick=()=>{duoPrefer='race';show('friends')};$('tale').onclick=()=>nextTale();$('taleSkip').onclick=e=>{e.stopPropagation();tale=null;$('tale').hidden=true};$('goDuo').onclick=()=>{duoPrefer='team';show('friends')};$('trialGo').onclick=()=>startTrial(trialPick);
 $('pauseBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();pause()});
 $('power').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audioStart();if(powerPress())holdAim(e)});
 // sound can only start from a touch; menus click when pressed
@@ -7245,7 +7308,10 @@ $('mascot').addEventListener('pointerdown',e=>{
  const feet=['l1','l2'].map(n=>[n,at(...footAt(n))]).sort((a,b)=>a[1]-b[1])[0];if(feet[1]<13){const now=performance.now();giggles=now-giggleAt<2600?giggles+1:1;giggleAt=now;if(giggles>=TICKLES){giggles=0;tickle()}else{tick.foot=feet[0];tick.want=.5+giggles*.16;tick.hold=.55;monkeyCall('tickled',{force:true})}}else{poke={t:0};monkeyCall('tap',{force:true})}
 });
 // the letters of the title are a little xylophone
-$('title').addEventListener('pointerdown',e=>{const o=e.target.closest('.drop');if(!o||!$('title').classList.contains('still'))return;audioStart();sfx('banana',[...$('title').querySelectorAll('.drop')].indexOf(o));o.classList.remove('poke');void o.offsetWidth;o.classList.add('poke')});
+$('title').addEventListener('pointerdown',e=>{const o=e.target.closest('.drop');if(!o||!$('title').classList.contains('still'))return;audioStart();const n=[...$('title').querySelectorAll('.drop')].indexOf(o);
+ // the letter is already up on the very next frame, and if the sound was asleep it plays the moment it wakes
+ if(o.animate)o.animate([{transform:'translateY(-.2em) scale(1.2) rotate(-7deg)'},{transform:'translateY(.03em) scale(.96) rotate(2deg)',offset:.65},{transform:'none'}],{duration:240,easing:'ease-out'});
+ if(AC&&AC.state!=='running')AC.resume().then(()=>sfx('banana',n)).catch(()=>{});else{sfxLast.banana=0;sfx('banana',n)}});
 // the monkey talks when something happens, and now and then just because
 let wasScared=false,scareAt=-1e9;
 function monkeyTalk(dt){
@@ -7368,13 +7434,13 @@ function introPath(w,h,seat,k){
   return legs[0].f(0)}};
 }
 // him on the opening's vines at moment q, and the vines themselves
-function drawSwinger(g,path,q,seat,h,k){
+function drawSwinger(g,path,q,seat,h,k,down){ // down(i): how far vine i has been let down, for when they come in from above
  const b=path.at(q);
  // the vines: the one he holds follows his hand, the others hang or swing themselves still
  g.lineCap='butt';path.vines.forEach((vx,i)=>{const last=i===2,py=last?seat.y:path.top,len=last?seat.L:path.L;let A=Math.sin(t*1.4+i)*.03;
   if(b.on===i)A=b.A;else if(!last){const gone=q-[.56,1.66][i];if(gone>0)A=.875*Math.cos(gone*4)*Math.exp(-gone*1.6)}else if(q<LAND){A=-.03-.75*smooth((q-LAND+.22)/.22)}
-  const s=Math.sin(A),e=Math.cos(A),x=vx+s*len,y=py+e*len,tail=4*k/.9;
-  for(const [col,lw] of [['#1f4a14',6],['#6fae38',3.3]]){g.strokeStyle=col;g.lineWidth=lw;g.beginPath();g.moveTo(vx-s*h*.3,py-e*h*.3);g.lineTo(x+s*tail,y+e*tail);g.stroke()}});
+  const s=Math.sin(A),e=Math.cos(A),up=down&&!last?(1-down(i))*(py+len+h*.12):0,x=vx+s*len,y=py+e*len-up,tail=4*k/.9;
+  for(const [col,lw] of [['#1f4a14',6],['#6fae38',3.3]]){g.strokeStyle=col;g.lineWidth=lw;g.beginPath();g.moveTo(vx-s*h*.3,py-e*h*.3-up);g.lineTo(x+s*tail,y+e*tail);g.stroke()}});
  // legs trail behind him as he swings, and he tucks up for the flip
  const rest=b.rest||0,back=path.at(Math.max(0,q-.03)),pace=Math.max(-1,Math.min(1,(b.x-back.x)/(h*.05)))*(1-rest),air=b.on<0?Math.sin(b.u*Math.PI):0,p=mascotPose(t),mixTo=(n,to,a)=>p[n]=mixPt(p[n],to,a);
  for(const [n,dx,dy] of [['l1',-13,-7],['l2',-13,-9]])p[n]=[p[n][0]+pace*dx,p[n][1]+Math.abs(pace)*dy];p.a2=[p.a2[0]-pace*6,p.a2[1]-Math.abs(pace)*9];
@@ -7452,7 +7518,7 @@ function drawLaunch(dt){
 // ---- tickle his feet on the menu: he laughs so hard that he lets go, drops off the screen, and swings back in ----
 let tickled=null;
 let giggles=0,giggleAt=-1e9;const TICKLES=4; // it takes this many quick tickles to make him let go
-const LAUGH=1.35,GONE=4.9,BACKAT=1.42; // laughing, out of sight, and where on the opening's path he comes back in
+const LAUGH=1.35,GONE=4.9,BACKAT=.94,DROPIN=1.1; // laughing, out of sight, and where on the opening's path he comes back in
 function tickle(){
  poke=null;tickled={t:0,part:0};tickled.seat=introSeat(VW(),VH());tickled.a=-tickled.seat.a;tickled.rest=mascotPose(t);$('swinger').style.visibility='hidden';$('intro').hidden=false;$('intro').style.pointerEvents='none';monkeyCall('tickled',{force:true});drawTickle(0);
 }
@@ -7468,7 +7534,9 @@ function drawTickle(dt){
   tick.want=1;tick.hold=1;tickOn(dt);const u=E.t/LAUGH,A=E.a+Math.sin(E.t*4.6)*.1*u,slip=ease(Math.max(0,(u-.72)/.28)),p=clonePose('hang');for(const n of ['a1','a2','l1','l2'])p[n]=E.rest[n];
   ticklePose(p);E.pose=p;const b=hungAt(seat.x,seat.y,seat.L,A,k,-A+tickRock());vine(A);him(b.x,b.y+slip*5*k,b.r,p,{joy:1,yaw:mascotYaw(t),pin:'a1'});if(E.t+dt>=LAUGH)E.a=A;return} // laughing until his hand slips
  if(E.part===1){ // the vine springs back while he drops
-  const u=E.t,p=clonePose('hang'),f=ease(Math.min(1,u*3.2)),wave=Math.sin(u*15);vine(E.a+.16*Math.sin(u*9)*Math.exp(-u*2));
+  const u=E.t,p=clonePose('hang'),f=ease(Math.min(1,u*3.2)),wave=Math.sin(u*15);vine(E.a+(-.03-E.a)*smooth(Math.min(1,u/1.4))+.16*Math.sin(u*9)*Math.exp(-u*2));
+  if(u>GONE-DROPIN){const path=introPath(w,h,{...seat,a:0},k);g.lineCap='butt';for(let i=0;i<2;i++){const vx=path.vines[i],A=Math.sin(t*1.4+i)*.03,d=ease(Math.max(0,Math.min(1,(u-(GONE-DROPIN)-i*.14)/.8))),up=(1-d)*(path.top+path.L+h*.12),s=Math.sin(A),e=Math.cos(A),x=vx+s*path.L,y=path.top+e*path.L-up,tail=4*k/.9;
+    for(const [col,lw] of [['#1f4a14',6],['#6fae38',3.3]]){g.strokeStyle=col;g.lineWidth=lw;g.beginPath();g.moveTo(vx-s*h*.3,path.top-e*h*.3-up);g.lineTo(x+s*tail,y+e*tail);g.stroke()}}}
   p.a1=mixPt(E.pose.a1,[24,-20+wave*8],f);p.a2=mixPt(E.pose.a2,[-24,-20-wave*8],f);p.l1=mixPt(E.pose.l1,[14,24+wave*5],f);p.l2=mixPt(E.pose.l2,[-8,24-wave*5],f);
   him(E.x-u*26,E.y+(5*k-46*u+h*3.1*u*u/1.6),E.r-u*u*2.6,p,{joy:0,yaw:mascotYaw(t)*Math.max(0,1-u*3)});tick.e=tick.want=0;return}
  const q=BACKAT+E.t;if(!E.landed&&q>=LAND){E.landed=1;sfx('grab');sfx('clean',3);monkeyCall('happy',{force:true,at:.1})}
