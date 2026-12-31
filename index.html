@@ -144,6 +144,10 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #stat{display:flex;align-items:center;gap:12px;padding:0 14px;font-size:17px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 #distBox{position:absolute;top:calc(12px + var(--st));right:max(12px,var(--sr));display:flex;align-items:center;padding:0 15px;font-size:17px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 #ban{display:inline-block}
+#boost{display:inline-block;width:42px;height:8px;margin-left:7px;border-radius:5px;background:#0006;border:1px solid #ffffff55;overflow:hidden;vertical-align:middle}#boost[hidden]{display:none}#boost b{display:block;height:100%;width:0;background:#ffb02e}#boost.full{box-shadow:0 0 9px 2px #ffd23f}#boost.full b{background:#fff06a}
+#crew{position:absolute;left:0;right:0;bottom:calc(38px + var(--sb,0px));display:flex;justify-content:center;gap:8px;pointer-events:none}#crew[hidden]{display:none}
+#crew div{display:flex;align-items:center;gap:4px;padding:1px 10px 1px 3px;border-radius:14px;background:#3a1b07c4;border:1.5px solid #2a1405;color:#ffe28a;font-size:11px;font-weight:700;line-height:1.15;white-space:nowrap}#crew canvas{width:30px;height:30px}#crew small{display:block;color:#fff;font-size:10px;font-weight:600}
+#track canvas{position:absolute;top:50%;width:28px;height:28px;margin:-17px 0 0 -14px}
 #ban.bump{animation:bump .4s cubic-bezier(.3,2,.5,1)}
 #banner{position:absolute;top:calc(var(--h)*19);width:100%;text-align:center;font-size:24px;font-weight:700;letter-spacing:.5px}
 #hint{position:absolute;bottom:52px;width:100%;box-sizing:border-box;padding:0 90px;text-align:center;font-size:13px}
@@ -301,6 +305,8 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #overQuests:empty{display:none}
 #overQuests p{font-size:12px;color:#a8ffcb}
 #over .panel{gap:calc(var(--h)*2);padding:calc(var(--h)*2.5) 24px}
+#podium{display:block;width:min(520px,70vw);height:calc(var(--h)*36)}
+#podium[hidden]{display:none}
 #gearPic .ico,#standPic .ico{width:min(86px,calc(var(--h)*22));height:min(86px,calc(var(--h)*22))}
 #gearName,#standName{font-size:16px;font-weight:700;line-height:1.1}
 #gearText,#standText{font-size:13px;line-height:1.2}
@@ -516,11 +522,11 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div id="app">
 <canvas id="game"></canvas><div id="wipe"></div><div id="vig"></div>
 <div id="hud" hidden>
-<div id="top"><button id="pauseBtn" aria-label="Pause"><i></i><i></i></button><div id="stat" class="chip"><span id="ban"></span></div><div id="lives" class="chip" role="img"><canvas id="lifeCv" width="200" height="84"></canvas></div></div>
+<div id="top"><button id="pauseBtn" aria-label="Pause"><i></i><i></i></button><div id="stat" class="chip"><span id="ban"></span><i id="boost" hidden><b></b></i></div><div id="lives" class="chip" role="img"><canvas id="lifeCv" width="200" height="84"></canvas></div></div>
 <div id="ohno" hidden>Oh No!</div>
 <div id="found" hidden><b id="foundName"></b><em id="foundHow"></em></div>
 <div id="distBox" class="chip"><span id="dist"></span></div>
-<div id="duoBar" hidden></div><div id="duoArrows" hidden></div><div id="prog"><b id="lvname"></b><div id="track"><i id="lvfill"><span id="lvdot"><span data-ico="monkey"></span></span></i></div><b id="lvnext"></b></div>
+<div id="duoBar" hidden></div><div id="duoArrows" hidden></div><div id="crew" hidden></div><div id="prog"><b id="lvname"></b><div id="track"><i id="lvfill"><span id="lvdot"><span data-ico="monkey"></span></span></i></div><b id="lvnext"></b></div>
 <div id="power" role="button" aria-label="Power"><span id="picon"></span><span id="pips"></span></div>
 <div id="ridebar" hidden><div class="chip"><b id="ridename"></b><i><em id="ridefill"></em></i></div><small id="ridehow"></small></div>
 <div id="banner"><span></span><small></small></div><div id="hint"></div><div id="coach" hidden><span></span><div><b></b><small></small></div><em></em></div></div>
@@ -542,7 +548,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div class="screen" id="wild" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Expeditions</h2><span id="pieces"></span><div class="duoRow" id="tiers"><button id="tierLess" aria-label="Easier">‹</button><b id="tierName"></b><button id="tierMore" aria-label="Harder">›</button></div><button class="big" id="trialGo"></button><button id="toClass" class="clsChip" aria-label="Classes"></button></div><div id="trials"></div><button id="trialTip" aria-label="Hear the story"><canvas width="120" height="120"></canvas><span></span></button></div>
 <div id="tale" hidden><button id="taleSkip">Skip</button><div class="talk"><canvas width="640" height="640"></canvas><div class="bub"><b></b><p></p><i>›</i></div></div></div>
 <div class="screen" id="trade" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Classes</h2><span id="clsPts"></span><button id="clsReset">Start over</button></div><div id="clsBody"><div id="clsList"></div><div id="clsMap"></div><div class="side" id="clsCard"></div></div></div>
-<div class="screen" id="over" hidden><div class="panel"><h2 id="overTitle"></h2><p id="overText"></p><div id="overQuests"></div><div id="unlock" hidden><span id="unlockPic"></span><b id="unlockText"></b></div><div class="row"><button class="big" id="goUp" hidden></button><button class="big" id="again">GO! again</button><button class="big" id="fromHere" hidden></button><button class="back">Menu</button></div></div></div>
+<div class="screen" id="over" hidden><div class="panel"><h2 id="overTitle"></h2><canvas id="podium" hidden></canvas><p id="overText"></p><div id="overQuests"></div><div id="unlock" hidden><span id="unlockPic"></span><b id="unlockText"></b></div><div class="row"><button class="big" id="goUp" hidden></button><button class="big" id="again">GO! again</button><button class="big" id="fromHere" hidden></button><button class="back">Menu</button></div></div></div>
 <div class="screen" id="missions" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Missions</h2><small id="streak"></small><small id="bestTag"></small></div>
 <div id="rank"><b id="rankName"></b><i class="bar"><em id="rankFill"></em></i><small id="rankText"></small></div><div id="quests" class="quests"></div></div>
 <div class="screen split" id="stand" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Upgrades</h2></div>
@@ -786,12 +792,13 @@ function drawMonkey(c,k,p,t,wind=0,o={}){
   c.fillStyle='#22130a';c.beginPath();c.ellipse(cx+.6,-4.2,2.9,3.4,0,0,7);c.fill();c.fillStyle='#fff';c.beginPath();
   {c.arc(cx+1.6,-5.6,1.15,0,7);c.fill()}
   // little brows, a touch raised, so he looks curious
-  if(!(L&&L.brow)){const up=joy?-1.2:0;c.strokeStyle=shade(k.fur,-48);c.lineWidth=2;c.lineCap='round';c.beginPath();c.moveTo(cx-1.9,-12+up+(d>0?-.5:.4));c.quadraticCurveTo(cx,-13.1+up,cx+1.9,-12+up+(d>0?.4:-.5));c.stroke()}
+  if(!(L&&L.brow)){const up=joy?-1.2:0,sad=o.pout?3:1;c.strokeStyle=shade(k.fur,-48);c.lineWidth=2;c.lineCap='round';c.beginPath();c.moveTo(cx-1.9,-12+up+(d>0?-.5:.4)*sad);c.quadraticCurveTo(cx,-13.1+up,cx+1.9,-12+up+(d>0?.4:-.5)*sad);c.stroke()}
  });
  {const a=yaw+.19,q=Math.cos(a);if(flatOn||q>-.2){c.fillStyle=OUT;c.beginPath();c.ellipse(flatOn?3.8:19.6*Math.sin(a),2.9,flatOn?2.5:2.5*Math.max(.5,q),1.6,0,0,7);c.fill()}} // the nose sits right on the tip
  wrapOn(3.8,18.5,()=>{c.strokeStyle=OUT;c.lineWidth=1.6;c.beginPath();
  if(scared){const open=4+Math.abs(Math.sin(t*19))*1.6;c.fillStyle='#4a1410';c.ellipse(4,8.8,4.6,open,0,0,7);c.fill();c.stroke();c.fillStyle='#ff7b8a';c.beginPath();c.ellipse(4,8.8+open*.5,2.8,open*.34,0,0,7);c.fill()}
  else if(joy){c.fillStyle='#4a1410';c.ellipse(3.8,8.6,2,2.3,0,0,7);c.fill();c.lineWidth=1.3;c.stroke();c.lineWidth=1.6} // a small "ooh"
+ else if(o.pout){c.lineWidth=1.8;c.moveTo(.6,10.4);c.quadraticCurveTo(4,6.4,7.4,10.4);c.stroke();c.beginPath();c.moveTo(2.2,11.8);c.quadraticCurveTo(4,12.8,5.8,11.8);c.stroke();c.lineWidth=1.6} // lip stuck out
  else{c.lineCap='round';c.moveTo(1.9,8.5);c.lineTo(5.7,8.5);c.stroke()}}); // a plain little mouth, no smile
  if(L&&L.mouth)wrapOn(3.8,18.5,()=>L.mouth(c,k,t,{scared,joy}));
  if(L&&L.brow&&!scared)wrapOn(2.5,16.8,()=>L.brow(c,k,t));
@@ -3465,7 +3472,8 @@ function hitHazard(h){
  held=false;airPress=false;pre=null;buffer=0;fingers.clear();m.miss=.28;
  stopFlip();m.carry=false;startFlip();
  burst(h.x,h.y,'#fff3a0',20,260);flash=.22;
- if(race()){m.hits=0;const lost=Math.min(3,got);got-=lost;if(lost)pops.push({x:m.x,y:m.y-60,life:1.2,text:'-'+lost})}else if(++m.hits>=maxLives())die(); // out of lives: nothing saves this one
+ if(m.nana){const lost=Math.ceil(m.nana/2);m.nana-=lost;pops.push({x:m.x,y:m.y-60,life:1.2,text:'Boost -'+lost})}
+ if(race())m.hits=0;else if(++m.hits>=maxLives())die(); // out of lives: nothing saves this one
 }
 // "!" at the screen edge just before something flies in
 function drawWarnings(){
@@ -5306,7 +5314,7 @@ const kit=()=>KIT;
 const trait=id=>gadget(id);
 const grav=()=>G*(1-by('moon',.08,.14,.21))*(1-.16*(m.airy||0));
 let wideCool=3;
-const freshMonkey=(x,y)=>({x,y,vx:0,vy:0,rot:0,started:false,cd:0,counted:0,hoverT:0,pull:null,sq:0,sqV:0,omega:0,drag:0,dragV:0,joy:0,look:0,airUsed:false,hits:0,guard:0,trick:null,trickWait:0,yaw:0,yaw0:null,sway:0,swayV:0,dashT:0,rocketT:0,glideT:0,zip:null,miss:0,spin:0,carry:false,rotV:0,used:null,blend:0,age:0,moonT:0,flow:0,hang:0,inv:0,err:0,errV:0,lock:false,hb:1,panic:0,magnetT:0,stretchT:0,slowT:0,bubbleT:0,pogo:false,flipT:0,upside:0,aim:null,shroom:null,slam:false,charged:false,air:0,pending:0,streak:0,reelTo:null,clean:0,webs:webMost(),webT:0,goldN:0,springT:0,saved:false,ride:null,pendingRide:null,found:null,arm:0});
+const freshMonkey=(x,y)=>({nana:0,x,y,vx:0,vy:0,rot:0,started:false,cd:0,counted:0,hoverT:0,pull:null,sq:0,sqV:0,omega:0,drag:0,dragV:0,joy:0,look:0,airUsed:false,hits:0,guard:0,trick:null,trickWait:0,yaw:0,yaw0:null,sway:0,swayV:0,dashT:0,rocketT:0,glideT:0,zip:null,miss:0,spin:0,carry:false,rotV:0,used:null,blend:0,age:0,moonT:0,flow:0,hang:0,inv:0,err:0,errV:0,lock:false,hb:1,panic:0,magnetT:0,stretchT:0,slowT:0,bubbleT:0,pogo:false,flipT:0,upside:0,aim:null,shroom:null,slam:false,charged:false,air:0,pending:0,streak:0,reelTo:null,clean:0,webs:webMost(),webT:0,goldN:0,springT:0,saved:false,ride:null,pendingRide:null,found:null,arm:0});
 function reset(){
  $('ohno').hidden=$('found').hidden=true;
  const sx=startZone*ZLEN*PX;
@@ -5372,7 +5380,8 @@ function collect(b){
  if(b.shake&&!--b.shake.left)mend();
  if(trait('lucky')&&!m.clover&&(m.luck=(m.luck||0)+1)>=by('lucky',20,14,9)){m.luck=0;m.clover=true;sfx('ready')}
  if(onPath(1))sooner(.2);mnote('banana',got-(m.paid||0));mnote('bank',1);hitBoss(1);
- combo=comboT>0?combo+1:1;comboT=4;sfx('banana',combo);if(combo>=3)monkeyCall('happy',{chance:.3});
+ combo=comboT>0?combo+1:1;comboT=4;sfx('banana',combo);
+ if(race()&&(m.nana|0)<BOOSTAT&&++m.nana===BOOSTAT){pops.push({x:m.x,y:m.y-70,life:1.4,text:'BANANA BOOST!',size:1.1});burst(m.x,m.y,'#ffd23f',24,320);sfx('ready')}if(combo>=3)monkeyCall('happy',{chance:.3});
  burst(b.x,b.y,'#ffe45c',9,190);
  if(b.worth>=10)pops.push({x:b.x,y:b.y,life:1,text:'+'+b.worth,size:.8}); // the counter shows the small ones
  const e=document.createElement('div');e.className='flyb';e.innerHTML=ico('banana');$('fx').append(e);
@@ -5431,6 +5440,7 @@ function drawHand(){
 }
 // letting go at just the right moment of the upswing is a perfect release: it adds speed, chains, and takes
 // a few seconds off a power's recharge. The angle is how steeply you are heading up as you let go.
+const BOOSTAT=15,topUp=()=>race()?((m.nana|0)>=BOOSTAT?1.15:1):1.1; // the banana boost is for MonkeysGo! races only
 const CLEAN={lo:37.6,hi:41.4,min:600,max:5,boost:.024,kick:28,cap:90,first:.055,shove:80},LIMIT=1240,CRUISE=880,PUSH=.14,REFUND=1;
 // just outside that is a great release: a smaller push, and it keeps a perfect chain alive without adding to it.
 // Around that is a good one, which still picks up a little speed
@@ -5642,8 +5652,8 @@ function step(dt){
  else{m.vy+=grav()*dt*(trait('finn')&&!attached&&rel()>430&&m.vy>0?.5:1);if(trait('finn')&&!attached&&rel()>430&&m.vy>330)m.vy+=(330-m.vy)*Math.min(1,dt*9);if(trait('breeze')&&!attached&&m.vy>340)m.vy+=(340-m.vy)*Math.min(1,dt*9)}
  if(m.push){ // the shove of letting go, spread over a few frames
   const q=m.push,ease=p=>p*p*(3-2*p),a=ease(q.t);q.t=Math.min(1,q.t+dt/PUSH);const k=ease(q.t)-a;m.vx+=q.x*k;m.vy+=q.y*k;if(q.t>=1||attached)m.push=null}
- {const v=Math.hypot(m.vx,m.vy),over=v-CRUISE-topPace()-(wild&&duoOn()&&groupX(m.x)>m.x+300?90:0)-(m.magni?480:m.perfect?250:m.great?130:m.good?0:-100)-(m.clean||0)*80;if(over>0&&!attached&&!(m.dashT>0||m.rocketT>0||m.shotT>0)){const k=1-over/v*Math.min(1,dt*2);m.vx*=k;m.vy*=k}} // the air pushes back gently the faster you go. How fast you can keep going depends on how good your last release was
- const sp=Math.hypot(m.vx,m.vy),lim=LIMIT+topPace()+(m.streak||0)*55+(m.clean||0)*CLEAN.cap+(m.shotT>0?500:0);if(sp>lim){m.vx*=lim/sp;m.vy*=lim/sp}
+ {const v=Math.hypot(m.vx,m.vy),over=v-(CRUISE+topPace())*topUp()-(wild&&duoOn()&&groupX(m.x)>m.x+300?90:0)-(m.magni?480:m.perfect?250:m.great?130:m.good?0:-100)-(m.clean||0)*80;if(over>0&&!attached&&!(m.dashT>0||m.rocketT>0||m.shotT>0)){const k=1-over/v*Math.min(1,dt*2);m.vx*=k;m.vy*=k}} // the air pushes back gently the faster you go. How fast you can keep going depends on how good your last release was
+ const sp=Math.hypot(m.vx,m.vy),lim=(LIMIT+topPace()+(m.streak||0)*55+(m.clean||0)*CLEAN.cap)*topUp()+(m.shotT>0?500:0);if(sp>lim){m.vx*=lim/sp;m.vy*=lim/sp}
  if(!attached&&!(m.dashT>0||m.rocketT>0||m.hoverT>0))floatOn(dt);
  if(!m.zip&&!m.found)skyCap(dt);
  if(!attached&&m.vy<0&&m.vx>60&&!(m.dashT>0||m.rocketT>0)){const high=SKYSOFT-rel();if(high>0){const vy=m.vy*Math.exp(-Math.min(1.6,high/200)*8*dt);m.vx=Math.min(m.vx+(vy-m.vy)*.1,Math.max(m.vx,1100));m.vy=vy}}
@@ -6247,7 +6257,7 @@ const low=state==='fall'||state==='play'&&!m.ride&&!attached&&m.started&&!m.aim&
  if(flash>0){ctx.fillStyle=`rgba(235,215,255,${flash})`;ctx.fillRect(0,0,W,H+OY*2);flash-=dt*1.6}
 }
 function hud(){
- duoHud();const on=state==='play'||state==='count'||state==='fall'||state==='rest';$('hud').hidden=!on;if(!on)return;
+ boostHud();duoHud();const on=state==='play'||state==='count'||state==='fall'||state==='rest';$('hud').hidden=!on;if(!on)return;
  $('dist').textContent=race()?'':score+' m';rich($('ban'),'{banana} '+got);
  paintRideBar();
  const lv=(score/ZLEN)|0,pr=prestigeAt(lv);const part=(score%ZLEN)/ZLEN;$('lvname').textContent=(pr?'P'+pr+' · ':'')+(lv%ZONES.length+1);if(!wild){const e=$('lvnext');e.textContent=(lv+1)%ZONES.length+1;delete e.dataset.rich}$('lvfill').style.width=(part*100).toFixed(2)+'%';
@@ -6396,7 +6406,7 @@ function wildFall(){
 function groupX(x){const xs=going().filter(p=>p.buf.length&&!p.done).map(p=>last(p).x);return xs.length?Math.max(x,Math.min(...xs)-300):x}
 function backOnVine(){
  const was=m,from=duoOn()?groupX(was.x):was.x,near=vines.filter(v=>v.x>from-200&&!v.pole&&v.x<wild.end).sort((a,b)=>a.x-b.x)[0]||vines[vines.length-1],L=rnd(235,260),a=-1.05;
- m=freshMonkey(near.x+Math.sin(a)*L,near.y+Math.cos(a)*L);for(const k of ['counted','safeFrom','yaw','clover','paid','touched','leafAt','mendAt','armor','floated','handed','hits','leftWas','again','earned'])if(was[k]!==undefined)m[k]=was[k];m.inv=2.5;m.started=false;
+ m=freshMonkey(near.x+Math.sin(a)*L,near.y+Math.cos(a)*L);for(const k of ['counted','safeFrom','yaw','clover','paid','touched','leafAt','mendAt','armor','floated','handed','hits','leftWas','again','earned','nana'])if(was[k]!==undefined)m[k]=was[k];m.inv=2.5;m.started=false;
  attached=near;rope=L;near.spent=false;near.end=undefined;held=false;buffer=0;airPress=false;pre=null;fingers.clear();hazards=hazards.filter(h=>h.trap);hazT=3;past=[];trail=[];
  cam=m.x-W*.27/zm;focus=H/2;pose=clonePose('hang');midPose=clonePose('hang');m.rot=-Math.atan2(m.x-near.x,m.y-near.y);
  monkeyCall('yay',{at:.3});
@@ -6723,7 +6733,7 @@ function stepRest(dt){
 function backBeside(x){
  while(vines[vines.length-1].x<x+3400)addVine();
  const v=vines.filter(v=>v.x>x-120&&!v.decoy&&!v.pole).sort((a,b)=>a.x-b.x)[0]||vines[vines.length-1],was=m,L=rnd(235,260),a=-1.05;
- m=freshMonkey(v.x+Math.sin(a)*L,v.y+Math.cos(a)*L);m.counted=was.counted;m.paid=was.paid;m.inv=2.5;score=Math.max(score,(m.x/PX)|0);lastZone=Math.max(lastZone,(score/ZLEN)|0);m.safeFrom=score;
+ m=freshMonkey(v.x+Math.sin(a)*L,v.y+Math.cos(a)*L);m.counted=was.counted;m.paid=was.paid;m.nana=was.nana|0;m.inv=2.5;score=Math.max(score,(m.x/PX)|0);lastZone=Math.max(lastZone,(score/ZLEN)|0);m.safeFrom=score;
  attached=v;rope=L;v.spent=false;v.end=undefined;held=false;airPress=false;pre=null;buffer=0;fingers.clear();hazards=hazards.filter(h=>h.trap&&h.x>m.x+900);hazT=4;past=[];trail=[];pose=clonePose('hang');midPose=clonePose('hang');m.rot=-Math.atan2(m.x-v.x,m.y-v.y);
  $('ohno').hidden=true;state='play';tellPal({k:'back'});monkeyCall('yay',{force:true});
 }
@@ -6751,11 +6761,43 @@ function raceFinish(){
 const raceBook=lv=>{const all=save.races||(save.races={});return all[lv]||(all[lv]={wins:{},best:0,by:''})};
 const raceBoard=lv=>{const b=(save.races||{})[lv];if(!b)return'';return Object.entries(b.wins).sort((a,c)=>c[1]-a[1]).slice(0,4).map(([n,w])=>n+' '+w).join('  ·  ')+(b.best?'  ·  Fastest '+raceTime(b.best)+' '+b.by:'')};
 function raceOver(){
- if(!duo.playing)return;const lv=duo.raceLv,all=[{name:save.name,time:duo.time,me:1},...going().map(p=>({name:p.name,time:p.time||0}))].sort((a,b)=>(a.time||1e9)-(b.time||1e9)),first=all[0],book=raceBook(lv);
+ if(!duo.playing)return;const lv=duo.raceLv,all=[{name:save.name,time:duo.time,me:1,wear:save.wear},...going().map(p=>({name:p.name,time:p.time||0,wear:p.wear}))].sort((a,b)=>(a.time||1e9)-(b.time||1e9)),first=all[0],book=raceBook(lv);
  if(first.time){book.wins[first.name]=(book.wins[first.name]|0)+1;if(!book.best||first.time<book.best){book.best=first.time;book.by=first.name}}
  const had=got+(first.me&&first.time?25:0);got=had;bank();duoIdle();state='over';held=false;fingers.clear();$('ohno').hidden=true;
  overDuo(!first.time?'No winner':first.me?'You win!':first.name+' wins!',all.map((p,i)=>(i+1)+'. '+p.name+'  '+(p.time?raceTime(p.time):'did not finish')).join('   '));
- const g=document.createElement('p');g.textContent='Level '+(lv+1)+' board:  '+(raceBoard(lv)||'nobody yet');$('overQuests').append(g);store();if(first.me&&first.time){confetti();sfx('level')}
+ const g=document.createElement('p');g.textContent='Level '+(lv+1)+' board:  '+(raceBoard(lv)||'nobody yet');$('overQuests').append(g);showPodium(all);store();if(first.me&&first.time){confetti();sfx('level')}
+}
+// after a race: the winner jumps for joy on a stump, the others sit and sulk
+let podium=null;
+function showPodium(all){
+ const cv=$('podium');cv.hidden=false;podium={all,t0:performance.now()};
+ const step=()=>{if(!podium||podium.all!==all||cv.hidden||current!=='over')return;drawPodium(cv,(performance.now()-podium.t0)/1000);requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
+function drawPodium(cv,now){
+ const r=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+ if(cv.width!==Math.round(W*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}
+ const g=cv.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);
+ const all=podium.all,won=all[0].time?all[0]:null,rest=all.filter(a=>a!==won),k=H/138,floor=H-17;
+ const word=(s,x,y,z,col)=>{g.font='700 '+z+'px Fredoka,system-ui';g.textAlign='center';g.lineWidth=3.5;g.lineJoin='round';g.strokeStyle='#3b1f08';g.strokeText(s,x,y);g.fillStyle=col;g.fillText(s,x,y)};
+ g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(W/2,floor+1,W*.46,7,0,0,7);g.fill();
+ // where the losers sit: left and right of the winner in turn
+ const spots=won?[-1,1,-2,2]:[-.5,.5,-1.5,1.5],gap=Math.min(92*k,W/(won?4.6:4));
+ rest.forEach((a,i)=>{const s=spots[i],x=W/2+s*gap+(won?Math.sign(s)*14*k:0),sigh=(now*.55+i*.37)%1,face=s<0?-1:1; // they turn their backs on the party
+  const p={a1:[-9,9],a2:[10,11],l1:[21,20],l2:[-19,21],lean:-.05};
+  g.save();g.translate(x,floor-24*k+Math.sin(now*2+i)*.6);g.scale(face*k*.9,k*.9*(1-.025*Math.sin(now*2.2+i*2)));drawMonkey(g,kit(),p,now+i*1.3,0,{wear:a.wear,pout:1,pin:'both'});g.restore();
+  if(sigh<.55){g.globalAlpha=(1-sigh/.55)*.6;g.fillStyle='#fff';for(let j=0;j<3;j++){g.beginPath();g.arc(x+face*(20+sigh*22+j*5)*k,floor-(30+sigh*10-j*2)*k,(2+j*.9)*k,0,7);g.fill()}g.globalAlpha=1}
+  word(a.name,x,floor+14,11,'#ffc79a')});
+ if(!won)return;
+ const x=W/2,top=floor-24*k,beat=now*2.4,hop=Math.abs(Math.sin(beat*Math.PI))*15*k,sw=Math.sin(beat*Math.PI);
+ g.fillStyle='#8a5a2e';g.strokeStyle='#3b1f08';g.lineWidth=2.5;g.beginPath();g.roundRect(x-30*k,top,60*k,floor-top,5);g.fill();g.stroke();
+ g.fillStyle='#d9a866';g.beginPath();g.ellipse(x,top,30*k,6*k,0,0,7);g.fill();g.stroke();word('1st',x,top+19*k,13*k,'#ffd62e');
+ for(let i=0;i<26;i++){const u=(now*.32+i*.618)%1,cx=x+((i*97)%200-100)*k*1.5+Math.sin(now*3+i)*6,cy=u*H;g.save();g.translate(cx,cy);g.rotate(now*4+i);g.fillStyle=['#ffd23f','#ff7a59','#7be0ff','#a8ff8a'][i%4];g.fillRect(-3,-1.6,6,3.2);g.restore()}
+ const p={a1:[21+sw*7,-29-sw*3],a2:[-21+sw*7,-29+sw*3],l1:[13+sw*4,29-hop/k*.5],l2:[-13+sw*4,29-hop/k*.5],lean:sw*.07};
+ g.save();g.translate(x,top-34*k-hop);g.scale(k,k);drawMonkey(g,kit(),p,now,.15,{wear:won.wear,joy:1,pin:'both'});g.restore();
+ // a crown that bounces along
+ g.save();g.translate(x+2*k,top-64*k-hop-Math.abs(sw)*3);g.rotate(sw*.12);g.scale(k,k);g.fillStyle='#ffd23f';g.strokeStyle='#6b3b00';g.lineWidth=2;g.lineJoin='round';g.beginPath();g.moveTo(-11,4);g.lineTo(-13,-9);g.lineTo(-5,-3);g.lineTo(0,-13);g.lineTo(5,-3);g.lineTo(13,-9);g.lineTo(11,4);g.closePath();g.fill();g.stroke();g.restore();
+ word(won.name,x,floor+14,12,'#ffe28a');
 }
 function drawRace(){
  const g=ctx;
@@ -6793,7 +6835,7 @@ function tellPlace(dt){
  if(dt>0&&q.kind===kind&&q.v===v){const pull=(m.vy-q.vy)/dt,spin=(m.rot-q.rot)/dt;if(Math.abs(pull)<4000)q.pull+=(pull-q.pull)*.35;if(Math.abs(spin)<40)q.spin+=(spin-q.spin)*.35}else if(q.kind!==kind){q.pull=kind?0:grav();q.spin=0}
  const fresh=q.kind!==kind||q.v!==v;Object.assign(q,{kind,v,vy:m.vy,rot:m.rot});
  if((duo.sent-=dt)>0&&!fresh)return;duo.sent=.075+.012*(duo.pals.size-1);const r=Math.round;
- RADIO().send('p'+JSON.stringify([r(now),r(m.x),r(m.y),+m.rot.toFixed(2),m.arm|0,kind,v?r(v.x):0,v?r(v.y):0,r(m.vx),r(m.vy),got,state==='rest'||state==='fall'?1:0,r(q.pull),+q.spin.toFixed(1),v?r(v.end===undefined?v.y:v.end):0,kind===0?+((flipAngle()+trickRot())%(Math.PI*2)).toFixed(2):0,m.clean|0]));
+ RADIO().send('p'+JSON.stringify([r(now),r(m.x),r(m.y),+m.rot.toFixed(2),m.arm|0,kind,v?r(v.x):0,v?r(v.y):0,r(m.vx),r(m.vy),got,state==='rest'||state==='fall'?1:0,r(q.pull),+q.spin.toFixed(1),v?r(v.end===undefined?v.y:v.end):0,kind===0?+((flipAngle()+trickRot())%(Math.PI*2)).toFixed(2):0,m.clean|0,m.nana|0]));
 }
 function hearPlace(P,line,from){
  if(!P)return;let a;try{a=JSON.parse(line.slice(line.indexOf('[')))}catch(e){return}if(!Array.isArray(a)||!a.every(Number.isFinite))return;const now=performance.now();
@@ -6804,7 +6846,7 @@ function hearPlace(P,line,from){
  const lag=now-a[0];P.clock=P.clock===undefined||lag<P.clock?lag:Math.min(lag,P.clock+1.5);
  const old=P.buf.length&&P.shown?palGuess(P,now):null;
  P.buf.push({t:a[0],x:num(a[1],-1e7,1e9),y:num(a[2],-1e5,1e5),r:num(a[3],-1e4,1e4),arm:a[4]?1:0,kind:a[5]|0,on:a[5]===1,ax:num(a[6],-1e7,1e9),ay:num(a[7],-1e5,1e5),vx:num(a[8],-3000,3000),vy:num(a[9],-3000,3000),since:a[5]===1&&P.buf.length&&last(P).on&&Math.abs(last(P).ax-a[6])<40?last(P).since:a[0],slide:0,down:!!a[11],pull:num(a[12],-3000,3000),spin:num(a[13],-30,30),end:num(a[14],-1e5,1e5,0),flip:num(a[15],-7,7,0),clean:num(a[16],0,9,0)|0});{const s=last(P),o=P.buf[P.buf.length-2];if(s.on&&o&&o.on&&o.ax===s.ax&&s.t>o.t)s.slide=num((s.ay-o.ay)/(s.t-o.t)*1000,-1300,1300)} // a vine that lets him slide down
- if(P.buf.length>3)P.buf.shift();P.got=num(a[10],0,1e6)|0;
+ if(P.buf.length>3)P.buf.shift();P.got=num(a[10],0,1e6)|0;P.nana=num(a[17],0,BOOSTAT)|0;
  const is=palGuess(P,now),e=P.off||(P.off={x:0,y:0,r:0});if(old&&!old.down){e.x+=old.x-is.x;e.y+=old.y-is.y;const T=Math.PI*2;e.r=((e.r+old.r-is.r+Math.PI)%T+T)%T-Math.PI}if(!old||Math.hypot(e.x,e.y)>900)e.x=e.y=e.r=0;
 }
 function palGuess(P,now){
@@ -6854,10 +6896,27 @@ function drawPal(P){
  g.save();g.translate(p.x+ox,p.y+oy);g.rotate(p.r);if(P.flip){g.translate(0,6);g.rotate(P.flip);g.translate(0,-6)}g.scale(1.3,1.3);drawMonkey(g,kit(),P.pose,t,Math.min(1,Math.abs(p.vx)/800),{wear:P.wear,yaw:p.on?(p.arm?-.42:.42):0,pin:h>.05?(p.arm?'a2':'a1'):null});g.restore();
  const k=1/zm;g.save();g.translate(p.x+ox,p.y+oy-70);g.scale(k,k);g.font=palFont||(palFont='700 13px '+getComputedStyle(document.body).fontFamily);g.textAlign='center';g.lineWidth=4;g.strokeStyle='#1a0b02cc';g.strokeText(P.name,0,0);g.fillStyle='#ffe28a';g.fillText(P.name,0,0);g.restore();
 }
+// how full the banana boost is
+function boostHud(){const e=$('boost'),n=m?m.nana|0:0;e.hidden=!n;if(n===e.n)return;e.n=n;e.firstChild.style.width=100*n/BOOSTAT+'%';e.classList.toggle('full',n>=BOOSTAT)}
+// everybody's monkey: on the bar along the bottom, with a few numbers above it
+function face(cv,wear){const key=JSON.stringify(wear||0)+kit().id;if(cv.key===key)return;cv.key=key;cv.width=cv.height=64;const g=cv.getContext('2d');g.clearRect(0,0,64,64);g.translate(32,35);g.scale(.74,.74);drawMonkey(g,kit(),idlePose(1),1,0,{wear})}
+function crewHud(on){
+ const box=$('crew'),track=$('track'),dot=$('lvdot');box.hidden=!on;dot.style.visibility=on?'hidden':'';
+ const list=on?[{name:'You',wear:save.wear,x:m.x,got,nana:m.nana|0},...going().map(p=>({name:p.name,wear:p.wear,x:p.shown?p.shown.x:null,got:p.got|0,nana:p.nana|0,done:p.done}))]:[];
+ const marks=track.querySelectorAll('canvas');for(let i=list.length;i<marks.length;i++)marks[i].remove();while(box.children.length>list.length)box.lastChild.remove();
+ const from=((score/ZLEN)|0)*ZLEN*PX;
+ list.forEach((a,i)=>{
+  let c=box.children[i];if(!c){c=document.createElement('div');c.innerHTML='<canvas></canvas><span><b></b><small></small></span>';box.append(c)}
+  let k=track.querySelectorAll('canvas')[i];if(!k){k=document.createElement('canvas');track.append(k)}
+  face(c.firstChild,a.wear);face(k,a.wear);k.style.zIndex=i?1:2;
+  if(a.x!==null)k.style.left=(100*Math.max(0,Math.min(1,(a.x-from)/(ZLEN*PX)))).toFixed(1)+'%';
+  const far=a.x===null?0:Math.round((a.x-m.x)/PX),where=a.done?'finished':!i?(race()?Math.max(0,(duo.goal-m.x)/PX|0)+' m to go':((a.x/PX)|0)+' m'):a.x===null?'':Math.abs(far)+' m '+(far<0?'behind':'ahead'),text=[where,a.got+' 🍌',!race()?'':a.nana>=BOOSTAT?'BOOST':a.nana+'/'+BOOSTAT].filter(Boolean).join(' · ');
+  const n=c.lastChild.firstChild,s=c.lastChild.lastChild;if(n.textContent!==a.name)n.textContent=a.name;if(s.textContent!==text)s.textContent=text});
+}
 // the scores, and an arrow to every friend who is out of sight
 function duoHud(){
  $('lives').hidden=race();
- const box=$('duoBar'),on=duoOn()&&['play','rest','count','fall'].includes(state);box.hidden=!on;$('duoArrows').hidden=!on;if(!on)return;
+ const box=$('duoBar'),on=duoOn()&&['play','rest','count','fall'].includes(state);box.hidden=!on;$('duoArrows').hidden=!on;crewHud(on&&state!=='count');if(!on)return;
  const all=going(),now=performance.now(),quiet=all.find(p=>now-p.heard>4000),down=all.find(p=>p.down);let text=quiet?'Waiting for '+quiet.name+'…':'';
  if(!text&&duo.mode==='race'){const ahead=all.filter(p=>duo.done?p.done&&p.time<duo.time:p.done||p.shown&&p.shown.x>m.x).length;text=raceTime(duo.done?duo.time:duo.clock)+'  ·  '+['1st','2nd','3rd','4th'][ahead]+(duo.done?'':'  ·  '+Math.max(0,(duo.goal-m.x)/PX|0)+' m to go')+(duo.ends>0?'  ·  ends in '+Math.ceil(duo.ends):'')}
  else if(!text&&duo.mode==='trip'&&duo.ends>0)text=duo.done?'Waiting for your friends  ·  '+Math.ceil(duo.ends)+' s':'To the temple!  ·  '+Math.ceil(duo.ends)+' s';
@@ -7006,7 +7065,7 @@ function confetti(n=60){const f=$('fx');for(let i=0;i<n;i++){const e=document.cr
  if(!e.animate){e.remove();continue}e.animate([{transform:`translate(${x}px,-20px) rotate(0deg)`},{transform:`translate(${x+rnd(-90,90)}px,${VH()+30}px) rotate(${rnd(-900,900)}deg)`}],{duration:rnd(1400,2800),delay:rnd(0,500),easing:'cubic-bezier(.3,.2,.6,1)',fill:'backwards'}).onfinish=()=>e.remove()}}
 function show(id){
  if(intro&&intro.t!==null&&id!=='home'||launch&&launch.part===0)return;
- if(tickled)endTickle();current=id;for(const s of ['home','shop','levels','modes','wild','friends','trade','over','pause','settings','missions','stand','tree','move']){const e=$(s),was=!e.hidden&&!e.classList.contains('leave');
+ if(tickled)endTickle();current=id;$('podium').hidden=true;for(const s of ['home','shop','levels','modes','wild','friends','trade','over','pause','settings','missions','stand','tree','move']){const e=$(s),was=!e.hidden&&!e.classList.contains('leave');
   if(s===id){clearTimeout(e.gone);e.classList.remove('leave');e.hidden=false;if(!was){e.classList.remove('enter');void e.offsetWidth;e.classList.add('enter')}}
   else if(was){e.classList.remove('enter');if(id){e.classList.add('leave');e.gone=setTimeout(()=>{e.hidden=true;e.classList.remove('leave')},180)}else e.hidden=true}}
  if(id&&!['over','pause'].includes(id)&&state!=='pause'&&bare&&id==='home'){bare=false;refreshKit()}
