@@ -228,6 +228,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #toSettings{position:absolute;top:12px;left:max(14px,var(--sl));z-index:2;display:flex;align-items:center;justify-content:center;padding:0}
 #toSettings .ico{width:26px;height:26px}
 #settings{background:rgba(3,16,12,.78)}
+#backTip{position:absolute;left:50%;top:calc(52px + var(--st));transform:translateX(-50%);z-index:30;padding:7px 18px;border-radius:16px;background:#3a1b07e8;border:2px solid #2a1405;color:#ffe9b8;font-size:15px;font-weight:700;white-space:nowrap;pointer-events:none}
 #addTip{position:absolute;left:50%;top:calc(8px + var(--st));transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:8px;padding:4px 6px 4px 14px;border-radius:16px;background:#3a1b07e8;border:2px solid #2a1405;color:#ffe9b8;font-size:13px;white-space:nowrap}#addTip b{color:#ffd62e}#addTip button{padding:3px 11px;font-size:13px}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;min-width:260px;font-size:17px;font-weight:700}
 .seg{display:flex;gap:4px;padding:4px;border-radius:30px;background:#0004}
@@ -561,7 +562,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div class="screen split" id="tree" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><h2>Banana Tree</h2><button id="hutBtn"></button><div id="setups"></div><button id="treeReset"></button></div>
 <div class="side"><div id="treePic"></div><b id="treeName"></b><p id="treeText"></p><div id="treeSteps"></div><small id="treeNote"></small><button class="big" id="treeBuy"></button><button class="second" id="treeOff" hidden></button></div>
 <div id="treeShelf"><div id="grove"><canvas id="treeCv"></canvas><div id="treeMap"></div><div id="treeRoom"></div><button id="treeDown"></button><button id="treeZoom" aria-label="Zoom"></button></div><div id="gifted" hidden></div></div></div>
-<div id="fx"></div>
+<div id="fx"></div><div id="backTip" hidden></div>
 <div id="intro" hidden><canvas id="introCv"></canvas></div>
 </div><script>
 // ---------- monkeys ----------
@@ -5215,10 +5216,17 @@ addEventListener('resize',resize);
 // phones settle into their new size a moment after turning or hiding their bars
 const refit=()=>{resize();setTimeout(resize,250);setTimeout(resize,700)};
 addEventListener('orientationchange',refit);if(window.screen.orientation&&window.screen.orientation.addEventListener)window.screen.orientation.addEventListener('change',refit);
-for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{refit();if(document.fullscreenElement&&portrait())goWide()});
+for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{refit();if(document.fullscreenElement){if(portrait())goWide()}else if(isTouch&&!document.hidden&&performance.now()-refilled>800&&navigator.userActivation&&navigator.userActivation.isActive)goFull()}); // thrown out by a swipe: straight back in
 if(window.visualViewport)visualViewport.addEventListener('resize',resize);
 // ask for true full screen from a tap. Some phones and apps say no; the game still fills its window.
 let noFull=0,asking=0,turning=0;
+// after a swipe from the edge Android can leave a strip where its bar was, although the game still counts as full screen
+const barLeft=()=>isTouch&&!typeInto&&!!document.fullscreenElement&&Math.min(window.screen.width,window.screen.height)-Math.min(window.innerWidth,window.innerHeight)>14;
+let refills=0,refilled=-1e9;
+function refill(){
+ const now=performance.now();if(refills>1||now-refilled<2500)return;refilled=now;refills++;
+ Promise.resolve(document.exitFullscreen()).then(()=>goFull()).catch(()=>{});setTimeout(()=>{if(document.fullscreenElement&&!barLeft())refills=0},1500); // where it does not help it is not tried forever
+}
 // really turn the phone sideways, as an app does. A browser only allows it in full screen, and sometimes not until it has settled, so it is
 // asked again until the screen is wide. Where a phone never allows it (iPhone) the game is drawn sideways instead
 function goWide(n=0){
@@ -5227,11 +5235,13 @@ function goWide(n=0){
  try{o.lock('landscape').then(()=>setTimeout(again,350),again)}catch(e){again()}
 }
 function goFull(){
- if(IN_APP)return;if(ALONE()||document.fullscreenElement){if(portrait())goWide();return}
+ if(IN_APP)return;
+ if(document.fullscreenElement){if(portrait())goWide();else if(barLeft())refill();return}
+ if(ALONE()&&(IPHONE||!canFull())){if(portrait())goWide();return} // on Android even the installed game has to ask, or a swipe from the top leaves a strip behind
  if(noFull>2||asking&&performance.now()-asking<1500)return;
  if(!matchMedia('(pointer: coarse)').matches||document.fullscreenElement||document.webkitFullscreenElement)return;
  const el=document.documentElement,ask=el.requestFullscreen||el.webkitRequestFullscreen;if(!ask)return;
- asking=performance.now();try{const r=ask.call(el,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{asking=noFull=0;goWide()},()=>{asking=0;noFull++})}catch(e){asking=0;noFull++}
+ asking=performance.now();try{const r=ask.call(el,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{asking=0;noFull=-1e6;goWide()},()=>{asking=0;noFull++})}catch(e){asking=0;noFull++}
 }
 
 let save={bananas:0,best:0,monkey:0},hadSave=false;
@@ -7345,15 +7355,19 @@ if('serviceWorker' in navigator&&location.hostname.endsWith('.github.io')||windo
 // ---- what the Android app calls ----
 function appInsets(l,t0,r,b){const a=$('app').style;a.setProperty('--sl',l+'px');a.setProperty('--st',t0+'px');a.setProperty('--sr',r+'px');a.setProperty('--sb',b+'px');refit()}
 // the phone's back button. Says whether the game dealt with it; from the main menu it leaves the app
+// a swipe from the edge is easily made while playing. So leaving a GO!, or the game, always takes two of them
+let backAt=-1e9;
+function backTwice(text){const now=performance.now();if(now-backAt<2500&&now-backAt>250){backAt=-1e9;return true}if(now-backAt>=2500)backAt=now;
+ let e=$('backTip');clearTimeout(e.gone);e.textContent=text;e.hidden=false;e.gone=setTimeout(()=>{e.hidden=true},2400);return false}
 function appBack(){
  if(tale){nextTale();return true}
- if(state==='play'||state==='rest'){pause();return true}
+ if(state==='play'||state==='rest'){if(backTwice('Swipe back again to pause')){$('backTip').hidden=true;pause()}return true}
  if(state==='count'||state==='fall')return true;
  if(current==='pause'){resume();return true}
  if(current==='settings'){$('setDone').click();return true}
  if(current==='move'){show('settings');return true}
  if(current&&current!=='home'){document.querySelector('#'+current+' .back')?.click();return true}
- return false;
+ if(intro)return true;return !backTwice('Swipe back again to leave');
 }
 function openSettings(from){settingsFrom=from;$('toTutorial').hidden=from==='pause';paintSettings();paintAdd();show('settings')}
 $('toSettings').onclick=()=>openSettings('home');$('pauseSettings').onclick=()=>openSettings('pause');$('setDone').onclick=()=>show(settingsFrom);
@@ -7447,11 +7461,12 @@ cv.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passiv
 for(const k of ['gesturestart','dragstart'])document.addEventListener(k,e=>e.preventDefault(),{passive:false});
 // like a real app: the bars go away again with the next tap, the back button steps back inside the game, and the screen stays lit
 const ONWEB=/(^|\.)github\.io$|^localhost$/.test(location.hostname)&&!IN_APP;
-let backHeld=false,lit=null;
+let lit=null,spare=0; // a few steps to spare, so quick swipes are all caught by the game
+const stock=()=>{try{while(spare<4)history.pushState({game:++spare},'')}catch(x){}};
 if(isTouch&&!IN_APP)document.addEventListener('pointerup',e=>{
  if(e.pointerType==='mouse'||e.target.closest?.('input,textarea,#keyPad'))return;goFull();
- if(ONWEB&&!IPHONE&&!backHeld){backHeld=true;try{history.pushState({game:1},'')}catch(x){}}},true);
-if(ONWEB)addEventListener('popstate',()=>{if(!backHeld)return;backHeld=false;if(appBack()){backHeld=true;try{history.pushState({game:1},'')}catch(x){}}});
+ if(ONWEB&&!IPHONE)stock()},true);
+if(ONWEB)addEventListener('popstate',e=>{const n=e.state&&e.state.game|0||0;if(n>=spare)return;spare=n;const door=current==='home'&&state==='menu'&&!intro&&!tale;appBack();if(!door)stock();else{spare=0;if(n)history.go(-n)}}); // at home the next swipe is the phone's own, and leaves; a tap in between fills the steps up again
 if(!IN_APP&&navigator.wakeLock)setInterval(()=>{
  const want=!document.hidden&&(!!duo||state==='play');if(want&&!lit){lit=1;navigator.wakeLock.request('screen').then(k=>{lit=k;k.addEventListener('release',()=>{lit=null})}).catch(()=>{setTimeout(()=>{lit=null},30000)})}else if(!want&&lit&&lit.release)lit.release().catch(()=>{})},3000);
 // closing the page tells the friends at once, instead of leaving them to wait
