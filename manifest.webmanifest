@@ -6,7 +6,7 @@
  "display": "fullscreen",
  "orientation": "landscape",
  "background_color": "#2a7547",
- "theme_color": "#265a28",
+ "theme_color": "#1d1d1f",
  "icons": [
   {
    "src": "app-192.png",
