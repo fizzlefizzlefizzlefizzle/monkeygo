@@ -5204,7 +5204,7 @@ function drawHold(v){
 const cv=document.getElementById('game');let ctx=cv.getContext('2d',{alpha:false});const $=id=>document.getElementById(id);
 const H=780,K=H/600,G=1100,PX=20,ZLEN=2500,RANGE=500,STEP=1/240,DEATH=H+180;
 // running as the installed Android app: it owns the full screen, the back button and the camera cutout
-const ALONE=()=>navigator.standalone===true||matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement; // opened from the home screen, where there are no bars
+const ALONE=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement; // opened from the home screen, where there are no bars
 const IN_APP=/MonkeyGoApp/.test(navigator.userAgent);
 let W=1000,S=1,S0=1,OY=0,DPR=1,sharp=1; // S0: the scale at full sharpness
 const cache=new Map(),jobs=new Map();
@@ -5230,19 +5230,9 @@ addEventListener('resize',resize);
 // phones settle into their new size a moment after turning or hiding their bars
 const refit=()=>{resize();setTimeout(resize,250);setTimeout(resize,700)};
 addEventListener('orientationchange',refit);if(window.screen.orientation&&window.screen.orientation.addEventListener)window.screen.orientation.addEventListener('change',refit);
-for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{refit();if(document.fullscreenElement){if(portrait())goWide()}else if(isTouch&&!document.hidden&&performance.now()-refilled>800&&navigator.userActivation&&navigator.userActivation.isActive)goFull()}); // thrown out by a swipe: straight back in
+for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,refit);
 if(window.visualViewport)visualViewport.addEventListener('resize',resize);
-// ask for true full screen from a tap. Some phones and apps say no; the game still fills its window.
-let noFull=0,asking=0,turning=0;
-// after a swipe from the edge Android can leave a strip where its bar was, although the game still counts as full screen
-const stripSeen=()=>isTouch&&!typeInto&&Math.min(window.screen.width,window.screen.height)-Math.min(window.innerWidth,window.innerHeight)>14,barLeft=()=>!!document.fullscreenElement&&stripSeen();
-let mending=0,mends=0,sizedAt=-1e4;addEventListener('resize',()=>{sizedAt=performance.now()});
-function mend(){if(mending||mends>2)return;mending=1;const soon=performance.now()-sizedAt>1500||!mends?0:900;if(!soon){mending=0;mends++;askFull();return}setTimeout(()=>{mending=0;if(stripSeen()&&!document.fullscreenElement&&state!=='play'){mends++;askFull()}},900)} // bars that go away by themselves need no mending
-let refills=0,refilled=-1e9;
-function refill(){
- const now=performance.now();if(refills>1||now-refilled<2500)return;refilled=now;refills++;
- Promise.resolve(document.exitFullscreen()).then(()=>goFull()).catch(()=>{});setTimeout(()=>{if(document.fullscreenElement&&!barLeft())refills=0},1500); // where it does not help it is not tried forever
-}
+let turning=0;
 // really turn the phone sideways, as an app does. A browser only allows it in full screen, and sometimes not until it has settled, so it is
 // asked again until the screen is wide. Where a phone never allows it (iPhone) the game is drawn sideways instead
 function goWide(n=0){
@@ -5250,20 +5240,9 @@ function goWide(n=0){
  const again=()=>{if(n<4&&portrait()&&!document.hidden)setTimeout(()=>goWide(n+1),180+n*220);else{turning=0;refit()}};
  try{o.lock('landscape').then(()=>setTimeout(again,350),again)}catch(e){again()}
 }
-function goFull(){
- if(IN_APP)return;
- if(document.fullscreenElement){if(portrait())goWide();else if(barLeft())refill();return}
- // opened from the home screen it is full screen already. Chrome shows a message each time the page asks for it, so that is only done to mend a strip left by a swipe, and not in the middle of a GO!
- if(ALONE()){if(portrait())goWide();else if(!IPHONE&&canFull()&&state!=='play'&&stripSeen())mend();return}
- askFull();
-}
-let adding=-1e6;
-function askFull(){if(performance.now()-adding<20000)return;
- if(noFull>2||asking&&performance.now()-asking<1500)return;
- if(!matchMedia('(pointer: coarse)').matches||document.fullscreenElement||document.webkitFullscreenElement)return;
- const el=document.documentElement,ask=el.requestFullscreen||el.webkitRequestFullscreen;if(!ask)return;
- asking=performance.now();try{const r=ask.call(el,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{asking=0;noFull=-1e6;goWide();setTimeout(()=>{if(!stripSeen())mends=Math.min(mends,1)},1200)},()=>{asking=0;noFull++})}catch(e){asking=0;noFull++}
-}
+// The game never asks a phone for full screen: Chrome answers that with a message that has the website's name in it. From the home
+// screen it opens without Chrome's own bars anyway. On a computer F still does it
+function goFull(){if(!IN_APP&&isTouch&&portrait())goWide()}
 
 let save={bananas:0,best:0,monkey:0},hadSave=false;
 try{const raw=localStorage.getItem('vinerush');if(raw){hadSave=true;Object.assign(save,JSON.parse(raw))}}catch(e){}
@@ -7517,9 +7496,7 @@ function paintAdd(){$('toAdd').hidden=!canAdd()||settingsFrom==='pause';const tu
  if(IPHONE&&turn)$('addText').innerHTML='Hold your iPhone sideways, and turn off <b>Portrait Lock</b>'}
 function addApp(){
  if(askAdd){const a=askAdd;askAdd=null;save.addSeen=1;store();paintAdd();
-  // Chrome puts the real app together after its own question: that is left alone, with nothing asking for full screen in between
-  adding=performance.now();const go=()=>{a.prompt();a.userChoice.finally(()=>{adding=performance.now();paintAdd()})};
-  if(document.fullscreenElement)document.exitFullscreen().then(()=>setTimeout(go,250),go);else go();return}
+  a.prompt();a.userChoice.finally(paintAdd);return}
  save.addSeen=0;$('addText').innerHTML='For full screen: tap <b>Share</b>, then <b>Add to Home Screen</b>';$('addGo').hidden=true;show('home');$('addTip').hidden=false}
 $('toAdd').onclick=addApp;$('addGo').onclick=addApp;$('addNo').onclick=()=>{if(ALONE())save.turnSeen=1;else save.addSeen=1;store();paintAdd()};
 if(IPHONE){$('addText').innerHTML='For full screen: tap <b>Share</b>, then <b>Add to Home Screen</b>';$('addGo').hidden=true}

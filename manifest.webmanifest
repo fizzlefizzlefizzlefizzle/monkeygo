@@ -3,7 +3,7 @@
  "short_name": "MonkeyGo!",
  "start_url": "./",
  "scope": "./",
- "display": "fullscreen",
+ "display": "standalone",
  "orientation": "landscape",
  "background_color": "#2a7547",
  "theme_color": "#265a28",
