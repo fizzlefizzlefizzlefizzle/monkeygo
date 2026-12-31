@@ -1828,9 +1828,9 @@ function surface(y,J){
    if(i%2){const p=(t*1.3+hash(i+9))%1;disc(ctx,x+40+p*26*(i%4<2?-1:1),y-Math.sin(p*Math.PI)*30,3.4*(1-p*.6),'rgba(240,255,255,.9)')}}}
  else if(J.kind==='rock')rockSeam(y,J,drift);
  else if(J.kind==='sky'){const img=puff('#ffffff'),was=ctx.globalAlpha;
-  for(let i=-2;i<W/70+3;i++){const k=i+Math.floor(drift/70),x=i*70-mod(drift,70)+Math.sin(t*.6+k*1.7)*5,r=82+hash(k)*52;ctx.globalAlpha=.9;ctx.drawImage(img,x-r,y-r*.72+(hash(k+3)-.5)*44,r*2,r*1.44)}ctx.globalAlpha=was}
- else{ // the edge of the atmosphere
-  const q=ctx.createLinearGradient(0,y-90,0,y+120);q.addColorStop(0,'rgba(110,60,220,0)');q.addColorStop(.38,'rgba(130,190,255,.75)');q.addColorStop(.46,'rgba(220,250,255,.95)');q.addColorStop(.6,'rgba(70,200,230,.5)');q.addColorStop(1,'rgba(40,110,150,0)');ctx.fillStyle=q;ctx.fillRect(0,y-90,W,210);
+  for(let i=-2;i<W/70+3;i++){const k=i+Math.floor(drift/70),x=i*70-mod(drift,70)+Math.sin(t*.6+k*1.7)*5,r=82+hash(k)*52;ctx.globalAlpha=.2+hash(k+9)*.35;const h=r*(.8+hash(k+5)*.5);ctx.drawImage(img,x-r*1.3,y-h*.6+(hash(k+3)-.5)*190,r*2.6,h*1.2)}ctx.globalAlpha=was}
+ else{ // the edge of the atmosphere: a wide, soft glow
+  const q=ctx.createLinearGradient(0,y-230,0,y+230);q.addColorStop(0,'rgba(120,150,255,0)');q.addColorStop(.35,'rgba(120,160,255,.13)');q.addColorStop(.5,'rgba(170,220,255,.3)');q.addColorStop(.65,'rgba(90,190,230,.14)');q.addColorStop(1,'rgba(60,140,190,0)');ctx.fillStyle=q;ctx.fillRect(0,y-230,W,460);
   for(let i=0;i<44;i++){const x=mod(hash(i+4)*W-drift*.3,W),s=Math.max(.2,Math.sin(t*3+i));disc(ctx,x,y-100+hash(i+6)*90,2.4*s,'#ffffff')}}
 }
 // Every change of world has its own crossing. The two skylines melt into each other, and a hand-made
@@ -5809,7 +5809,25 @@ function backdrop(zi){
  living(zi,'near');
  drawTiles(layer(zi,2),.6,-OY-4+Math.sin(t*1.3)*2.5-2.5,120*K,1,2);cam=camWas;
 }
+// Climbing into the clouds or to space there is no surface to cross: one sky turns into the other, and the land below sinks into it
+const SOFTUP=190;
+function fadeUp(v){
+ const lo=v.sy-SOFTUP,hi=v.sy+SOFTUP,up=v.J.dir>0?v.i:v.j,down=v.J.dir>0?v.j:v.i,k=Math.max(0,Math.min(1,(v.sy+OY+SOFTUP)/(H+OY*2+SOFTUP*2)));
+ skyMix=[ZONES[down],ZONES[up],Math.round(k*48)/48];
+ if(lo>=H+OY){backdrop(up);skyMix=null;return}
+ if(hi<=-OY){backdrop(down);skyMix=null;return}
+ if(lo>-OY||hi>-OY){ctx.save();ctx.beginPath();ctx.rect(0,-OY,W,Math.min(H+OY,hi)+OY);ctx.clip();backdrop(up);ctx.restore()}
+ if(!seamCv)seamCv=document.createElement('canvas');
+ if(seamCv.width!==cv.width||seamCv.height!==cv.height){seamCv.width=cv.width;seamCv.height=cv.height}
+ const main=ctx,side=seamCv.getContext('2d'),from=Math.max(-OY,lo);
+ side.setTransform(1,0,0,1,0,0);side.globalCompositeOperation='source-over';side.globalAlpha=1;side.clearRect(0,0,seamCv.width,seamCv.height);
+ side.setTransform(main.getTransform());side.save();side.beginPath();side.rect(0,from,W,H+OY-from);side.clip();ctx=side;backdrop(down);ctx=main;
+ const q=side.createLinearGradient(0,lo,0,hi);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(.25,'rgba(0,0,0,.16)');q.addColorStop(.5,'rgba(0,0,0,.5)');q.addColorStop(.75,'rgba(0,0,0,.84)');q.addColorStop(1,'#000');
+ side.globalCompositeOperation='destination-in';side.fillStyle=q;side.fillRect(0,from,W,H+OY-from);side.restore();side.globalCompositeOperation='source-over';
+ main.save();main.setTransform(1,0,0,1,0,0);main.drawImage(seamCv,0,0);main.restore();skyMix=null;
+}
 function scenery(v){
+ if(v.J&&(v.J.kind==='sky'||v.J.kind==='space')){fadeUp(v);surface(v.sy,v.J);return}
  if(v.J){ // one world above the line and the other below it
   const line=Math.max(-OY,Math.min(H+OY,v.sy)),upper=v.J.dir>0?v.i:v.j,lower=v.J.dir>0?v.j:v.i;
   for(const [zi,from,to] of [[upper,-OY,line],[lower,line,H+OY]]){if(to-from<1)continue;ctx.save();ctx.beginPath();ctx.rect(0,from,W,to-from);ctx.clip();backdrop(zi);ctx.restore()}
