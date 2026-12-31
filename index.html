@@ -14,7 +14,7 @@
 <meta property="og:title" content="MonkeyGo!">
 <meta property="og:description" content="Swing through the jungle, one vine at a time.">
 <meta property="og:image" content="https://fizzlefizzlefizzlefizzle.github.io/monkeygo/icon-512.png">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="app-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -27,11 +27,11 @@
 html{touch-action:manipulation}
 #rim{position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none}
 #app:focus{outline:none}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0d2418;font-family:Fredoka,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#2a7547;font-family:Fredoka,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 #app{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 #app.turned{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-left,0px)}
-#app{position:fixed;left:0;top:0;overflow:hidden;transform-origin:0 0}
+#app{position:fixed;left:0;top:0;overflow:hidden;transform-origin:0 0;animation:fade .5s ease-out}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 78% at 50% 50%,rgba(0,0,0,0) 45%,rgba(0,0,0,.3) 120%)}
 #game{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 h1,h2,p{margin:0}
@@ -78,7 +78,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 .tile small{font-size:11px;color:var(--gold);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #swinger{width:min(calc(var(--w)*27),calc(var(--h)*60),242px);align-self:flex-start;margin-top:-10px;display:flex;flex-direction:column;align-items:center;transform-origin:68% 0;animation:swing 3.4s ease-in-out infinite!important;pointer-events:none}
 #swinger i{position:relative;left:18%;width:6px;height:calc(var(--h)*20);background:linear-gradient(90deg,#1f4a14 22%,#6fae38 23% 77%,#1f4a14 78%)}
-#mascot{width:100%;aspect-ratio:1;margin-top:-1px}
+#mascot{position:relative;width:100%;aspect-ratio:4/5;margin-top:calc(-25% - 1px)}
 @keyframes swing{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}
 
 /* monkeys + style: preview on the left, scrolling grid on the right */
@@ -543,7 +543,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 <div id="keyPad" hidden></div>
 <div id="sure" hidden><div class="panel" role="alertdialog" aria-labelledby="sureSay"><p id="sureSay"></p><div class="row"><button id="sureNo">No</button><button class="big" id="sureYes">Yes</button></div></div></div>
 <div class="screen" id="move" hidden><div class="panel"><h2>Move progress</h2><p id="moveSay"></p><textarea id="moveCode" inputmode="none" rows="2" placeholder="Paste a code here" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Progress code"></textarea><div class="row"><button id="moveCopy">Copy my code</button><button id="moveLoad">Load code</button><button class="big" id="moveBack">Done</button></div></div></div>
-<div class="screen" id="home" hidden><div id="addTip" hidden><span id="addText">Put MonkeyGo! on your home screen</span><button id="addGo">Add</button><button id="addNo" aria-label="Close">✕</button></div><canvas id="leafFrame"></canvas><button class="icon" id="toSettings" aria-label="Settings"><span data-ico="gear"></span></button><div id="swinger"><i></i><canvas id="mascot" width="440" height="440"></canvas></div><button id="sign" aria-label="Your rank"><b id="who"></b><span id="kitTag"></span><i><em id="rankBar"></em></i><small id="rankTag"></small><span id="missTag"><b id="ranked"></b></span></button>
+<div class="screen" id="home" hidden><div id="addTip" hidden><span id="addText">Put MonkeyGo! on your home screen</span><button id="addGo">Add</button><button id="addNo" aria-label="Close">✕</button></div><canvas id="leafFrame"></canvas><button class="icon" id="toSettings" aria-label="Settings"><span data-ico="gear"></span></button><div id="swinger"><i></i><canvas id="mascot" width="440" height="550"></canvas></div><button id="sign" aria-label="Your rank"><b id="who"></b><span id="kitTag"></span><i><em id="rankBar"></em></i><small id="rankTag"></small><span id="missTag"><b id="ranked"></b></span></button>
 <div id="homeMain"><h1 id="title">MonkeyGo!</h1><p id="stats"></p><div id="playRow"><button class="big" id="play">GO!</button><button class="mode" id="toModes"><span data-ico="star"></span><b>Modes</b></button></div>
 <div id="tiles"><button class="tile" id="toShop"><span data-ico="monkey"></span><b>My Monkey</b><small>Dress up</small></button><button class="tile" id="toTree"><span data-ico="tree3"></span><b>Banana Tree</b><small id="treeTag"></small></button><button class="tile" id="toStand"><span data-ico="bunch"></span><b>Upgrades</b><small>And legends</small></button><button class="tile" id="toLevels"><span data-ico="map"></span><b>Levels</b><small id="where"></small></button></div></div></div>
 <div class="screen split" id="shop" hidden><div class="head"><button class="back icon" aria-label="Back">‹</button><input id="myName" inputmode="none" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Your monkey's name"><button class="icon" id="nameRoll" aria-label="Random name"><span data-ico="roll"></span></button><div id="outfits"></div></div>
@@ -2495,7 +2495,7 @@ const tickRock=()=>Math.sin(tick.ph*.5)*.075*tick.e,tickBreath=()=>Math.sin(tick
 const footAt=n=>{const f=mascotPose(t)[n];return[MASCOT_HAND*100-19.5+f[0]*.9,47+f[1]*.9]}; // where a foot is in his picture, out of 100
 const mascotYaw=time=>Math.sin(time*1.15)*.34;
 function paintMascot(c,k,time,wear){
- const g=c.getContext('2d'),s=c.width,u=s/100,vine=6*s/(c.clientWidth||s);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,s,s);
+ const g=c.getContext('2d'),s=c.width,u=s/100,vine=6*s/(c.clientWidth||s);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,s,c.height);g.translate(0,s*.25); // room above for tall hats
  tickOn(frameGap);const p=ticklePose(mascotPose(time));
  const handY=s*.2;g.lineCap='butt';
  for(const [col,lw] of [['#1f4a14',vine],['#6fae38',vine*.55]]){g.strokeStyle=col;g.lineWidth=lw;g.beginPath();g.moveTo(s*MASCOT_HAND,0);g.lineTo(s*MASCOT_HAND,handY+4*u);g.stroke()}
@@ -5235,7 +5235,9 @@ if(window.visualViewport)visualViewport.addEventListener('resize',resize);
 // ask for true full screen from a tap. Some phones and apps say no; the game still fills its window.
 let noFull=0,asking=0,turning=0;
 // after a swipe from the edge Android can leave a strip where its bar was, although the game still counts as full screen
-const barLeft=()=>isTouch&&!typeInto&&!!document.fullscreenElement&&Math.min(window.screen.width,window.screen.height)-Math.min(window.innerWidth,window.innerHeight)>14;
+const stripSeen=()=>isTouch&&!typeInto&&Math.min(window.screen.width,window.screen.height)-Math.min(window.innerWidth,window.innerHeight)>14,barLeft=()=>!!document.fullscreenElement&&stripSeen();
+let mending=0,mends=0;
+function mend(){if(mending||mends>2)return;mending=1;setTimeout(()=>{mending=0;if(stripSeen()&&!document.fullscreenElement&&state!=='play'){mends++;askFull()}},900)} // bars that go away by themselves need no mending
 let refills=0,refilled=-1e9;
 function refill(){
  const now=performance.now();if(refills>1||now-refilled<2500)return;refilled=now;refills++;
@@ -5251,7 +5253,11 @@ function goWide(n=0){
 function goFull(){
  if(IN_APP)return;
  if(document.fullscreenElement){if(portrait())goWide();else if(barLeft())refill();return}
- if(ALONE()&&(IPHONE||!canFull())){if(portrait())goWide();return} // on Android even the installed game has to ask, or a swipe from the top leaves a strip behind
+ // opened from the home screen it is full screen already. Chrome shows a message each time the page asks for it, so that is only done to mend a strip left by a swipe, and not in the middle of a GO!
+ if(ALONE()){if(portrait())goWide();else if(!IPHONE&&canFull()&&state!=='play'&&stripSeen())mend();return}
+ askFull();
+}
+function askFull(){
  if(noFull>2||asking&&performance.now()-asking<1500)return;
  if(!matchMedia('(pointer: coarse)').matches||document.fullscreenElement||document.webkitFullscreenElement)return;
  const el=document.documentElement,ask=el.requestFullscreen||el.webkitRequestFullscreen;if(!ask)return;
@@ -7373,7 +7379,7 @@ $('moveLoad').onclick=async()=>{
   try{localStorage.setItem('vinerush',JSON.stringify(v));moved=true;location.reload()}catch(e){moveSay("This phone wouldn't save it.")}});
 };
 // on its own website the game keeps a copy on the phone, for playing without internet (sw.js)
-if('serviceWorker' in navigator&&location.hostname.endsWith('.github.io')||window.TESTSW)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.hostname.endsWith('.github.io')||window.TESTSW){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})} // and asks the phone not to clear it away
 // ---- what the Android app calls ----
 function appInsets(l,t0,r,b){const a=$('app').style;a.setProperty('--sl',l+'px');a.setProperty('--st',t0+'px');a.setProperty('--sr',r+'px');a.setProperty('--sb',b+'px');refit()}
 // the phone's back button. Says whether the game dealt with it; from the main menu it leaves the app
@@ -7414,7 +7420,7 @@ $('try').addEventListener('pointermove',e=>{if(!tryDrag)return;const d=local(e)[
 for(const k of ['pointerup','pointercancel'])$('try').addEventListener(k,()=>{const q=tryDrag;tryDrag=null;if(q&&q.far<=8&&k==='pointerup')celebrate('try')});
 // tap the monkey on the home screen: what happens depends on where
 $('mascot').addEventListener('pointerdown',e=>{
- audioStart();if(intro||tickled||launch)return;const k=100/$('mascot').clientWidth,x=e.offsetX*k,y=e.offsetY*k,at=(a,b)=>Math.hypot(x-a,y-b);
+ audioStart();if(intro||tickled||launch)return;const k=100/$('mascot').clientWidth,x=e.offsetX*k,y=e.offsetY*k-25,at=(a,b)=>Math.hypot(x-a,y-b);if(y<0)return;
  const feet=['l1','l2'].map(n=>[n,at(...footAt(n))]).sort((a,b)=>a[1]-b[1])[0];if(feet[1]<13){const now=performance.now();giggles=now-giggleAt<2600?giggles+1:1;giggleAt=now;if(giggles>=TICKLES){giggles=0;tickle()}else{tick.foot=feet[0];tick.want=.5+giggles*.16;tick.hold=.55;monkeyCall('tickled',{force:true})}}else{poke={t:0};monkeyCall('tap',{force:true})}
 });
 // the letters of the title are a little xylophone

@@ -1,4 +1,4 @@
-<img src="icon-192.png" width="96" alt="MonkeyGo! icon">
+<img src="app-192.png" width="96" alt="MonkeyGo! icon">
 
 # MonkeyGo!
 
