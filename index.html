@@ -5214,16 +5214,24 @@ function resize(){if(document.activeElement&&/^(myName|moveCode|joinCode)$/.test
 addEventListener('resize',resize);
 // phones settle into their new size a moment after turning or hiding their bars
 const refit=()=>{resize();setTimeout(resize,250);setTimeout(resize,700)};
-addEventListener('orientationchange',refit);
-for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,refit);
+addEventListener('orientationchange',refit);if(window.screen.orientation&&window.screen.orientation.addEventListener)window.screen.orientation.addEventListener('change',refit);
+for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{refit();if(document.fullscreenElement&&portrait())goWide()});
 if(window.visualViewport)visualViewport.addEventListener('resize',resize);
 // ask for true full screen from a tap. Some phones and apps say no; the game still fills its window.
-let noFull=0;
+let noFull=0,asking=0,turning=0;
+// really turn the phone sideways, as an app does. A browser only allows it in full screen, and sometimes not until it has settled, so it is
+// asked again until the screen is wide. Where a phone never allows it (iPhone) the game is drawn sideways instead
+function goWide(n=0){
+ const o=window.screen.orientation;if(IN_APP||!isTouch||!o||!o.lock||turning&&!n)return;turning=1;
+ const again=()=>{if(n<4&&portrait()&&!document.hidden)setTimeout(()=>goWide(n+1),180+n*220);else{turning=0;refit()}};
+ try{o.lock('landscape').then(()=>setTimeout(again,350),again)}catch(e){again()}
+}
 function goFull(){
- if(IN_APP||noFull>2||ALONE())return;
+ if(IN_APP)return;if(ALONE()||document.fullscreenElement){if(portrait())goWide();return}
+ if(noFull>2||asking&&performance.now()-asking<1500)return;
  if(!matchMedia('(pointer: coarse)').matches||document.fullscreenElement||document.webkitFullscreenElement)return;
  const el=document.documentElement,ask=el.requestFullscreen||el.webkitRequestFullscreen;if(!ask)return;
- try{const r=ask.call(el,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{const o=screen.orientation;if(o&&o.lock)o.lock('landscape').catch(()=>{})}).catch(()=>{noFull++})}catch(e){noFull++}
+ asking=performance.now();try{const r=ask.call(el,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{asking=noFull=0;goWide()},()=>{asking=0;noFull++})}catch(e){asking=0;noFull++}
 }
 
 let save={bananas:0,best:0,monkey:0},hadSave=false;
@@ -7452,13 +7460,14 @@ addEventListener('pagehide',()=>{if(duo)duoStop()});addEventListener('pageshow',
 let askAdd=null;const canFull=()=>!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
 const canAdd=()=>ONWEB&&isTouch&&!ALONE()&&(!!askAdd||IPHONE&&!canFull());
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();askAdd=e;paintAdd()});addEventListener('appinstalled',()=>{askAdd=null;paintAdd()});
-function paintAdd(){$('toAdd').hidden=!canAdd()||settingsFrom==='pause';$('addTip').hidden=!canAdd()||!save.tut||!!save.addSeen}
+function paintAdd(){$('toAdd').hidden=!canAdd()||settingsFrom==='pause';const turn=IPHONE&&!IN_APP&&ALONE()&&portrait()&&!save.turnSeen,add=canAdd()&&!save.addSeen;$('addTip').hidden=!save.tut||!turn&&!add;
+ if(IPHONE&&turn)$('addText').innerHTML='Hold your iPhone sideways, and turn off <b>Portrait Lock</b>'}
 function addApp(){
  if(askAdd){const a=askAdd;askAdd=null;save.addSeen=1;store();a.prompt();a.userChoice.finally(paintAdd);paintAdd();return}
  save.addSeen=0;$('addText').innerHTML='For full screen: tap <b>Share</b>, then <b>Add to Home Screen</b>';$('addGo').hidden=true;show('home');$('addTip').hidden=false}
-$('toAdd').onclick=addApp;$('addGo').onclick=addApp;$('addNo').onclick=()=>{save.addSeen=1;store();paintAdd()};
+$('toAdd').onclick=addApp;$('addGo').onclick=addApp;$('addNo').onclick=()=>{if(ALONE())save.turnSeen=1;else save.addSeen=1;store();paintAdd()};
 if(IPHONE){$('addText').innerHTML='For full screen: tap <b>Share</b>, then <b>Add to Home Screen</b>';$('addGo').hidden=true}
-setTimeout(paintAdd,0);
+setTimeout(paintAdd,0);addEventListener('resize',()=>setTimeout(paintAdd,300));
 addEventListener('contextmenu',e=>{if(!e.target.closest||!e.target.closest('input,textarea'))e.preventDefault()}); // holding a box brings up Paste
 // a call or an alarm can silence the game: any tap wakes the sound again
 document.addEventListener('pointerdown',()=>{if(AC&&AC.state!=='running'&&!document.hidden)AC.resume().catch(()=>{})},true);
