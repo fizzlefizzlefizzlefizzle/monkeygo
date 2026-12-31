@@ -5,7 +5,7 @@
 set -e
 W=$(mktemp -d);mkdir -p $W/cls $W/dex $W/res/values $W/res/mipmap $W/R
 cat > $W/res/values/v.xml <<'V'
-<resources><color name="jungle">#0d2418</color><style name="Game" parent="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/><public type="color" name="jungle" id="0x7f010000"/><public type="mipmap" name="ic_launcher" id="0x7f030000"/><public type="style" name="Game" id="0x7f040000"/></resources>
+<resources><color name="jungle">#2a7547</color><style name="Game" parent="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/><public type="color" name="jungle" id="0x7f010000"/><public type="mipmap" name="ic_launcher" id="0x7f030000"/><public type="style" name="Game" id="0x7f040000"/></resources>
 V
 cp res/icon.png $W/res/mipmap/ic_launcher.png
 aapt2 compile --dir $W/res -o $W/res.zip

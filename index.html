@@ -5236,8 +5236,8 @@ if(window.visualViewport)visualViewport.addEventListener('resize',resize);
 let noFull=0,asking=0,turning=0;
 // after a swipe from the edge Android can leave a strip where its bar was, although the game still counts as full screen
 const stripSeen=()=>isTouch&&!typeInto&&Math.min(window.screen.width,window.screen.height)-Math.min(window.innerWidth,window.innerHeight)>14,barLeft=()=>!!document.fullscreenElement&&stripSeen();
-let mending=0,mends=0;
-function mend(){if(mending||mends>2)return;mending=1;setTimeout(()=>{mending=0;if(stripSeen()&&!document.fullscreenElement&&state!=='play'){mends++;askFull()}},900)} // bars that go away by themselves need no mending
+let mending=0,mends=0,sizedAt=-1e4;addEventListener('resize',()=>{sizedAt=performance.now()});
+function mend(){if(mending||mends>2)return;mending=1;const soon=performance.now()-sizedAt>1500?0:900;if(!soon){mending=0;mends++;askFull();return}setTimeout(()=>{mending=0;if(stripSeen()&&!document.fullscreenElement&&state!=='play'){mends++;askFull()}},900)} // bars that go away by themselves need no mending
 let refills=0,refilled=-1e9;
 function refill(){
  const now=performance.now();if(refills>1||now-refilled<2500)return;refilled=now;refills++;
