@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#000000">
 <title>MonkeyGo!</title>
-<meta name="claude:search" content="A vine-swinging monkey arcade game for phones, an endless runner. Hold to swing, let go to fly, dodge flying obstacles and swinging traps, collect bananas, and unlock skills and outfits across 50 illustrated levels.">
+<meta name="claude:search" content="A vine-swinging monkey arcade game for phones and computers. Hold to swing, let go to fly, dodge flying obstacles and swinging traps, collect bananas, and unlock skills and outfits across 50 illustrated levels.">
 <meta name="apple-mobile-web-app-title" content="MonkeyGo!">
 <meta name="description" content="Swing through the jungle, one vine at a time.">
 <meta property="og:title" content="MonkeyGo!">
@@ -6752,7 +6752,10 @@ function palGuess(P,now){
    const pf=num(1.25-held*.55,0,1);if(u*u/2+G*L*(1-Math.cos(a))<G*L*1.45)u+=(u>=0?760:-500)*pf*h; // he pumps the swing as he holds on
    u-=G*Math.sin(a)*h;a+=u/L*h}
   q.x=s.ax+Math.sin(a)*L;q.ay=s.ay+(s.slide||0)*age*.85;q.y=q.ay+Math.cos(a)*L;q.vx=Math.cos(a)*u+Math.sin(a)*r;q.vy=-Math.sin(a)*u+Math.cos(a)*r;q.r=s.r-(a-was)}
- else{const g=s.kind?0:s.pull;q.x+=s.vx*age;q.y+=s.vy*age+g*age*age/2;q.vy+=g*age;q.r+=s.kind?0:s.spin*age}
+ else{const g=s.kind?0:s.pull;
+  if(!s.kind&&s.vy<0&&s.y-base(s.x)<SKYSOFT+120){const n=Math.max(1,Math.ceil(age*90)),h=age/n; // up high his way up turns into speed ahead, as in step
+   for(let i=0;i<n;i++){q.vy+=g*h;const high=SKYSOFT-(q.y-base(q.x));if(high>0&&q.vy<0&&q.vx>60){const vy=q.vy*Math.exp(-Math.min(1.6,high/200)*8*h);q.vx=Math.min(q.vx+(vy-q.vy)*.1,Math.max(q.vx,1100));q.vy=vy}q.vy=Math.max(q.vy,-Math.max(0,q.y-skyY(q.x))*7);q.x+=q.vx*h;q.y+=q.vy*h}}
+  else{q.x+=s.vx*age;q.y+=s.vy*age+g*age*age/2;q.vy+=g*age}q.r+=s.kind?0:s.spin*age}
  return q;
 }
 function palAt(P){
