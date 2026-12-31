@@ -346,7 +346,7 @@ button.icon{width:42px;height:42px;flex:none;padding:0 0 4px;border-radius:50%;f
 #title .ltr{-webkit-text-stroke:.2em #4a2208;paint-order:stroke fill;color:#ffd62e;text-shadow:0 .085em 0 #4a2208,0 .16em .12em #0007}
 #title .drop:nth-child(n+7) .ltr{color:#a4ee3f}
 #title .drop{margin:0 .012em}
-#title{touch-action:none}
+#title{touch-action:none}#title .drop{position:relative}#title .drop::after{content:'';position:absolute;inset:-.12em 0}#title .drop:last-child::after{right:-.5em}
 #title{font-size:min(19vmin,calc(var(--w)*9.6),84px)}
 #title.still .drop{animation:none}
 @keyframes hop{35%{transform:translateY(-26px) scale(1.16) rotate(-5deg)}70%{transform:translateY(5px) scale(.97)}}
@@ -2544,6 +2544,7 @@ const SOUNDS={
  smooth:()=>notes([1175,1568],.045,{type:'triangle',vol:.06,dur:.16}),
  great:()=>notes([784,988],.06,{type:'triangle',vol:.12,dur:.18}),
  clean:(n=2)=>notes([660*Math.pow(1.122,n),990*Math.pow(1.122,n)],.06,{type:'triangle',vol:.2}),
+ letter:(n=0)=>{const f=[587.3,659.3,698.5,784,880,987.8,1046.5,1174.7,1318.5][n]||880;tone(f,.34,{type:'triangle',vol:.2});tone(f*2,.12,{type:'sine',vol:.05})},
  banana:(n=1)=>{const f=880*Math.pow(1.059,Math.min(12,(n-1)*2));notes([f,f*1.5],.055,{type:'square',vol:.09,dur:.11})},
  warn:()=>notes([740,740],.14,{type:'square',vol:.08,dur:.09}),
  bonk:()=>{tone(300,.22,{to:70,type:'square',vol:.2});hiss(.16,{f:500,kind:'lowpass',vol:.4})},
@@ -4387,6 +4388,16 @@ addItem({slot:'look',id:'templegold',name:'Temple Gold Fur',price:9004,temple:tr
 addItem({slot:'trail',id:'firefly',name:'Firefly Trail',price:9003,tree:2,icon:'',cols:['#e4ff5a','#a6ff3d','#fff9b0'],shape:'star'});
 addItem({slot:'trail',id:'blueflame',name:'Blue Flame Trail',price:9007,tree:5,icon:'',cols:['#2f7bff','#7de8ff','#4b3dff'],shape:'fire'});
 addItem({slot:'back',id:'treetopwings',name:'Treetop Wings',price:9008,tree:8,draw:(c,t)=>{glow(c,-24,-6,34,'#8ee04a',.45+.2*Math.sin(t*4));wing(c,t,'#3f8a2e',false);for(let i=0;i<4;i++)star(c,-17-i*6,-14+Math.sin(t*3+i*2)*5,2.4,'#ffe066',false)}});
+// the adventurer set: nobody can buy it. It belongs to whoever finds the tune hidden in the title
+addItem({slot:'hat',id:'adventurer',name:"Adventurer's Leaf Cap",price:9001,secret:true,draw:(c,t)=>{
+ const sway=Math.sin(t*2.2)*1.2,leaf=(x,y,r,k,col)=>{c.save();c.translate(x,y);c.rotate(r);c.scale(k,k);c.fillStyle=col;c.strokeStyle='#1f4d1c';c.lineWidth=1.5/k;c.beginPath();c.moveTo(-9,0);c.quadraticCurveTo(-1,-8,10,0);c.quadraticCurveTo(-1,8,-9,0);c.fill();c.stroke();c.lineWidth=.9/k;c.beginPath();c.moveTo(-6,0);c.lineTo(7,0);c.stroke();c.restore()};
+ c.lineJoin='round';c.fillStyle='#3f9b35';c.strokeStyle='#1f4d1c';c.lineWidth=2;c.beginPath();c.moveTo(-15,-13);c.quadraticCurveTo(-16,-29,-3,-31);c.quadraticCurveTo(-11,-37+sway,-20,-33+sway);c.quadraticCurveTo(-14,-43+sway,1,-36);c.quadraticCurveTo(17,-30,17,-13);c.closePath();c.fill();c.stroke();
+ leaf(-6,-24,-.9,.82,'#58b845');leaf(8,-24,-2.1,.82,'#58b845');leaf(1,-22,-1.5,.95,'#74cf55');
+ for(let i=0;i<5;i++)leaf(-13+i*7,-13+Math.abs(i-2)*.5,.18*(i-2),.52,i%2?'#8edc63':'#4fae3f')}});
+addItem({slot:'shirt',id:'adventurer',name:"Adventurer's Leaf Shirt",price:9001,secret:true,sleeve:'#3f9b35',long:true,trim:['cuff','#8edc63'],draw:c=>{
+ c.fillStyle='#3f9b35';c.fillRect(-24,-14,48,46);c.strokeStyle='#1f4d1c';c.lineWidth=1.1;
+ for(const [y,col,o] of [[17,'#58b845',0],[11,'#74cf55',3.5]])for(let x=-19+o;x<22;x+=7){c.fillStyle=col;c.beginPath();c.moveTo(x-3.8,y-3);c.quadraticCurveTo(x-3.4,y+4,x,y+7);c.quadraticCurveTo(x+3.4,y+4,x+3.8,y-3);c.closePath();c.fill();c.stroke()}
+ c.fillStyle='#3f9b35';c.fillRect(-24,2,48,7);c.strokeStyle='#8edc63';c.lineWidth=2;c.beginPath();c.arc(4,-2,7,.3,2.85);c.stroke()}});
 addItem({slot:'hat',id:'treetopcrown',name:'Treetop Crown',price:9010,tree:10,draw:(c,t)=>{glow(c,0,-28,32,'#ffe066',.6+.2*Math.sin(t*4));ITEM['hat:crown'].draw(c,t);for(let i=0;i<5;i++){c.save();c.translate(-14+i*7,-25+Math.abs(i-2)*1.2);c.rotate((i-2)*.45);c.fillStyle=i%2?'#8ee04a':'#4fae35';c.beginPath();c.ellipse(0,-4,2.6,5.5,0,0,7);c.fill();c.restore()}}});
 const KINDS=[['look','Colors'],['style','Shape'],['hat','Hats'],['face','Face'],['shirt','Shirts'],['back','Wings'],['trail','Trails'],['swing','Vines']];
 
@@ -7089,7 +7100,7 @@ function confetti(n=60){const f=$('fx');for(let i=0;i<n;i++){const e=document.cr
  if(!e.animate){e.remove();continue}e.animate([{transform:`translate(${x}px,-20px) rotate(0deg)`},{transform:`translate(${x+rnd(-90,90)}px,${VH()+30}px) rotate(${rnd(-900,900)}deg)`}],{duration:rnd(1400,2800),delay:rnd(0,500),easing:'cubic-bezier(.3,.2,.6,1)',fill:'backwards'}).onfinish=()=>e.remove()}}
 function show(id){
  if(intro&&intro.t!==null&&id!=='home'||launch&&launch.part===0)return;
- if(tickled)endTickle();current=id;$('podium').hidden=true;for(const s of ['home','shop','levels','modes','wild','friends','trade','over','pause','settings','missions','stand','tree','move']){const e=$(s),was=!e.hidden&&!e.classList.contains('leave');
+ if(tickled)endTickle();current=id;$('podium').hidden=true;$('backTip').hidden=true;for(const s of ['home','shop','levels','modes','wild','friends','trade','over','pause','settings','missions','stand','tree','move']){const e=$(s),was=!e.hidden&&!e.classList.contains('leave');
   if(s===id){clearTimeout(e.gone);e.classList.remove('leave');e.hidden=false;if(!was){e.classList.remove('enter');void e.offsetWidth;e.classList.add('enter')}}
   else if(was){e.classList.remove('enter');if(id){e.classList.add('leave');e.gone=setTimeout(()=>{e.hidden=true;e.classList.remove('leave')},180)}else e.hidden=true}}
  if(id&&!['over','pause'].includes(id)&&state!=='pause'&&bare&&id==='home'){bare=false;refreshKit()}
@@ -7155,7 +7166,7 @@ function buildShop(){
  const tabs=$('tabs');if(!tabs.children.length)for(const [id,label] of KINDS){const b=document.createElement('button'),c=document.createElement('canvas'),e=document.createElement('span');c.width=c.height=84;kindPic(c,id);e.textContent=label;b.append(c,e);b.dataset.slot=id;b.onclick=()=>{if(tab===id)return;tab=id;confirmKey='';sfx('tap');chosen=tries[id]||null;buildShop()};tabs.append(b)}
  const r=$('items'),run=++thumbRun;r.textContent='';r.scrollTop=0;
  // his own things come first, the newest in front, then what bananas can buy, and at the end what has to be earned
- const all=ITEMS.filter(i=>i.slot===tab),mine=all.filter(has),age=i=>save.items.indexOf(i.slot+':'+i.id);
+ const all=ITEMS.filter(i=>i.slot===tab&&(!i.secret||has(i))),mine=all.filter(has),age=i=>save.items.indexOf(i.slot+':'+i.id);
  const list=[...mine.sort((a,b)=>wears(b)-wears(a)||age(b)-age(a)),...onlyMine?[]:all.filter(i=>!has(i)).sort((a,b)=>locked(a)-locked(b)||priceOf(a)-priceOf(b))];
  const h=document.createElement('h3'),o=document.createElement('button');h.className='kind';h.append(tab==='style'?'Shape':KINDS.find(k=>k[0]===tab)[1]+' · '+mine.length+' / '+all.length);if(tab!=='style'){o.textContent='Only mine';o.className=onlyMine?'on':'';o.onclick=()=>{onlyMine=!onlyMine;sfx('tap');buildShop()};h.append(o)}r.append(h);
  if(!list.length){const p=document.createElement('p');p.className='none';p.textContent='Nothing here yet';r.append(p)}
@@ -7395,10 +7406,18 @@ $('mascot').addEventListener('pointerdown',e=>{
  const feet=['l1','l2'].map(n=>[n,at(...footAt(n))]).sort((a,b)=>a[1]-b[1])[0];if(feet[1]<13){const now=performance.now();giggles=now-giggleAt<2600?giggles+1:1;giggleAt=now;if(giggles>=TICKLES){giggles=0;tickle()}else{tick.foot=feet[0];tick.want=.5+giggles*.16;tick.hold=.55;monkeyCall('tickled',{force:true})}}else{poke={t:0};monkeyCall('tap',{force:true})}
 });
 // the letters of the title are a little xylophone
-$('title').addEventListener('pointerdown',e=>{const o=e.target.closest('.drop');if(!o||!$('title').classList.contains('still'))return;audioStart();const n=[...$('title').querySelectorAll('.drop')].indexOf(o);
+$('title').addEventListener('pointerdown',e=>{if(!$('title').classList.contains('still'))return;const all=[...$('title').querySelectorAll('.drop')],mid=b=>{const r=b.getBoundingClientRect();return Math.hypot(r.x+r.width/2-e.clientX,r.y+r.height/2-e.clientY)};
+ const o=e.target.closest('.drop')||all.sort((a,b)=>mid(a)-mid(b))[0];if(!o)return;audioStart();const n=[...$('title').querySelectorAll('.drop')].indexOf(o);hum(n);
  // the letter is already up on the very next frame, and if the sound was asleep it plays the moment it wakes
  if(o.animate)o.animate([{transform:'translateY(-.2em) scale(1.2) rotate(-7deg)'},{transform:'translateY(.03em) scale(.96) rotate(2deg)',offset:.65},{transform:'none'}],{duration:240,easing:'ease-out'});
- if(AC&&AC.state!=='running')AC.resume().then(()=>sfx('banana',n)).catch(()=>{});else{sfxLast.banana=0;sfx('banana',n)}});
+ if(AC&&AC.state!=='running')AC.resume().then(()=>sfx('letter',n)).catch(()=>{});else{sfxLast.letter=0;sfx('letter',n)}});
+// nine letters, nine notes going up. Whoever plays the hidden tune on them gets the adventurer set
+const TUNE='2452452458756531';let hummed='',humAt=0;
+function hum(n){
+ const now=performance.now();if(now-humAt>4000)hummed='';humAt=now;hummed=(hummed+n).slice(-TUNE.length);if(hummed!==TUNE)return;hummed='';
+ const fresh=['hat:adventurer','shirt:adventurer'].filter(k=>!save.items.includes(k));if(fresh.length){save.items.push(...fresh);save.wear.hat=save.wear.shirt='adventurer';tries={};refreshKit();store()}
+ setTimeout(()=>{confetti(90);sfx('level');monkeyCall('yay',{force:true});const b=$('backTip');clearTimeout(b.gone);b.textContent=fresh.length?'You found the Adventurer set!':'You still know the tune!';b.hidden=false;b.gone=setTimeout(()=>{b.hidden=true},4200)},450);
+}
 // the monkey talks when something happens, and now and then just because
 let wasScared=false,scareAt=-1e9;
 function monkeyTalk(dt){
