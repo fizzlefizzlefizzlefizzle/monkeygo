@@ -3472,41 +3472,41 @@ function drawWarnings(){
   ctx.fillStyle='#fff';ctx.font='700 30px Fredoka,system-ui';ctx.textAlign='center';ctx.fillText('!',0,13);ctx.restore()}
 }
 // ---------- rides: grab a crate and your one touch does something new for a little while ----------
-// A ride soaks up two hits and then breaks, and it runs out on its own, so no ride makes anyone unbeatable.
+// A ride is much faster than any swing, pulls bananas in and soaks up four hits. It runs out on its own.
 // Every ride has its own way to deal with obstacles, and the same trick hurts a giant monkey.
 const RIDES={
- parrot:{name:'Parrot Glider',how:'Hold to fly up. It spits seeds at obstacles!',speed:660},
- barrel:{name:'Barrel Blaster',how:'Hold to blast up and smash through!',speed:920},
- copter:{name:'Leaf Kite',how:'Drag to steer. Wind blows obstacles away!',speed:720},
- coconut:{name:'Gravity Coconut',how:'Tap to flip. Each flip smashes what is near!',speed:780},
+ parrot:{name:'Parrot Glider',how:'Hold to fly up. It spits seeds at everything ahead!',speed:1420},
+ barrel:{name:'Barrel Blaster',how:'Hold to blast up. It smashes through everything!',speed:1720},
+ copter:{name:'Leaf Kite',how:'Drag to steer. Wind blows obstacles away!',speed:1380},
+ coconut:{name:'Gravity Coconut',how:'Tap to flip. Each flip smashes everything near!',speed:1500},
 };
-const RIDEHITS=2; // the first hit cracks a ride, the second breaks it
+const RIDEHITS=4; // the fourth hit breaks a ride
 let seeds=[],rings=[];
 function rideSmash(h){if(h.gone)return;smash(h);dropBananas(h.x,h.y,1);m.ride.v*=.98}
 function ridePower(dt){
  const r=m.ride,fight=boss&&!boss.out&&boss.inn>=1;r.act=Math.max(0,(r.act||0)-dt);r.safe=Math.max(0,(r.safe||0)-dt);
  const near=(R,ahead=-R)=>hazards.filter(h=>h.warn<=0&&!h.gone&&h.x-m.x>ahead&&Math.hypot(h.x-m.x,h.y-m.y-26)<R);
  if(r.type==='parrot'&&!r.act){
-  const h=near(900,60).sort((a,b)=>a.x-b.x)[0];if(h||fight){r.act=h?.45:.8;sfx('tap');seeds.push({x:m.x+70,y:m.y-60,h,t:0});if(!h)hitBoss(1)}}
- if(r.type==='barrel'&&held){if(fight&&!r.act){r.act=.8;hitBoss(1)}for(const h of near(125))rideSmash(h)}
+  const h=near(1100,60).filter(h=>!seeds.some(q=>q.h===h)).sort((a,b)=>a.x-b.x)[0];if(h||fight){r.act=h?.2:.7;sfx('tap');seeds.push({x:m.x+70,y:m.y-60,h,t:0});if(!h)hitBoss(1)}}
+ if(r.type==='barrel'){if(fight&&held&&!r.act){r.act=.7;hitBoss(1)}for(const h of near(150))rideSmash(h)}
  if(r.type==='copter'){
-  for(const h of near(250))if(!h.blown){h.blown=true;h.trap=undefined;h.flat=true;h.drift=(h.y<m.y+26?-1:1)*520;h.vx=Math.max(m.vx+420,900);dropBananas(h.x,h.y,1);sfx('release',900);hitBoss(2)}
-  for(const b of bananas)if(!b.got&&Math.hypot(b.x-m.x,b.y-m.y)<420)b.pulled=true}
- for(const q of seeds){q.t+=dt;if(!q.h||q.h.gone||q.t>1.2){q.dead=true;continue}const dx=q.h.x-q.x,dy=q.h.y-q.y,d=Math.hypot(dx,dy),v=1900*dt;if(d<v+20){q.dead=true;rideSmash(q.h)}else{q.x+=dx/d*v;q.y+=dy/d*v}}
+  for(const h of near(330))if(!h.blown){h.blown=true;h.trap=undefined;h.flat=true;h.drift=(h.y<m.y+26?-1:1)*520;h.vx=Math.max(m.vx+520,900);dropBananas(h.x,h.y,1);sfx('release',900);hitBoss(2)}}
+ for(const b of bananas)if(!b.got&&b.x>m.x-100&&Math.hypot(b.x-m.x,b.y-m.y)<(r.type==='copter'?460:300))b.pulled=true;
+ for(const q of seeds){q.t+=dt;if(!q.h||q.h.gone||q.t>1.2){q.dead=true;continue}const dx=q.h.x-q.x,dy=q.h.y-q.y,d=Math.hypot(dx,dy),v=3200*dt;if(d<v+20){q.dead=true;rideSmash(q.h)}else{q.x+=dx/d*v;q.y+=dy/d*v}}
  seeds=seeds.filter(q=>!q.dead);
 }
-function rideFlip(){const r=m.ride;rings.push({t:0});for(const h of hazards)if(h.warn<=0&&!h.gone&&Math.hypot(h.x-m.x,h.y-m.y-26)<330)rideSmash(h);if(!r.act){r.act=.7;hitBoss(2)}}
+function rideFlip(){const r=m.ride;rings.push({t:0});for(const h of hazards)if(h.warn<=0&&!h.gone&&Math.hypot(h.x-m.x,h.y-m.y-26)<470)rideSmash(h);if(!r.act){r.act=.7;hitBoss(2)}}
 function drawRidePower(dt){
  for(const q of seeds){ctx.fillStyle='#2a1608';ctx.beginPath();ctx.ellipse(q.x,q.y,14,9,0,0,7);ctx.fill();ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.ellipse(q.x,q.y,10,5.5,0,0,7);ctx.fill()}
- for(const q of rings){q.t+=dt;const u=Math.min(1,q.t/.35);ctx.strokeStyle=alpha('#d9a6ff',.8*(1-u));ctx.lineWidth=14*(1-u)+2;ctx.beginPath();ctx.arc(m.x,m.y+26,70+260*u,0,7);ctx.stroke()}
+ for(const q of rings){q.t+=dt;const u=Math.min(1,q.t/.35);ctx.strokeStyle=alpha('#d9a6ff',.8*(1-u));ctx.lineWidth=14*(1-u)+2;ctx.beginPath();ctx.arc(m.x,m.y+26,70+400*u,0,7);ctx.stroke()}
  rings=rings.filter(q=>q.t<.35);
 }
-const RIDETIME=16,RIDETOP=-80,RIDEBOT=560;
+const RIDETIME=14,RIDETOP=-80,RIDEBOT=560;
 // ---------- finding one ----------
-// Every 5,000 m travelled (two levels), added up across runs, there is a 1 in 3 chance that a golden bubble with a ride
+// Every 2,500 m travelled (one level), added up across runs, there is almost a 1 in 2 chance that a golden bubble with a ride
 // inside turns up along the way, and you still have to swing through it to get it. In every fight with a giant monkey
 // one always turns up when he is down to half his health.
-const FINDEVERY=5000,FINDODDS=.34,FINDREACH=86,FOUNDTIME=1.2;
+const FINDEVERY=2500,FINDODDS=.45,FINDREACH=86,FOUNDTIME=1.2;
 let pickups=[],lastRide='',findAt=0;
 function resetPickups(){pickups=[];findAt=startZone*ZLEN}
 function hideRide(x){ // midway between two vines, at a height a normal jump passes through
@@ -3560,10 +3560,10 @@ function startRide(type){
  const time=RIDETIME*(1+.25*upOn('ride'))*(extra('scout')?1.3:1),h=rel();
  // a finger that is already down keeps working: holding carries straight on into the ride
  m.ride={type,t:time,max:time,h,v:Math.max(-300,Math.min(220,m.vy)),g:1,want:Math.max(120,Math.min(420,h)),flapT:0,wing:0,puff:0,sound:0,age:0,tick:0,drag:null,bs:base(m.x),acc:0,left:RIDEHITS+(legend('ride')?2:0)};seeds=[];rings=[];
- m.vx=Math.max(m.vx,420);m.inv=Math.max(m.inv,.5);
+ m.vx=Math.max(m.vx,900);m.inv=Math.max(m.inv,.5);
  hazT=Math.min(hazT,1.5);sfx('crate');monkeyCall('cheer',{force:true,at:.15});flash=.25;
  // a trail of bananas to scoop up on the way
- const wave=rnd(0,6);for(let i=0;i<20;i++){const x=m.x+800+i*150+(i/4|0)*1300;bananas.push({x,y:base(x)+270+Math.sin(wave+(i/4|0)*2.1+(i%4)*.6)*150})}
+ const wave=rnd(0,6);for(let i=0;i<30;i++){const x=m.x+1100+i*170+(i/5|0)*1500;bananas.push({x,y:base(x)+270+Math.sin(wave+(i/4|0)*2.1+(i%4)*.6)*150})}
 }
 function endRide(broke){
  const r=m.ride;if(!r)return;m.ride=null;const keep=!broke&&held;
@@ -3571,7 +3571,7 @@ function endRide(broke){
  burst(m.x,m.y+30,cols[0],26,380);burst(m.x,m.y+30,'#ffffff',14,240);if(broke)burst(m.x,m.y+30,'#6b4a2a',20,320);
  sfx(broke?'ridebreak':'rideoff');if(broke)monkeyCall('hurt',{force:true,at:.12});
  pops.push({x:m.x,y:m.y-30,life:1.1,text:broke?'Ride broke!':'Grab a vine!'});
- m.vx=Math.max(520,m.vx*.92);m.vy=Math.max(-520,Math.min(90,r.v*.5-300));m.inv=1.5;m.glideT=1.4;m.used=null;m.airUsed=false;
+ m.vx=Math.max(700,Math.min(1150,m.vx*.92));m.vy=Math.max(-520,Math.min(90,r.v*.5-300));m.inv=1.5;m.glideT=1.4;m.used=null;m.airUsed=false;
  // a finger that is still down carries on and grabs the vine, otherwise it lifts and presses again as usual
  if(keep){airPress=true;pre=null;buffer=1.2;m.miss=0}else{held=false;airPress=false;pre=null;buffer=0;fingers.clear();m.miss=.12}
  hazards=[];hazT=2.6;startFlip();
@@ -3597,15 +3597,15 @@ function rideStep(dt){
  if(!held)r.drag=null;
  if(r.type==='parrot'){
   // holding lifts smoothly, letting go glides down gently. Each wing beat is just for show.
-  r.v+=((held?-300:250)-r.v)*Math.min(1,dt*(held?6.5:3.6));
+  r.v+=((held?-430:370)-r.v)*Math.min(1,dt*(held?7.5:4.6));
   if(held&&(r.flapT-=dt)<=0){r.flapT=.22;r.wing=1;sfx('flap')}
  }else if(r.type==='barrel'){
-  r.acc+=((held?-1500:1150)-r.acc)*Math.min(1,dt*11);r.v=Math.max(-500,Math.min(560,r.v+r.acc*dt));
+  r.acc+=((held?-2100:1700)-r.acc)*Math.min(1,dt*11);r.v=Math.max(-640,Math.min(660,r.v+r.acc*dt));
   if(held){if((r.sound-=dt)<=0){r.sound=.14;sfx('thrust')}if((r.puff-=dt)<=0){r.puff=.016;parts.push({x:m.x-58,y:m.y+60+rnd(-8,8),vx:-rnd(60,240),vy:rnd(40,200),life:.4,max:.4,col:['#fff3a0','#ffa21f','#ff5a1f'][(Math.random()*3)|0],r:rnd(4,9),a:0,dot:true})}}
  }else if(r.type==='copter'){
-  r.v+=(Math.max(-600,Math.min(600,(r.want-r.h)*6))-r.v)*Math.min(1,dt*7);
+  r.v+=(Math.max(-900,Math.min(900,(r.want-r.h)*8))-r.v)*Math.min(1,dt*9);
   if((r.sound-=dt)<=0){r.sound=.16;sfx('chop')}
- }else{r.acc+=(r.g*1500-r.acc)*Math.min(1,dt*10);r.v=Math.max(-620,Math.min(620,r.v+r.acc*dt))}
+ }else{r.acc+=(r.g*2300-r.acc)*Math.min(1,dt*10);r.v=Math.max(-780,Math.min(780,r.v+r.acc*dt))}
  r.h+=r.v*dt;
  if((r.glit=(r.glit||0)-dt)<=0){r.glit=.045;parts.push({x:m.x-46+rnd(-22,16),y:m.y+26+rnd(-34,34),vx:rnd(-60,20),vy:rnd(-30,50),life:.7,max:.7,col:['#ffe45c','#fff6c9','#ffc21f'][(Math.random()*3)|0],r:rnd(4,7.5),a:rnd(0,6),dot:true,shape:'sparkle'})} // it leaves gold dust behind
  // the top and bottom give a little, so you ease into them instead of hitting a wall
