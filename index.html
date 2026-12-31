@@ -2426,7 +2426,6 @@ const SOUNDS={
  clean:(n=2)=>notes([660*Math.pow(1.122,n),990*Math.pow(1.122,n)],.06,{type:'triangle',vol:.2}),
  banana:(n=1)=>{const f=880*Math.pow(1.059,Math.min(12,(n-1)*2));notes([f,f*1.5],.055,{type:'square',vol:.09,dur:.11})},
  warn:()=>notes([740,740],.14,{type:'square',vol:.08,dur:.09}),
- bough:(k=1)=>{tone(150,.13,{to:82,type:'triangle',vol:.16+.2*k});hiss(.22,{f:1500,kind:'bandpass',vol:.07+.09*k})},
  bonk:()=>{tone(300,.22,{to:70,type:'square',vol:.2});hiss(.16,{f:500,kind:'lowpass',vol:.4})},
  smash:()=>{hiss(.2,{f:2400,to:500,vol:.3});tone(180,.14,{to:90,type:'sawtooth',vol:.15})},
  slice:()=>hiss(.14,{f:6000,to:1800,q:4,vol:.3}),
@@ -3170,7 +3169,7 @@ function placeTrap(last,v,was,b){if(boss)return;
  const name=ZONES[zoneAt(d).i].name,add=(type,o)=>{const q=Object.assign({type,trap:kind,warn:0,x,y:-9999,ax:x,base:0,vx:0,vy:0,age:0,hit:false},o);hazards.push(q);return q};
  if(kind==='decoy')vines.splice(vines.length-1,0,{x,y:(last.y+v.y)/2+rnd(-15,35),seed:Math.random()*9,decoy:true}); // an extra vine halfway to the real one
  else if(kind==='swing'){const L=rnd(500,600),up=900;add(swingHead(name),{py:mid-270-up,L:L+up,arc:(.3+h*.2)*L/(L+up),speed:1.7+h*.75,phase:rnd(0,6),k:1.15})}
- else add(leapHead(name),{floor:Math.max(was,b)+DEATH+70,top:rnd(520,640),every:Math.max(1.9,3.1-h*.7),age:rnd(0,3),k:1.15});
+ else add(leapHead(name),{floor:Math.max(was,b)+DEATH+70,top:rnd(650,770),every:Math.max(1.9,3.1-h*.7),age:rnd(0,3),k:1.15});
 }
 // flyers that keep to the heights. The higher up, the closer together
 function placeSky(last,v,was,b){
@@ -5010,7 +5009,7 @@ function drawHold(v){
  disc(ctx,v.x,v.y,10,OUT);disc(ctx,v.x,v.y,6.5,hi);disc(ctx,ax,ay,9,shade(col,-30));
 }
 const cv=document.getElementById('game');let ctx=cv.getContext('2d');const $=id=>document.getElementById(id);
-const H=780,K=H/600,G=1100,PX=20,ZLEN=2500,RANGE=500,STEP=1/240,DEATH=H+50;
+const H=780,K=H/600,G=1100,PX=20,ZLEN=2500,RANGE=500,STEP=1/240,DEATH=H+180;
 // running as the installed Android app: it owns the full screen, the back button and the camera cutout
 const IN_APP=/MonkeyGoApp/.test(navigator.userAgent);
 let W=1000,S=1,S0=1,OY=0,DPR=1,sharp=1; // S0: the scale at full sharpness
@@ -5025,7 +5024,7 @@ function layout(){findRim();const a=$('app'),w=VW(),h=VH();a.style.width=w+'px';
  a.style.transform=portrait()?`translate(${window.innerWidth}px,${RIM}px) rotate(90deg)`:'none';
  a.classList.toggle('turned',portrait());if(RIM)a.style.setProperty('--sl','0px');else a.style.removeProperty('--sl');
  a.style.setProperty('--w',w/100+'px');a.style.setProperty('--h',h/100+'px');a.classList.toggle('short',h<=360)}
-function resize(){if(document.activeElement&&/^(myName|moveCode|joinCode)$/.test(document.activeElement.id))return; /* the keyboard is only visiting */layout();DPR=Math.min(devicePixelRatio||1,IN_APP&&(navigator.hardwareConcurrency||0)>=8&&(navigator.deviceMemory||0)>=6?2.5:2);/* sharper than this costs frames */const nw=Math.round(VW()*DPR*sharp),nh=Math.round(VH()*DPR*sharp);if(cv.width!==nw)cv.width=nw;if(cv.height!==nh)cv.height=nh;
+function resize(){if(document.activeElement&&/^(myName|moveCode|joinCode)$/.test(document.activeElement.id))return; /* the keyboard is only visiting */layout();DPR=Math.min(devicePixelRatio||1,1.75,Math.sqrt(2.6e6/(VW()*VH())));/* sharper than this only makes a phone hot */const nw=Math.round(VW()*DPR*sharp),nh=Math.round(VH()*DPR*sharp);if(cv.width!==nw)cv.width=nw;if(cv.height!==nh)cv.height=nh;
  S=Math.min(cv.height/H,cv.width/1170);const full=S/sharp;if(Math.abs(full-S0)>.01){cache.clear();jobs.clear()}S0=full;W=cv.width/S;OY=Math.max(0,cv.height/S-H)/2}
 addEventListener('resize',resize);
 // phones settle into their new size a moment after turning or hiding their bars
@@ -5093,29 +5092,14 @@ function base(x){
 }
 const rel=()=>m.y-base(m.x);
 // the abyss stays down where you came from, so a climb never drags it up underneath you
-const TRAIL=1800;
+const TRAIL=2600;
 function ground(x){let low=base(x);for(let d=100;d<=TRAIL;d+=100)low=Math.max(low,base(x-d));return low}
 const deep=()=>m.y-ground(m.x);
 let bakeView=null; // set while a piece of a landmark is being painted off screen
 const viewW=()=>bakeView?bakeView.w:W/zm,viewH=()=>bakeView?bakeView.h:(H+OY*2)/zm;
 const ZOOMS=[[280,1.12],[600,.93],[900,.76],[1200,.65],[1650,.57],[2200,.52]];
 function speedZoom(s){let a=ZOOMS[0];if(s<=a[0])return a[1];for(const b of ZOOMS){if(s<=b[0])return a[1]+(b[1]-a[1])*(s-a[0])/(b[0]-a[0]||1);a=b}return a[1]}
-const SKYROOM=.27,HIGHPIVOT=-410,HIGHROPE=620; // a vine caught higher than HIGHPIVOT is let out a little as he swings, so that he comes down with his swing and not against it
-// ---- one giant bough grows along the top of the whole jungle. Every vine hangs from it, and nobody gets past it. It keeps the same height
-// above the way, and arches up out of sight wherever something tall is climbed, or a new world is entered from below
-const BOUGH=690,BOUGHGAP=34;
-function boughY(x){
- let near=0;const by=(a,b)=>{const d=Math.max(a-600-x,x-b-300,0);if(d<900)near=Math.max(near,1-ease(d/900))};
- for(const w of towers)by(w.x0,w.x1);for(const J of journeys)by(J.x0,J.x1);if(wild&&wild.end)by(wild.end,wild.end+1e6);
- return(base(x-350)+base(x)*2+base(x+350))/4-BOUGH-430*near;
-}
-// he knocks his head on it, softly: only the upward part of his speed is lost, everything forward stays
-function bonkBough(dt){
- const gap=attached?8:BOUGHGAP,top=boughY(m.x)+gap;if(m.y>=top)return;
- const s=(boughY(m.x+20)-boughY(m.x-20))/40,l=Math.hypot(s,1),nx=-s/l,ny=1/l,vn=m.vx*nx+m.vy*ny;m.y=top;
- if(vn>=0)return;const out=Math.max(attached?0:90,-vn*.22);m.vx+=(out-vn)*nx;m.vy+=(out-vn)*ny;
- if(vn<-70&&t>(m.bonkT||0)){m.bonkT=t+.3;sfx('bough',Math.min(1,-vn/600));if(!attached)m.sqV=Math.min(5,2-vn/220);const c=ZONES[zoneAt(Math.max(0,m.x/PX)).i].leaf;for(let i=0;i<9;i++)parts.push({x:m.x+rnd(-46,46),y:top-gap+rnd(0,8),vx:m.vx*.25+rnd(-90,90),vy:rnd(10,120),life:rnd(.6,1),max:1,col:shade(c,rnd(-30,30)),r:rnd(4,7),a:rnd(0,6)})}
-}
+const SKYROOM=.27;
 // zoom out as you speed up, zoom back in when slow, and follow the climbs and drops
 // before the first press he swings gently on his vine, and nothing else happens. Pressing takes hold of that swing as it
 // is; letting go is up to you, so a bad moment is a fall and a good one is a flying start
@@ -5141,7 +5125,7 @@ function aimCamera(dt){
  zm+=((moving&&duoOn()?wideView(zt):zt)-zm)*k(scaling||boss?1.4:1.9);
  const ahead=scaling?base(m.x+260)*.5+base(m.x)*.5:base(m.x+450)*.65+base(m.x)*.35,goal=ahead+H/2+(moving?Math.max(-290,Math.min(190,(rel()-380)*.48))-Math.max(0,Math.min(110,-m.vy*.11)):0);
  focus+=(goal-focus)*k(3.4);bgY+=(focus-bgY)*k(.8);
- const h=viewH(),was=camY;camY=focus-h/2;losing+=((state==='play'&&!attached&&!m.ride&&m.vy>0?ease((deep()-590)/(DEATH-590)):0)-losing)*k(16);
+ const h=viewH(),was=camY;camY=focus-h/2;losing+=((state==='play'&&!attached&&!m.ride&&m.vy>0?ease((deep()-680)/(DEATH-680)):0)-losing)*k(16);
  if(state!=='menu'){const soft=(a,b,q)=>{const d=(b-a)/q;return d>30?a:d<-30?b:a-q*Math.log(1+Math.exp(-d))};camY=-soft(-(m.y+240-losing*95-h),-soft(m.y-h*SKYROOM,camY,28),28)} // never lose the monkey, and keep open sky above it to recover in
  if(dt>0)camV=(camY-was)/dt;
  cam+=((m.started?m.x:attached?attached.x-40:m.x)-W*.27/zm-cam)*k(m.started?Math.min(8,2.6+m.age*7):2.6); // while he waits the view keeps still, and out of the menu it catches up slowly
@@ -5169,14 +5153,15 @@ function reset(){
 const HIGH={front:250,back:-10,min:300,max:420};
 const fromAbove=v=>!v.pole&&!v.web&&v.y>m.y-10;
 const gripLength=dx=>Math.max(HIGH.min,Math.min(HIGH.max,Math.abs(dx)*1.6)); // a high swing point, so you carry on forward instead of dropping
-// on an expedition the swing point stays within reach of the normal height, and he slides his hands down the vine until the swing is as
-// long as it should be (see WILDROPE). So nobody has to be pulled down, however high he takes hold
-const WILDPIVOT=-450,WILDROPE=300,WILDSLIDE=620,gripTop=v=>{const y=m.y-gripLength(v.x-m.x);return Math.max(y,Math.min(wild?base(v.x)+WILDPIVOT:boughY(v.x)+10,m.y-160))};
+// Every vine swings the same way, wherever he takes hold of it: his swing point is always a good arm's length of vine above him, never
+// just the tip when he comes from underneath. So a low catch carries him on as smoothly as a high one
+const TOPPIVOT=-400,LONGROPE=640,letOut=(high,L,since)=>high>0&&L<LONGROPE?Math.min(1000,high*5)*Math.min(1,(LONGROPE-L)/60)*Math.min(1,since*7):0,highBy=v=>(coach?-280:TOPPIVOT)-(v.y-base(v.x)); // caught very high up, the vine runs out a little as he swings, so that he comes down with his swing
+const gripTop=v=>{const y=m.y-gripLength(v.x-m.x);return fromAbove(v)?Math.max(y,Math.min(base(v.x)+TOPPIVOT,m.y-Math.max(60,Math.min(190,190+(rel()+430)*.4)))):Math.min(v.end===undefined?v.y:v.end,y)};
 // once you let go the vine goes back to hanging from its own end
 function settle(v){if(v&&v.end!==undefined&&v!==attached){v.y=v.end;delete v.end;delete v.slack}}
 function slideGrip(v){
- const was={v,y:v.y,end:v.end,slack:v.slack},end=v.end===undefined?v.y:v.end;
- v.end=end;v.slack=Math.max(0,Math.min(250,end-m.y));v.y=gripTop(v);return was;
+ const was={v,y:v.y,end:v.end,slack:v.slack,above:fromAbove(v)},end=v.end===undefined?v.y:v.end;
+ v.end=end;v.slack=Math.max(0,Math.min(250,end-m.y));const top=gripTop(v);v.y=top;return was;
 }
 // Picks the vine that gives the best swing, not just the closest one:
 // forward progress, a path that flows into the swing, and a comfortable rope length.
@@ -5186,13 +5171,14 @@ function target(real){
  for(const v of vines){settle(v);const dx=v.x-m.x,above=fromAbove(v),d=Math.hypot(dx,above?0:v.y-m.y);
   if(m.vx<-60&&dx>90)continue; // flying backwards, the vines ahead are out of reach
   if(real&&v.decoy||v===m.used||v.cut!==undefined||dx<-30&&!(above&&dx>=HIGH.back)||d>(above?HIGH.front+reach-RANGE:reach)||!above&&v.y>m.y-10)continue;
-  const top=above?gripTop(v):v.y; // where it would swing from
+  const top=v.pole||v.web?v.y:gripTop(v); // where it would swing from
   const ax=v.x-px,len=Math.hypot(ax,py-top)||1,nx=-ax/len,ny=(py-top)/len;
   const flow=(m.vx*ny-m.vy*nx)/sp;            // 1 = already moving along the new swing, forwards
   const ahead=Math.max(-1,Math.min(1,ax/220)); // vines in front win over vines behind
-  const comfort=1-Math.min(1,Math.abs(len-270)/270);
+  const comfort=1-Math.min(1,Math.abs(len-340)/340);
   const score=ahead*2.2+flow*1.3+comfort*.9-(ax<0?1.5:0)-(above?1.4:0); // a vine's end is still first choice
   if(score>bs){bs=score;best=v}}
+ if(!best&&m.vy>120&&(deep()>420||towerAt(m.x,900)||journeyAt(m.x,300,500)))for(const v of vines){const dx=v.x-m.x,d=Math.hypot(dx,v.y-m.y);if(real&&v.decoy||v.cut!==undefined||dx>-30||dx<-380||v.y>m.y-10||d>reach)continue;const near=-d;if(near>bs){bs=near;best=v}}
  return best;
 }
 function burst(x,y,col,n,sp=140){n=Math.ceil(n*.5);for(let i=0;i<n;i++){const a=Math.random()*7,v=rnd(.3,1)*sp;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rnd(.35,.7),max:.7,col,r:rnd(2,6),a})}}
@@ -5246,13 +5232,13 @@ function perfectStars(){const n=4+m.clean*2;for(let i=0;i<n;i++){const a=i/n*6.2
 function grab(to){
  const v=to||target();if(!v)return false;
  if(v.decoy){fooled(v);return false}
- const slid=fromAbove(v)?slideGrip(v):null;m.slid=slid;
+ const slid=v.pole||v.web?null:slideGrip(v),above=!!slid&&slid.above;m.slid=slid;
  attached=v;v.spent=true;m.lock=false;m.hang=0;m.ticked=0;m.zip=null;m.rocketT=0;rope=Math.hypot(m.x-v.x,m.y-v.y);
  if(v.mark&&classOn())takeMark(v);m.arm=m.arm?0:1; // the other hand takes this one
  sfx('grab');monkeyCall('grab',{chance:.12});stopFlip();dropTrick();m.trickWait=0;v.wob=1;m.blend=.3;m.reel=0;m.reach=0;m.push=null;m.stretchT=0;m.moonT=0;m.bubbleT=0;m.pogo=false;m.dashT=0;m.glideT=0;buffer=0; // the vine bends your path into the swing
  smoothCatch(v);
- const hy=slid?m.y:v.y;burst(v.x,hy,ZONES[zoneAt(score).i].leaf,6);sigBurst(v.x,hy,6,150);crewCaught();
- m.sqV=Math.min(4.2,1.6+Math.hypot(m.vx,m.vy)/340);m.hoverT=0;m.tug=v.pole||v.web?0:Math.min(slid?9:5,2+Math.hypot(m.vx,m.vy)*(slid?.009:.004));m.tugT=0;if(extra('stretch'))m.vx+=90;arcs.push({v,life:1}); // stretch into the catch
+ const hy=above?m.y:v.y;burst(v.x,hy,ZONES[zoneAt(score).i].leaf,6);sigBurst(v.x,hy,6,150);crewCaught();
+ m.sqV=Math.min(4.2,1.6+Math.hypot(m.vx,m.vy)/340);m.hoverT=0;m.tug=v.pole||v.web?0:Math.min(7,2+Math.hypot(m.vx,m.vy)*.006);m.tugT=0;if(extra('stretch'))m.vx+=90;arcs.push({v,life:1}); // stretch into the catch
  return true;
 }
 // legends that show up while you swing
@@ -5298,11 +5284,11 @@ function release(){
  if(!attached)return;
  const old=attached;attached.wob=1;const hoist=attached.pole,hung=m.hang;m.used=attached;attached=null;m.airUsed=false;
  m.letGo=old;
- m.perfect=m.great=m.good=false;if(hung>.15){judge();hitBoss(m.perfect?3:m.great?2:m.good?1:0);if(m.dull&&(m.perfect||m.great||m.good)&&!(m.dull=Math.max(0,m.dull-(m.perfect?2:1)))){sfx('ready')}if(m.slid)mnote('above',1)}
+ m.perfect=m.great=m.good=false;if(hung>.15){judge();hitBoss(m.perfect?3:m.great?2:m.good?1:0);if(m.dull&&(m.perfect||m.great||m.good)&&!(m.dull=Math.max(0,m.dull-(m.perfect?2:1)))){sfx('ready')}if(m.slid&&m.slid.above)mnote('above',1)}
  if(m.vx>240)m.sqV=-3.2;
  if(m.vx>0){
   if(m.vx>430)m.flow=Math.min(1,m.flow+(m.perfect?.3:m.great?.14:m.good?.05:0)); // momentum mostly comes from perfect releases
-  const kx=releasePush(m.perfect,m.great,m.good),ky=m.vy*.04-(110+by('pogo',24,42,62))-(hoist?190:0);
+  const kx=releasePush(m.perfect,m.great,m.good),ky=m.vy*.04-(110+by('pogo',24,42,62))*Math.max(0,Math.min(1,1+(rel()-SKYSOFT)/200))-(hoist?190:0);
   m.push={x:kx,y:ky,t:0};if(m.vy<-420&&!m.perfect&&Math.random()<.3)startFlip()}
  crewReleased(hung);if(m.boon)useMark();
  if(m.perfect&&m.vx>0&&hung>.15&&Math.hypot(m.vx,m.vy)>420){stopFlip();startTrick()}
@@ -5335,30 +5321,6 @@ function drawScraps(dt){
   else worldVine(q.v,at,q.gap*(p.length-1),{tip:false});
   fray(...at(0),-1.57,shade(ZONES[zoneAt(q.v.x/PX).i].vine,30))}
  ctx.globalAlpha=1;scraps=scraps.filter(q=>q.life>0);
-}
-// the bough itself, in the colors of the world it grows through: leaves above it, bark, and every vine wound round it
-function drawBough(z){
- const g=ctx,D=44,x0=cam-90,x1=cam+viewW()+90,a=Math.floor(x0/D),b=Math.ceil(x1/D);let seen=false;for(let k=0;k<=8;k++)if(boughY(x0+(x1-x0)*k/8)+40>camY){seen=true;break}if(!seen)return;
- const low=[],up=[],bark=mix('#7a4d28',z.vine,.18),dark=shade(bark,-42),lite=shade(bark,30),leaf=shade(z.leaf,-24);
- for(let i=a;i<=b;i++){const x=i*D,y=boughY(x);low.push([x,y+Math.sin(i*.83)*5+hash(i)*5]);up.push([x,y-92-Math.sin(i*.29)*16-hash(i+7)*10])}
- const line=(l,first)=>{for(let i=0;i<l.length;i++){const p=l[i],q=l[i+1];if(!i)first?g.moveTo(...p):g.lineTo(...p);if(q)g.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2);else g.lineTo(...p)}};
- // leaves: a deep shade that fills everything above, then clumps in two rows
- g.fillStyle=shade(z.leaf,-82);g.beginPath();g.moveTo(x0-D,camY-60);g.lineTo(up[0][0],Math.max(up[0][1]+30,camY-60));for(const p of up)g.lineTo(p[0],Math.max(p[1]+30,camY-60));g.lineTo(x1+D,camY-60);g.fill();
- // a clump is a bunch of pointed leaves, each one turned a little differently
- const clump=(i,y,r,col)=>{const n=i+a,x=up[i][0]+(hash(n*7)-.5)*D*.9,s=Math.sin(t*1.1+n)*.04,m=r>45?7:6;g.fillStyle=col;g.beginPath();for(let k=0;k<m;k++){const q=-2.9+k/(m-1)*2.7+(hash(n*3+k)-.5)*.5+s,l=r*(.95+hash(n+k*5)*.5),w=r*.3,c=Math.cos(q),e=Math.sin(q)*.72,X=x+(k-(m-1)/2)*r*.12;g.moveTo(X-e*w*.4,y+c*w*.4+4);g.quadraticCurveTo(X+c*l*.5-e*w,y+e*l*.5+c*w,X+c*l,y+e*l);g.quadraticCurveTo(X+c*l*.5+e*w,y+e*l*.5-c*w,X+e*w*.4,y-c*w*.4+4)}g.fill()};
- for(let i=0;i<up.length;i++){if((i+a)%2===0)clump(i,up[i][1]-150,86,shade(z.leaf,-72));if((i+a)%2)clump(i,up[i][1]-84,76,shade(z.leaf,-62));clump(i,up[i][1]-18,58,shade(z.leaf,(i+a)%2?-48:-40))}
- // bark
- g.lineJoin='round';g.beginPath();line(up,true);line([...low].reverse());g.closePath();g.fillStyle=bark;g.fill();g.save();g.clip();
- g.fillStyle=dark;g.beginPath();line(low.map(p=>[p[0],p[1]-24-Math.sin(p[0]*.011)*7]),true);line(low.map(p=>[p[0],p[1]+30]).reverse());g.closePath();g.fill();
- path(g,lite,7,()=>line(up.map(p=>[p[0],p[1]+17]),true));
- path(g,shade(bark,-24),3,()=>{for(let i=0;i<up.length-2;i++){const n=i+a;if(n%3===1)continue;const u=.3+hash(n*5)*.42,y=k=>up[k][1]+(low[k][1]-up[k][1])*u;g.moveTo(up[i][0],y(i));g.quadraticCurveTo(up[i+1][0],y(i+1)-6+hash(n)*12,up[i][0]+D*(1.2+hash(n+2)*.7),y(i+1))}});
- for(let i=1;i<up.length-1;i++)if((i+a)%17===5){const x=up[i][0],y=(up[i][1]+low[i][1])/2-4;for(const [r,c] of [[17,dark],[11,shade(bark,-14)],[5,dark]]){g.fillStyle=c;g.beginPath();g.ellipse(x,y,r*1.35,r,.1,0,7);g.fill()}}
- g.restore();for(const l of [up,low])path(g,OUT,5,()=>line(l,true));
- // each vine is wound round it
- for(const v of vines)if(!v.pole&&!v.web&&!v.decoy&&v.x>x0&&v.x<x1){const i=Math.max(0,Math.min(low.length-1,Math.round(v.x/D)-a)),y1=low[i][1]+3,y0=up[i][1]-2,c=ZONES[zoneAt(Math.max(0,v.x/PX)).i].vine;
-  for(const [w,col] of [[11,shade(c,-48)],[7,c],[2.2,shade(c,48)]])path(g,col,w,()=>{for(const o of [-15,0,15]){g.moveTo(v.x+o-7,y0);g.quadraticCurveTo(v.x+o+9,(y0+y1)/2,v.x+o*.45,y1)}})}
- // tufts of leaves lie over its upper edge, and here and there a small twig hangs down
- for(let i=0;i<up.length;i++){const n=i+a,h=hash(n*11);if(h>.42)clump(i,up[i][1]+6,24+h*20,h>.7?leaf:shade(z.leaf,-6));if(n%7===3){const [x,y]=low[i];path(g,dark,4,()=>{g.moveTo(x,y-4);g.quadraticCurveTo(x+4,y+8,x+12,y+15)});for(const [q,w] of [[.3,15],[1.25,17],[2.1,14]]){g.save();g.translate(x+11,y+13);g.rotate(q+Math.sin(t*1.6+n)*.08);g.fillStyle=shade(z.leaf,q>1&&q<2?6:-18);g.beginPath();g.ellipse(w*.6,0,w*.62,w*.27,0,0,7);g.fill();g.restore()}}}
 }
 // torn fibers at a broken end
 const fray=(x,y,a,col,k=1)=>path(ctx,col,1.8,()=>{for(let i=-2;i<=2;i++){const b=a+i*.38,l=(9+(i*i*7%5)*1.8)*k;ctx.moveTo(x,y);ctx.quadraticCurveTo(x+Math.cos(a)*l*.6,y+Math.sin(a)*l*.6,x+Math.cos(b)*l,y+Math.sin(b)*l)}});
@@ -5458,13 +5420,11 @@ function floatOn(dt){
  if(rank('bounce')&&m.vy>120&&rel()>450&&t>=(m.hopAt||0)){m.hopAt=t+by('bounce',22,15,9);m.vy=-by('bounce',560,640,720);m.vx=Math.max(m.vx,420);m.sqV=-5;sfx('boing');startFlip();burst(m.x,m.y+40,'#ff8a70',22,260)}
  if(rank('draft')&&!coach&&m.vy>120&&rel()>450&&t>=(m.draftAt||0)){m.draftAt=t+by('draft',18,12,7);m.vy=-by('draft',520,620,720);m.vx=Math.max(m.vx,420);m.sqV=-4;sfx('boing');startFlip();for(let i=0;i<14;i++)parts.push({x:m.x+rnd(-60,60),y:m.y+rnd(20,90),vx:rnd(-30,30),vy:-rnd(260,620),life:.6,max:.6,col:i%2?'#dff6ff':'#8fe06a',r:rnd(2.5,5),a:0,dot:true})}
 }
-// so fast it is let out: softly at first, and only until the swing reaches down to where the vines end
-const letOut=(high,L,since,most=HIGHROPE)=>high>0&&L<most?Math.min(720,high*4)*Math.min(1,(most-L)/90)*Math.min(1,since*7):0;
-const highBy=v=>(coach?-280:HIGHPIVOT)-(v.y-base(v.x)); // how far above the usual height a vine is held
 // how a catch bends his flight into the swing. His speed is never lost: only its direction turns, softly at first. A vine well ahead
 // of him would drop him almost straight down before it swings him on, so there he pulls himself in along it and keeps going forward
 // (never steeper than STEEP), and the vine is taut again by the time he passes under it. r: speed away from the vine, q: along the swing
-const SHORT=260,STEEP=.62,EASEIN=.9;
+const SKYSOFT=-220; // from here up his way up is turned into speed ahead, softly, so there is no wall, nothing heavy and nothing lost
+const SHORT=300,STEEP=.62,EASEIN=.9;
 function bend(a,r,q,L,since,fwd,h){
  const v=Math.hypot(r,q);if(v<1)return[0,q];
  let th=Math.atan2(-r,q),goal=since<EASEIN&&a<-STEEP&&L>SHORT-20?Math.min(1.05,-a-STEEP)*Math.min(1,(L-SHORT+20)/60):0;
@@ -5503,6 +5463,7 @@ function step(dt){
  {const v=Math.hypot(m.vx,m.vy),over=v-CRUISE-topPace()-(wild&&duoOn()&&groupX(m.x)>m.x+300?90:0)-(m.perfect?250:m.great?130:m.good?0:-100)-(m.clean||0)*80;if(over>0&&!attached&&!(m.dashT>0||m.rocketT>0)){const k=1-over/v*Math.min(1,dt*2);m.vx*=k;m.vy*=k}} // the air pushes back gently the faster you go. How fast you can keep going depends on how good your last release was
  const sp=Math.hypot(m.vx,m.vy),lim=LIMIT+topPace()+(m.streak||0)*55+(m.clean||0)*CLEAN.cap;if(sp>lim){m.vx*=lim/sp;m.vy*=lim/sp}
  if(!attached&&!(m.dashT>0||m.rocketT>0||m.hoverT>0))floatOn(dt);
+ if(!attached&&m.vy<0&&m.vx>60&&!(m.dashT>0||m.rocketT>0)){const high=SKYSOFT-rel();if(high>0){const vy=m.vy*Math.exp(-Math.min(1.6,high/200)*8*dt);m.vx=Math.min(m.vx+(vy-m.vy)*.1,Math.max(m.vx,1100));m.vy=vy}}
  m.x+=m.vx*dt;m.y+=m.vy*dt;
  if(attached){
   let dx=m.x-attached.x,dy=m.y-attached.y,d=Math.hypot(dx,dy),nx=dx/d,ny=dy/d;
@@ -5524,8 +5485,7 @@ function step(dt){
   if((m.hang+=dt)>2.4)m.clean=0;
   if(m.hang>1.0)m.flow=Math.max(0,m.flow-.7*dt); // dangling too long loses momentum // stops very fast catches looping over the vine
   m.vx=nx*r+tx*q;m.vy=ny*r+ty*q;
-  if(attached.end!==undefined&&m.reelTo===null){const out=letOut(highBy(attached),rope,m.hang,attached.kind==='thin'?380:HIGHROPE)*dt;rope+=out;m.x+=nx*out;m.y+=ny*out}
-  if(wild&&attached.end!==undefined&&m.blend<=0&&m.reelTo===null&&rope<WILDROPE)rope=Math.min(WILDROPE,rope+WILDSLIDE*dt);
+  if(attached.end!==undefined&&m.reelTo===null&&attached.kind!=='thin'){const out=letOut(highBy(attached),rope,m.hang)*dt;rope+=out;m.x+=nx*out;m.y+=ny*out}
   const max=attached.pole?175:Math.max(170,525-(attached.y-base(attached.x)))+(attached.kind==='slick'?Math.min(SLIDE,m.hang*150):0);if(attached.kind==='slick'&&m.blend<=0&&m.reelTo===null&&rope<max)rope=Math.min(max,rope+120*dt);m.reel=rope>max&&m.blend<=0?Math.min(attached.pole?430:230,(m.reel||0)+(attached.pole?1100:520)*dt):0;
   if(m.blend<=0&&!attached.pole&&m.reelTo===null&&rope<SHORT&&rope<max){m.let=Math.min(1,(m.let||0)+dt*6);rope=Math.min(SHORT,rope+260*m.let*Math.min(1,.05+(SHORT-rope)/30)*dt)}else m.let=0; // a very short hold slides down a little, so that there is a real swing in it
   if(m.reelTo!==null){const was=rope,d=m.reelTo-rope;rope+=Math.sign(d)*Math.min(Math.abs(d),560*dt);const k=Math.sqrt(was/rope);m.vx*=k;m.vy*=k;m.reel=0} // Reel: climb the vine, speeding up as the swing tightens
@@ -5533,7 +5493,6 @@ function step(dt){
   if(m.blend<=0){m.x=attached.x+nx*rope;m.y=attached.y+ny*rope}
  }
  if(attached)holdClock();
- bonkBough(dt);
  worldStep(dt);
 }
 // how far back the jungle is kept: up to the last friend who is still on his way
@@ -5727,7 +5686,7 @@ function banana(x,y){
 // what each monkey swings on, from the knot to its hand
 const SWING={spider:'web',monkeyman:'cable',volt:'bolt',robo:'chain',lasso:'rope',midas:'gold',blaze:'fire',blink:'magic',bubble:'bubble',finn:'weed',blade:'ribbon'};
 const SWINGPOSE={spider:'webswing',monkeyman:'heroswing',robo:'robotswing',lasso:'waveswing',rex:'stompswing',blade:'ribbonswing'};
-const bendTop=v=>Math.max(camY-20,v.y-110,boughY(v.x)),GRIPWRAP=300; // GRIPWRAP: how much of a vine caught part way up takes on your own vine's look
+const bendTop=v=>Math.max(camY-20,v.y-110),GRIPWRAP=300; // GRIPWRAP: how much of a vine caught part way up takes on your own vine's look
 function strand(v,z){
  const q=m.reach===undefined?1:m.reach,e=1-Math.pow(1-q,3),sag=(1-e)*45,ex=v.x+(m.x-v.x)*e,ey=v.y+(m.y-v.y)*e;
  const held=v.end!==undefined,sx=v.x,sy=held?bendTop(v):v.y,cx=held?v.x:(v.x+m.x)/2,cy=(held?Math.max(v.y,sy):(v.y+m.y)/2+sag),shake=strain()*Math.sin(t*78)*6;
@@ -5888,7 +5847,7 @@ function vine(v,z,tg){
  const curve=v===attached?Math.max(-26,Math.min(26,(m.omega||0)*-7)):Math.sin(t*1.4+v.seed)*7+Math.sin((1-v.wob)*13)*v.wob*v.wob*20;const plain=v.pole||v.web;
  v.sm=v.sm===undefined?curve:v.sm+(curve-v.sm)*(1-Math.exp(-frameDt*16));
  const sway=v.sm,bend=0;
- const mx=v.x+sway+bend,bough=v.web||v.pole?-1e9:boughY(v.x),top=Math.max(camY-20,bough),my=(top+v.y)/2;
+ const mx=v.x+sway+bend,top=camY-20,my=(top+v.y)/2;
  const held=v===attached&&state!=='menu'&&v.end!==undefined,low=v.cut!==undefined?v.cut:held?bendTop(v):v.y,lx=held?v.x:mx,ly=held?(top+low)/2:my; // lowest still point
  const aim=v===tg&&fromAbove(v)?Math.max(camY+30,m.y):v.y; // where the marker goes
  const far=Math.max(0,Math.min(1,(.95-zm)/.35)),u=Math.max(1,.95/zm); // 0 up close, 1 zoomed right out
@@ -5909,10 +5868,7 @@ function vine(v,z,tg){
   if(!v.decoy){ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=16;ctx.beginPath();ctx.moveTo(v.x,top);ctx.quadraticCurveTo(lx,ly,v.x,low);ctx.stroke()} // keeps it clear of what is behind it
   if(plain){for(const [w,col,o] of [[8,shade(z.vine,-45),0],[5,z.vine,0],[1.8,shade(z.vine,55),-1.2]]){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(v.x+o,top);ctx.quadraticCurveTo(lx+o,ly,v.x+o,low);ctx.stroke()}}
   else if(v===attached&&state!=='menu')worldVine(v,hang,low-top,{tip:false});
-  else{const pic=vinePic(v,v.cut===undefined,low-top);ctx.save();if(bough>camY-20){ // tied to the bough above: only its middle sways, in a soft curve of six pieces
-    const vis=Math.min(pic.len,low-top),r=pic.c.height/(pic.len+44),N=6,h=vis/N,off=k=>Math.sin(k/N*Math.PI)*sway;ctx.translate(v.x,low);
-    for(let k=0;k<N;k++){const y1=-k*h+(k?.6:44),y0=-(k+1)*h,c=(off(k)-off(k+1))/h;ctx.save();ctx.transform(1,0,c,1,off(k)+c*k*h,0);ctx.drawImage(pic.c,0,(pic.len+y0)*r,pic.c.width,(y1-y0)*r,-50,y0,100,y1-y0);ctx.restore()}}
-   else{ctx.transform(1,0,-(sway+bend)*2/Math.max(200,low-top),1,v.x,low);ctx.drawImage(pic.c,-50,-pic.len,100,pic.len+44)}ctx.restore()}
+  else{const pic=vinePic(v,v.cut===undefined,low-top);ctx.save();ctx.transform(1,0,-(sway+bend)*2/Math.max(200,low-top),1,v.x,low);ctx.drawImage(pic.c,-50,-pic.len,100,pic.len+44);ctx.restore()}
   if(v.cut!==undefined)fray(v.x,low,1.57,shade(z.vine,30),1.2)}
  if(v===attached&&state!=='menu'){strand(v,z);if(v.slack>12)looseEnd(v,z)}
  }
@@ -5958,7 +5914,6 @@ function draw(dt){
  if(trait('pixel')&&state==='play')drawForecast();
  for(const h of hazards)if(h.trap)drawTrap(h);
  for(const h of hazards)if(h.warn<=0&&!(h.trap==='leap'&&!h.up)){if(h.splits&&h.x-m.x<1500){const q=.5+.5*Math.sin(t*22);ctx.strokeStyle=`rgba(255,240,150,${.35+q*.6})`;ctx.lineWidth=4;ctx.setLineDash([11,8]);ctx.beginPath();ctx.arc(h.x,h.y,hazRadius(h)+25+q*5,0,7);ctx.stroke();ctx.setLineDash([])}drawHazard(h)}
- if(homely>.02){ctx.globalAlpha=homely;drawBough(z);ctx.globalAlpha=1}
  drawBossTop();drawShroom();
  // Scout sees where a jump would go, in gold when letting go now would be perfect
  if((trait('pixel')||coach&&coach.stop==='go')&&state==='play'&&m.started){const gold=attached&&isPerfect(m.vx,m.vy);let x=m.x,y=m.y,vx=m.vx,vy=m.vy;if(attached&&vx>0){const great=!gold&&isGreat(vx,vy);vx+=releasePush(gold,great,!gold&&!great&&isGood(vx,vy));vy=vy*1.04-110}
@@ -6012,7 +5967,7 @@ function draw(dt){
   m.joy+=((spd>640&&m.vy<120&&m.started?1:0)-m.joy)*(1-Math.exp(-dt*10));
   m.look+=((attached?Math.max(-.22,Math.min(.22,-(m.omega||0)*.07)):Math.max(-.24,Math.min(.24,m.vy/2600)))-m.look)*(1-Math.exp(-dt*9))}
  // panic builds as the ground gets close
-const low=state==='fall'||state==='play'&&!m.ride&&!attached&&m.started&&!m.aim&&!(m.flipT>0)&&!m.zip&&m.hoverT<=0&&m.vy>40&&deep()>595&&m.dashT<=0&&m.rocketT<=0&&m.glideT<=0&&m.bubbleT<=0&&!m.pogo;
+const low=state==='fall'||state==='play'&&!m.ride&&!attached&&m.started&&!m.aim&&!(m.flipT>0)&&!m.zip&&m.hoverT<=0&&m.vy>40&&deep()>690&&m.dashT<=0&&m.rocketT<=0&&m.glideT<=0&&m.bubbleT<=0&&!m.pogo;
  if(dt>0){m.panic+=((low?1:0)-m.panic)*(1-Math.exp(-dt*(low?14:11)));m.spin=Math.max(0,m.spin-dt/FLIP);stepTrick(dt);
   // he turns as he goes: shoulder first into each swing, right round in a twirl, and tumbling when he falls
   {const T=Math.PI*2,near=a=>Math.atan2(Math.sin(a),Math.cos(a));
@@ -6220,7 +6175,7 @@ function growWild(){
     const what=Math.random()+[0,-.3,.3,0][Math.max(0,chapterOf(w.n))],put=(type,o)=>hazards.push({type,warn:0,x:g.x,y:-9999,ax:g.x,base:0,vx:0,vy:0,age:rnd(0,6),hit:false,...o});
     if(what<.4){put(pickFrom(fly),{trap:'sky',ay:g.y+rnd(-420,20),vx:-60,k:1.05});if(hard>.4&&Math.random()<.35)put(pickFrom(fly),{trap:'sky',ay:g.y+rnd(180,380),vx:-60,k:1.05})}
     else if(what<.75){const L=rnd(490,590),up=900;put(swingHead(name),{trap:'swing',py:g.y-270-up,L:L+up,arc:(.3+hard*.2)*L/(L+up),speed:1.6+hard*.6,phase:rnd(0,6),k:1.1})}
-    else put(leapHead(name),{trap:'leap',floor:g.y+DEATH+70,top:rnd(520,640),every:3-hard*.7,k:1.1})}}
+    else put(leapHead(name),{trap:'leap',floor:g.y+DEATH+70,top:rnd(650,770),every:3-hard*.7,k:1.1})}}
  });
  // your own skills add to what grows here, for you alone. In Banana Rush everybody shares one set
  // and a Gatherer sees little heaps of bananas that nobody else notices
@@ -6615,13 +6570,12 @@ function palGuess(P,now){
  const s=last(P),q={...s},age=Math.max(0,Math.min(AHEAD,(now-s.t-P.clock+Math.min(400,P.way||0)/2)/1000));
  if(s.kind===1){ // the same swing as in step: right after a catch the speed away from the vine still turns into swing
   const dx=s.x-s.ax,dy=s.y-s.ay;let L=Math.max(40,Math.hypot(dx,dy)),a=Math.atan2(dx,dy),u=s.vx*Math.cos(a)-s.vy*Math.sin(a),r=s.vx*Math.sin(a)+s.vy*Math.cos(a);if(Math.abs(r)<12)r=0;const was=a,n=Math.ceil(age*90),h=n?age/n:0;
-  let held=(s.t-s.since)/1000;const high=s.end>s.ay+4?highBy({x:s.ax,y:s.ay}):0;for(let i=0;i<n;i++){[r,u]=bend(a,r,u,L,held+=h,u>=0||r*Math.sin(a)+u*Math.cos(a)>0,h);L+=r*h;if(Math.abs(r)<6&&L<SHORT)L=Math.min(SHORT,L+260*Math.min(1,.05+(SHORT-L)/30)*h);
+  let held=(s.t-s.since)/1000;const high=s.end!==undefined?highBy({x:s.ax,y:s.ay}):0;for(let i=0;i<n;i++){[r,u]=bend(a,r,u,L,held+=h,u>=0||r*Math.sin(a)+u*Math.cos(a)>0,h);L+=r*h;if(Math.abs(r)<6&&L<SHORT)L=Math.min(SHORT,L+260*Math.min(1,.05+(SHORT-L)/30)*h);
    L+=letOut(high,L,held)*h;
    const pf=num(1.25-held*.55,0,1);if(u*u/2+G*L*(1-Math.cos(a))<G*L*1.45)u+=(u>=0?760:-500)*pf*h; // he pumps the swing as he holds on
    u-=G*Math.sin(a)*h;a+=u/L*h}
   q.x=s.ax+Math.sin(a)*L;q.ay=s.ay+(s.slide||0)*age*.85;q.y=q.ay+Math.cos(a)*L;q.vx=Math.cos(a)*u+Math.sin(a)*r;q.vy=-Math.sin(a)*u+Math.cos(a)*r;q.r=s.r-(a-was)}
  else{const g=s.kind?0:s.pull;q.x+=s.vx*age;q.y+=s.vy*age+g*age*age/2;q.vy+=g*age;q.r+=s.kind?0:s.spin*age}
- if(q.vy<0||s.vy<0){const top=boughY(q.x)+(s.kind===1?8:BOUGHGAP);if(q.y<top)q.y=top} // the bough stops him too
  return q;
 }
 function palAt(P){
@@ -7371,6 +7325,7 @@ function setPace(){
  if(avg>21&&sharp>.71){pace.was=avg;pace.from=sharp;sharp=Math.max(.7,sharp*.84);resize()}
 }
 function loop(now){
+ if(now-prev<(state==='paused'||state==='over'||state==='menu'&&current&&current!=='home'&&!intro&&!launch&&!tickled?25:10.4)){requestAnimationFrame(loop);return}
  keepPace(now-prev);let dt=Math.min(Math.max(0,(now-prev)/1000),.05);prev=now;frameGap=dt;
  
  if(state!=='paused'&&state!=='count')t+=dt;
