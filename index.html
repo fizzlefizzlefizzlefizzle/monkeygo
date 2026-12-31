@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#265a28">
 <title>MonkeyGo!</title>
 <meta name="claude:search" content="A vine-swinging monkey arcade game for phones and computers. Hold to swing, let go to fly, dodge flying obstacles and swinging traps, collect bananas, and unlock skills and outfits across 50 illustrated levels.">
 <meta name="apple-mobile-web-app-title" content="MonkeyGo!">
@@ -5257,7 +5257,8 @@ function goFull(){
  if(ALONE()){if(portrait())goWide();else if(!IPHONE&&canFull()&&state!=='play'&&stripSeen())mend();return}
  askFull();
 }
-function askFull(){
+let adding=-1e6;
+function askFull(){if(performance.now()-adding<20000)return;
  if(noFull>2||asking&&performance.now()-asking<1500)return;
  if(!matchMedia('(pointer: coarse)').matches||document.fullscreenElement||document.webkitFullscreenElement)return;
  const el=document.documentElement,ask=el.requestFullscreen||el.webkitRequestFullscreen;if(!ask)return;
@@ -7511,11 +7512,14 @@ addEventListener('pagehide',()=>{if(duo)duoStop()});addEventListener('pageshow',
 // how to put it on the home screen. An iPhone only drops its bars there
 let askAdd=null;const canFull=()=>!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
 const canAdd=()=>ONWEB&&isTouch&&!ALONE()&&(!!askAdd||IPHONE&&!canFull());
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();askAdd=e;paintAdd()});addEventListener('appinstalled',()=>{askAdd=null;paintAdd()});
+addEventListener('beforeinstallprompt',e=>{askAdd=e;paintAdd()});addEventListener('appinstalled',()=>{askAdd=null;paintAdd()});
 function paintAdd(){$('toAdd').hidden=!canAdd()||settingsFrom==='pause';const turn=IPHONE&&!IN_APP&&ALONE()&&portrait()&&!save.turnSeen,add=canAdd()&&!save.addSeen;$('addTip').hidden=!save.tut||!turn&&!add;
  if(IPHONE&&turn)$('addText').innerHTML='Hold your iPhone sideways, and turn off <b>Portrait Lock</b>'}
 function addApp(){
- if(askAdd){const a=askAdd;askAdd=null;save.addSeen=1;store();a.prompt();a.userChoice.finally(paintAdd);paintAdd();return}
+ if(askAdd){const a=askAdd;askAdd=null;save.addSeen=1;store();paintAdd();
+  // Chrome puts the real app together after its own question: that is left alone, with nothing asking for full screen in between
+  adding=performance.now();const go=()=>{a.prompt();a.userChoice.finally(()=>{adding=performance.now();paintAdd()})};
+  if(document.fullscreenElement)document.exitFullscreen().then(()=>setTimeout(go,250),go);else go();return}
  save.addSeen=0;$('addText').innerHTML='For full screen: tap <b>Share</b>, then <b>Add to Home Screen</b>';$('addGo').hidden=true;show('home');$('addTip').hidden=false}
 $('toAdd').onclick=addApp;$('addGo').onclick=addApp;$('addNo').onclick=()=>{if(ALONE())save.turnSeen=1;else save.addSeen=1;store();paintAdd()};
 if(IPHONE){$('addText').innerHTML='For full screen: tap <b>Share</b>, then <b>Add to Home Screen</b>';$('addGo').hidden=true}
