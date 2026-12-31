@@ -5201,7 +5201,7 @@ function drawHold(v){
  // the grip
  disc(ctx,v.x,v.y,10,OUT);disc(ctx,v.x,v.y,6.5,hi);disc(ctx,ax,ay,9,shade(col,-30));
 }
-const cv=document.getElementById('game');let ctx=cv.getContext('2d');const $=id=>document.getElementById(id);
+const cv=document.getElementById('game');let ctx=cv.getContext('2d',{alpha:false});const $=id=>document.getElementById(id);
 const H=780,K=H/600,G=1100,PX=20,ZLEN=2500,RANGE=500,STEP=1/240,DEATH=H+180;
 // running as the installed Android app: it owns the full screen, the back button and the camera cutout
 const ALONE=()=>navigator.standalone===true||matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement; // opened from the home screen, where there are no bars
@@ -5237,7 +5237,7 @@ let noFull=0,asking=0,turning=0;
 // after a swipe from the edge Android can leave a strip where its bar was, although the game still counts as full screen
 const stripSeen=()=>isTouch&&!typeInto&&Math.min(window.screen.width,window.screen.height)-Math.min(window.innerWidth,window.innerHeight)>14,barLeft=()=>!!document.fullscreenElement&&stripSeen();
 let mending=0,mends=0,sizedAt=-1e4;addEventListener('resize',()=>{sizedAt=performance.now()});
-function mend(){if(mending||mends>2)return;mending=1;const soon=performance.now()-sizedAt>1500?0:900;if(!soon){mending=0;mends++;askFull();return}setTimeout(()=>{mending=0;if(stripSeen()&&!document.fullscreenElement&&state!=='play'){mends++;askFull()}},900)} // bars that go away by themselves need no mending
+function mend(){if(mending||mends>2)return;mending=1;const soon=performance.now()-sizedAt>1500||!mends?0:900;if(!soon){mending=0;mends++;askFull();return}setTimeout(()=>{mending=0;if(stripSeen()&&!document.fullscreenElement&&state!=='play'){mends++;askFull()}},900)} // bars that go away by themselves need no mending
 let refills=0,refilled=-1e9;
 function refill(){
  const now=performance.now();if(refills>1||now-refilled<2500)return;refilled=now;refills++;
@@ -5262,7 +5262,7 @@ function askFull(){if(performance.now()-adding<20000)return;
  if(noFull>2||asking&&performance.now()-asking<1500)return;
  if(!matchMedia('(pointer: coarse)').matches||document.fullscreenElement||document.webkitFullscreenElement)return;
  const el=document.documentElement,ask=el.requestFullscreen||el.webkitRequestFullscreen;if(!ask)return;
- asking=performance.now();try{const r=ask.call(el,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{asking=0;noFull=-1e6;goWide()},()=>{asking=0;noFull++})}catch(e){asking=0;noFull++}
+ asking=performance.now();try{const r=ask.call(el,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{asking=0;noFull=-1e6;goWide();setTimeout(()=>{if(!stripSeen())mends=Math.min(mends,1)},1200)},()=>{asking=0;noFull++})}catch(e){asking=0;noFull++}
 }
 
 let save={bananas:0,best:0,monkey:0},hadSave=false;
@@ -7753,15 +7753,17 @@ function paintCoach(){
  e.querySelector('b').textContent=a;e.querySelector('small').textContent=b;e.querySelector('em').innerHTML=LESSONS.map((_,i)=>`<i class="${i<c.i?'on':i===c.i?'now':''}"></i>`).join('');
 }
 let prev=performance.now(),acc=0,restDraw=false;
-// If a phone can't keep up, the next run is drawn a touch softer so the swinging stays smooth. It only ever
-// changes between runs, never in the middle of one. If it didn't help (some phones cap their frame rate to
-// save battery), full sharpness comes back and stays.
-const pace={n:0,sum:0,was:0,from:1,done:false};
-function keepPace(ms){if(state==='play'&&ms>0&&ms<250){pace.sum+=ms;pace.n++}}
+// If a phone can't keep up, the picture is drawn a touch softer so the swinging stays smooth. The home page is watched too, so the first
+// GO! is already smooth. It only ever changes between runs, never in the middle of one. If it didn't help (some phones cap their frame
+// rate to save battery), the sharpness comes back and stays. What a phone needed is remembered, and tried one step sharper the next time.
+const pace={n:0,sum:0,was:0,from:1,done:false},SOFT=.84;
+if(save.sharp<1)sharp=Math.min(1,save.sharp/SOFT);
+function keepPace(ms){if((state==='play'||state==='menu'&&current==='home'&&!intro)&&ms>0&&ms<250){pace.sum+=ms;pace.n++}}
 function setPace(){
- const n=pace.n,avg=n?pace.sum/n:0;pace.n=pace.sum=0;if(n<400||pace.done)return;
- if(pace.was){const helped=avg<pace.was*.9;pace.was=0;if(!helped){sharp=pace.from;pace.done=true;resize();return}}
- if(avg>21&&sharp>.71){pace.was=avg;pace.from=sharp;sharp=Math.max(.7,sharp*.84);resize()}
+ const n=pace.n,avg=n?pace.sum/n:0;pace.n=pace.sum=0;if(n<90||pace.done)return;
+ if(pace.was){const helped=avg<pace.was*.92;pace.was=0;if(!helped){sharp=pace.from;pace.done=true;save.sharp=sharp;resize();return}}
+ if(avg>19.5&&sharp>.6){pace.was=avg;pace.from=sharp;sharp=Math.max(.58,sharp*(avg>27?SOFT*SOFT:SOFT));resize()}
+ save.sharp=Math.round(sharp*100)/100;
 }
 function loop(now){
  if(now-prev<(state==='paused'||state==='over'||state==='menu'&&current&&current!=='home'&&!intro&&!launch&&!tickled?25:10.4)){requestAnimationFrame(loop);return}
